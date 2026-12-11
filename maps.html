@@ -13,12 +13,12 @@
 <label>Preview players <select id="players"><option>2</option><option>3</option><option>4</option></select></label>
 <label>Seed <input id="seed" type="text" maxlength="80" autocomplete="off" spellcheck="false"></label>
 </fieldset><div class="actions"><a href="./" style="grid-column:1/-1;color:#67b6bd;text-align:center">Game start</a><button class="primary" id="generate">Generate map</button><button id="regen">New random map</button><button id="resources">Redistribute</button><button id="save">Save map</button><button id="load">Load map</button><button id="localSave">Store locally</button><button id="localLoad">Restore local</button></div><input id="file" type="file" accept=".json,application/json" class="hidden"></aside></div><footer>Original-inspired map generator &bull; No game rules yet</footer></main>
-<script src="generator.js"></script><script src="map-render.js"></script>
+<script src="generator.js"></script><script src="map-render.js"></script><script src="map-icons.js"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id), canvas=$("map"),ctx=canvas.getContext("2d"),W=LOC.W,H=LOC.H,S=4;
 const palette=["#DE8B87","#7FD3DE","#E6E78A","#94E089","#7869c4","#9f9f9f","#8b5429","#8b3f96"],ownerPalette=ClassicMap.colors;
-const sprites={gold:["0011100","0111110","1101011","1101011","1111111","0111110","0011100"],pasture:["0000010","0100111","0111100","1111100","0111100","0100100","0100100"],iron:["0011000","0111100","1111110","1101111","1011111","0111110","0011000"],coal:["0000000","0011000","0111100","1111110","1111111","0111111","0011100"],timber:["0000000","0111110","1000011","1111111","1000011","1111111","0000000"]};
+
 let map,selected=-1,colors=[],owners=[],resourceRun=0;
 for(let i=20;i<=50;i++){let o=document.createElement("option");o.value=i;o.textContent=i;o.selected=i===32;$("count").append(o)}
 function randomSeed(){return Array.from(crypto.getRandomValues(new Uint32Array(2)),n=>n.toString(36)).join("-")}
@@ -30,7 +30,7 @@ function generate(fresh){try{$("error").textContent="";if(fresh||!$("seed").valu
 function draw(){if(!map)return;let mode=$("mode").value,g=map.grid;ClassicMap.background(ctx,g,W,H,S);
 for(let p=0;p<g.length;p++){let id=g[p];if(id<0)continue;let x=(p%W)*S,y=(p/W|0)*S;ctx.fillStyle=mode==="neutral"?"#9f9f9f":mode==="owners"?ownerPalette[owners[id]]:colors[id];ctx.fillRect(x,y,S,S)}
 ClassicMap.borders(ctx,g,W,H,S,selected);
-for(let t of map.territories){if(!t.resource)continue;let x=(t.anchor%W)*S-2,y=(t.anchor/W|0)*S-2;ctx.fillStyle="#000";let spr=sprites[t.resource];for(let j=0;j<7;j++)for(let i=0;i<7;i++)if(spr[j][i]==="1")ctx.fillRect(x+i,y+j,1,1)}
+RetroIcons.draw(ctx,g,W,H,S,map.territories);
 let land=g.filter(v=>v>=0).length;$("status").textContent=map.territories.length+" territories | "+Math.round(100*land/g.length)+"% land | "+map.waterBodies+" water area(s) | seed "+map.settings.seed;
 }
 function info(){if(!map)return;let el=$("info");if(selected<0){el.textContent="Select a territory to inspect its borders and resources.";return}let t=map.territories[selected];let naval=map.territories.filter(o=>o.id!==t.id&&o.seas.some(s=>t.seas.includes(s))).map(o=>o.id+1);el.textContent="Territory "+(t.id+1)+" | "+(t.resource||"no resource")+" | "+t.size+" cells. Land neighbors: "+(t.neighbors.map(n=>n+1).join(", ")||"none")+". Coastal reach: "+(naval.join(", ")||"none")+". "+($("mode").value==="owners"?"Preview owner "+(owners[t.id]+1)+".":"")}
