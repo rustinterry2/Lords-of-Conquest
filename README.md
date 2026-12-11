@@ -1,28 +1,10 @@
-# Lords of Conquest — random map generator
+# Lords of Conquest V0.2
+Original C64-inspired browser recreation. Main menu, configurable setup, random/custom maps, human and computer territory drafting, stockpile placement and local autosave. Ends at the first production phase; production, combat, trading and victory are not yet implemented.
 
-An original, C64-inspired browser prototype. This is a map generator, not yet a game.
+Open index.html via a static web server or https://rustinterry2.github.io/Lords-of-Conquest/. The map generator remains at maps.html and can send a map to the setup screen. No build or dependencies. HTTPS supports offline use after caching.
 
-## Run
+Run node tests.js for map tests and node game-tests.js for setup tests. Difficulty uses the original documented one-human/one-computer handicaps. With odd territory counts one player receives the remainder according to first pick. For other player counts, use balanced quotas. AI heuristics, map geometry, sprites and interface are original approximations. Treasury placement occurs before production in this milestone; initial production itself is deferred. Custom or random islands may be disconnected in no-boat modes.
 
-Open index.html in a browser with generator.js alongside it, or serve this folder with a static web server. No dependencies or build step.
+The original manual describes Beginner resources, turn-by-turn selection and stockpiles: https://manuals.plus/m/2d27d62c17a979d461414cb22e5b2b3c81f79883c43aa94b2531e246f4b7c511
 
-## GitHub Pages
-
-In repository Settings → Pages, select Deploy from a branch, main, /(root), then Save. The intended URL is https://rustinterry2.github.io/Lords-of-Conquest/. HTTPS enables the service worker for offline use after the first successful visit.
-
-## Features
-
-- 20–48 connected territories; 76 × 44 logical cells; 304 × 176 canvas.
-- Seeded geography, configurable water and islands, boundary and shape settings.
-- C64-inspired colors, original monochrome resource icons and three display modes.
-- Tap a territory to inspect its land neighbors and shared bodies of water.
-- Resource redistribution, JSON import/export, and local browser storage.
-- Offline caching and web manifest.
-
-## Test
-
-Run `node tests.js` with Node.js. The engine is deterministic for a given seed and settings. The preview ownership is illustrative only. Island counts refer to landmasses, not additional single-cell specks. Water area targets are approximate. The renderer, palette, resource placement and terrain algorithms are original approximations, not copied from the 1986 executable.
-
-## Next
-
-Visual comparison with the original C64 version, map distribution testing, mobile Safari testing, then drafting and game rules.
+Next: first-year production, then construction and land conquest.
