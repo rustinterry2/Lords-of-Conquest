@@ -1,6 +1,6 @@
-# Lords of Conquest V0.3
+# Lords of Conquest V0.4
 
-Original C64-inspired browser recreation. Main menu, configurable setup, random/custom maps, human and computer drafting, stockpile selection, annual production and development. Autosaves from V0.2 migrate through replay. The economy sandbox skips trade, shipment and conquest explicitly; victory checks will be added with conquest.
+Original C64-inspired browser recreation. Main menu, configurable setup, random/custom maps, human and computer drafting, stockpile selection, annual production and development. Autosaves from V0.2 migrate through replay. Land conquest and city victory now implemented. Trade and separate shipment are skipped. Naval attack and alliances will follow.
 
 ## Economy
 - Year one starts with production; subsequent years start with development.
@@ -13,5 +13,9 @@ Original C64-inspired browser recreation. Main menu, configurable setup, random/
 - Stockpile placement occurs before first production, inherited from V0.2.
 
 Open index.html via static server or https://rustinterry2.github.io/Lords-of-Conquest/. Map generator at maps.html. HTTPS supports offline caching.
-Run node tests.js, node game-tests.js, and node economy-tests.js. No build dependencies. 
+Run node tests.js, node game-tests.js, and node economy-tests.js, and node conquest-tests.js. No build dependencies. 
 Rules reference: https://manuals.plus/m/2d27d62c17a979d461414cb22e5b2b3c81f79883c43aa94b2531e246f4b7c511
+
+## Conquest
+- Original land force values and chance modes. Only target boats add defensive force. Up to two attacks; failed attack ends turn. Optional one horse and one weapon moved, including a horse from two territories away carrying a weapon from its origin. No double-counting adjacent forces. Captured assets remain; duplicate horse/weapon merges. Treasury resources transfer and surviving owner gets a new safe stockpile automatically (implementation choice). Moving your own stockpile ends the turn. Eliminated players skip future phases. City goal requires sole lead at year end; total conquest wins immediately. First attack order honors duel handicap and rotates.
+- AI uses expected territorial/resource/city value versus failure and mobile-asset risk, not original code. Seeded rolls are replayable. Old V0.2/V0.3 saves are restored, including old economy-only years. Advanced boats defend but cannot yet launch naval attacks; third-party alliances and separate shipments deferred. Disconnected land maps can stalemate until naval warfare exists. Some games may end by city victory before all territories are taken.

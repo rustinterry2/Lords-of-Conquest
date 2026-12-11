@@ -4,7 +4,7 @@ const Economy = (function economy(Game,LOC){
  const recipes={weapon:{gold:{gold:2},materials:{iron:1,coal:1}},city:{gold:{gold:4},materials:{gold:1,iron:1,coal:1,timber:1}},boat:{gold:{gold:3},materials:{timber:3}}};
  function init(g){if(!g.economy)g.economy={events:[],lastHarvest:null};return g}
  function log(g,e){g.economy.events.push(e);return g}
- function yearlyOrder(g){let n=g.order.length,offset=(g.year-1)%n;return g.order.slice(offset).concat(g.order.slice(0,offset))}
+ function yearlyOrder(g){let n=g.order.length,offset=(g.year-1)%n;return g.order.slice(offset).concat(g.order.slice(0,offset)).filter(p=>g.territories.some(t=>t.owner===p))}
  function advance(g,next){let o=yearlyOrder(g),i=o.indexOf(g.activePlayer);if(i<o.length-1)g.activePlayer=o[i+1];else{g.phase=next;g.activePlayer=o[0]}}
  function multiplier(g,t){return t.city||t.neighbors.some(id=>g.territories[id].owner===t.owner&&g.territories[id].city)?2:1}
  function harvest(g){if(g.phase!=="production")throw Error("Not production");init(g);let p=g.activePlayer,owned=g.territories.filter(t=>t.owner===p),income=zero(),horses=[],sources=[],r=LOC.rng(g.map.settings.seed+"|harvest|"+g.year+"|"+p);
