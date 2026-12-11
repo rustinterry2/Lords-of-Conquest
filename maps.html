@@ -13,11 +13,11 @@
 <label>Preview players <select id="players"><option>2</option><option>3</option><option>4</option></select></label>
 <label>Seed <input id="seed" type="text" maxlength="80" autocomplete="off" spellcheck="false"></label>
 </fieldset><div class="actions"><a href="./" style="grid-column:1/-1;color:#67b6bd;text-align:center">Game start</a><button class="primary" id="generate">Generate map</button><button id="regen">New random map</button><button id="resources">Redistribute</button><button id="save">Save map</button><button id="load">Load map</button><button id="localSave">Store locally</button><button id="localLoad">Restore local</button></div><input id="file" type="file" accept=".json,application/json" class="hidden"></aside></div><footer>Original-inspired map generator &bull; No game rules yet</footer></main>
-<script src="generator.js"></script>
+<script src="generator.js"></script><script src="map-render.js"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id), canvas=$("map"),ctx=canvas.getContext("2d"),W=LOC.W,H=LOC.H,S=4;
-const palette=["#b86962","#67b6bd","#bfce72","#94e089","#7869c4","#9f9f9f","#8b5429","#8b3f96"],ownerPalette=["#67b6bd","#b86962","#bfce72","#94e089"];
+const palette=["#DE8B87","#7FD3DE","#E6E78A","#94E089","#7869c4","#9f9f9f","#8b5429","#8b3f96"],ownerPalette=ClassicMap.colors;
 const sprites={gold:["0011100","0111110","1101011","1101011","1111111","0111110","0011100"],pasture:["0000010","0100111","0111100","1111100","0111100","0100100","0100100"],iron:["0011000","0111100","1111110","1101111","1011111","0111110","0011000"],coal:["0000000","0011000","0111100","1111110","1111111","0111111","0011100"],timber:["0000000","0111110","1000011","1111111","1000011","1111111","0000000"]};
 let map,selected=-1,colors=[],owners=[],resourceRun=0;
 for(let i=20;i<=50;i++){let o=document.createElement("option");o.value=i;o.textContent=i;o.selected=i===32;$("count").append(o)}
@@ -27,9 +27,9 @@ function setControls(s){for(let k of ["count","water","islands","boundary","shap
 function colorize(){colors=[];let order=map.territories.slice().sort((a,b)=>b.neighbors.length-a.neighbors.length||a.id-b.id);for(let t of order){let used=new Set(t.neighbors.map(n=>colors[n]));colors[t.id]=palette.find(c=>!used.has(c))||palette[t.id%palette.length]}let r=LOC.rng(map.settings.seed+"|owners"),a=map.territories.map(t=>t.id);for(let i=a.length-1;i>0;i--){let j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}owners=[];a.forEach((id,i)=>owners[id]=i%Number($("players").value))}
 function install(m){map=m;selected=-1;setControls(m.settings);colorize();draw();info()}
 function generate(fresh){try{$("error").textContent="";if(fresh||!$("seed").value)$("seed").value=randomSeed();let m=LOC.generate(settings());resourceRun=0;install(m)}catch(e){$("error").textContent=e.message}}
-function draw(){if(!map)return;let mode=$("mode").value,g=map.grid;ctx.fillStyle="#000";ctx.fillRect(0,0,canvas.width,canvas.height);
+function draw(){if(!map)return;let mode=$("mode").value,g=map.grid;ClassicMap.background(ctx,g,W,H,S);
 for(let p=0;p<g.length;p++){let id=g[p];if(id<0)continue;let x=(p%W)*S,y=(p/W|0)*S;ctx.fillStyle=mode==="neutral"?"#9f9f9f":mode==="owners"?ownerPalette[owners[id]]:colors[id];ctx.fillRect(x,y,S,S)}
-for(let p=0;p<g.length;p++){let id=g[p];if(id<0)continue;let x=p%W,y=p/W|0;ctx.fillStyle=id===selected?"#ffffff":"#000000";if(x===0||g[p-1]!==id)ctx.fillRect(x*S,y*S,1,S);if(y===0||g[p-W]!==id)ctx.fillRect(x*S,y*S,S,1);if(id===selected){if(x===W-1||g[p+1]!==id)ctx.fillRect(x*S+S-1,y*S,1,S);if(y===H-1||g[p+W]!==id)ctx.fillRect(x*S,y*S+S-1,S,1)}}
+ClassicMap.borders(ctx,g,W,H,S,selected);
 for(let t of map.territories){if(!t.resource)continue;let x=(t.anchor%W)*S-2,y=(t.anchor/W|0)*S-2;ctx.fillStyle="#000";let spr=sprites[t.resource];for(let j=0;j<7;j++)for(let i=0;i<7;i++)if(spr[j][i]==="1")ctx.fillRect(x+i,y+j,1,1)}
 let land=g.filter(v=>v>=0).length;$("status").textContent=map.territories.length+" territories | "+Math.round(100*land/g.length)+"% land | "+map.waterBodies+" water area(s) | seed "+map.settings.seed;
 }

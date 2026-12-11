@@ -1,6 +1,6 @@
 /* Pure game setup engine. No DOM dependencies. */
 const Game = (function gameEngine(LOC){
- const colors=["#67b6bd","#b86962","#bfce72","#94e089"],names=["Cyan","Red","Yellow","Green"];
+ const colors=["#7FD3DE","#DE8B87","#E6E78A","#94E089"],names=["Cyan","Red","Yellow","Green"];
  const handicaps=[[0,0,4],[0,0,0],[1,0,2],[1,0,0],[0,1,0],[0,1,-2],[1,1,0],[1,1,-2],[1,1,-4]];
  const allowed=["gold","pasture","iron","coal","timber"];
  function rules(o){let r={humans:1,computers:1,complexity:"beginner",difficulty:5,chance:"medium",cities:3,sound:false,...o};if(!Number.isInteger(r.humans)||r.humans<1||!Number.isInteger(r.computers)||r.computers<0||r.humans+r.computers<2||r.humans+r.computers>4||!["beginner","intermediate","advanced","expert"].includes(r.complexity)||!Number.isInteger(r.difficulty)||r.difficulty<1||r.difficulty>9||!["low","medium","high"].includes(r.chance)||!Number.isInteger(r.cities)||r.cities<3||r.cities>6||typeof r.sound!=="boolean")throw Error("Invalid game options");return r}
