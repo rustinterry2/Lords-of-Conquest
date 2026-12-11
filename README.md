@@ -1,10 +1,17 @@
-# Lords of Conquest V0.2
-Original C64-inspired browser recreation. Main menu, configurable setup, random/custom maps, human and computer territory drafting, stockpile placement and local autosave. Ends at the first production phase; production, combat, trading and victory are not yet implemented.
+# Lords of Conquest V0.3
 
-Open index.html via a static web server or https://rustinterry2.github.io/Lords-of-Conquest/. The map generator remains at maps.html and can send a map to the setup screen. No build or dependencies. HTTPS supports offline use after caching.
+Original C64-inspired browser recreation. Main menu, configurable setup, random/custom maps, human and computer drafting, stockpile selection, annual production and development. Autosaves from V0.2 migrate through replay. The economy sandbox skips trade, shipment and conquest explicitly; victory checks will be added with conquest.
 
-Run node tests.js for map tests and node game-tests.js for setup tests. Difficulty uses the original documented one-human/one-computer handicaps. With odd territory counts one player receives the remainder according to first pick. For other player counts, use balanced quotas. AI heuristics, map geometry, sprites and interface are original approximations. Treasury placement occurs before production in this milestone; initial production itself is deferred. Custom or random islands may be disconnected in no-boat modes.
+## Economy
+- Year one starts with production; subsequent years start with development.
+- Gold, iron, coal and timber accumulate in player stockpiles. Beginner uses gold and pasture only.
+- A city doubles its own and adjacent friendly monetary/material production (nonstacking); horses are unaffected.
+- Each pasture produces at most one horse per year, filling its own territory first and then the nearest vacant friendly territory via contiguous land. Seeded tie-breaking.
+- Weapons: 2 gold or 1 iron + 1 coal. Cities: 4 gold or 1 gold + 1 iron + 1 coal + 1 timber. Boats: 3 gold or 3 timber (Advanced/Expert only). For now one boat per territory per water body, a simplified coastline capacity rule.
+- AI construction prioritizes cities with resource benefits and threatened borders. Annual order rotates rather than randomizes. Random production disruptions are deferred.
+- City stripes and original-inspired sprites. Tiny crowded territories may omit a sprite visually; territory inspector lists all assets.
+- Stockpile placement occurs before first production, inherited from V0.2.
 
-The original manual describes Beginner resources, turn-by-turn selection and stockpiles: https://manuals.plus/m/2d27d62c17a979d461414cb22e5b2b3c81f79883c43aa94b2531e246f4b7c511
-
-Next: first-year production, then construction and land conquest.
+Open index.html via static server or https://rustinterry2.github.io/Lords-of-Conquest/. Map generator at maps.html. HTTPS supports offline caching.
+Run node tests.js, node game-tests.js, and node economy-tests.js. No build dependencies. 
+Rules reference: https://manuals.plus/m/2d27d62c17a979d461414cb22e5b2b3c81f79883c43aa94b2531e246f4b7c511
