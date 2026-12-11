@@ -10,9 +10,10 @@ const RetroIcons=(()=>{
  weapon:["00001000","00011000","00110000","00101000","01101000","01101000","00111000","00010000"],
  stockpile:["01111110","01111110","01111110","01100110","01100110","01100110","01100110","01100110"],
  boat:["01000100","01000100","01101100","11111110","11111110","01111100","00111000","00000000"]};
+ const tiny={gold:["1001","0110","0110","1001"],iron:["1111","0110","0110","1111"],coal:["1100","0001","0011","1000"],timber:["0110","1111","0110","0110"],pasture:["1001","1010","0110","1111"],horse:["1000","1110","1111","1001"],weapon:["0010","0100","1110","0100"],stockpile:["1111","1001","1001","1001"],boat:["1001","1001","1111","0110"]};
  function sprite(ctx,key,x,y,size=8,color="#000000"){
-  ctx.fillStyle=color;let a=sprites[key];
-  for(let j=0;j<size;j++)for(let i=0;i<size;i++)if(a[Math.floor(j*8/size)][Math.floor(i*8/size)]==="1")ctx.fillRect(x+i,y+j,1,1);
+  ctx.fillStyle=color;let a=size===4?tiny[key]:sprites[key],base=a.length;
+  for(let j=0;j<size;j++)for(let i=0;i<size;i++)if(a[Math.floor(j*base/size)][Math.floor(i*base/size)]==="1")ctx.fillRect(x+i,y+j,1,1);
  }
  function hatch(ctx,x,y,s){ctx.fillStyle="#000000";for(let j=0;j<s;j++)for(let i=0;i<s;i++)if(((x+i+y+j)%5)===0)ctx.fillRect(x+i,y+j,1,1)}
  function geometry(grid,w,h,s){
@@ -37,7 +38,7 @@ const RetroIcons=(()=>{
    const box=boxes.get(t.id),ax=t.anchor%w*s+s/2,ay=Math.floor(t.anchor/w)*s+s/2;
    if(!box){omitted.push({id:t.id,key});return null}
    let allowed=(x,y)=>land[y*pw+x]===t.id;
-   for(let size of [8,6,5]){
+   for(let size of [8,6,5,4]){
     let best=null,score=Infinity;
     for(let y=box[1];y<=box[3]-size;y++)for(let x=box[0];x<=box[2]-size;x++){
      let d=(x+size/2-ax)**2+(y+size/2-ay)**2;
@@ -59,11 +60,11 @@ const RetroIcons=(()=>{
    let coast=coasts.get(t.id+":"+sea)||[],best=null;
    const allowed=(x,y)=>water[Math.floor(y/s)*w+Math.floor(x/s)]===sea;
    // Search near the correct coastline, not a different body of water or inland.
-   for(let size of [8,6,5]){
-    let score=Infinity,seen=new Set();
-    for(let [cx,cy] of coast)for(let y=Math.floor(cy-size/2)-12;y<=Math.floor(cy-size/2)+12;y++)for(let x=Math.floor(cx-size/2)-12;x<=Math.floor(cx-size/2)+12;x++){
+   for(let size of [8,6,5,4]){
+    let score=Infinity,seen=new Set(),radius=size===8?12:size===6?16:24;
+    for(let [cx,cy] of coast)for(let y=Math.floor(cy-size/2)-radius;y<=Math.floor(cy-size/2)+radius;y++)for(let x=Math.floor(cx-size/2)-radius;x<=Math.floor(cx-size/2)+radius;x++){
      if(x<0||y<0||x+size>pw||y+size>ph)continue;
-     let d=(x+size/2-cx)**2+(y+size/2-cy)**2;if(d>=score)continue;
+     let d=(x+size/2-cx)**2+(y+size/2-cy)**2;if(d>=score||d>radius*radius)continue;
      let k=y*pw+x;if(seen.has(k))continue; // Only record invalid positions: a later coast may be closer.
      if(!fits(x,y,size,allowed)){seen.add(k);continue}
      score=d;best={id:t.id,key:"boat",x,y,size,owner:t.owner,sea};
