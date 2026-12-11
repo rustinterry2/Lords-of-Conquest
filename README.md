@@ -1,6 +1,10 @@
 # Lords of Conquest V0.5
 
-Original C64-inspired browser recreation. Title screen, tap-to-cycle setup, random maps, human and computer drafting, stockpile selection, annual production and development. Campaigns are session-only; no save, resume, or options persistence in the game UI. Land conquest and city victory now implemented. Shipment and naval attacks are implemented. Trade and alliances will follow.
+Original C64-inspired browser recreation. Title screen, tap-to-cycle setup, random maps, balanced random starting territories (default) or human and computer drafting, stockpile selection, annual production and development. Campaigns are session-only; no save, resume, or options persistence in the game UI. Land conquest and city victory now implemented. Shipment and naval attacks are implemented. Trade and alliances will follow.
+
+## Starting territories
+- Setup defaults to Expert complexity and Random starting territories. Selected retains the original draft and handicap.
+- Random deals shuffle within each resource class, including barren land. Every player receives the floor or ceiling of their equal share of each class and total territories. Random overrides territorial-count handicaps; difficulty still controls duel turn order. Players still choose their stockpile location.
 
 ## Economy
 - Year one starts with production; subsequent years start with development.
