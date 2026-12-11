@@ -1,0 +1,4 @@
+const assert=require("node:assert/strict"),LOC=require("./generator.js");
+let count=0;
+for(let i=0;i<216;i++){let opts={count:[20,32,48][i%3],water:["small","medium","large"][Math.floor(i/3)%3],islands:["none","some","lots"][Math.floor(i/9)%3],boundary:Math.floor(i/27)%2===0,shape:Math.floor(i/54)%2===0?"regular":"irregular",abundance:["low","medium","high"][Math.floor(i/108)%3],seed:"test-"+i};const m=LOC.generate(opts);const d=LOC.validate(JSON.parse(JSON.stringify(m)));assert.equal(m.territories.length,opts.count);assert.deepEqual(m.grid,d.grid);assert.deepEqual(m.territories,d.territories);for(const t of m.territories){assert.equal(m.grid[t.anchor],t.id);for(const n of t.neighbors)assert(m.territories[n].neighbors.includes(t.id));}if(i%24===0)assert.deepEqual(m,LOC.generate(opts));const grid=m.grid.slice();LOC.distribute(m,"high","different");assert.deepEqual(grid,m.grid);count++;}
+console.log(count+" map generation cases passed.");
