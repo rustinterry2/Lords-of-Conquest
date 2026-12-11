@@ -44,9 +44,10 @@ function planLabel(a){return [a.horse!==null?"H"+(a.horse+1):"",a.weapon!==null?
 function setPlan(a){plan=a;menu="forces";message="";render()}
 function select(id){
  if(!game){selected=id;render();return}
- if(result||!human()||["production","interlude","yearend","victory"].includes(game.phase))return;
+ if(result)return;
  message="";let t=game.territories[id];if(menu==="info"||menu.startsWith("info-")){selected=id;menu="info-territory";render();return}
- if(!t){selected=-1;render();return}
+ if(!human()||["production","interlude","yearend","victory"].includes(game.phase))return;
+ if(!t){if(["draft","stockpile"].includes(game.phase)||["attack-target","build-target","ship-source","relocate"].includes(menu)){selected=-1;render()}return}
  if(["draft","stockpile"].includes(game.phase)){if(!Game.legal(game,id)){selected=-1;message=game.phase==="draft"?"CHOOSE UNCLAIMED LAND":"CHOOSE YOUR OWN LAND"}else selected=id}
  else if(menu==="build-target"){if(!buildChoices(kind,id).length){message="CANNOT BUILD HERE";selected=-1}else{selected=id;choice=0;menu="build-pay"}}
  else if(menu==="ship-source"){if(!shipChoices(kind,id).length)message="NO SHIPMENT FROM HERE";else{source=id;selected=id;menu="ship-target"}}
@@ -64,7 +65,7 @@ function render(){
  const B=(label,fn)=>button(label,safe(fn)),exit=B("EXIT",actionBack),I=B("INFO",info);
  const prompt=s=>[message||s];
  if(result){title=result.title;p=game.players[result.player];rows=result.rows||[];resourceDisplay=result.stats||null}
- else if(!game){rows=[["SELECT A MAP"],[B("PROCEED",startGame),B("NEW MAP",regenerate)],[...(previewRules.complexity!=="beginner"?[B("REDISTRIBUTE",redistribute)]:[]),B("GAME OPTIONS",returnSetup)]]}
+ else if(!game){let t=m.territories[selected];rows=[[t?"T"+(t.id+1)+" - "+(t.resource||"NO RESOURCE"):"SELECT A MAP"],[B("PROCEED",startGame),B("NEW MAP",regenerate)],[...(previewRules.complexity!=="beginner"?[B("REDISTRIBUTE",redistribute)]:[]),B("GAME OPTIONS",returnSetup)]]}
  else if(menu==="info"){
   title="SCOUTING REPORT";rows=[[B("FORCE COUNT",()=>enter("info-force")),B("STOCKPILES",()=>enter("info-stock"))],[B("TERRITORY INFO",()=>enter("info-territory")),B("GAME RULES",()=>enter("info-rules"))],[B("END GAME",returnSetup),exit]]
  }else if(menu==="info-territory"){
@@ -81,7 +82,7 @@ function render(){
  else if(["draft","stockpile"].includes(game.phase)){
   let ok=Game.legal(game,selected);rows=[prompt(ok?(game.phase==="draft"?"CLAIM THIS TERRITORY?":"PLACE STOCKPILE HERE?"):(game.phase==="draft"?"SELECT AN UNCLAIMED TERRITORY":"SELECT YOUR STOCKPILE TERRITORY")),ok?[B("YES",()=>{if(Game.legal(game,selected))apply(selected)}),B("NO",()=>{selected=-1;message="";render()})]:[],[I]]
  }else if(game.phase==="development"){
-  if(menu==="main"){resourceDisplay={values:stats(p).filter(a=>a[0]!=="horse"),color:p.color,y:10,scale:1};rows=[[],[B("END DEVELOPMENT",()=>{Economy.end(game);advance()}),I],["weapon","city","boat"].filter(k=>buildChoices(k).length).map(k=>B(k.toUpperCase(),()=>{resetMenu("build-target");kind=k;render()}))]}
+  if(menu==="main"){resourceDisplay={values:stats(p).filter(a=>a[0]!=="horse"),color:p.color,y:10,scale:1,boxed:true};rows=[[],[B("END DEVELOPMENT",()=>{Economy.end(game);advance()}),I],["weapon","city","boat"].filter(k=>buildChoices(k).length).map(k=>B(k.toUpperCase(),()=>{resetMenu("build-target");kind=k;render()}))]}
   else if(menu==="build-target"){title="DEVELOP "+kind.toUpperCase();rows=[prompt("SELECT A TERRITORY"),[],[exit]]}
   else if(menu==="build-pay"){title="DEVELOP "+kind.toUpperCase();let list=buildChoices(kind,selected),a=list[choice%list.length];if(!a){rows=[["CANNOT BUILD HERE"],[],[exit]]}else rows=[[costLabel(a)],list.length>1?[B("CHANGE PAYMENT/PORT",()=>{choice++;render()})]:[],[B("BUILD",()=>{Economy.build(game,a.id,a.item,a.payment,a.sea);showResult("DEVELOPMENT",p.id,[[],[a.item.toUpperCase()+" BUILT"],[]],500,a.id)}),B("REPLAN",()=>{menu="build-target";selected=-1;render()}),exit]]}
  }else if(game.phase==="shipment"){
@@ -107,7 +108,7 @@ function render(){
 function relocationRows(shipment,exit,B,prompt){return menu==="relocate-confirm"?[["MOVE STOCKPILE HERE?"],[],[B("YES",()=>{if(shipment){let a=Conquest.shipments(game).find(a=>a.kind==="stockpile"&&a.to===selected);if(a)doShip(a)}else{Conquest.relocate(game,selected);advance()}}),B("NO",()=>enter("relocate")),exit]]:[prompt("SELECT NEW STOCKPILE LOCATION"),[],[exit]]}
 function advance(){resetMenu();render();schedule()}
 function showResult(title,player,rows,delay,id=-1,stats=null){clearTimeout(aiTimer);clearTimeout(flashTimer);resetMenu();result={title,player,rows,stats};flash=id;render();aiTimer=setTimeout(()=>{if(screen!=="board"||!game)return;result=null;flash=-1;advance()},delay)}
-function apply(id){let p=game.activePlayer;Game.move(game,id);showResult(game.phase==="stockpile"?"LOCATE STOCKPILE":"TERRITORY SELECTION",p,[[],["TERRITORY "+(id+1)+" SELECTED"],[]],250,id)}
+function apply(id){let p=game.activePlayer,stock=game.phase==="stockpile";Game.move(game,id);showResult(stock?"LOCATE STOCKPILE":"TERRITORY SELECTION",p,[[],[stock?"STOCKPILE PLACED":"TERRITORY "+(id+1)+" SELECTED"],[]],250,id)}
 function doShip(a){let p=game.activePlayer;Conquest.ship(game,a);if(a.kind==="pass")advance();else showResult("SHIPMENT",p,[[],[shipDescription(a)+" MOVED"],[]],650,a.to)}
 function doAttack(a){let p=game.activePlayer;Conquest.attack(game,a.id,a.horse,a.weapon,a.boat??null,a.sea??null);let last=game.combat.last;showResult("CONQUEST",p,[[button("ATT = "+a.attack,null,game.players[p].color),button("DEF = "+a.defense,null,game.players[last.defender].color)],[last.win?"ATTACK SUCCEEDS":"ATTACK FAILS"],[]],1000,a.id)}
 function harvest(){let p=game.activePlayer;Economy.harvest(game);let r=game.economy.lastHarvest;showResult("PRODUCTION",p,[],1250,-1,{values:stats(game.players[p],r.income,r.horses.length),color:game.players[p].color,y:18,scale:2})}

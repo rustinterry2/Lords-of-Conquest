@@ -21,10 +21,10 @@ const PixelPanel=(()=>{
     text(ctx,active.human?"H":"C",27,16,"#000",2,true,16)}
   }
  }
- function resources(ctx,values,color,y=15,scale=2){let n=values.length,width=(RIGHT-LEFT)/n;for(let i=0;i<n;i++){let [key,value]=values[i],s=String(value),size=8*scale,group=(s.length*6-1)*scale+2+size,x=Math.round(LEFT+width*(i+.5)-group/2);text(ctx,s,x,y,color,scale);RetroIcons.sprite(ctx,key,x+(s.length*6-1)*scale+2,y-1,size,color)}}
+ function resources(ctx,values,color,y=15,scale=2,boxed=false){let n=values.length,width=(RIGHT-LEFT)/n;if(boxed){width=Math.min(width,30);let left=Math.round((LEFT+RIGHT-width*n)/2);rect(ctx,left,y-1,width*n,9,color);for(let i=0;i<n;i++){let [key,value]=values[i],s=String(value),size=8,group=s.length*6-1+2+size,x=Math.round(left+width*(i+.5)-group/2);text(ctx,s,x,y,"#000",1);RetroIcons.sprite(ctx,key,x+s.length*6+1,y-1,size,"#000")}return}for(let i=0;i<n;i++){let [key,value]=values[i],s=String(value),size=8*scale,group=(s.length*6-1)*scale+2+size,x=Math.round(LEFT+width*(i+.5)-group/2);text(ctx,s,x,y,color,scale);RetroIcons.sprite(ctx,key,x+(s.length*6-1)*scale+2,y-1,size,color)}}
  function render(ctx,hit,title,players,active,rows,stats=null){
   base(ctx,title,players,active);hit.replaceChildren();
-  if(stats)resources(ctx,stats.values,stats.color,stats.y??16,stats.scale??2);
+  if(stats)resources(ctx,stats.values,stats.color,stats.y??16,stats.scale??2,stats.boxed??false);
   rows.forEach((row,i)=>{if(!row||!row.length)return;let y=9+i*11,width=(RIGHT-LEFT)/row.length;
    row.forEach((cell,j)=>{let x=LEFT+j*width;
     if(typeof cell==="string"){text(ctx,cell,x+width/2,y+2,"#fff",1,true,width-3);return}
