@@ -1,6 +1,6 @@
-# Lords of Conquest V0.4
+# Lords of Conquest V0.5
 
-Original C64-inspired browser recreation. Main menu, configurable setup, random/custom maps, human and computer drafting, stockpile selection, annual production and development. Autosaves from V0.2 migrate through replay. Land conquest and city victory now implemented. Trade and separate shipment are skipped. Naval attack and alliances will follow.
+Original C64-inspired browser recreation. Main menu, configurable setup, random/custom maps, human and computer drafting, stockpile selection, annual production and development. Autosaves from V0.2 migrate through replay. Land conquest and city victory now implemented. Shipment and naval attacks are implemented. Trade and alliances will follow.
 
 ## Economy
 - Year one starts with production; subsequent years start with development.
@@ -18,4 +18,8 @@ Rules reference: https://manuals.plus/m/2d27d62c17a979d461414cb22e5b2b3c81f79883
 
 ## Conquest
 - Original land force values and chance modes. Only target boats add defensive force. Up to two attacks; failed attack ends turn. Optional one horse and one weapon moved, including a horse from two territories away carrying a weapon from its origin. No double-counting adjacent forces. Captured assets remain; duplicate horse/weapon merges. Treasury resources transfer and surviving owner gets a new safe stockpile automatically (implementation choice). Moving your own stockpile ends the turn. Eliminated players skip future phases. City goal requires sole lead at year end; total conquest wins immediately. First attack order honors duel handicap and rotates.
-- AI uses expected territorial/resource/city value versus failure and mobile-asset risk, not original code. Seeded rolls are replayable. Old V0.2/V0.3 saves are restored, including old economy-only years. Advanced boats defend but cannot yet launch naval attacks; third-party alliances and separate shipments deferred. Disconnected land maps can stalemate until naval warfare exists. Some games may end by city victory before all territories are taken.
+- AI uses expected territorial/resource/city value versus failure and mobile-asset risk, not original code. Seeded rolls are replayable. Old V0.2/V0.3 saves are restored, including old economy-only years. Advanced and Expert boats may attack across shared water bodies. Third-party alliances and trading remain deferred. Disconnected maps in no-boat levels can still stalemate. Some games may end by city victory before all territories are taken.
+
+## V0.5 naval and shipment
+- One shipment per living player after production: stockpile movement at all levels; at Expert level, move a weapon one border, horse up to two friendly borders with optional weapon pickup, or boat across shared water with optional horse/weapon. Pass is allowed. Shipment random mishaps deferred. Movement into occupied horse/weapon slots is blocked. Boats may stack after capture or shipment; building still limited to one per water body per territory.
+- Advanced/Expert attacks can bring one boat and optional cargo from its source. Boat contributes two points; adjacent land support is not double counted. Losing destroys committed assets; winning transfers boat and cargo, merges duplicate horses/weapons, preserves captured boats. Separate shipping and conquest decisions replay from saved events; V0.4 events remain valid. AI estimates coastal threats and prioritizes resource/city gains. Run node naval-tests.js.
