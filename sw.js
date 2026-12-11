@@ -1,1 +1,56 @@
-const CACHE="loc-map-v5-splash2";const FILES=["./","./index.html","./maps.html","./generator.js","./game.js","./economy.js","./conquest.js","./ui.js","./ui.js?v=splash2","./manifest.webmanifest","./icon.svg","./title-art.webp"];self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("loc-map-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener("fetch",e=>{let u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==self.location.origin||!u.pathname.startsWith(new URL(self.registration.scope).pathname))return;e.respondWith(fetch(e.request).then(r=>{if(r.ok){let clone=r.clone();caches.open(CACHE).then(c=>c.put(e.request,clone))}return r}).catch(async()=>{let hit=await caches.match(e.request,{ignoreSearch:true});return hit||(e.request.mode==="navigate"?await caches.match("./index.html"):Response.error())||Response.error()}))});
+/* Release-pinned offline shell; bump CACHE whenever game files change. */
+const PREFIX='loc-map-';
+const CACHE=PREFIX+'v5-splash3-pwa';
+const ROOT=self.registration.scope;
+const PATHS=['index.html','maps.html','generator.js','game.js','economy.js','conquest.js','ui.js','ui.js?v=splash2','manifest.webmanifest','icon.svg','title-art.webp','pwa.js'];
+const URLS=PATHS.map(path=>new URL(path,ROOT).href);
+const REQUIRED=new Set(URLS);
+const HOME=new URL('index.html',ROOT).href;
+const MAPS=new URL('maps.html',ROOT).href;
+let filling=null;
+async function fillCache(){
+  if(filling)return filling;
+  filling=(async()=>{
+    const cache=await caches.open(CACHE);
+    const missing=(await Promise.all(URLS.map(async url=>(await cache.match(url))?null:url))).filter(Boolean);
+    if(missing.length)await cache.addAll(missing.map(url=>new Request(url,{cache:'reload'})));
+    return cache;
+  })();
+  try{return await filling;}finally{filling=null;}
+}
+self.addEventListener('install',event=>{
+  // A fully downloaded update waits until the existing app has been closed.
+  event.waitUntil(fillCache());
+});
+self.addEventListener('activate',event=>{
+  event.waitUntil((async()=>{
+    const names=await caches.keys();
+    await Promise.all(names.filter(name=>name.startsWith(PREFIX)&&name!==CACHE).map(name=>caches.delete(name)));
+    await self.clients.claim();
+  })());
+});
+self.addEventListener('fetch',event=>{
+  const request=event.request;
+  if(request.method!=='GET')return;
+  const url=new URL(request.url),root=new URL(ROOT);
+  if(url.origin!==root.origin||!url.href.startsWith(ROOT))return;
+  const isHome=request.mode==='navigate'&&(url.pathname===root.pathname||url.pathname===new URL(HOME).pathname);
+  const isMaps=request.mode==='navigate'&&url.pathname===new URL(MAPS).pathname;
+  const key=isHome?HOME:isMaps?MAPS:url.href;
+  if(!REQUIRED.has(key))return;
+  event.respondWith((async()=>{
+    const cache=await caches.open(CACHE);
+    const saved=await cache.match(key);
+    if(saved)return saved;
+    const response=await fetch(new Request(key,{cache:'reload'}));
+    if(response.ok)await cache.put(key,response.clone());
+    return response;
+  })());
+});
+self.addEventListener('message',event=>{
+  if(event.data?.type!=='LOC_OFFLINE_STATUS'||!event.ports[0])return;
+  event.waitUntil((async()=>{
+    try{await fillCache();event.ports[0].postMessage({ready:true,version:CACHE,count:URLS.length});}
+    catch(error){event.ports[0].postMessage({ready:false,reason:String(error)});}
+  })());
+});

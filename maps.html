@@ -43,5 +43,5 @@ $("localSave").onclick=()=>{try{localStorage.setItem("loc-map-v1",JSON.stringify
 $("localLoad").onclick=()=>{try{let raw=localStorage.getItem("loc-map-v1");if(!raw)throw Error("No saved map on this device");install(LOC.validate(JSON.parse(raw)));$("error").textContent=""}catch(e){$("error").textContent=e.message}};
 $("useMap").onclick=()=>{try{if(!map)return;localStorage.setItem("loc-pending-map",JSON.stringify(map));location.href="./?map=custom"}catch(e){$("error").textContent=e.message}};
 generate(true);
-if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("./sw.js").catch(()=>{});
-</script></body></html>
+
+</script><script src="pwa.js" defer></script></body></html>
