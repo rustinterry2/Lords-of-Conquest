@@ -1,8 +1,8 @@
 /* Release-pinned offline shell; bump CACHE whenever game files change. */
 const PREFIX='loc-map-';
-const CACHE=PREFIX+'v5-splash3-pwa';
+const CACHE=PREFIX+'v5-direct-setup1';
 const ROOT=self.registration.scope;
-const PATHS=['index.html','maps.html','generator.js','game.js','economy.js','conquest.js','ui.js','ui.js?v=splash2','manifest.webmanifest','icon.svg','title-art.webp','pwa.js'];
+const PATHS=['index.html','maps.html','generator.js','game.js','economy.js','conquest.js','ui.js','ui.js?v=direct-setup1','manifest.webmanifest','icon.svg','title-art.webp','pwa.js'];
 const URLS=PATHS.map(path=>new URL(path,ROOT).href);
 const REQUIRED=new Set(URLS);
 const HOME=new URL('index.html',ROOT).href;
