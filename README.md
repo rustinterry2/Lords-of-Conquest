@@ -1,6 +1,6 @@
 # Lords of Conquest V0.5
 
-Original C64-inspired browser recreation. Main menu, configurable setup, random/custom maps, human and computer drafting, stockpile selection, annual production and development. Autosaves from V0.2 migrate through replay. Land conquest and city victory now implemented. Shipment and naval attacks are implemented. Trade and alliances will follow.
+Original C64-inspired browser recreation. Title screen, tap-to-cycle setup, random maps, human and computer drafting, stockpile selection, annual production and development. Campaigns are session-only; no save, resume, or options persistence in the game UI. Land conquest and city victory now implemented. Shipment and naval attacks are implemented. Trade and alliances will follow.
 
 ## Economy
 - Year one starts with production; subsequent years start with development.
@@ -12,7 +12,7 @@ Original C64-inspired browser recreation. Main menu, configurable setup, random/
 - City stripes and original-inspired sprites. Tiny crowded territories may omit a sprite visually; territory inspector lists all assets.
 - Stockpile placement occurs before first production, inherited from V0.2.
 
-Open index.html via static server or https://rustinterry2.github.io/Lords-of-Conquest/. Map generator at maps.html. HTTPS supports offline caching.
+The game offers 20, 30, 40, or 50 territories, always random; seeds are internal only. The separate map utility remains available independently. Open index.html via static server or https://rustinterry2.github.io/Lords-of-Conquest/. Map generator at maps.html. HTTPS supports offline caching.
 Run node tests.js, node game-tests.js, and node economy-tests.js, and node conquest-tests.js. No build dependencies. 
 Rules reference: https://manuals.plus/m/2d27d62c17a979d461414cb22e5b2b3c81f79883c43aa94b2531e246f4b7c511
 

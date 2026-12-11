@@ -7,7 +7,7 @@ const LOC = (function engine(){
  class Heap{constructor(){this.a=[]}push(e){let a=this.a,i=a.length;a.push(e);while(i){let p=(i-1)>>1;if(a[p][0]<=e[0])break;a[i]=a[p];i=p}a[i]=e}pop(){let a=this.a,r=a[0],e=a.pop();if(a.length){let i=0;while(2*i+1<a.length){let j=2*i+1;if(j+1<a.length&&a[j+1][0]<a[j][0])j++;if(a[j][0]>=e[0])break;a[i]=a[j];i=j}a[i]=e}return r}get length(){return this.a.length}}
  function generate(opts){
   const s={count:32,water:"medium",islands:"some",boundary:true,shape:"irregular",abundance:"medium",seed:"1",...opts};
-  if(!Number.isInteger(s.count)||s.count<20||s.count>48||!["small","medium","large"].includes(s.water)||!["none","some","lots"].includes(s.islands)||!["regular","irregular"].includes(s.shape)||!["low","medium","high"].includes(s.abundance)||typeof s.boundary!=="boolean")throw Error("Invalid settings");
+  if(!Number.isInteger(s.count)||s.count<20||s.count>50||!["small","medium","large"].includes(s.water)||!["none","some","lots"].includes(s.islands)||!["regular","irregular"].includes(s.shape)||!["low","medium","high"].includes(s.abundance)||typeof s.boundary!=="boolean")throw Error("Invalid settings");
   const rand=rng(s.seed), frac={small:.84,medium:.67,large:.48}[s.water];
   for(let attempt=0;attempt<32;attempt++){
    let k=s.islands==="none"?1:s.islands==="some"?2+Math.floor(rand()*3):5+Math.floor(rand()*4);
@@ -60,7 +60,7 @@ const LOC = (function engine(){
  }
  function distribute(map,abundance,seed){let r=rng(seed),types=["gold","pasture","iron","coal","timber"],list=map.territories.slice();for(let i=list.length-1;i>0;i--){let j=r()*(i+1)|0;[list[i],list[j]]=[list[j],list[i]]}let n=Math.round(list.length*{low:.4,medium:.6,high:.8}[abundance]);list.forEach((t,i)=>t.resource=i<n?types[i<5?i:r()*5|0]:null);map.settings.abundance=abundance;map.resourceSeed=seed;return map}
  function validate(map){
-  if(!map||map.version!==1||map.width!==W||map.height!==H||!map.settings||!Number.isInteger(map.settings.count)||map.settings.count<20||map.settings.count>48||!Array.isArray(map.grid)||map.grid.length!==N||map.grid.some(v=>!Number.isInteger(v)||v< -1||v>=map.settings.count))throw Error("Invalid map data");
+  if(!map||map.version!==1||map.width!==W||map.height!==H||!map.settings||!Number.isInteger(map.settings.count)||map.settings.count<20||map.settings.count>50||!Array.isArray(map.grid)||map.grid.length!==N||map.grid.some(v=>!Number.isInteger(v)||v< -1||v>=map.settings.count))throw Error("Invalid map data");
   let d=describe(map.grid,map.settings);
   for(let t of d.territories){if(t.size<9)throw Error("Territory too small");let seen=new Set([t.anchor]),q=[t.anchor];for(let i=0;i<q.length;i++)for(let v of adj[q[i]])if(map.grid[v]===t.id&&!seen.has(v)){seen.add(v);q.push(v)}if(seen.size!==t.size)throw Error("Disconnected territory")}
   if(map.settings.boundary&&map.grid.some((v,p)=>v>=0&&(p%W===0||p%W===W-1||(p/W|0)===0||(p/W|0)===H-1)))throw Error("Invalid water boundary");

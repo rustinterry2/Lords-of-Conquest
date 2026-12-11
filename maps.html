@@ -12,7 +12,7 @@
 <label>Display <select id="mode"><option value="geography">Geography</option><option value="neutral">Unclaimed</option><option value="owners">Ownership</option></select></label>
 <label>Preview players <select id="players"><option>2</option><option>3</option><option>4</option></select></label>
 <label>Seed <input id="seed" type="text" maxlength="80" autocomplete="off" spellcheck="false"></label>
-</fieldset><div class="actions"><button id="useMap" class="primary">Use map in new game</button><a href="./" style="grid-column:1/-1;color:#67b6bd;text-align:center">Game start</a><button class="primary" id="generate">Generate map</button><button id="regen">New random map</button><button id="resources">Redistribute</button><button id="save">Save map</button><button id="load">Load map</button><button id="localSave">Store locally</button><button id="localLoad">Restore local</button></div><input id="file" type="file" accept=".json,application/json" class="hidden"></aside></div><footer>Original-inspired map generator &bull; No game rules yet</footer></main>
+</fieldset><div class="actions"><a href="./" style="grid-column:1/-1;color:#67b6bd;text-align:center">Game start</a><button class="primary" id="generate">Generate map</button><button id="regen">New random map</button><button id="resources">Redistribute</button><button id="save">Save map</button><button id="load">Load map</button><button id="localSave">Store locally</button><button id="localLoad">Restore local</button></div><input id="file" type="file" accept=".json,application/json" class="hidden"></aside></div><footer>Original-inspired map generator &bull; No game rules yet</footer></main>
 <script src="generator.js"></script>
 <script>
 "use strict";
@@ -20,7 +20,7 @@ const $=id=>document.getElementById(id), canvas=$("map"),ctx=canvas.getContext("
 const palette=["#b86962","#67b6bd","#bfce72","#94e089","#7869c4","#9f9f9f","#8b5429","#8b3f96"],ownerPalette=["#67b6bd","#b86962","#bfce72","#94e089"];
 const sprites={gold:["0011100","0111110","1101011","1101011","1111111","0111110","0011100"],pasture:["0000010","0100111","0111100","1111100","0111100","0100100","0100100"],iron:["0011000","0111100","1111110","1101111","1011111","0111110","0011000"],coal:["0000000","0011000","0111100","1111110","1111111","0111111","0011100"],timber:["0000000","0111110","1000011","1111111","1000011","1111111","0000000"]};
 let map,selected=-1,colors=[],owners=[],resourceRun=0;
-for(let i=20;i<=48;i++){let o=document.createElement("option");o.value=i;o.textContent=i;o.selected=i===32;$("count").append(o)}
+for(let i=20;i<=50;i++){let o=document.createElement("option");o.value=i;o.textContent=i;o.selected=i===32;$("count").append(o)}
 function randomSeed(){return Array.from(crypto.getRandomValues(new Uint32Array(2)),n=>n.toString(36)).join("-")}
 function settings(){return {count:+$("count").value,water:$("water").value,islands:$("islands").value,boundary:$("boundary").value==="true",shape:$("shape").value,abundance:$("abundance").value,seed:$("seed").value||randomSeed()}}
 function setControls(s){for(let k of ["count","water","islands","boundary","shape","abundance","seed"])$(k).value=String(s[k])}
@@ -41,7 +41,6 @@ function download(){if(!map)return;let a=document.createElement("a"),u=URL.creat
 $("save").onclick=download;$("load").onclick=()=>$("file").click();$("file").onchange=async e=>{try{let f=e.target.files[0];if(f){if(f.size>2000000)throw Error("Map file too large");install(LOC.validate(JSON.parse(await f.text())));$("error").textContent=""}}catch(e){$("error").textContent=e.message}finally{$("file").value=""}};
 $("localSave").onclick=()=>{try{localStorage.setItem("loc-map-v1",JSON.stringify(map));$("error").textContent="";$("status").textContent="Map saved on this device."}catch(e){$("error").textContent=e.message}};
 $("localLoad").onclick=()=>{try{let raw=localStorage.getItem("loc-map-v1");if(!raw)throw Error("No saved map on this device");install(LOC.validate(JSON.parse(raw)));$("error").textContent=""}catch(e){$("error").textContent=e.message}};
-$("useMap").onclick=()=>{try{if(!map)return;localStorage.setItem("loc-pending-map",JSON.stringify(map));location.href="./?map=custom"}catch(e){$("error").textContent=e.message}};
 generate(true);
 
 </script><script src="pwa.js" defer></script></body></html>
