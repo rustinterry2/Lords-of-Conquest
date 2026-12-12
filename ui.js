@@ -42,6 +42,8 @@ function costLabel(a){return Object.entries(Economy.cost(game,a.item,a.payment))
 function samePlan(a,b){return a.horse===b.horse&&a.weapon===b.weapon&&(a.boat??null)===(b.boat??null)&&(a.sea??null)===(b.sea??null)}
 function planLabel(a){return [a.horse!==null?"H"+(a.horse+1):"",a.weapon!==null?"W"+(a.weapon+1):"",a.boat!=null?"B"+(a.boat+1)+"/"+(a.sea+1):""].filter(Boolean).join(" ")||"NO ADDED FORCES"}
 function setPlan(a){plan=a;menu="forces";message="";render()}
+// Both choices must be legal engine plans for the same horse, boat and sea.
+function horseWeaponChoices(plans,chosen,previous){let matching=plans.filter(a=>a.horse===chosen.horse&&(a.boat??null)===(chosen.boat??null)&&(a.sea??null)===(chosen.sea??null));let yes=matching.find(a=>a.weapon===chosen.horse),no=matching.find(a=>a.weapon!==chosen.horse&&a.weapon===previous.weapon)||matching.find(a=>a.weapon===null);return yes&&no?{yes,no}:null}
 function select(id){
  if(PixelPanel.busy())return;
  if(!game){selected=id;render();return}
@@ -54,7 +56,7 @@ function select(id){
  else if(menu==="ship-source"){if(!shipChoices(kind,id).length)message="NO SHIPMENT FROM HERE";else{source=id;selected=id;menu="ship-target"}}
  else if(menu==="ship-target"){if(!shipChoices(kind,source,id).length)message="CHOOSE A LEGAL DESTINATION";else{selected=id;choice=0;menu="ship-confirm"}}
  else if(menu==="attack-target"){let ps=attackPlans(id);if(!ps.length){message="NO ATTACK HERE";selected=-1}else{selected=id;plan=ps.find(a=>a.horse===null&&a.weapon===null&&a.boat==null)||ps[0];menu="forces"}}
- else if(menu==="reinforce-source"){let ps=attackPlans(selected).filter(a=>a[kind]===id);if(!ps.length){message="CHOOSE AN ELIGIBLE FORCE"}else{let chosen=ps.find(a=>["horse","weapon","boat"].every(k=>k===kind||(a[k]??null)===(plan[k]??null)))||ps[0];choice=0;plan=chosen;menu="forces"}}
+ else if(menu==="reinforce-source"){let ps=attackPlans(selected).filter(a=>a[kind]===id);if(!ps.length){message="CHOOSE AN ELIGIBLE FORCE"}else{let chosen=ps.find(a=>["horse","weapon","boat"].every(k=>k===kind||(a[k]??null)===(plan[k]??null)))||ps[0];choice=0;if(kind==="horse"&&game.territories[id]?.weapon){let pair=horseWeaponChoices(ps,chosen,plan);if(pair){plan=pair.no;menu="horse-weapon"}else{plan=chosen;menu="forces"}}else{plan=chosen;menu="forces"}}}
  else if(menu==="relocate"){if(t.owner!==game.activePlayer||active().stockpile===id)message="CHOOSE YOUR OWN LAND";else{selected=id;menu="relocate-confirm"}}
  render()
 }
@@ -98,6 +100,11 @@ function render(){
   else if(menu==="attack-target"){title="CONQUEST - PLANNING";rows=[prompt("SELECT AN ENEMY TERRITORY"),[],[exit]]}
   else if(menu==="forces"&&plan){title="ATTACK #"+(game.combat.used+1)+" - CONQUEST - FORCES";rows=[[button("ATT = "+plan.attack,null,p.color),button("DEF = "+plan.defense,null,game.players[game.territories[selected].owner].color)],[B("BRING FORCES",()=>{menu="reinforce";render()}),planLabel(plan)],[B("REPLAN",()=>enter("attack-target")),...(plan.prob>0?[B("ATTACK",()=>doAttack(plan))]:[]),exit]]}
   else if(menu==="reinforce"){let list=attackPlans(selected);let ks=["horse","weapon","boat"].filter(k=>list.some(a=>a[k]!=null));rows=[["WHAT DO YOU WANT TO BRING?"],ks.map(k=>B(k.toUpperCase(),()=>{kind=k;menu="reinforce-source";render()})),[B("NEXT PLAN",()=>setPlan(list[(list.findIndex(a=>samePlan(a,plan))+1)%list.length])),B("BACK",()=>{menu="forces";render()}),exit]]}
+  else if(menu==="horse-weapon"){
+   title="CONQUEST - FORCES";
+   let pair=horseWeaponChoices(attackPlans(selected),plan,plan);
+   rows=pair?[["BRING THE WEAPON TOO?"],["FROM TERRITORY "+(plan.horse+1)],[B("YES",()=>setPlan(pair.yes)),B("NO",()=>setPlan(pair.no))]]:[["NO LEGAL WEAPON COMBINATION"],[],[B("BACK",()=>setPlan(plan)),exit]];
+  }
   else if(menu==="reinforce-source"){rows=[prompt("SELECT "+kind.toUpperCase()+" ON MAP"),[],[B("BACK",()=>{menu="reinforce";render()}),exit]]}
   else rows=relocationRows(false,exit,B,prompt);
  }
