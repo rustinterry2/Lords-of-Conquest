@@ -1,6 +1,6 @@
 /* Pure game setup engine. No DOM dependencies. */
 const Game = (function gameEngine(LOC){
- const colors=["#7FD3DE","#DE8B87","#E6E78A","#94E089"],names=["Cyan","Red","Yellow","Green"];
+ const colors=["#7FD3DE","#DE8B87","#E6E78A","#94E089"],names=["Blue","Red","Yellow","Green"];
  const handicaps=[[0,0,4],[0,0,0],[1,0,2],[1,0,0],[0,1,0],[0,1,-2],[1,1,0],[1,1,-2],[1,1,-4]];
  const allowed=["gold","pasture","iron","coal","timber"];
  function rules(o){let r={humans:1,computers:1,complexity:"beginner",startingTerritories:"selected",difficulty:5,chance:"medium",cities:3,speed:"medium",sound:false,...o};if(!Number.isInteger(r.humans)||r.humans<1||!Number.isInteger(r.computers)||r.computers<0||r.humans+r.computers<2||r.humans+r.computers>4||!["beginner","intermediate","advanced","expert"].includes(r.complexity)||!Number.isInteger(r.difficulty)||r.difficulty<1||r.difficulty>9||!["low","medium","high"].includes(r.chance)||![3,4,5,6,"all"].includes(r.cities)||!["random","selected"].includes(r.startingTerritories)||!["slow","medium","fast","very fast"].includes(r.speed)||typeof r.sound!=="boolean")throw Error("Invalid game options");return r}

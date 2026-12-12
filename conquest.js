@@ -27,8 +27,8 @@ const Conquest = (function conquest(Game,Economy,LOC){
   let cities=g.players.map(p=>g.territories.filter(t=>t.owner===p.id&&t.city).length),max=Math.max(...cities);
   return max>=g.rules.cities&&cities.filter(n=>n===max).length===1?cities.indexOf(max):null
  }
- function finish(g){let w=victory(g,false);if(w!==null){g.combat.winner=w;g.phase="victory";return}let next=g.combat.order.slice(g.combat.order.indexOf(g.activePlayer)+1).find(p=>live(g).includes(p));g.combat.used=0;if(next!==undefined){g.activePlayer=next;return}w=victory(g,true);g.combat.winner=w;g.phase=w===null?"yearend":"victory"}
- function attack(g,id,horse=null,weapon=null,boat=null,sea=null,catapult=null){let a=getPlan(g,id,horse,weapon,boat,sea,catapult);if(!a||a.prob<=0||g.combat.used>=2)throw Error("Illegal attack");let p=g.activePlayer,t=g.territories[id],def=t.owner;
+ function finish(g){let w=victory(g,false);if(w!==null){g.combat.winner=w;g.phase="victory";Economy.snapshot(g);return}let next=g.combat.order.slice(g.combat.order.indexOf(g.activePlayer)+1).find(p=>live(g).includes(p));g.combat.used=0;if(next!==undefined){g.activePlayer=next;return}w=victory(g,true);g.combat.winner=w;g.phase=w===null?"yearend":"victory";Economy.snapshot(g)}
+ function attack(g,id,horse=null,weapon=null,boat=null,sea=null,catapult=null){let a=getPlan(g,id,horse,weapon,boat,sea,catapult);if(!a||a.prob<=0||g.combat.used>=2)throw Error("Illegal attack");let p=g.activePlayer,t=g.territories[id],def=t.owner,hadCatapult=!!t.catapult;
  let rng=LOC.rng(g.map.settings.seed+"|battle|"+g.year+"|"+g.economy.events.length+"|"+p+"|"+id),win=rng()<a.prob,loot={};
  if(boat!==null){let b=g.territories[boat].boats;b.splice(b.indexOf(sea),1)}if(horse!==null)g.territories[horse].horse=false;if(weapon!==null)g.territories[weapon].weapon=false;
  let catapults=a.catapults||[],destroyed=[];
@@ -36,7 +36,7 @@ const Conquest = (function conquest(Game,Economy,LOC){
  if(catapult!==null){g.territories[catapult].catapult=false;if(win)t.catapult=true}
  if(win){if(!catapults.length)t.catapult=false;t.owner=p;if(boat!==null)t.boats=[sea];if(horse!==null)t.horse=true;if(weapon!==null)t.weapon=true;
  if(g.players[def].stockpile===id){for(let k of Economy.types){let n=g.players[def].resources[k];loot[k]=n;g.players[p].resources[k]+=n;g.players[def].resources[k]=0}g.players[def].stockpile=bestStock(g,def)}}
- g.combat.used++;g.combat.last={player:p,defender:def,...a,win,loot,...(catapults.length?{destroyed}:{}),year:g.year};record(g,{type:"attack",id,horse,weapon,...(boat!==null?{boat,sea}:{}),...(catapults.length?{catapults:catapults.slice(),catapult}: {})});
+ g.combat.used++;g.combat.last={player:p,defender:def,...a,win,loot,...(catapults.length?{destroyed}:{}),year:g.year};record(g,{type:"attack",id,horse,weapon,player:p,defender:def,win,year:g.year,cityDestroyed:destroyed.filter(x=>x.items.includes("city")).length,defenderCatapultsLost:catapults.length?destroyed.filter(x=>x.items.includes("catapult")).length:Number(win&&hadCatapult),attackerCatapultsLost:Number(!win&&catapult!==null),...(boat!==null?{boat,sea}:{}),...(catapults.length?{catapults:catapults.slice(),catapult}: {})});
  if(!win||g.combat.used>=2||victory(g,false)!==null)finish(g);return g}
  function relocate(g,id){if(g.phase!=="conquest"||!Number.isInteger(id)||g.territories[id]?.owner!==g.activePlayer||g.players[g.activePlayer].stockpile===id)throw Error("Invalid stockpile location");g.players[g.activePlayer].stockpile=id;record(g,{type:"relocate",id});finish(g);return g}
  function pass(g){if(g.phase!=="conquest")throw Error("Not conquest");record(g,{type:"pass"});finish(g);return g}
