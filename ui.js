@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id),canvas=$("map"),ctx=canvas.getContext("2d"),W=LOC.W,H=LOC.H,S=4;
 const colors=ClassicMap.colors;
 let screen="splash",game=null,previewMap=null,previewRules=null,selected=-1,flash=-1,aiTimer=null,flashTimer=null,menu="main",menuKey="",message="",kind=null,source=-1,choice=0,plan=null,result=null;
-function show(name){clearTimeout(aiTimer);clearTimeout(flashTimer);aiTimer=null;flash=-1;screen=name;resetMenu();menuKey="";result=null;document.body.classList.toggle("splash-mode",name==="splash");document.body.classList.toggle("board-mode",name==="board");const splash=$("splash");if(splash&&name!=="splash"){splash.hidden=true;splash.style.setProperty("display","none","important");splash.remove()}for(let id of ["splash","setup","board"]){let el=$(id);if(el)el.hidden=id!==name}$("globalError").textContent="";if(name==="setup")syncOptions();window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0}
+function show(name){PixelPanel.cancel();clearTimeout(aiTimer);clearTimeout(flashTimer);aiTimer=null;flash=-1;screen=name;resetMenu();menuKey="";result=null;document.body.classList.toggle("splash-mode",name==="splash");document.body.classList.toggle("board-mode",name==="board");const splash=$("splash");if(splash&&name!=="splash"){splash.hidden=true;splash.style.setProperty("display","none","important");splash.remove()}for(let id of ["splash","setup","board"]){let el=$(id);if(el)el.hidden=id!==name}$("globalError").textContent="";if(name==="setup")syncOptions();window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0}
 const SETUP_FIELDS=[["humans","Human Players",1,[1,2,3,4]],["computers","Computer Players",3,[0,1,2,3]],["complexity","Complexity","expert",["beginner","intermediate","advanced","expert"]],["difficulty","Difficulty",5,[1,2,3,4,5,6,7,8,9]],["chance","Chance","high",["low","medium","high"]],["cities","Cities to Win",6,[3,4,5,6]],["count","Territories",50,[20,30,40,50]],["startingTerritories","Starting Territories","random",["random","selected"]],["water","Water Area","small",["small","medium","large"]],["islands","Islands","none",["none","some","lots"]],["boundary","Water Boundary",false,[true,false]],["shape","Territory Shapes","irregular",["regular","irregular"]],["abundance","Resources","high",["low","medium","high"]]];
 const setupState=Object.fromEntries(SETUP_FIELDS.map(([id,label,def])=>[id,def]));
 function optionText(x){return typeof x==="boolean"?(x?"Yes":"No"):typeof x==="string"?x[0].toUpperCase()+x.slice(1):String(x)}
@@ -43,6 +43,7 @@ function samePlan(a,b){return a.horse===b.horse&&a.weapon===b.weapon&&(a.boat??n
 function planLabel(a){return [a.horse!==null?"H"+(a.horse+1):"",a.weapon!==null?"W"+(a.weapon+1):"",a.boat!=null?"B"+(a.boat+1)+"/"+(a.sea+1):""].filter(Boolean).join(" ")||"NO ADDED FORCES"}
 function setPlan(a){plan=a;menu="forces";message="";render()}
 function select(id){
+ if(PixelPanel.busy())return;
  if(!game){selected=id;render();return}
  if(result)return;
  message="";let t=game.territories[id];if(menu==="info"||menu.startsWith("info-")){selected=id;menu="info-territory";render();return}

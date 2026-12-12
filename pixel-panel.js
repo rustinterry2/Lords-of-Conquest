@@ -22,17 +22,39 @@ const PixelPanel=(()=>{
   }
  }
  function resources(ctx,values,color,y=15,scale=2,boxed=false){let n=values.length,width=(RIGHT-LEFT)/n;if(boxed){width=Math.min(width,30);let left=Math.round((LEFT+RIGHT-width*n)/2);rect(ctx,left,y-1,width*n,9,color);for(let i=0;i<n;i++){let [key,value]=values[i],s=String(value),size=8,group=s.length*6-1+2+size,x=Math.round(left+width*(i+.5)-group/2);text(ctx,s,x,y,"#000",1);RetroIcons.sprite(ctx,key,x+s.length*6+1,y-1,size,"#000")}return}for(let i=0;i<n;i++){let [key,value]=values[i],s=String(value),size=8*scale,group=(s.length*6-1)*scale+2+size,x=Math.round(LEFT+width*(i+.5)-group/2);text(ctx,s,x,y,color,scale);RetroIcons.sprite(ctx,key,x+(s.length*6-1)*scale+2,y-1,size,color)}}
+ // Keep the selected text inverted for one visible frame interval before changing menus.
+ let pending=null,generation=0;
+ const FLASH_MS=160;
+ function cancel(){generation++;if(pending!==null)clearTimeout(pending);pending=null}
+ function busy(){return pending!==null}
  function render(ctx,hit,title,players,active,rows,stats=null){
+  cancel();const frame=generation;
   base(ctx,title,players,active);hit.replaceChildren();
   if(stats)resources(ctx,stats.values,stats.color,stats.y??16,stats.scale??2,stats.boxed??false);
   rows.forEach((row,i)=>{if(!row||!row.length)return;let y=9+i*11,width=(RIGHT-LEFT)/row.length;
    row.forEach((cell,j)=>{let x=LEFT+j*width;
     if(typeof cell==="string"){text(ctx,cell,x+width/2,y+2,"#fff",1,true,width-3);return}
     text(ctx,cell.label,x+width/2,y+2,cell.color||"#fff",1,true,width-3);
-    if(!cell.action)return;let b=document.createElement("button");b.type="button";b.className="pixel-hit";b.setAttribute("aria-label",cell.label);b.title=cell.label;b.style.left=(100*x/W)+"%";b.style.top=(100*(y-1)/H)+"%";b.style.width=(100*width/W)+"%";b.style.height=(100*11/H)+"%";b.onclick=cell.action;hit.append(b);
+    if(!cell.action)return;let b=document.createElement("button");b.type="button";b.className="pixel-hit";b.setAttribute("aria-label",cell.label);b.title=cell.label;b.style.left=(100*x/W)+"%";b.style.top=(100*(y-1)/H)+"%";b.style.width=(100*width/W)+"%";b.style.height=(100*11/H)+"%";b.onclick=()=>{
+     if(frame!==generation||busy())return;
+     const center=x+width/2,max=width-3;
+     // Match the bitmap text's truncation rule; highlight just the label.
+     const chars=Math.min(String(cell.label).length,Math.max(1,Math.floor((max+1)/6)));
+     const labelWidth=chars*6-1,ox=Math.max(Math.ceil(x),Math.round(center-labelWidth/2)-1);
+     const end=Math.min(Math.floor(x+width),Math.round(center-labelWidth/2)+labelWidth+1);
+     rect(ctx,ox,y+1,end-ox,9,"#fff");
+     text(ctx,cell.label,center,y+2,"#000",1,true,max);
+     pending=setTimeout(()=>{
+      if(frame!==generation)return;
+      pending=null;
+      rect(ctx,ox,y+1,end-ox,9,"#000");
+      text(ctx,cell.label,center,y+2,cell.color||"#fff",1,true,max);
+      cell.action();
+     },FLASH_MS);
+    };hit.append(b);
    });
   });
  }
- return {render,text,resources,base,W,H};
+ return {render,text,resources,base,W,H,cancel,busy,FLASH_MS};
 })();
 if(typeof module!=="undefined")module.exports=PixelPanel;
