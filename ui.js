@@ -131,7 +131,7 @@ function schedule(){clearTimeout(aiTimer);if(screen!=="board"||!game||result||["
   else apply(Game.choose(game))
  }catch(e){$("boardError").textContent=e.message}},450)
 }
-for(let [id] of SETUP_FIELDS)$(id).onclick=()=>cycleOption(id);
-$("preview").onclick=()=>makePreview();
+for(let [id] of SETUP_FIELDS)TapAction.bind($(id),()=>cycleOption(id));
+TapAction.bind($("preview"),makePreview);
 canvas.addEventListener("click",e=>{let m=game?.map||previewMap;if(!m)return;let b=canvas.getBoundingClientRect(),x=Math.floor((e.clientX-b.left)/b.width*W),y=Math.floor((e.clientY-b.top)/b.height*H);select(x>=0&&x<W&&y>=0&&y<H?m.grid[y*W+x]:-1)});
-syncOptions();$("playSplash").onclick=()=>show("setup");show("splash");
+syncOptions();TapAction.bind($("playSplash"),()=>show("setup"));show("splash");

@@ -35,7 +35,7 @@ const PixelPanel=(()=>{
    row.forEach((cell,j)=>{let x=LEFT+j*width;
     if(typeof cell==="string"){text(ctx,cell,x+width/2,y+2,"#fff",1,true,width-3);return}
     text(ctx,cell.label,x+width/2,y+2,cell.color||"#fff",1,true,width-3);
-    if(!cell.action)return;let b=document.createElement("button");b.type="button";b.className="pixel-hit";b.setAttribute("aria-label",cell.label);b.title=cell.label;b.style.left=(100*x/W)+"%";b.style.top=(100*(y-1)/H)+"%";b.style.width=(100*width/W)+"%";b.style.height=(100*11/H)+"%";b.onclick=()=>{
+    if(!cell.action)return;let b=document.createElement("button");b.type="button";b.className="pixel-hit";b.setAttribute("aria-label",cell.label);b.title=cell.label;b.style.left=(100*x/W)+"%";b.style.top=(100*(y-1)/H)+"%";b.style.width=(100*width/W)+"%";b.style.height=(100*11/H)+"%";TapAction.bind(b,()=>{
      if(frame!==generation||busy())return;
      const center=x+width/2,max=width-3;
      // Match the bitmap text's truncation rule; highlight just the label.
@@ -51,7 +51,7 @@ const PixelPanel=(()=>{
       text(ctx,cell.label,center,y+2,cell.color||"#fff",1,true,max);
       cell.action();
      },FLASH_MS);
-    };hit.append(b);
+    });hit.append(b);
    });
   });
  }
