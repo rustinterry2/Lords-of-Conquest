@@ -8,7 +8,17 @@ const setupState=Object.fromEntries(SETUP_FIELDS.map(([id,label,def])=>[id,def])
 function optionText(x){return typeof x==="boolean"?(x?"Yes":"No"):typeof x==="string"?x[0].toUpperCase()+x.slice(1):String(x)}
 function computerChoices(humans){return [0,1,2,3].filter(n=>humans+n>=2&&humans+n<=4)}
 function cycleOption(id){let field=SETUP_FIELDS.find(f=>f[0]===id);if(!field)return;let choices=id==="computers"?computerChoices(setupState.humans):field[3];setupState[id]=choices[(choices.indexOf(setupState[id])+1)%choices.length];if(id==="humans"){let valid=computerChoices(setupState.humans);if(!valid.includes(setupState.computers))setupState.computers=Math.max(valid[0],Math.min(valid.at(-1),setupState.computers))}syncOptions()}
-function syncOptions(){for(let [id,label] of SETUP_FIELDS){let btn=$(id);btn.querySelector("strong").textContent=optionText(setupState[id]);btn.setAttribute("aria-label",label+" "+optionText(setupState[id])+". Tap to cycle.")}let duel=setupState.humans===1&&setupState.computers===1;$("difficulty").title=duel?(setupState.startingTerritories==="random"?"Difficulty controls turn order; random starting territories are balanced.":"Computer difficulty and draft handicap"):"Difficulty affects one-human, one-computer games only"}
+// Render the exact same 5x7 glyphs as the gameplay panel, without a substitute web font.
+function bitmapLabel(el,label,color){
+ const value=String(label).toUpperCase(),w=Math.max(1,value.length*6-1);
+ el.textContent=label;
+ el.classList.add("setup-bitmap");
+ const c=document.createElement("canvas");c.width=w;c.height=7;
+ c.setAttribute("aria-hidden","true");c.style.width=(w*2)+"px";
+ PixelPanel.text(c.getContext("2d"),value,0,0,color);
+ el.append(c);
+}
+function syncOptions(){for(let [id,label] of SETUP_FIELDS){let btn=$(id);bitmapLabel(btn.querySelector("span"),label,"#b9b9b9");bitmapLabel(btn.querySelector("strong"),optionText(setupState[id]),"#d4e57d");btn.setAttribute("aria-label",label+" "+optionText(setupState[id])+". Tap to cycle.")}bitmapLabel($("setupTitle"),"Lords of Conquest","#bfce72");bitmapLabel($("subtitle"),"V0.5 • Naval Warfare & Shipment","#67b6bd");bitmapLabel($("setupFooter"),"Original-inspired recreation • V0.5","#787878");bitmapLabel($("preview"),"Select map","#000000");let duel=setupState.humans===1&&setupState.computers===1;$("difficulty").title=duel?(setupState.startingTerritories==="random"?"Difficulty controls turn order; random starting territories are balanced.":"Computer difficulty and draft handicap"):"Difficulty affects one-human, one-computer games only"}
 function options(){let {humans,computers,complexity,difficulty,chance,cities,startingTerritories}=setupState;return Game.rules({humans,computers,complexity,difficulty,chance,cities,startingTerritories,sound:false})}
 function randomSeed(){return Array.from(crypto.getRandomValues(new Uint32Array(2)),n=>n.toString(36)).join("-")}
 function mapOptions(){let {count,water,islands,boundary,shape,abundance}=setupState;return {count,water,islands,boundary,shape,abundance,seed:randomSeed()}}
