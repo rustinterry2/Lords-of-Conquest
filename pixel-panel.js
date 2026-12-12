@@ -32,24 +32,25 @@ const PixelPanel=(()=>{
   cancel();const frame=generation;
   base(ctx,title,players,active);hit.replaceChildren();
   if(stats)resources(ctx,stats.values,stats.color,stats.y??16,stats.scale??2,stats.boxed??false);
-  rows.forEach((row,i)=>{if(!row||!row.length)return;let y=9+i*11,width=(RIGHT-LEFT)/row.length;
-   row.forEach((cell,j)=>{let x=LEFT+j*width;
-    if(typeof cell==="string"){text(ctx,cell,x+width/2,y+2,"#fff",1,true,width-3);return}
-    text(ctx,cell.label,x+width/2,y+2,cell.color||"#fff",1,true,width-3);
-    if(!cell.action)return;let b=document.createElement("button");b.type="button";b.className="pixel-hit";b.setAttribute("aria-label",cell.label);b.title=cell.label;b.style.left=(100*x/W)+"%";b.style.top=(100*(y-1)/H)+"%";b.style.width=(100*width/W)+"%";b.style.height=(100*11/H)+"%";TapAction.bind(b,()=>{
+  const mapSelection=title==="MAP SELECTION"&&!players.length,left=mapSelection?5:LEFT,right=mapSelection?299:RIGHT;
+  rows.forEach((row,i)=>{if(!row||!row.length)return;let y=9+i*11,width=(right-left)/row.length,large=mapSelection&&i===0,scale=large?2:1,textY=y+(large?3:2),rowHeight=large?22:11;
+   row.forEach((cell,j)=>{let x=left+j*width;
+    if(typeof cell==="string"){text(ctx,cell,x+width/2,textY,"#fff",scale,true,width-3);return}
+    text(ctx,cell.label,x+width/2,textY,cell.color||"#fff",scale,true,width-3);
+    if(!cell.action)return;let b=document.createElement("button");b.type="button";b.className="pixel-hit";b.setAttribute("aria-label",cell.label);b.title=cell.label;b.style.left=(100*x/W)+"%";b.style.top=(100*(y-1)/H)+"%";b.style.width=(100*width/W)+"%";b.style.height=(100*rowHeight/H)+"%";TapAction.bind(b,()=>{
      if(frame!==generation||busy())return;
      const center=x+width/2,max=width-3;
      // Match the bitmap text's truncation rule; highlight just the label.
-     const chars=Math.min(String(cell.label).length,Math.max(1,Math.floor((max+1)/6)));
-     const labelWidth=chars*6-1,ox=Math.max(Math.ceil(x),Math.round(center-labelWidth/2)-1);
+     const chars=Math.min(String(cell.label).length,Math.max(1,Math.floor((max/scale+1)/6)));
+     const labelWidth=(chars*6-1)*scale,ox=Math.max(Math.ceil(x),Math.round(center-labelWidth/2)-1);
      const end=Math.min(Math.floor(x+width),Math.round(center-labelWidth/2)+labelWidth+1);
-     rect(ctx,ox,y+1,end-ox,9,"#fff");
-     text(ctx,cell.label,center,y+2,"#000",1,true,max);
+     rect(ctx,ox,textY-1,end-ox,7*scale+2,"#fff");
+     text(ctx,cell.label,center,textY,"#000",scale,true,max);
      pending=setTimeout(()=>{
       if(frame!==generation)return;
       pending=null;
-      rect(ctx,ox,y+1,end-ox,9,"#000");
-      text(ctx,cell.label,center,y+2,cell.color||"#fff",1,true,max);
+      rect(ctx,ox,textY-1,end-ox,7*scale+2,"#000");
+      text(ctx,cell.label,center,textY,cell.color||"#fff",scale,true,max);
       cell.action();
      },flashMs);
     });hit.append(b);

@@ -102,7 +102,7 @@ function render(){
  const B=(label,fn)=>button(label,safe(fn)),exit=B("EXIT",actionBack),I=B("INFO",info);
  const prompt=s=>[message||s];
  if(result){title=result.title;p=game.players[result.player];rows=result.rows||[];resourceDisplay=result.stats||null}
- else if(!game){let t=m.territories[selected];rows=[[t?"T"+(t.id+1)+" - "+(t.resource||"NO RESOURCE"):"SELECT A MAP"],[B("PROCEED",startGame),B("NEW MAP",regenerate)],[...(previewRules.complexity!=="beginner"?[B("REDISTRIBUTE",redistribute)]:[]),B("GAME OPTIONS",returnSetup)]]}
+ else if(!game){rows=[[B("PROCEED",startGame)],[],[previewRules.complexity!=="beginner"?B("REDISTRIBUTE",redistribute):button("REDISTRIBUTE",null,"#505050"),B("NEW MAP",regenerate),B("GAME OPTIONS",returnSetup)]]}
  else if(menu==="info"){
   title="SCOUTING REPORT";rows=[[B("FORCE COUNT",()=>enter("info-force")),B("STOCKPILES",()=>enter("info-stock"))],[B("TERRITORY INFO",()=>enter("info-territory")),B("GAME RULES",()=>enter("info-rules"))],[B("END GAME",returnSetup),exit]]
  }else if(menu==="info-territory"){
