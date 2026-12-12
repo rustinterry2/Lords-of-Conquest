@@ -24,9 +24,21 @@ const LOC = (function engine(){
     let root=sites[z];if(allowed[root]!==z)root=pool.reduce((a,b)=>dist(a,sites[z])<dist(b,sites[z])?a:b);
     let target=Math.max(20,Math.floor(pool.length*frac*(.90+rand()*.20)));
     let heap=new Heap(),seen=new Uint8Array(N),cells=[],phase=rand()*6.28,phase2=rand()*6.28;
-    const add=p=>{if(allowed[p]!==z||seen[p])return;seen[p]=1;let x=p%W,y=p/W|0,dx=x-root%W,dy=y-(root/W|0);let angle=Math.atan2(dy,dx);let r=Math.sqrt(dist(p,root));let score=r*(1+.22*Math.sin(3*angle+phase)+.12*Math.sin(5*angle+phase2)) + 1.7*Math.sin(x*.28+y*.17+phase)+rand()*1.8;
-     if(!s.boundary){let edge=Math.min(x,W-1-x,y,H-1-y);score+=Math.min(edge,8)*.25}
-     heap.push([score,p])};
+    const add=p=>{
+     if(allowed[p]!==z||seen[p])return;seen[p]=1;
+     let x=p%W,y=p/W|0,dx=x-root%W,dy=y-(root/W|0);
+     let angle=Math.atan2(dy,dx),r=Math.sqrt(dist(p,root));
+     // Positive directional lobes grow land outward rather than deepening bays.
+     let headland=.30*Math.max(0,Math.cos(2*angle+phase))+.18*Math.max(0,Math.cos(3*angle+phase2));
+     let bayPenalty=.08*Math.max(0,-Math.cos(2*angle+phase))+.05*Math.max(0,-Math.cos(3*angle+phase2));
+     // Blend radial distance with a box-shaped distance for longer orthogonal shores.
+     let box=Math.max(Math.abs(dx)*.85,Math.abs(dy));
+     let support=adj[p].filter(q=>land[q]===z).length;
+     let noise=.55*Math.sin(x*.18+y*.13+phase)+.35*Math.sin(x*.11-y*.09+phase2)+rand()*.55;
+     let score=(.55*r+.45*box)*(1-headland+bayPenalty)-support*.22+noise;
+     if(!s.boundary){let edge=Math.min(x,W-1-x,y,H-1-y);score+=Math.max(0,6-edge)*.08}
+     heap.push([score,p])
+    };
     add(root);
     while(heap.length&&cells.length<target){let [,p]=heap.pop();land[p]=z;cells.push(p);for(let q of adj[p])add(q)}
     if(cells.length<20)break;
