@@ -28,7 +28,7 @@ const PixelPanel=(()=>{
  const FLASH_MS=160;
  function cancel(){generation++;if(pending!==null)clearTimeout(pending);pending=null}
  function busy(){return pending!==null}
- function render(ctx,hit,title,players,active,rows,stats=null){
+ function render(ctx,hit,title,players,active,rows,stats=null,flashMs=FLASH_MS){
   cancel();const frame=generation;
   base(ctx,title,players,active);hit.replaceChildren();
   if(stats)resources(ctx,stats.values,stats.color,stats.y??16,stats.scale??2,stats.boxed??false);
@@ -51,7 +51,7 @@ const PixelPanel=(()=>{
       rect(ctx,ox,y+1,end-ox,9,"#000");
       text(ctx,cell.label,center,y+2,cell.color||"#fff",1,true,max);
       cell.action();
-     },FLASH_MS);
+     },flashMs);
     });hit.append(b);
    });
   });

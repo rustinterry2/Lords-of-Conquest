@@ -146,22 +146,22 @@ function render(){
   else rows=relocationRows(false,exit,B,prompt);
  }
  // Fixed strip, never reflow the map when phase or menu changes.
- PixelPanel.render(panelCtx,hits,title,game?.players||[],p,rows,resourceDisplay);
+ PixelPanel.render(panelCtx,hits,title,game?.players||[],p,rows,resourceDisplay,moveDelay(PixelPanel.FLASH_MS));
  $("controlStatus").textContent=title+" "+rows.flat().map(c=>typeof c==="string"?c:c.label).join(" ");
  draw()
 }
 function relocationRows(shipment,exit,B,prompt){return menu==="relocate-confirm"?[["MOVE STOCKPILE HERE?"],[],[B("YES",()=>{if(shipment){let a=Conquest.shipments(game).find(a=>a.kind==="stockpile"&&a.to===selected);if(a)doShip(a)}else{Conquest.relocate(game,selected);advance()}}),B("NO",()=>enter("relocate")),exit]]:[prompt("SELECT NEW STOCKPILE LOCATION"),[],[exit]]}
 function advance(){resetMenu();render();schedule()}
-// Scale computer delays by acting player, not the next player after an action.
-function moveDelay(ms,player=game?.activePlayer){return game?.players[player]?.human===false?ms*({slow:2,medium:1,fast:.5}[game.rules.speed]??1):ms}
-function showResult(title,player,rows,delay,id=-1,stats=null){clearTimeout(aiTimer);clearTimeout(flashTimer);resetMenu();result={title,player,rows,stats};flash=id;render();aiTimer=setTimeout(()=>{if(screen!=="board"||!game)return;result=null;flash=-1;advance()},moveDelay(delay,player))}
+// Scale every automatic gameplay delay equally; input is never timed.
+function moveDelay(ms){return ms*({slow:2,medium:1,fast:.5}[game?.rules.speed??setupState.speed]??1)}
+function showResult(title,player,rows,delay,id=-1,stats=null){clearTimeout(aiTimer);clearTimeout(flashTimer);resetMenu();result={title,player,rows,stats};flash=id;render();aiTimer=setTimeout(()=>{if(screen!=="board"||!game)return;result=null;flash=-1;advance()},moveDelay(delay))}
 function apply(id){let p=game.activePlayer,stock=game.phase==="stockpile";Game.move(game,id);showResult(stock?"LOCATE STOCKPILE":"TERRITORY SELECTION",p,[[],[stock?"STOCKPILE PLACED":"TERRITORY "+(id+1)+" SELECTED"],[]],250,id)}
 function doShip(a){let p=game.activePlayer;Conquest.ship(game,a);if(a.kind==="pass")advance();else showResult("SHIPMENT",p,[[],[shipDescription(a)+" MOVED"],[]],650,a.to)}
 function doAttack(a){let p=game.activePlayer;Conquest.attack(game,a.id,a.horse,a.weapon,a.boat??null,a.sea??null);let last=game.combat.last;showResult("CONQUEST",p,[[button("ATT = "+a.attack,null,game.players[p].color),button("DEF = "+a.defense,null,game.players[last.defender].color)],[last.win?"ATTACK SUCCEEDS":"ATTACK FAILS"],[]],1000,a.id)}
 function harvest(){let p=game.activePlayer;Economy.harvest(game);let r=game.economy.lastHarvest;showResult("PRODUCTION",p,[],1250,-1,{values:stats(game.players[p],r.income,r.horses.length),color:game.players[p].color,y:18,scale:2})}
 function schedule(){clearTimeout(aiTimer);if(screen!=="board"||!game||result||["yearend","victory"].includes(game.phase))return;
  if(game.phase==="production"){aiTimer=setTimeout(()=>{try{harvest()}catch(e){$("boardError").textContent=e.message}},moveDelay(350));return}
- if(game.phase==="interlude"){aiTimer=setTimeout(()=>{try{Conquest.beginShipment(game);advance()}catch(e){$("boardError").textContent=e.message}},250);return}
+ if(game.phase==="interlude"){aiTimer=setTimeout(()=>{try{Conquest.beginShipment(game);advance()}catch(e){$("boardError").textContent=e.message}},moveDelay(250));return}
  if(human())return;
  aiTimer=setTimeout(()=>{if(screen!=="board"||!game||human())return;try{
   if(game.phase==="shipment")doShip(Conquest.chooseShipment(game));
