@@ -30,3 +30,6 @@ Rules reference: https://manuals.plus/m/2d27d62c17a979d461414cb22e5b2b3c81f79883
 
 ## Coastline generation
 Landmass growth uses outward directional lobes, a blended radial/rectangular distance, lower-amplitude noise and a mild adjacent-land preference. Water coverage targets, island options and territory partitioning rules are unchanged. The new coastline algorithm changes maps generated from a seed, but imported map grids remain valid.
+
+## All cities victory option
+The Cities to Win setting cycles 3, 4, 5, 6, All. In All mode, at year-end a player must own at least three cities and every city on the map. Opponents must own none. Eliminating all opponents does not bypass the three-city minimum. Numeric modes retain their existing victory rules.

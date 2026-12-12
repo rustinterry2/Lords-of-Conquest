@@ -17,7 +17,19 @@ const Conquest = (function conquest(Game,Economy,LOC){
  for(let u of g.territories.filter(t=>t.owner===p))for(let sea of new Set(u.boats)){if(!t.seas.includes(sea))continue;for(let h of u.horse?[null,u.id]:[null])for(let w of u.weapon?[null,u.id]:[null]){let a=base+2+(h!==null&&!adj.includes(h)?1:0)+(w!==null&&!adj.includes(w)?3:0);out.push({id,horse:h,weapon:w,boat:u.id,sea,attack:a,defense:d,prob:probability(a,d,g.rules.chance)})}}return out}
  function getPlan(g,id,horse=null,weapon=null,boat=null,sea=null){return plans(g,id).find(a=>a.horse===horse&&a.weapon===weapon&&(a.boat??null)===boat&&(a.sea??null)===sea)||null}
  function bestStock(g,p){let owned=g.territories.filter(t=>t.owner===p),score=t=>t.neighbors.reduce((s,n)=>s+(g.territories[n].owner===p?3:-5),0)+(t.city?2:0)+(t.weapon?3:0)+(t.horse?1:0);return owned.sort((a,b)=>score(b)-score(a)||a.id-b.id)[0]?.id??null}
- function victory(g,yearEnd){let alive=live(g);if(alive.length===1)return alive[0];if(!yearEnd)return null;let cities=g.players.map(p=>g.territories.filter(t=>t.owner===p.id&&t.city).length),max=Math.max(...cities);return max>=g.rules.cities&&cities.filter(n=>n===max).length===1?cities.indexOf(max):null}
+ function victory(g,yearEnd){
+  // All mode requires at least three cities and sole ownership of every city,
+  // even if the other players have already been eliminated.
+  if(g.rules.cities==="all"){
+   if(!yearEnd)return null;
+   let cities=g.players.map(p=>g.territories.filter(t=>t.owner===p.id&&t.city).length);
+   let total=cities.reduce((sum,n)=>sum+n,0);
+   return total>=3&&cities.includes(total)?cities.indexOf(total):null
+  }
+  let alive=live(g);if(alive.length===1)return alive[0];if(!yearEnd)return null;
+  let cities=g.players.map(p=>g.territories.filter(t=>t.owner===p.id&&t.city).length),max=Math.max(...cities);
+  return max>=g.rules.cities&&cities.filter(n=>n===max).length===1?cities.indexOf(max):null
+ }
  function finish(g){let w=victory(g,false);if(w!==null){g.combat.winner=w;g.phase="victory";return}let next=g.combat.order.slice(g.combat.order.indexOf(g.activePlayer)+1).find(p=>live(g).includes(p));g.combat.used=0;if(next!==undefined){g.activePlayer=next;return}w=victory(g,true);g.combat.winner=w;g.phase=w===null?"yearend":"victory"}
  function attack(g,id,horse=null,weapon=null,boat=null,sea=null){let a=getPlan(g,id,horse,weapon,boat,sea);if(!a||a.prob<=0||g.combat.used>=2)throw Error("Illegal attack");let p=g.activePlayer,t=g.territories[id],def=t.owner;
  let rng=LOC.rng(g.map.settings.seed+"|battle|"+g.year+"|"+g.economy.events.length+"|"+p+"|"+id),win=rng()<a.prob,loot={};
