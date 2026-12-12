@@ -47,6 +47,7 @@ const Conquest = (function conquest(Game,Economy,LOC){
  for(let t of own)if(t.id!==old)out.push({kind:"stockpile",to:t.id});
  if(g.rules.complexity!=="expert")return out;
  for(let u of own){let near=u.neighbors.filter(i=>g.territories[i].owner===p);
+ for(let v of near)if(u.catapult&&!g.territories[v].catapult)out.push({kind:"catapult",from:u.id,to:v});
  for(let v of near)if(u.weapon&&!g.territories[v].weapon)out.push({kind:"weapon",from:u.id,to:v});
  if(u.horse){let routes=near.map(v=>[v]);for(let mid of near)for(let v of g.territories[mid].neighbors)if(v!==u.id&&g.territories[v].owner===p)routes.push([mid,v]);
  for(let path of routes){let to=path[path.length-1],t=g.territories[to];if(t.horse)continue;out.push({kind:"horse",from:u.id,to,via:path.length===2?path[0]:null,weapon:null});if(!t.weapon)for(let w of [u.id,...path.slice(0,-1)])if(g.territories[w].weapon)out.push({kind:"horse",from:u.id,to,via:path.length===2?path[0]:null,weapon:w})}}
@@ -54,6 +55,7 @@ const Conquest = (function conquest(Game,Economy,LOC){
  }return out}
  function ship(g,a){let valid=shipments(g).find(x=>JSON.stringify(x)===JSON.stringify(a));if(!valid)throw Error("Invalid shipment");let p=g.activePlayer,u=g.territories[a.from],t=g.territories[a.to];
  if(a.kind==="stockpile")g.players[p].stockpile=a.to;
+ if(a.kind==="catapult"){u.catapult=false;t.catapult=true}
  if(a.kind==="weapon"){u.weapon=false;t.weapon=true}
  if(a.kind==="horse"){u.horse=false;t.horse=true;if(a.weapon!==null){g.territories[a.weapon].weapon=false;t.weapon=true}}
  if(a.kind==="boat"){u.boats.splice(u.boats.indexOf(a.sea),1);t.boats.push(a.sea);if(a.horse){u.horse=false;t.horse=true}if(a.weapon){u.weapon=false;t.weapon=true}}

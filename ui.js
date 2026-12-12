@@ -47,7 +47,7 @@ function buildChoices(item,id=null){let ts=id===null?game.territories:[game.terr
 function attackPlans(id){return Conquest.plans(game,id)}
 function availableTargets(){return game.territories.some(t=>attackPlans(t.id).some(a=>a.prob>0))}
 function shipChoices(type=kind,from=source,to=null){return Conquest.shipments(game).filter(a=>a.kind===type&&(from<0||a.from===from)&&(to===null||a.to===to))}
-function shipDescription(a){if(a.kind==="stockpile")return "MOVE STOCKPILE";if(a.kind==="horse")return "HORSE"+(a.weapon!==null?" + WEAPON":"")+(a.via!==null?" VIA "+(a.via+1):"");if(a.kind==="boat")return "BOAT "+(a.sea+1)+(a.horse?" + HORSE":"")+(a.weapon?" + WEAPON":"");return "WEAPON"}
+function shipDescription(a){if(a.kind==="catapult")return "CATAPULT";if(a.kind==="stockpile")return "MOVE STOCKPILE";if(a.kind==="horse")return "HORSE"+(a.weapon!==null?" + WEAPON":"")+(a.via!==null?" VIA "+(a.via+1):"");if(a.kind==="boat")return "BOAT "+(a.sea+1)+(a.horse?" + HORSE":"")+(a.weapon?" + WEAPON":"");return "WEAPON"}
 function costLabel(a){return Object.entries(Economy.cost(game,a.item,a.payment)).map(([k,v])=>v+" "+k.toUpperCase()).join(" + ")+(a.sea!==null?" W"+(a.sea+1):"")}
 function samePlan(a,b){return a.horse===b.horse&&a.weapon===b.weapon&&(a.boat??null)===(b.boat??null)&&(a.sea??null)===(b.sea??null)}
 function planLabel(a){return [a.horse!==null?"H"+(a.horse+1):"",a.weapon!==null?"W"+(a.weapon+1):"",a.boat!=null?"B"+(a.boat+1)+"/"+(a.sea+1):""].filter(Boolean).join(" ")||"NO ADDED FORCES"}
@@ -122,7 +122,7 @@ function render(){
   else if(menu==="build-pay"){title="DEVELOP "+kind.toUpperCase();let list=buildChoices(kind,selected),a=list[choice%list.length];if(!a){rows=[["CANNOT BUILD HERE"],[],[exit]]}else rows=[a.item==="catapult"?["10 GOLD + 10 IRON"]:[costLabel(a)],a.item==="catapult"?["10 COAL + 10 TIMBER"]:list.length>1?[B("CHANGE PAYMENT/PORT",()=>{choice++;render()})]:[],[B("BUILD",()=>{Economy.build(game,a.id,a.item,a.payment,a.sea);showResult("DEVELOPMENT",p.id,[[],[a.item.toUpperCase()+" BUILT"],[]],500,a.id)}),B("REPLAN",()=>{menu="build-target";selected=-1;render()}),exit]]}
  }else if(game.phase==="shipment"){
   if(menu==="main"){let choices=Conquest.shipments(game);rows=[[],[...(choices.some(a=>!["pass","stockpile"].includes(a.kind))?[B("MAKE SHIPMENT",()=>enter("ship-kind"))]:[""]),I],[...(choices.some(a=>a.kind==="stockpile")?[B("MOVE STOCKPILE",()=>enter("relocate"))]:[""]),B("END SHIPMENT",()=>doShip({kind:"pass"}))]]}
-  else if(menu==="ship-kind"){rows=[["WHAT DO YOU WANT TO SHIP?"],["weapon","horse","boat"].filter(k=>shipChoices(k,-1).length).map(k=>B(k.toUpperCase(),()=>{resetMenu("ship-source");kind=k;render()})),[exit]]}
+  else if(menu==="ship-kind"){rows=[["WHAT DO YOU WANT TO SHIP?"],["weapon","horse","boat","catapult"].filter(k=>shipChoices(k,-1).length).map(k=>B(k.toUpperCase(),()=>{resetMenu("ship-source");kind=k;render()})),[exit]]}
   else if(menu==="ship-source"){rows=[prompt("SELECT "+kind.toUpperCase()+" TO SHIP"),[],[exit]]}
   else if(menu==="ship-target"){rows=[prompt("SELECT DESTINATION"),[],[B("REPLAN",()=>{menu="ship-source";selected=-1;source=-1;render()}),exit]]}
   else if(menu==="ship-confirm"){let list=shipChoices(kind,source,selected),a=list[choice%list.length];rows=a?[[shipDescription(a)+" TO "+(a.to+1)],list.length>1?[B("CHANGE CARGO/ROUTE",()=>{choice++;render()})]:[],[B("SHIP",()=>doShip(a)),B("REPLAN",()=>{menu="ship-target";selected=source;render()}),exit]]:[["NO LEGAL SHIPMENT"],[],[exit]]}
