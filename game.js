@@ -21,7 +21,7 @@ const Game = (function gameEngine(LOC){
   return hands.map(shuffle);
  }
  function create(input,options,autoAssign=true){let r=rules(options),m=prepare(input,r),n=r.humans+r.computers;let duel=r.humans===1&&r.computers===1,[first,attack,extra]=duel?handicaps[r.difficulty-1]:[0,0,0];let order=Array.from({length:n},(_,i)=>(first+i)%n),quotas=Array(n).fill(Math.floor(m.territories.length/n));for(let i=0;i<m.territories.length%n;i++)quotas[order[i]]++;let hands=r.startingTerritories==="random"?balancedDeal(m,n):null;if(hands)quotas=hands.map(a=>a.length);else if(duel){quotas[0]+=extra/2;quotas[1]-=extra/2}
- let players=Array.from({length:n},(_,id)=>({id,name:names[id],color:colors[id],human:id<r.humans,stockpile:null,resources:{gold:0,iron:0,coal:0,timber:0}}));let territories=m.territories.map(t=>({...t,owner:-1,horse:false,weapon:false,city:false,boats:[]}));
+ let players=Array.from({length:n},(_,id)=>({id,name:names[id],color:colors[id],human:id<r.humans,stockpile:null,resources:{gold:0,iron:0,coal:0,timber:0}}));let territories=m.territories.map(t=>({...t,owner:-1,horse:false,weapon:false,city:false,catapult:false,boats:[]}));
  let g={version:2,rules:r,map:m,territories,players,order,quotas,firstAttackPlayer:attack,activePlayer:order[0],year:1,phase:"draft",history:[]};if(hands&&autoAssign)while(g.phase==="draft")move(g,hands[g.activePlayer].pop());return g}
  function counts(g){let c=g.players.map(()=>0);for(let t of g.territories)if(t.owner>=0)c[t.owner]++;return c}
  function legal(g,id){if(!Number.isInteger(id)||id<0||id>=g.territories.length)return false;let t=g.territories[id];return g.phase==="draft"?t.owner===-1:g.phase==="stockpile"?t.owner===g.activePlayer&&g.players[g.activePlayer].stockpile===null:false}
