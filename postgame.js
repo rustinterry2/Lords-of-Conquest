@@ -22,7 +22,7 @@ const Postgame=(()=>{
   if(page===0){
    if(map)ctx.drawImage(map,0,0,304,176);
    if(!elimination&&humanWin&&frame<6&&frame%2===1){ctx.globalAlpha=.75;for(let i=0;i<g.map.grid.length;i++){let t=g.territories[g.map.grid[i]];if(t?.owner===winner.id)rect(i%76*4,Math.floor(i/76)*4,4,4,white)}ctx.globalAlpha=1}
-   if((elimination||!humanWin)&&frame<6){ctx.globalAlpha=frame*.11;rect(0,0,W,176,black);ctx.globalAlpha=1}
+   if(elimination||!humanWin){ctx.globalAlpha=Math.min(frame,6)*.11;rect(0,0,W,176,black);ctx.globalAlpha=1}
    if(frame>=6){let color=elimination?players[eliminated[0]].color:winner.color;
     rect(8,44,288,93,color);rect(10,46,284,89,black);
     let title=elimination?"ELIMINATED":players.filter(p=>p.human).length===1?(humanWin?"VICTORY!":"DEFEAT") :winner.name.toUpperCase()+" WINS!";
