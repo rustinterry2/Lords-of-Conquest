@@ -20,8 +20,12 @@ body.board-mode{overflow:hidden}body.board-mode main{max-width:none;height:100vh
 body.setup-mode main{padding-top:calc(max(10px,env(safe-area-inset-top)) + 16px)}
 body.setup-mode #setup{margin-top:20px}
 @media(orientation:landscape) and (max-height:510px){#setup .cycle-option{gap:3px;min-height:36px;padding:4px}body.setup-mode main{padding-top:calc(max(3px,env(safe-area-inset-top)) + 8px)}body.setup-mode #setup{margin-top:8px}}
+/* The entire opening screen is a single tap target; retain the centered artwork and button. */
+#splash{position:fixed;inset:0;width:100%;min-height:0;margin:0;box-sizing:border-box;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));touch-action:manipulation;cursor:pointer}
+#splash .splash-content{display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(100%,640px);gap:inherit}
+@media(orientation:landscape) and (max-height:600px){#splash .splash-content{width:min(100%,calc((100dvh - 100px)*1.6))}}
 </style></head><body class="splash-mode"><main><header><h1 id="setupTitle">Lords of Conquest</h1></header><div id="globalError" class="error" role="alert"></div>
-<section id="splash" aria-label="Lords of Conquest title screen"><img src="title-art.webp" alt="Original Lords of Conquest Commodore 64 title artwork" width="320" height="200"><button id="playSplash" type="button">Play Lords of Conquest</button></section>
+<section id="splash" aria-label="Lords of Conquest title screen"><div class="splash-content"><img src="title-art.webp" alt="Original Lords of Conquest Commodore 64 title artwork" width="320" height="200"><button id="playSplash" type="button">Play Lords of Conquest</button></div></section>
 <section id="setup" class="panel setup" hidden><div class="setup-grid" aria-label="Game options"><button type="button" class="cycle-option" id="humans"><span>Human Players</span> <strong>1</strong></button>
 <button type="button" class="cycle-option" id="computers"><span>Computer Players</span> <strong>3</strong></button>
 <button type="button" class="cycle-option" id="complexity"><span>Complexity</span> <strong>Expert</strong></button>
@@ -41,4 +45,4 @@ body.setup-mode #setup{margin-top:20px}
 <div class="pixel-control"><canvas id="controls" width="304" height="44" aria-label="Game phase and controls"></canvas><div id="controlHits" aria-label="Game actions"></div></div></div>
 <div id="boardError" class="error pixel-error" role="alert"></div>
 <div id="controlStatus" class="sr-only" aria-live="polite"></div></section>
-<footer id="setupFooter">Original-inspired recreation &bull; V0.5</footer></main><script src="generator.js"></script><script src="game.js"></script><script src="economy.js"></script><script src="conquest.js"></script><script src="map-render.js"></script><script src="map-icons.js"></script><script src="tap-action.js"></script><script src="pixel-panel.js"></script><script src="ui.js?v=auto-siege-domination1"></script><script src="pwa.js" defer></script></body></html>
+<footer id="setupFooter">Original-inspired recreation &bull; V0.5</footer></main><script src="generator.js"></script><script src="game.js"></script><script src="economy.js"></script><script src="conquest.js"></script><script src="map-render.js"></script><script src="map-icons.js"></script><script src="tap-action.js"></script><script src="pixel-panel.js"></script><script src="ui.js?v=splash-tap-anywhere1"></script><script src="pwa.js" defer></script></body></html>
