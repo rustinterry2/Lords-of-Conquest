@@ -33,3 +33,5 @@ Landmass growth uses outward directional lobes, a blended radial/rectangular dis
 
 ## All cities victory option
 The Cities to Win setting cycles 3, 4, 5, 6, All. In All mode, at year-end a player must own at least three cities and every city on the map. Opponents must own none. Eliminating all opponents does not bypass the three-city minimum. Numeric modes retain their existing victory rules.
+
+Boat reinforcement prompts offer each eligible co-located horse and weapon independently. Cargo choices use the selected boat's legal sea route; declining cargo leaves it at its origin. Existing combat strengths and unit movement rules are unchanged.
