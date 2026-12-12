@@ -32,6 +32,8 @@ Rules reference: https://manuals.plus/m/2d27d62c17a979d461414cb22e5b2b3c81f79883
 Landmass growth uses outward directional lobes, a blended radial/rectangular distance, lower-amplitude noise and a mild adjacent-land preference. Water coverage targets, island options and territory partitioning rules are unchanged. The new coastline algorithm changes maps generated from a seed, but imported map grids remain valid.
 
 ## All cities victory option
-The Cities to Win setting cycles 3, 4, 5, 6, All. In All mode, at year-end a player must own at least three cities and every city on the map. Opponents must own none. Eliminating all opponents does not bypass the three-city minimum. Numeric modes retain their existing victory rules.
+The Cities to Win setting cycles 3, 4, 5, 6, All. In All mode, victory occurs immediately when one player owns every territory, regardless of cities. Numeric modes retain their existing victory rules.
 
 Boat reinforcement prompts offer each eligible co-located horse and weapon independently. Cargo choices use the selected boat's legal sea route; declining cargo leaves it at its origin. Existing combat strengths and unit movement rules are unchanged.
+
+Expert catapults cost ten of each material; every adjacent friendly catapult automatically adds 20 attack points and contributes zero defense. A successful siege destroys the defender's horse, weapon, city and catapult units on the target and its adjacent defender-owned territories; only the target changes ownership. One attacking catapult advances; other participating catapults remain, and all participating catapults are lost on failure. Resources remain and cities may be rebuilt.

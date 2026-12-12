@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id),canvas=$("map"),ctx=canvas.getContext("2d"),W=LOC.W,H=LOC.H,S=4;
 const colors=ClassicMap.colors;
 let screen="splash",game=null,previewMap=null,previewRules=null,selected=-1,flash=-1,aiTimer=null,flashTimer=null,menu="main",menuKey="",message="",kind=null,source=-1,choice=0,plan=null,result=null;
-function show(name){PixelPanel.cancel();clearTimeout(aiTimer);clearTimeout(flashTimer);aiTimer=null;flash=-1;screen=name;resetMenu();menuKey="";result=null;document.body.classList.toggle("splash-mode",name==="splash");document.body.classList.toggle("board-mode",name==="board");const splash=$("splash");if(splash&&name!=="splash"){splash.hidden=true;splash.style.setProperty("display","none","important");splash.remove()}for(let id of ["splash","setup","board"]){let el=$(id);if(el)el.hidden=id!==name}$("globalError").textContent="";if(name==="setup")syncOptions();window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0}
+function show(name){PixelPanel.cancel();clearTimeout(aiTimer);clearTimeout(flashTimer);aiTimer=null;flash=-1;screen=name;resetMenu();menuKey="";result=null;document.body.classList.toggle("splash-mode",name==="splash");document.body.classList.toggle("board-mode",name==="board");document.body.classList.toggle("setup-mode",name==="setup");const splash=$("splash");if(splash&&name!=="splash"){splash.hidden=true;splash.style.setProperty("display","none","important");splash.remove()}for(let id of ["splash","setup","board"]){let el=$(id);if(el)el.hidden=id!==name}$("globalError").textContent="";if(name==="setup")syncOptions();window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0}
 const SETUP_FIELDS=[["humans","Human Players",1,[1,2,3,4]],["computers","Computer Players",3,[0,1,2,3]],["complexity","Complexity","expert",["beginner","intermediate","advanced","expert"]],["difficulty","Difficulty",5,[1,2,3,4,5,6,7,8,9]],["chance","Chance","high",["low","medium","high"]],["cities","Cities to Win",6,[3,4,5,6,"all"]],["count","Territories",50,[20,30,40,50]],["startingTerritories","Starting Territories","random",["random","selected"]],["water","Water Area","small",["small","medium","large"]],["islands","Islands","none",["none","some","lots"]],["boundary","Water Boundary",false,[true,false]],["shape","Territory Shapes","irregular",["regular","irregular"]],["abundance","Resources","high",["low","medium","high"]],["speed","Game Speed","medium",["slow","medium","fast","very fast"]]];
 const setupState=Object.fromEntries(SETUP_FIELDS.map(([id,label,def])=>[id,def]));
 function optionText(x){return typeof x==="boolean"?(x?"Yes":"No"):typeof x==="string"?x[0].toUpperCase()+x.slice(1):String(x)}
@@ -18,7 +18,7 @@ function bitmapLabel(el,label,color){
  PixelPanel.text(c.getContext("2d"),value,0,0,color);
  el.append(c);
 }
-function syncOptions(){for(let [id,label] of SETUP_FIELDS){let btn=$(id);bitmapLabel(btn.querySelector("span"),label,"#b9b9b9");bitmapLabel(btn.querySelector("strong"),optionText(setupState[id]),"#d4e57d");btn.setAttribute("aria-label",label+" "+optionText(setupState[id])+". Tap to cycle.")}bitmapLabel($("setupTitle"),"Lords of Conquest","#bfce72");bitmapLabel($("subtitle"),"V0.5 • Naval Warfare & Shipment","#67b6bd");bitmapLabel($("setupFooter"),"Original-inspired recreation • V0.5","#787878");bitmapLabel($("preview"),"Select map","#000000");let duel=setupState.humans===1&&setupState.computers===1;$("difficulty").title=duel?(setupState.startingTerritories==="random"?"Difficulty controls turn order; random starting territories are balanced.":"Computer difficulty and draft handicap"):"Difficulty affects one-human, one-computer games only"}
+function syncOptions(){for(let [id,label] of SETUP_FIELDS){let btn=$(id);bitmapLabel(btn.querySelector("span"),label,"#b9b9b9");bitmapLabel(btn.querySelector("strong"),optionText(setupState[id]),"#d4e57d");btn.setAttribute("aria-label",label+" "+optionText(setupState[id])+". Tap to cycle.")}bitmapLabel($("setupTitle"),"Lords of Conquest","#bfce72");bitmapLabel($("setupFooter"),"Original-inspired recreation • V0.5","#787878");bitmapLabel($("preview"),"Select map","#000000");let duel=setupState.humans===1&&setupState.computers===1;$("difficulty").title=duel?(setupState.startingTerritories==="random"?"Difficulty controls turn order; random starting territories are balanced.":"Computer difficulty and draft handicap"):"Difficulty affects one-human, one-computer games only"}
 function options(){let {humans,computers,complexity,difficulty,chance,cities,startingTerritories,speed}=setupState;return Game.rules({humans,computers,complexity,difficulty,chance,cities,startingTerritories,speed,sound:false})}
 function randomSeed(){return Array.from(crypto.getRandomValues(new Uint32Array(2)),n=>n.toString(36)).join("-")}
 function mapOptions(){let {count,water,islands,boundary,shape,abundance}=setupState;return {count,water,islands,boundary,shape,abundance,seed:randomSeed()}}
@@ -44,7 +44,7 @@ function redistribute(){if(previewRules.complexity==="beginner")return;LOC.distr
 function startGame(){game=Game.create(previewMap,previewRules);resetMenu();render();schedule()}
 function actionBack(){enter("main")}
 function buildChoices(item,id=null){let ts=id===null?game.territories:[game.territories[id]].filter(Boolean),out=[];for(let t of ts)for(let payment of ["gold","materials"])for(let sea of item==="boat"?t.seas:[null])if(Economy.legalBuild(game,t.id,item,payment,sea))out.push({id:t.id,item,payment,sea});return out}
-function attackPlans(id){let list=Conquest.plans(game,id).filter(a=>!a.catapults?.length),cats=plan?.id===id?plan.catapults||[]:[];return list.map(a=>Conquest.getPlan(game,id,a.horse,a.weapon,a.boat??null,a.sea??null,cats)).filter(Boolean)}
+function attackPlans(id){return Conquest.plans(game,id)}
 function availableTargets(){return game.territories.some(t=>attackPlans(t.id).some(a=>a.prob>0))}
 function shipChoices(type=kind,from=source,to=null){return Conquest.shipments(game).filter(a=>a.kind===type&&(from<0||a.from===from)&&(to===null||a.to===to))}
 function shipDescription(a){if(a.kind==="catapult")return "CATAPULT";if(a.kind==="stockpile")return "MOVE STOCKPILE";if(a.kind==="horse")return "HORSE"+(a.weapon!==null?" + WEAPON":"")+(a.via!==null?" VIA "+(a.via+1):"");if(a.kind==="boat")return "BOAT "+(a.sea+1)+(a.horse?" + HORSE":"")+(a.weapon?" + WEAPON":"");return "WEAPON"}
@@ -84,11 +84,10 @@ function select(id){
  else if(menu==="ship-source"){if(!shipChoices(kind,id).length)message="NO SHIPMENT FROM HERE";else{source=id;selected=id;menu="ship-target"}}
  else if(menu==="ship-target"){if(!shipChoices(kind,source,id).length)message="CHOOSE A LEGAL DESTINATION";else{selected=id;choice=0;menu="ship-confirm"}}
  else if(menu==="attack-target"||(["forces","reinforce"].includes(menu)&&t.owner!==game.activePlayer&&id!==selected)){
-  let ps=Conquest.plans(game,id).filter(a=>!a.catapults?.length);
+  let ps=attackPlans(id);
   if(!ps.length){message="NO ATTACK HERE";if(menu==="attack-target")selected=-1}
   else{selected=id;kind=null;source=-1;choice=0;plan=ps.find(a=>a.horse===null&&a.weapon===null&&a.boat==null)||ps[0];if(plan.boat!=null)beginBoatCargo(plan);else menu="forces"}
  }
- else if(menu==="reinforce-source"&&kind==="catapult"){let cats=plan.catapults||[];if(!Conquest.catapultSources(game,selected).includes(id)){message="CHOOSE AN ELIGIBLE CATAPULT"}else{let next=cats.includes(id)?cats.filter(i=>i!==id):cats.concat(id);setPlan(Conquest.getPlan(game,selected,plan.horse,plan.weapon,plan.boat??null,plan.sea??null,next));return}}
  else if(menu==="reinforce-source"){let ps=attackPlans(selected).filter(a=>a[kind]===id);if(!ps.length){message="CHOOSE AN ELIGIBLE FORCE"}else{let chosen=ps.find(a=>["horse","weapon","boat"].every(k=>k===kind||(a[k]??null)===(plan[k]??null)))||ps[0];choice=0;if(kind==="boat"){beginBoatCargo(chosen)}else if(kind==="horse"&&game.territories[id]?.weapon){let pair=horseWeaponChoices(ps,chosen,plan);if(pair){plan=pair.no;menu="horse-weapon"}else{plan=chosen;menu="forces"}}else{plan=chosen;menu="forces"}}}
  else if(menu==="relocate"){if(t.owner!==game.activePlayer||active().stockpile===id)message="CHOOSE YOUR OWN LAND";else{selected=id;menu="relocate-confirm"}}
  render()
@@ -110,7 +109,7 @@ function render(){
   let q=game.players[choice%game.players.length];title=menu==="info-stock"?"STOCKPILES":"FORCE COUNT";let own=game.territories.filter(t=>t.owner===q.id);
   if(menu==="info-stock"){resourceDisplay={values:stats(q),color:q.color,y:13,scale:1};rows=[[],[q.name+" STOCKPILE "+(q.stockpile===null?"NONE":q.stockpile+1)],[B("NEXT PLAYER",()=>{choice++;render()}),B("BACK",info),exit]]}
   else rows=[[q.name+" LAND "+own.length+" CITY "+own.filter(t=>t.city).length],["HORSE "+own.filter(t=>t.horse).length+" WEAPON "+own.filter(t=>t.weapon).length+" BOAT "+own.reduce((n,t)=>n+t.boats.length,0)],[B("NEXT PLAYER",()=>{choice++;render()}),B("BACK",info),exit]]
- }else if(menu==="info-rules"){title="GAME RULES";rows=game.rules.cities==="all"?[["WIN = ALL CITIES (MIN 3)"],["OPPONENTS 0   CHANCE "+game.rules.chance],[B("BACK",info),exit]]:[["YEAR "+game.year+"   WIN = "+game.rules.cities+" CITIES"],["CHANCE = "+game.rules.chance],[B("BACK",info),exit]]}
+ }else if(menu==="info-rules"){title="GAME RULES";rows=game.rules.cities==="all"?[["WIN = ALL TERRITORIES"],["CHANCE = "+game.rules.chance],[B("BACK",info),exit]]:[["YEAR "+game.year+"   WIN = "+game.rules.cities+" CITIES"],["CHANCE = "+game.rules.chance],[B("BACK",info),exit]]}
  else if(game.phase==="victory"){let winner=game.players[game.combat.winner];p=winner;rows=[[winner.name+" VICTORIOUS"],["YEAR "+game.year],[B("NEW GAME",returnSetup),I]]}
  else if(game.phase==="yearend"){rows=[["YEAR "+game.year+" COMPLETE"],[],[B("NEXT YEAR",()=>{Conquest.next(game);advance()}),I]]}
  else if(game.phase==="production"||game.phase==="interlude"){title="PRODUCTION";rows=[[],["PRODUCTION..."],[]]}
@@ -132,7 +131,7 @@ function render(){
   if(menu==="main"){rows=[[],[...(availableTargets()?[B("PLAN ATTACK",()=>enter("attack-target"))]:[""]),I],[...(game.territories.some(t=>t.owner===p.id&&t.id!==p.stockpile)?[B("MOVE STOCKPILE",()=>enter("relocate"))]:[""]),B("END CONQUEST",()=>{Conquest.pass(game);advance()})]]}
   else if(menu==="attack-target"){title="CONQUEST - PLANNING";rows=[prompt("SELECT AN ENEMY TERRITORY"),[],[exit]]}
   else if(menu==="forces"&&plan){title="ATTACK #"+(game.combat.used+1)+" - CONQUEST - FORCES";rows=[[button("ATT = "+plan.attack,null,p.color),button("DEF = "+plan.defense,null,game.players[game.territories[selected].owner].color)],[B("BRING FORCES",()=>{menu="reinforce";render()}),message||planLabel(plan)],[B("REPLAN",()=>enter("attack-target")),...(plan.prob>0?[B("ATTACK",()=>doAttack(plan))]:[]),exit]]}
-  else if(menu==="reinforce"){let list=attackPlans(selected);let ks=["horse","weapon","boat"].filter(k=>list.some(a=>a[k]!=null));if(Conquest.catapultSources(game,selected).length)ks.push("catapult");rows=[["WHAT DO YOU WANT TO BRING?"],ks.map(k=>B(k.toUpperCase(),()=>{kind=k;menu="reinforce-source";render()})),[B("NEXT PLAN",()=>setPlan(list[(list.findIndex(a=>samePlan(a,plan))+1)%list.length])),B("BACK",()=>{menu="forces";render()}),exit]]}
+  else if(menu==="reinforce"){let list=attackPlans(selected);let ks=["horse","weapon","boat"].filter(k=>list.some(a=>a[k]!=null));rows=[["WHAT DO YOU WANT TO BRING?"],ks.map(k=>B(k.toUpperCase(),()=>{kind=k;menu="reinforce-source";render()})),[B("NEXT PLAN",()=>setPlan(list[(list.findIndex(a=>samePlan(a,plan))+1)%list.length])),B("BACK",()=>{menu="forces";render()}),exit]]}
   else if(menu==="boat-horse"||menu==="boat-weapon"){
    title="CONQUEST - FORCES";let key=menu==="boat-horse"?"horse":"weapon";
    let pair=boatCargoChoices(plan,key);
@@ -143,7 +142,7 @@ function render(){
    let pair=horseWeaponChoices(attackPlans(selected),plan,plan);
    rows=pair?[["BRING THE WEAPON TOO?"],["FROM TERRITORY "+(plan.horse+1)],[B("YES",()=>setPlan(pair.yes)),B("NO",()=>setPlan(pair.no))]]:[["NO LEGAL WEAPON COMBINATION"],[],[B("BACK",()=>setPlan(plan)),exit]];
   }
-  else if(menu==="reinforce-source"){rows=[prompt(kind==="catapult"?"TAP CATAPULT TO ADD/REMOVE":"SELECT "+kind.toUpperCase()+" ON MAP"),[],[B("BACK",()=>{menu="reinforce";render()}),exit]]}
+  else if(menu==="reinforce-source"){rows=[prompt("SELECT "+kind.toUpperCase()+" ON MAP"),[],[B("BACK",()=>{menu="reinforce";render()}),exit]]}
   else rows=relocationRows(false,exit,B,prompt);
  }
  // Fixed strip, never reflow the map when phase or menu changes.
@@ -158,7 +157,7 @@ function moveDelay(ms){return ms*({slow:2,medium:1,fast:.5,"very fast":.1}[game?
 function showResult(title,player,rows,delay,id=-1,stats=null){clearTimeout(aiTimer);clearTimeout(flashTimer);resetMenu();result={title,player,rows,stats};flash=id;render();aiTimer=setTimeout(()=>{if(screen!=="board"||!game)return;result=null;flash=-1;advance()},moveDelay(delay))}
 function apply(id){let p=game.activePlayer,stock=game.phase==="stockpile";Game.move(game,id);showResult(stock?"LOCATE STOCKPILE":"TERRITORY SELECTION",p,[[],[stock?"STOCKPILE PLACED":"TERRITORY "+(id+1)+" SELECTED"],[]],250,id)}
 function doShip(a){let p=game.activePlayer;Conquest.ship(game,a);if(a.kind==="pass")advance();else showResult("SHIPMENT",p,[[],[shipDescription(a)+" MOVED"],[]],650,a.to)}
-function doAttack(a){let p=game.activePlayer;Conquest.attack(game,a.id,a.horse,a.weapon,a.boat??null,a.sea??null,a.catapults??[]);let last=game.combat.last;showResult("CONQUEST",p,[[button("ATT = "+a.attack,null,game.players[p].color),button("DEF = "+a.defense,null,game.players[last.defender].color)],[last.win?"ATTACK SUCCEEDS":"ATTACK FAILS"],last.destroyed?.length?["SIEGE HIT "+last.destroyed.length+" TERRITORIES"]:[]],1000,a.id)}
+function doAttack(a){let p=game.activePlayer;Conquest.attack(game,a.id,a.horse,a.weapon,a.boat??null,a.sea??null);let last=game.combat.last;showResult("CONQUEST",p,[[button("ATT = "+a.attack,null,game.players[p].color),button("DEF = "+a.defense,null,game.players[last.defender].color)],[last.win?"ATTACK SUCCEEDS":"ATTACK FAILS"],last.destroyed?.length?["SIEGE HIT "+last.destroyed.length+" TERRITORIES"]:[]],1000,a.id)}
 function harvest(){let p=game.activePlayer;Economy.harvest(game);let r=game.economy.lastHarvest;showResult("PRODUCTION",p,[],1250,-1,{values:stats(game.players[p],r.income,r.horses.length),color:game.players[p].color,y:18,scale:2})}
 function schedule(){clearTimeout(aiTimer);if(screen!=="board"||!game||result||["yearend","victory"].includes(game.phase))return;
  if(game.phase==="production"){aiTimer=setTimeout(()=>{try{harvest()}catch(e){$("boardError").textContent=e.message}},moveDelay(350));return}

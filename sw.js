@@ -1,8 +1,8 @@
 /* Release-pinned offline shell; bump CACHE whenever game files change. */
 const PREFIX='loc-map-';
-const CACHE=PREFIX+'v5-catapult-ai1';
+const CACHE=PREFIX+'v5-auto-siege-domination1';
 const ROOT=self.registration.scope;
-const PATHS=['index.html','maps.html','generator.js','game.js','economy.js','conquest.js','ui.js','ui.js?v=catapult-ai1','map-render.js','map-icons.js','tap-action.js','pixel-panel.js','manifest.webmanifest','icon.svg','apple-touch-icon-gold.png','icon-gold-192.png','icon-gold-512.png','title-art.webp','pwa.js'];
+const PATHS=['index.html','maps.html','generator.js','game.js','economy.js','conquest.js','ui.js','ui.js?v=auto-siege-domination1','map-render.js','map-icons.js','tap-action.js','pixel-panel.js','manifest.webmanifest','icon.svg','apple-touch-icon-gold.png','icon-gold-192.png','icon-gold-512.png','title-art.webp','pwa.js'];
 const URLS=PATHS.map(path=>new URL(path,ROOT).href);
 const REQUIRED=new Set(URLS);
 const HOME=new URL('index.html',ROOT).href;
