@@ -25,7 +25,7 @@ Rules reference: https://manuals.plus/m/2d27d62c17a979d461414cb22e5b2b3c81f79883
 - AI uses expected territorial/resource/city value versus failure and mobile-asset risk, not original code. Seeded rolls are replayable. Old V0.2/V0.3 saves are restored, including old economy-only years. Advanced and Expert boats may attack across shared water bodies. Third-party alliances and trading remain deferred. Disconnected maps in no-boat levels can still stalemate. Some games may end by city victory before all territories are taken.
 
 ## V0.5 naval and shipment
-- One shipment per living player after production: stockpile movement at all levels; at Expert level, move a weapon one border, horse up to two friendly borders with optional weapon pickup, or boat across shared water with optional horse/weapon. Pass is allowed. Shipment random mishaps deferred. Movement into occupied horse/weapon slots is blocked. Boat shipments require an empty boat slot at the destination.
+- One shipment per living player after production: stockpile movement at all levels; at Expert level, move a weapon one border, horse up to two friendly borders with optional weapon pickup, or boat across shared water with optional horse, weapon and catapult. Pass is allowed. Shipment random mishaps deferred. Movement into occupied horse/weapon slots is blocked. Boat shipments require an empty boat slot at the destination.
 - Advanced/Expert attacks can bring one boat and optional cargo from its source. Boat contributes two points; adjacent land support is not double counted. Losing destroys committed assets; winning transfers boat and cargo, merges duplicate horses/weapons, retains the defender's boat on a land capture, but replaces it with the attacking boat on a successful naval capture. Separate shipping and conquest decisions replay from saved events; V0.4 events remain valid. AI estimates coastal threats and prioritizes resource/city gains. Run node naval-tests.js.
 
 ## Coastline generation
@@ -34,6 +34,8 @@ Landmass growth uses outward directional lobes, a blended radial/rectangular dis
 ## All cities victory option
 The Cities to Win setting cycles 3, 4, 5, 6, All. In All mode, victory occurs immediately when one player owns every territory, regardless of cities. Numeric modes retain their existing victory rules.
 
-Boat reinforcement prompts offer each eligible co-located horse and weapon independently. Cargo choices use the selected boat's legal sea route; declining cargo leaves it at its origin. Existing combat strengths and unit movement rules are unchanged.
+Boat shipment and reinforcement prompts offer each eligible co-located horse, weapon and catapult independently. Cargo choices use the selected boat's legal sea route; declining cargo leaves it at its origin. Existing combat strengths and unit movement rules are unchanged.
 
 Expert catapults cost ten of each material; every adjacent friendly catapult automatically adds 20 attack points and contributes zero defense. A successful siege destroys the defender's horse, weapon, city and catapult units on the target and its adjacent defender-owned territories; only the target changes ownership. Adjacent catapults support automatically without moving or being lost on defeat. At most one may be explicitly added through Bring Forces to advance on victory or be lost on defeat. Resources remain and cities may be rebuilt.
+
+Expert boats can carry a catapult across shared water during a shipment or attack. Naval siege cargo adds 20 attack points unless already counted as adjacent support; a successful naval siege uses the normal destruction rules. One catapult per destination remains the limit.

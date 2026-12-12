@@ -1,7 +1,7 @@
 "use strict";
 const $=id=>document.getElementById(id),canvas=$("map"),ctx=canvas.getContext("2d"),W=LOC.W,H=LOC.H,S=4;
 const colors=ClassicMap.colors;
-let screen="splash",game=null,previewMap=null,previewRules=null,selected=-1,flash=-1,aiTimer=null,flashTimer=null,menu="main",menuKey="",message="",kind=null,source=-1,choice=0,plan=null,result=null,shipCargo=null;
+let screen="splash",game=null,previewMap=null,previewRules=null,selected=-1,flash=-1,aiTimer=null,flashTimer=null,menu="main",menuKey="",message="",kind=null,source=-1,choice=0,plan=null,result=null,shipCargo=null,boatShipCargo={};
 function show(name){PixelPanel.cancel();clearTimeout(aiTimer);clearTimeout(flashTimer);aiTimer=null;flash=-1;screen=name;resetMenu();menuKey="";result=null;document.body.classList.toggle("splash-mode",name==="splash");document.body.classList.toggle("board-mode",name==="board");document.body.classList.toggle("setup-mode",name==="setup");const splash=$("splash");if(splash&&name!=="splash"){splash.hidden=true;splash.style.setProperty("display","none","important");splash.remove()}for(let id of ["splash","setup","board"]){let el=$(id);if(el)el.hidden=id!==name}$("globalError").textContent="";if(name==="setup")syncOptions();window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0}
 const SETUP_FIELDS=[["humans","Human Players",1,[1,2,3,4]],["computers","Computer Players",3,[0,1,2,3]],["complexity","Complexity","expert",["beginner","intermediate","advanced","expert"]],["difficulty","Difficulty",5,[1,2,3,4,5,6,7,8,9]],["chance","Chance","high",["low","medium","high"]],["cities","Cities to Win",6,[3,4,5,6,"all"]],["count","Territories",50,[20,30,40,50]],["startingTerritories","Starting Territories","random",["random","selected"]],["water","Water Area","small",["small","medium","large"]],["islands","Islands","none",["none","some","lots"]],["boundary","Water Boundary",false,[true,false]],["shape","Territory Shapes","irregular",["regular","irregular"]],["abundance","Resources","high",["low","medium","high"]],["speed","Game Speed","medium",["slow","medium","fast","very fast"]]];
 const setupState=Object.fromEntries(SETUP_FIELDS.map(([id,label,def])=>[id,def]));
@@ -29,7 +29,7 @@ RetroIcons.draw(ctx,grid,W,H,S,ts,game?.players||[],t=>game?Economy.multiplier(g
 
 // Phase-specific menu state. Engine calls remain the sole authority for legal actions.
 const panelCtx=$("controls").getContext("2d"),hits=$("controlHits");
-function resetMenu(next="main"){menu=next;message="";kind=null;source=-1;choice=0;plan=null;selected=-1;shipCargo=null}
+function resetMenu(next="main"){menu=next;message="";kind=null;source=-1;choice=0;plan=null;selected=-1;shipCargo=null;boatShipCargo={}}
 function enter(next){resetMenu(next);render()}
 function button(label,action,color){return {label,action,color}}
 function active(){return game?.players[game.activePlayer]}
@@ -46,30 +46,31 @@ function actionBack(){enter("main")}
 function buildChoices(item,id=null){let ts=id===null?game.territories:[game.territories[id]].filter(Boolean),out=[];for(let t of ts)for(let payment of ["gold","materials"])for(let sea of item==="boat"?t.seas:[null])if(Economy.legalBuild(game,t.id,item,payment,sea))out.push({id:t.id,item,payment,sea});return out}
 function attackPlans(id){return Conquest.plans(game,id)}
 function availableTargets(){return game.territories.some(t=>attackPlans(t.id).length>0)}
-function shipChoices(type=kind,from=source,to=null){return Conquest.shipments(game).filter(a=>a.kind===type&&(from<0||a.from===from)&&(to===null||a.to===to)&&(type!=="horse"||from!==source||shipCargo===null||(shipCargo?a.weapon===source:a.weapon===null)))}
+function shipChoices(type=kind,from=source,to=null){return Conquest.shipments(game).filter(a=>a.kind===type&&(from<0||a.from===from)&&(to===null||a.to===to)&&(type!=="horse"||from!==source||shipCargo===null||(shipCargo?a.weapon===source:a.weapon===null))&&(type!=="boat"||from!==source||Object.entries(boatShipCargo).every(([k,v])=>Boolean(a[k])===v)))}
+function nextShipBoatCargo(after=-1){let list=shipChoices("boat",source,selected),key=cargoKeys.slice(after+1).find(k=>list.some(a=>a[k])&&list.some(a=>!a[k]));menu=key?"ship-boat-"+key:"ship-confirm";choice=0}
+function answerShipBoatCargo(key,yes){boatShipCargo[key]=yes;message="";nextShipBoatCargo(cargoKeys.indexOf(key));render()}
 function answerHorseShipment(withWeapon){shipCargo=withWeapon;choice=0;message="";menu="ship-target";render()}
-function shipDescription(a){if(a.kind==="catapult")return "CATAPULT";if(a.kind==="stockpile")return "MOVE STOCKPILE";if(a.kind==="horse")return "HORSE"+(a.weapon!==null?" + WEAPON":"")+(a.via!==null?" VIA "+(a.via+1):"");if(a.kind==="boat")return "BOAT "+(a.sea+1)+(a.horse?" + HORSE":"")+(a.weapon?" + WEAPON":"");return "WEAPON"}
+function shipDescription(a){if(a.kind==="catapult")return "CATAPULT";if(a.kind==="stockpile")return "MOVE STOCKPILE";if(a.kind==="horse")return "HORSE"+(a.weapon!==null?" + WEAPON":"")+(a.via!==null?" VIA "+(a.via+1):"");if(a.kind==="boat")return "BOAT "+(a.sea+1)+(a.horse?" + HORSE":"")+(a.weapon?" + WEAPON":"")+(a.catapult?" + CATAPULT":"");return "WEAPON"}
 function costLabel(a){return Object.entries(Economy.cost(game,a.item,a.payment)).map(([k,v])=>v+" "+k.toUpperCase()).join(" + ")+(a.sea!==null?" W"+(a.sea+1):"")}
 function samePlan(a,b){return a.horse===b.horse&&a.weapon===b.weapon&&(a.boat??null)===(b.boat??null)&&(a.sea??null)===(b.sea??null)&&(a.catapult??null)===(b.catapult??null)}
 function planLabel(a){return [a.horse!==null?"H"+(a.horse+1):"",a.weapon!==null?"W"+(a.weapon+1):"",a.boat!=null?"B"+(a.boat+1)+"/"+(a.sea+1):"",a.catapult!=null?"C"+(a.catapult+1):""].filter(Boolean).join(" ")||"NO ADDED FORCES"}
 function setPlan(a){plan=a;menu="forces";message="";render()}
 // Boat cargo choices are independent but must stay on the selected legal route.
+const cargoKeys=["horse","weapon","catapult"];
 function boatCargoChoices(a,key){
  if(!a||a.boat==null)return null;
- let other=key==="horse"?"weapon":"horse";
- let matching=attackPlans(a.id).filter(p=>p.boat===a.boat&&p.sea===a.sea&&p[other]===a[other]&&(p.catapult??null)===(a.catapult??null));
- let yes=matching.find(p=>p[key]===a.boat),no=matching.find(p=>p[key]===null);
+ let matching=attackPlans(a.id).filter(p=>p.boat===a.boat&&p.sea===a.sea&&cargoKeys.every(k=>k===key||(p[k]??null)===(a[k]??null)));
+ let yes=matching.find(p=>p[key]===a.boat),no=matching.find(p=>(p[key]??null)===(key==="catapult"&&a.catapult!==a.boat?a.catapult??null:null));
  return yes&&no?{yes,no}:null
 }
+function nextBoatCargo(after=-1){let key=cargoKeys.slice(after+1).find(k=>boatCargoChoices(plan,k));menu=key?"boat-"+key:"forces"}
 function beginBoatCargo(a){
- let bare=attackPlans(a.id).find(p=>p.boat===a.boat&&p.sea===a.sea&&p.horse===null&&p.weapon===null&&(p.catapult??null)===(a.catapult??null));
- plan=bare||a;message="";
- menu=boatCargoChoices(plan,"horse")?"boat-horse":boatCargoChoices(plan,"weapon")?"boat-weapon":"forces"
+ let keep=a.catapult===a.boat?null:a.catapult??null;
+ let bare=attackPlans(a.id).find(p=>p.boat===a.boat&&p.sea===a.sea&&p.horse===null&&p.weapon===null&&(p.catapult??null)===keep);
+ plan=bare||a;message="";nextBoatCargo()
 }
 function answerBoatCargo(key,yes){
- let pair=boatCargoChoices(plan,key);if(!pair){menu="forces";render();return}
- plan=yes?pair.yes:pair.no;message="";
- menu=key==="horse"&&boatCargoChoices(plan,"weapon")?"boat-weapon":"forces";render()
+ let pair=boatCargoChoices(plan,key);if(pair)plan=yes?pair.yes:pair.no;message="";nextBoatCargo(cargoKeys.indexOf(key));render()
 }
 // Both choices must be legal engine plans for the same horse, boat and sea.
 function horseWeaponChoices(plans,chosen,previous){let matching=plans.filter(a=>a.horse===chosen.horse&&(a.boat??null)===(chosen.boat??null)&&(a.sea??null)===(chosen.sea??null)&&(a.catapult??null)===(chosen.catapult??null));let yes=matching.find(a=>a.weapon===chosen.horse),no=matching.find(a=>a.weapon!==chosen.horse&&a.weapon===previous.weapon)||matching.find(a=>a.weapon===null);return yes&&no?{yes,no}:null}
@@ -82,14 +83,14 @@ function select(id){
  if(!t){if(["draft","stockpile"].includes(game.phase)||["attack-target","build-target","ship-source","relocate"].includes(menu)){selected=-1;render()}return}
  if(["draft","stockpile"].includes(game.phase)){if(!Game.legal(game,id)){selected=-1;message=game.phase==="draft"?"CHOOSE UNCLAIMED LAND":"CHOOSE YOUR OWN LAND"}else selected=id}
  else if(menu==="build-target"){if(!buildChoices(kind,id).length){message="CANNOT BUILD HERE";selected=-1}else{selected=id;choice=0;menu="build-pay"}}
- else if(menu==="ship-source"){if(!shipChoices(kind,id).length)message="NO SHIPMENT FROM HERE";else{source=id;selected=id;shipCargo=null;menu=kind==="horse"&&t.weapon?"ship-horse-cargo":"ship-target"}}
- else if(menu==="ship-target"){if(!shipChoices(kind,source,id).length)message="CHOOSE A LEGAL DESTINATION";else{selected=id;choice=0;menu="ship-confirm"}}
+ else if(menu==="ship-source"){if(!shipChoices(kind,id).length)message="NO SHIPMENT FROM HERE";else{source=id;selected=id;shipCargo=null;boatShipCargo={};menu=kind==="horse"&&t.weapon?"ship-horse-cargo":"ship-target"}}
+ else if(menu==="ship-target"){if(!shipChoices(kind,source,id).length)message="CHOOSE A LEGAL DESTINATION";else{selected=id;choice=0;if(kind==="boat"){boatShipCargo={};nextShipBoatCargo()}else menu="ship-confirm"}}
  else if(menu==="attack-target"||(["forces","reinforce"].includes(menu)&&t.owner!==game.activePlayer&&id!==selected)){
   let ps=attackPlans(id);
   if(!ps.length){message="NO ATTACK HERE";if(menu==="attack-target")selected=-1}
   else{selected=id;kind=null;source=-1;choice=0;plan=ps.find(a=>a.horse===null&&a.weapon===null&&a.boat==null&&a.catapult==null)||{id,horse:null,weapon:null,boat:null,sea:null,catapult:null,attack:0,defense:ps[0].defense,prob:0};menu="forces"}
  }
- else if(menu==="reinforce-source"){let ps=attackPlans(selected).filter(a=>kind==="catapult"?(a.catapult??null)===(plan.catapult===id?null:id):a[kind]===id);if(!ps.length){message="CHOOSE AN ELIGIBLE FORCE"}else{let chosen=ps.find(a=>["horse","weapon","boat","catapult"].every(k=>k===kind||(a[k]??null)===(plan[k]??null)))||ps[0];choice=0;if(kind==="boat"){beginBoatCargo(chosen)}else if(kind==="horse"&&game.territories[id]?.weapon){let pair=horseWeaponChoices(ps,chosen,plan);if(pair){plan=pair.no;menu="horse-weapon"}else{plan=chosen;menu="forces"}}else{plan=chosen;menu="forces"}}}
+ else if(menu==="reinforce-source"){let ps=attackPlans(selected).filter(a=>kind==="catapult"?(a.catapult??null)===(plan.catapult===id?null:id)&&(a.boat??null)===(plan.boat??null)&&(a.sea??null)===(plan.sea??null):a[kind]===id);if(!ps.length){message="CHOOSE AN ELIGIBLE FORCE"}else{let chosen=ps.find(a=>["horse","weapon","boat","catapult"].every(k=>k===kind||(a[k]??null)===(plan[k]??null)))||ps[0];choice=0;if(kind==="boat"){beginBoatCargo(chosen)}else if(kind==="horse"&&game.territories[id]?.weapon){let pair=horseWeaponChoices(ps,chosen,plan);if(pair){plan=pair.no;menu="horse-weapon"}else{plan=chosen;menu="forces"}}else{plan=chosen;menu="forces"}}}
  else if(menu==="relocate"){if(t.owner!==game.activePlayer||active().stockpile===id)message="CHOOSE YOUR OWN LAND";else{selected=id;menu="relocate-confirm"}}
  render()
 }
@@ -126,18 +127,19 @@ function render(){
   else if(menu==="ship-kind"){rows=[["WHAT DO YOU WANT TO SHIP?"],["weapon","horse","boat","catapult"].filter(k=>shipChoices(k,-1).length).map(k=>B(k.toUpperCase(),()=>{resetMenu("ship-source");kind=k;render()})),[exit]]}
   else if(menu==="ship-source"){rows=[prompt("SELECT "+kind.toUpperCase()+" TO SHIP"),[],[exit]]}
   else if(menu==="ship-horse-cargo"){let canCarry=Conquest.shipments(game).some(a=>a.kind==="horse"&&a.from===source&&a.weapon===source);rows=[["SHIP THE WEAPON TOO?"],canCarry?["HORSE CAN MOVE 1 OR 2 LANDS"]:["NO LEGAL WEAPON DESTINATION"],[...(canCarry?[B("YES",()=>answerHorseShipment(true))]:[]),B("NO",()=>answerHorseShipment(false)),exit]]}
-  else if(menu==="ship-target"){rows=[prompt(shipCargo===true?"SELECT HORSE + WEAPON DESTINATION":kind==="horse"?"SELECT DESTINATION (UP TO 2)":"SELECT DESTINATION"),[],[B("REPLAN",()=>{menu="ship-source";selected=-1;source=-1;shipCargo=null;render()}),exit]]}
-  else if(menu==="ship-confirm"){let list=shipChoices(kind,source,selected),a=list[choice%list.length];rows=a?[[shipDescription(a)+" TO "+(a.to+1)],list.length>1?[B("CHANGE CARGO/ROUTE",()=>{choice++;render()})]:[],[B("SHIP",()=>doShip(a)),B("REPLAN",()=>{menu="ship-target";selected=source;render()}),exit]]:[["NO LEGAL SHIPMENT"],[],[exit]]}
+  else if(menu==="ship-target"){rows=[prompt(shipCargo===true?"SELECT HORSE + WEAPON DESTINATION":kind==="horse"?"SELECT DESTINATION (UP TO 2)":"SELECT DESTINATION"),[],[B("REPLAN",()=>{menu="ship-source";selected=-1;source=-1;shipCargo=null;boatShipCargo={};render()}),exit]]}
+  else if(menu.startsWith("ship-boat-")){let key=menu.slice(10);rows=[["SHIP THE "+key.toUpperCase()+" TOO?"],["FROM TERRITORY "+(source+1)],[B("YES",()=>answerShipBoatCargo(key,true)),B("NO",()=>answerShipBoatCargo(key,false)),exit]]}
+  else if(menu==="ship-confirm"){let list=shipChoices(kind,source,selected),a=list[choice%list.length];rows=a?[[a.kind==="boat"?"BOAT "+(a.sea+1)+[a.horse?"H":"",a.weapon?"W":"",a.catapult?"CAT":""].filter(Boolean).map(k=>" + "+k).join("")+" TO "+(a.to+1):shipDescription(a)+" TO "+(a.to+1)],list.length>1?[B("CHANGE CARGO/ROUTE",()=>{choice++;render()})]:[],[B("SHIP",()=>doShip(a)),B("REPLAN",()=>{menu="ship-target";selected=source;boatShipCargo={};render()}),exit]]:[["NO LEGAL SHIPMENT"],[],[exit]]}
   else rows=relocationRows(true,exit,B,prompt);
  }else if(game.phase==="conquest"){
   if(menu==="main"){rows=[[],[...(availableTargets()?[B("PLAN ATTACK",()=>enter("attack-target"))]:[""]),I],[...(game.territories.some(t=>t.owner===p.id&&t.id!==p.stockpile)?[B("MOVE STOCKPILE",()=>enter("relocate"))]:[""]),B("END CONQUEST",()=>{Conquest.pass(game);advance()})]]}
   else if(menu==="attack-target"){title="CONQUEST - PLANNING";rows=[prompt("SELECT AN ENEMY TERRITORY"),[],[exit]]}
   else if(menu==="forces"&&plan){title="ATTACK #"+(game.combat.used+1)+" - CONQUEST - FORCES";rows=[[button("ATT = "+plan.attack,null,p.color),button("DEF = "+plan.defense,null,game.players[game.territories[selected].owner].color)],[B("BRING FORCES",()=>{menu="reinforce";render()}),message||planLabel(plan)],[B("REPLAN",()=>enter("attack-target")),plan.attack>0&&plan.prob>0?B("ATTACK",()=>doAttack(plan)):button("ATTACK",null,"#505050"),exit]]}
   else if(menu==="reinforce"){let list=attackPlans(selected);let ks=(plan.attack===0?["boat"]:["horse","weapon","boat","catapult"]).filter(k=>list.some(a=>a[k]!=null));rows=[["WHAT DO YOU WANT TO BRING?"],ks.map(k=>B(k.toUpperCase(),()=>{kind=k;menu="reinforce-source";render()})),[B("NEXT PLAN",()=>setPlan(list[(list.findIndex(a=>samePlan(a,plan))+1)%list.length])),B("BACK",()=>{menu="forces";render()}),exit]]}
-  else if(menu==="boat-horse"||menu==="boat-weapon"){
-   title="CONQUEST - FORCES";let key=menu==="boat-horse"?"horse":"weapon";
+  else if(["boat-horse","boat-weapon","boat-catapult"].includes(menu)){
+   title="CONQUEST - FORCES";let key=menu.slice(5);
    let pair=boatCargoChoices(plan,key);
-   rows=pair?[[key==="horse"?"BRING THE HORSE TOO?":"BRING THE WEAPON TOO?"],["FROM TERRITORY "+(plan.boat+1)],[B("YES",()=>answerBoatCargo(key,true)),B("NO",()=>answerBoatCargo(key,false))]]:[["NO LEGAL CARGO COMBINATION"],[],[B("BACK",()=>setPlan(plan)),exit]];
+   rows=pair?[["BRING THE "+key.toUpperCase()+" TOO?"],["FROM TERRITORY "+(plan.boat+1)],[B("YES",()=>answerBoatCargo(key,true)),B("NO",()=>answerBoatCargo(key,false))]]:[["NO LEGAL CARGO COMBINATION"],[],[B("BACK",()=>setPlan(plan)),exit]];
   }
   else if(menu==="horse-weapon"){
    title="CONQUEST - FORCES";
