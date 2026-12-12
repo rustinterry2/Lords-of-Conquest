@@ -34,7 +34,7 @@ const Conquest = (function conquest(Game,Economy,LOC){
  let catapults=a.catapults||[],destroyed=[];
  if(catapults.length){if(win){for(let i of defendingNetwork(g,id)){let u=g.territories[i],items=["weapon","horse","city","catapult"].filter(k=>u[k]);for(let k of items)u[k]=false;if(items.length)destroyed.push({id:i,items})}}}
  if(catapult!==null){g.territories[catapult].catapult=false;if(win)t.catapult=true}
- if(win){if(!catapults.length)t.catapult=false;t.owner=p;if(boat!==null)t.boats.push(sea);if(horse!==null)t.horse=true;if(weapon!==null)t.weapon=true;
+ if(win){if(!catapults.length)t.catapult=false;t.owner=p;if(boat!==null)t.boats=[sea];if(horse!==null)t.horse=true;if(weapon!==null)t.weapon=true;
  if(g.players[def].stockpile===id){for(let k of Economy.types){let n=g.players[def].resources[k];loot[k]=n;g.players[p].resources[k]+=n;g.players[def].resources[k]=0}g.players[def].stockpile=bestStock(g,def)}}
  g.combat.used++;g.combat.last={player:p,defender:def,...a,win,loot,...(catapults.length?{destroyed}:{}),year:g.year};record(g,{type:"attack",id,horse,weapon,...(boat!==null?{boat,sea}:{}),...(catapults.length?{catapults:catapults.slice(),catapult}: {})});
  if(!win||g.combat.used>=2||victory(g,false)!==null)finish(g);return g}
@@ -51,7 +51,7 @@ const Conquest = (function conquest(Game,Economy,LOC){
  for(let v of near)if(u.weapon&&!g.territories[v].weapon)out.push({kind:"weapon",from:u.id,to:v});
  if(u.horse){let routes=near.map(v=>[v]);for(let mid of near)for(let v of g.territories[mid].neighbors)if(v!==u.id&&g.territories[v].owner===p)routes.push([mid,v]);
  for(let path of routes){let to=path[path.length-1],t=g.territories[to];if(t.horse)continue;out.push({kind:"horse",from:u.id,to,via:path.length===2?path[0]:null,weapon:null});if(!t.weapon)for(let w of [u.id,...path.slice(0,-1)])if(g.territories[w].weapon)out.push({kind:"horse",from:u.id,to,via:path.length===2?path[0]:null,weapon:w})}}
- for(let sea of new Set(u.boats))for(let t of own)if(t.id!==u.id&&t.seas.includes(sea))for(let h of u.horse&&!t.horse?[false,true]:[false])for(let w of u.weapon&&!t.weapon?[false,true]:[false])out.push({kind:"boat",from:u.id,to:t.id,sea,horse:h,weapon:w});
+ for(let sea of new Set(u.boats))for(let t of own)if(t.id!==u.id&&t.boats.length===0&&t.seas.includes(sea))for(let h of u.horse&&!t.horse?[false,true]:[false])for(let w of u.weapon&&!t.weapon?[false,true]:[false])out.push({kind:"boat",from:u.id,to:t.id,sea,horse:h,weapon:w});
  }return out}
  function ship(g,a){let valid=shipments(g).find(x=>JSON.stringify(x)===JSON.stringify(a));if(!valid)throw Error("Invalid shipment");let p=g.activePlayer,u=g.territories[a.from],t=g.territories[a.to];
  if(a.kind==="stockpile")g.players[p].stockpile=a.to;
