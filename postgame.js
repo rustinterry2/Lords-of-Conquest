@@ -71,7 +71,7 @@ const Postgame=(()=>{
    // Tiny fixed-width numerals keep the two battle counts distinct.
    const digits=["111/101/101/101/111","010/110/010/010/111","111/001/111/100/111","111/001/111/001/111","101/101/111/001/001","111/100/111/001/111","111/100/111/101/111","111/001/010/010/010","111/101/111/101/111","111/101/111/001/111"];
    function countLabel(n,x,y){let s=String(n),start=Math.round(x-(s.length*4-1)/2);for(let j=0;j<s.length;j++)digits[Number(s[j])].split("/").forEach((row,dy)=>{for(let dx=0;dx<3;dx++)if(row[dx]==="1")rect(start+j*4+dx,y+dy,1,1,white)})}
-   for(let n=0;n<=100;n+=25){let y=Math.round(base-(base-top)*n/100);line(x0,y,x1-x0,"#333");txt(n+"%",26,y-3,gray,1,true,28)}
+   for(let n=0;n<=100;n+=25){let y=Math.round(base-(base-top)*n/100);line(x0,y,x1-x0,"#333");txt(n+"%",14,y-3,gray,1,true,28)}
    let labels=[];
    bins.forEach((b,i)=>{let x=x0+i*group,center=x+group/2;
     for(let [j,k,color] of [[0,"attack",attackColor],[1,"defend",defendColor]]){
