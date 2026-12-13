@@ -220,7 +220,7 @@ function postAction(action){
  if(action==="map"){postDismissed=true;closePostgame();resetMenu();render();return}
  if(postState.eliminated.length){if(action==="next")postAction("watch");return}
  clearTimeout(postTimer);postTimer=null;
- if(action==="next"){if(postState.page>=7){postAction("map");return}postState.page++}
+ if(action==="next"){if(postState.page>=Postgame.LAST_PAGE){postAction("map");return}postState.page++}
  else if(action==="back")postState.page=Math.max(0,postState.page-1);
  postState.frame=6;drawPostgame()
 }
@@ -228,7 +228,7 @@ function drawPostgame(){
  if(!postState)return;
  $("postgame").hidden=false;let pc=$("postCanvas"),ph=$("postHits"),actions=Postgame.render(pc.getContext("2d"),game,postState,canvas,postReport);
  ph.replaceChildren();for(let a of actions){let b=document.createElement("button");b.type="button";b.className="pixel-hit";b.setAttribute("aria-label",a.label);b.title=a.label;b.style.left=100*a.x/304+"%";b.style.top=100*a.y/220+"%";b.style.width=100*a.w/304+"%";b.style.height=100*a.h/220+"%";TapAction.bind(b,()=>postAction(a.action));ph.append(b)}
- $("postStatus").textContent=postState.eliminated.length?"Eliminated. Watch game or new game.":postState.page===0?game.players[game.combat.winner].name+" victorious. Tap to continue.":"Game statistics page "+postState.page+" of 7";
+ $("postStatus").textContent=postState.eliminated.length?"Eliminated. Watch game or new game.":postState.page===0?game.players[game.combat.winner].name+" victorious. Tap to continue.":"Game statistics page "+postState.page+" of "+Postgame.LAST_PAGE;
 }
 TapAction.bind($("postCanvas"),()=>postAction("next"));
 

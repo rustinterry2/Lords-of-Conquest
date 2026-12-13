@@ -43,3 +43,5 @@ Expert boats can carry a catapult across shared water during a shipment or attac
 Expert horse shipments can carry a weapon and/or a catapult up to two friendly borders; optional cargo at the origin is offered independently. Cargo can also be picked up along the route through the existing cargo/route selector. Occupied destination unit slots remain blocked.
 
 The postgame report uses event-derived military and economic totals and year-end snapshots (year zero is the initial position); military history counts horses, weapons, boats and catapults. Blue is the first player's name; the original palette is unchanged.
+
+The final postgame chart compares actual human attack and defense win rates by rounded pre-battle probability, excluding computer-only battles. Defense uses the complement of the attacker probability. Ten bins are used; chances rounding to zero are included in 1/10, and empty bins have no bars. Counts above each bar are role-specific; human-vs-human battles contribute once to each role. Run node calibration-tests.js for regression checks.

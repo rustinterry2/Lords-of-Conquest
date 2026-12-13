@@ -1,7 +1,24 @@
 /* Pixel-art postgame report: event-derived totals, annual snapshots and accessible navigation. */
 const Postgame=(()=>{
  const W=304,H=220,gray="#aaa",yellow="#d4e57d",white="#fff",blue="#334bb0",black="#000";
- const metricKeys=["land","cities","military"];
+ const metricKeys=["land","cities","military"],LAST_PAGE=8;
+ // Use the exact engine probability before the roll. Bucket the human's
+ // own chance; a defending human wins precisely when the attacker loses.
+ function calibration(g){
+  let bins=Array.from({length:10},(_,i)=>({chance:(i+1)/10,attack:{count:0,wins:0},defend:{count:0,wins:0}}));
+  let missing=0;
+  for(let e of g.economy?.events||[]){
+   if(e.type!=="attack")continue;
+   let roles=[["attack",e.player,e.prob,e.win],["defend",e.defender,1-e.prob,!e.win]];
+   for(let [role,id,prob,win] of roles){
+    if(!g.players[id]?.human)continue;
+    if(!Number.isFinite(e.prob)||e.prob<0||e.prob>1||typeof e.win!=="boolean"){missing++;continue}
+    let bucket=bins[Math.min(10,Math.max(1,Math.round(prob*10+1e-9)))-1][role];
+    bucket.count++;bucket.wins+=Number(win)
+   }
+  }
+  return {bins,missing}
+ }
  function summarize(g){
   let totals=g.players.map(()=>({attacks:0,wins:0,losses:0,landLost:0,sieges:0,citiesDestroyed:0,catapultsLost:0,gold:0,iron:0,coal:0,timber:0,city:0,weapon:0,boat:0,catapult:0,horses:0}));
   for(let e of g.economy?.events||[]){let a=totals[e.player];if(!a)continue;
@@ -10,14 +27,14 @@ const Postgame=(()=>{
    else if(e.type==="attack"){a.attacks++;a[e.win?"wins":"losses"]++;a.sieges+=Number(!!e.catapults?.length);a.citiesDestroyed+=e.cityDestroyed||0;a.catapultsLost+=e.attackerCatapultsLost||0;let d=totals[e.defender];if(d){d.landLost+=Number(e.win);d.catapultsLost+=e.defenderCatapultsLost||0}}
   }
   let final=g.players.map(p=>{let own=g.territories.filter(t=>t.owner===p.id);return {land:own.length,cities:own.filter(t=>t.city).length,military:own.reduce((s,t)=>s+Number(!!t.horse)+Number(!!t.weapon)+Number(!!t.catapult)+t.boats.length,0)}});
-  return {totals,final,history:g.economy?.snapshots||[]}
+  return {totals,final,history:g.economy?.snapshots||[],calibration:calibration(g)}
  }
  function render(ctx,g,state,map,report){
   let {page=0,frame=6,eliminated=[]}=state,players=g.players,winner=players[g.combat?.winner],humanWin=winner?.human,elimination=eliminated.length>0;
   let actions=[],txt=(s,x,y,c=white,scale=1,center=true,max=294)=>PixelPanel.text(ctx,String(s),x,y,c,scale,center,max),rect=(x,y,w,h,color)=>{ctx.fillStyle=color;ctx.fillRect(x,y,w,h)},line=(x,y,w,color=blue)=>rect(x,y,w,1,color);
   function button(label,x,y,w,action){txt(label,x+w/2,y+7,white,1,true,w-4);actions.push({label,x,y,w,h:21,action})}
   function header(title,sub){txt(title,152,9,yellow,2,true);txt(sub,152,29,gray);line(6,42,292)}
-  function footer(){line(6,194,292);button("BACK",6,196,74,"back");txt((page+1)+"/8",152,203,gray);button("NEXT",224,196,74,"next")}
+  function footer(){line(6,194,292);button("BACK",6,196,74,"back");txt((page+1)+"/"+(LAST_PAGE+1),152,203,gray);button("NEXT",224,196,74,"next")}
   ctx.imageSmoothingEnabled=false;rect(0,0,W,H,black);
   if(page===0){
    if(map)ctx.drawImage(map,0,0,304,176);
@@ -48,8 +65,36 @@ const Postgame=(()=>{
    for(let p of players){ctx.strokeStyle=p.color;ctx.lineWidth=1.5;ctx.beginPath();hist.forEach((s,i)=>{let x=x0+(x1-x0)*s.year/last,y=y1-(y1-y0)*(s.values[p.id]?.[key]||0)/max;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();if(hist.length===1){let s=hist[0];rect(x0,y1-(y1-y0)*s.values[p.id][key]/max,2,2,p.color)}}
    players.forEach((p,i)=>txt(p.name,8+(288/players.length)*(i+.5),181,p.color,1,true,288/players.length-2));footer();return actions
   }
+  if(page===7){
+   header("HUMAN BATTLE CALIBRATION","ACTUAL RESULTS VS STATED ODDS");
+   const {bins,missing}=report.calibration,attackColor="#7FD3DE",defendColor="#E6E78A",x0=29,x1=299,base=145,top=56,group=(x1-x0)/10;
+   // Tiny fixed-width numerals keep the two battle counts distinct.
+   const digits=["111/101/101/101/111","010/110/010/010/111","111/001/111/100/111","111/001/111/001/111","101/101/111/001/001","111/100/111/001/111","111/100/111/101/111","111/001/010/010/010","111/101/111/101/111","111/101/111/001/111"];
+   function countLabel(n,x,y){let s=String(n),start=Math.round(x-(s.length*4-1)/2);for(let j=0;j<s.length;j++)digits[Number(s[j])].split("/").forEach((row,dy)=>{for(let dx=0;dx<3;dx++)if(row[dx]==="1")rect(start+j*4+dx,y+dy,1,1,white)})}
+   for(let n=0;n<=100;n+=25){let y=Math.round(base-(base-top)*n/100);line(x0,y,x1-x0,"#333");txt(n+"%",26,y-3,gray,1,true,28)}
+   let labels=[];
+   bins.forEach((b,i)=>{let x=x0+i*group,center=x+group/2;
+    for(let [j,k,color] of [[0,"attack",attackColor],[1,"defend",defendColor]]){
+     let a=b[k],bx=x+2+j*12;if(!a.count)continue;
+     let height=Math.round((base-top)*a.wins/a.count);
+     rect(bx,base-Math.max(1,height),10,Math.max(1,height),color);
+     labels.push({n:a.count,x:bx+5,y:base-Math.max(1,height)-7-(a.count>=1000&&j===0?6:0)})
+    }
+    txt((i+1)+"/10",center,151,gray,1,true,30)
+   });
+   // Dashed nominal-probability diagonal, clipped to the chart area.
+   for(let x=Math.round(x0+group/2);x<=x1-group/2;x++){let t=(x-(x0+group/2))/(9*group),y=Math.round(base-(base-top)*(.1+.9*t));if((x-x0)%6<3)rect(x,y,1,1,yellow)}
+   for(let a of labels)countLabel(a.n,a.x,a.y);
+   rect(21,166,7,7,attackColor);txt("ATTACK",32,166,white,1,false);
+   rect(91,166,7,7,defendColor);txt("DEFEND",102,166,white,1,false);
+   rect(163,169,4,1,yellow);rect(169,169,4,1,yellow);txt("EXPECTED",177,166,gray,1,false);
+   txt("COUNTS ABOVE BARS - 0% IN 1/10",152,178,gray);
+   if(missing)txt(missing+" MISSING ODDS OMITTED",152,186,gray);
+   else if(!bins.some(b=>b.attack.count||b.defend.count))txt("NO HUMAN BATTLES",152,186,gray);
+   footer();return actions
+  }
   header("CAMPAIGN COMPLETE","YEAR "+g.year);txt(winner.name.toUpperCase()+" WINS",152,66,winner.color,2);txt(report.final[winner.id].land+" / "+g.territories.length+" TERRITORIES",152,99,white);txt(report.final[winner.id].cities+" CITIES",152,114,white);button("VIEW FINAL MAP",6,143,292,"map");button("NEW GAME",6,169,292,"new");line(6,194,292);button("BACK",6,196,90,"back");return actions
  }
- return {summarize,render}
+ return {summarize,render,calibration,LAST_PAGE}
 })();
 if(typeof module!=="undefined")module.exports=Postgame;
