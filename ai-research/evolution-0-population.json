@@ -1,0 +1,2166 @@
+{
+  "population": [
+    {
+      "name": "Evolved-0-0",
+      "weights": {
+        "economy": 1.0007,
+        "land": 0.8808,
+        "defense": 0.581,
+        "risk": 1.5475,
+        "city": 2.7877,
+        "siege": 0.7041,
+        "naval": 1.1101,
+        "stock": 0.8323,
+        "disrupt": 0.7832,
+        "threat": 0.6031,
+        "advance": 0.6838,
+        "save": 0.9483,
+        "pass": 1.7305
+      }
+    },
+    {
+      "name": "Evolved-0-1",
+      "weights": {
+        "economy": 0.921,
+        "land": 0.9996,
+        "defense": 0.9601,
+        "risk": 0.9869,
+        "city": 2.3232,
+        "siege": 0.9191,
+        "naval": 1.6934,
+        "stock": 1.0871,
+        "disrupt": 0.7521,
+        "threat": 0.8642,
+        "advance": 0.602,
+        "save": 0.6364,
+        "pass": 0.6685
+      }
+    },
+    {
+      "name": "Evolved-0-2",
+      "weights": {
+        "economy": 1.6043,
+        "land": 1.7032,
+        "defense": 1.9361,
+        "risk": 1.3666,
+        "city": 2.6141,
+        "siege": 1.7125,
+        "naval": 0.8171,
+        "stock": 1.6904,
+        "disrupt": 1.5038,
+        "threat": 2.6952,
+        "advance": 0.9675,
+        "save": 0.8825,
+        "pass": 1.3907
+      }
+    },
+    {
+      "name": "Evolved-0-3",
+      "weights": {
+        "economy": 0.9315,
+        "land": 1.3462,
+        "defense": 0.6766,
+        "risk": 1.2349,
+        "city": 2.2013,
+        "siege": 0.9834,
+        "naval": 0.9782,
+        "stock": 0.933,
+        "disrupt": 1.6447,
+        "threat": 0.7447,
+        "advance": 1.5566,
+        "save": 0.7287,
+        "pass": 1.479
+      }
+    },
+    {
+      "name": "Evolved-0-4",
+      "weights": {
+        "economy": 1.6514,
+        "land": 1.3971,
+        "defense": 0.8607,
+        "risk": 1.5402,
+        "city": 0.7847,
+        "siege": 1.6603,
+        "naval": 0.6088,
+        "stock": 0.6839,
+        "disrupt": 1.7059,
+        "threat": 0.9376,
+        "advance": 1.2936,
+        "save": 0.5205,
+        "pass": 0.8761
+      }
+    },
+    {
+      "name": "Evolved-0-5",
+      "weights": {
+        "economy": 0.9958,
+        "land": 1.0866,
+        "defense": 0.8769,
+        "risk": 1.2375,
+        "city": 0.9329,
+        "siege": 0.9895,
+        "naval": 0.6372,
+        "stock": 1.5317,
+        "disrupt": 1.0034,
+        "threat": 0.9172,
+        "advance": 1.1564,
+        "save": 1.0665,
+        "pass": 0.6682
+      }
+    },
+    {
+      "name": "Evolved-0-6",
+      "weights": {
+        "economy": 2.1625,
+        "land": 0.6698,
+        "defense": 1.3799,
+        "risk": 1.1928,
+        "city": 2.084,
+        "siege": 0.6197,
+        "naval": 1.4,
+        "stock": 0.7459,
+        "disrupt": 1.3134,
+        "threat": 1.5064,
+        "advance": 1.7327,
+        "save": 0.5768,
+        "pass": 1.0056
+      }
+    },
+    {
+      "name": "Evolved-0-7",
+      "weights": {
+        "economy": 1.1191,
+        "land": 0.7443,
+        "defense": 2.2178,
+        "risk": 0.853,
+        "city": 1.4387,
+        "siege": 0.7929,
+        "naval": 0.9896,
+        "stock": 0.6366,
+        "disrupt": 0.6458,
+        "threat": 2.9098,
+        "advance": 1.8034,
+        "save": 1.0383,
+        "pass": 1.2928
+      }
+    },
+    {
+      "name": "Evolved-0-8",
+      "weights": {
+        "economy": 0.816,
+        "land": 1.086,
+        "defense": 0.7486,
+        "risk": 1.4805,
+        "city": 0.8255,
+        "siege": 0.874,
+        "naval": 1.5412,
+        "stock": 1.4217,
+        "disrupt": 3.5858,
+        "threat": 1.2179,
+        "advance": 2.505,
+        "save": 0.8093,
+        "pass": 0.6265
+      }
+    },
+    {
+      "name": "Evolved-0-9",
+      "weights": {
+        "economy": 0.7159,
+        "land": 2.8149,
+        "defense": 0.7441,
+        "risk": 0.5464,
+        "city": 0.9726,
+        "siege": 0.8719,
+        "naval": 1.051,
+        "stock": 0.5876,
+        "disrupt": 0.8315,
+        "threat": 0.8912,
+        "advance": 1.3869,
+        "save": 0.6012,
+        "pass": 0.5272
+      }
+    },
+    {
+      "name": "Evolved-0-10",
+      "weights": {
+        "economy": 1.4872,
+        "land": 1.2485,
+        "defense": 0.7734,
+        "risk": 1.4417,
+        "city": 1.0962,
+        "siege": 1.2091,
+        "naval": 0.5878,
+        "stock": 0.6987,
+        "disrupt": 1.9195,
+        "threat": 1.5681,
+        "advance": 1.4321,
+        "save": 1.728,
+        "pass": 1.6121
+      }
+    },
+    {
+      "name": "Evolved-0-11",
+      "weights": {
+        "economy": 2.2278,
+        "land": 1.6318,
+        "defense": 0.954,
+        "risk": 0.9367,
+        "city": 2.0906,
+        "siege": 0.6277,
+        "naval": 0.7625,
+        "stock": 0.9552,
+        "disrupt": 1.0576,
+        "threat": 1.5665,
+        "advance": 0.8213,
+        "save": 0.9516,
+        "pass": 0.6963
+      }
+    },
+    {
+      "name": "Evolved-0-12",
+      "weights": {
+        "economy": 0.8262,
+        "land": 0.6598,
+        "defense": 0.9964,
+        "risk": 1.8593,
+        "city": 2.2025,
+        "siege": 0.6825,
+        "naval": 1.3789,
+        "stock": 0.6616,
+        "disrupt": 1.1063,
+        "threat": 3.2715,
+        "advance": 1.5357,
+        "save": 1.1781,
+        "pass": 1.4884
+      }
+    },
+    {
+      "name": "Evolved-0-13",
+      "weights": {
+        "economy": 1.6678,
+        "land": 0.5871,
+        "defense": 1.2272,
+        "risk": 0.7919,
+        "city": 0.9306,
+        "siege": 1.4921,
+        "naval": 0.9225,
+        "stock": 0.8292,
+        "disrupt": 2.2122,
+        "threat": 1.6421,
+        "advance": 0.731,
+        "save": 0.9412,
+        "pass": 1.056
+      }
+    },
+    {
+      "name": "Evolved-0-14",
+      "weights": {
+        "economy": 0.8291,
+        "land": 1.4783,
+        "defense": 1.0594,
+        "risk": 0.392,
+        "city": 0.7083,
+        "siege": 1.0677,
+        "naval": 0.7504,
+        "stock": 0.6065,
+        "disrupt": 1.5339,
+        "threat": 1.032,
+        "advance": 1.3278,
+        "save": 0.927,
+        "pass": 0.5101
+      }
+    },
+    {
+      "name": "Evolved-0-15",
+      "weights": {
+        "economy": 2.3321,
+        "land": 1.2375,
+        "defense": 1.6456,
+        "risk": 0.5299,
+        "city": 4.8195,
+        "siege": 0.5767,
+        "naval": 0.9419,
+        "stock": 1.4637,
+        "disrupt": 0.8542,
+        "threat": 0.7474,
+        "advance": 0.6188,
+        "save": 1.32,
+        "pass": 0.4508
+      }
+    },
+    {
+      "name": "Evolved-0-16",
+      "weights": {
+        "economy": 1.5235,
+        "land": 1.1845,
+        "defense": 0.9029,
+        "risk": 0.8194,
+        "city": 4.3256,
+        "siege": 1.2422,
+        "naval": 1.7293,
+        "stock": 0.6646,
+        "disrupt": 0.7319,
+        "threat": 1.5237,
+        "advance": 0.595,
+        "save": 1.1731,
+        "pass": 0.8118
+      }
+    },
+    {
+      "name": "Evolved-0-17",
+      "weights": {
+        "economy": 2.3807,
+        "land": 0.6901,
+        "defense": 2.113,
+        "risk": 0.6557,
+        "city": 1.3558,
+        "siege": 0.9124,
+        "naval": 0.6706,
+        "stock": 0.5917,
+        "disrupt": 0.5819,
+        "threat": 1.6801,
+        "advance": 2.3782,
+        "save": 0.7551,
+        "pass": 1.0639
+      }
+    },
+    {
+      "name": "Evolved-0-18",
+      "weights": {
+        "economy": 1.2348,
+        "land": 1.4034,
+        "defense": 1.1074,
+        "risk": 0.4189,
+        "city": 0.7539,
+        "siege": 1.4447,
+        "naval": 0.7828,
+        "stock": 1.6695,
+        "disrupt": 2.3293,
+        "threat": 1.3264,
+        "advance": 0.8816,
+        "save": 0.607,
+        "pass": 0.7453
+      }
+    },
+    {
+      "name": "Evolved-0-19",
+      "weights": {
+        "economy": 1.0945,
+        "land": 1.6202,
+        "defense": 0.9825,
+        "risk": 0.2133,
+        "city": 3.0733,
+        "siege": 0.8347,
+        "naval": 1.5227,
+        "stock": 1.5034,
+        "disrupt": 1.242,
+        "threat": 1.4245,
+        "advance": 2.1172,
+        "save": 0.7645,
+        "pass": 1.4373
+      }
+    },
+    {
+      "name": "Evolved-0-20",
+      "weights": {
+        "economy": 1.5886,
+        "land": 1.1504,
+        "defense": 0.8713,
+        "risk": 1.0276,
+        "city": 4.3473,
+        "siege": 1.4689,
+        "naval": 1.1508,
+        "stock": 0.8725,
+        "disrupt": 1.2416,
+        "threat": 1.6051,
+        "advance": 1.4631,
+        "save": 0.8802,
+        "pass": 1.5826
+      }
+    },
+    {
+      "name": "Evolved-0-21",
+      "weights": {
+        "economy": 2.4581,
+        "land": 0.6792,
+        "defense": 0.7168,
+        "risk": 1.6711,
+        "city": 2.3646,
+        "siege": 0.9381,
+        "naval": 0.6875,
+        "stock": 0.7077,
+        "disrupt": 1.4004,
+        "threat": 0.8077,
+        "advance": 0.964,
+        "save": 0.7222,
+        "pass": 0.8775
+      }
+    },
+    {
+      "name": "Evolved-0-22",
+      "weights": {
+        "economy": 1.2581,
+        "land": 1.1115,
+        "defense": 2.5787,
+        "risk": 0.7572,
+        "city": 1.0825,
+        "siege": 0.7892,
+        "naval": 1.5215,
+        "stock": 1.4499,
+        "disrupt": 0.6462,
+        "threat": 3.6954,
+        "advance": 1.6325,
+        "save": 1.6215,
+        "pass": 0.4495
+      }
+    },
+    {
+      "name": "Evolved-0-23",
+      "weights": {
+        "economy": 0.9889,
+        "land": 1.5075,
+        "defense": 0.8715,
+        "risk": 0.4744,
+        "city": 1.6865,
+        "siege": 0.652,
+        "naval": 0.9655,
+        "stock": 1.2288,
+        "disrupt": 2.295,
+        "threat": 1.2371,
+        "advance": 0.8577,
+        "save": 0.6742,
+        "pass": 0.4217
+      }
+    },
+    {
+      "name": "Evolved-0-24",
+      "weights": {
+        "economy": 1.5933,
+        "land": 2.6371,
+        "defense": 1.0868,
+        "risk": 1.0199,
+        "city": 0.6471,
+        "siege": 0.6504,
+        "naval": 1.3143,
+        "stock": 1.2851,
+        "disrupt": 1.1882,
+        "threat": 0.8268,
+        "advance": 1.0996,
+        "save": 0.6906,
+        "pass": 0.5329
+      }
+    },
+    {
+      "name": "Evolved-0-25",
+      "weights": {
+        "economy": 1.2201,
+        "land": 0.6763,
+        "defense": 0.8345,
+        "risk": 1.5934,
+        "city": 0.7505,
+        "siege": 1.0019,
+        "naval": 0.5878,
+        "stock": 0.7313,
+        "disrupt": 0.9121,
+        "threat": 1.4313,
+        "advance": 1.1461,
+        "save": 0.7235,
+        "pass": 0.2743
+      }
+    },
+    {
+      "name": "Evolved-0-26",
+      "weights": {
+        "economy": 1.4664,
+        "land": 1.1496,
+        "defense": 1.198,
+        "risk": 0.8603,
+        "city": 2.699,
+        "siege": 0.5843,
+        "naval": 1.2583,
+        "stock": 1.1662,
+        "disrupt": 1.1242,
+        "threat": 0.6137,
+        "advance": 1.9166,
+        "save": 1.0263,
+        "pass": 0.6206
+      }
+    },
+    {
+      "name": "Evolved-0-27",
+      "weights": {
+        "economy": 1.669,
+        "land": 1.3844,
+        "defense": 1.1372,
+        "risk": 1.7297,
+        "city": 1.3392,
+        "siege": 0.7218,
+        "naval": 0.9005,
+        "stock": 0.7268,
+        "disrupt": 0.6704,
+        "threat": 3.7365,
+        "advance": 1.5507,
+        "save": 0.4349,
+        "pass": 0.8119
+      }
+    },
+    {
+      "name": "Evolved-0-28",
+      "weights": {
+        "economy": 1.5486,
+        "land": 1.2295,
+        "defense": 0.8017,
+        "risk": 0.7736,
+        "city": 2.8024,
+        "siege": 0.5536,
+        "naval": 0.7441,
+        "stock": 0.8287,
+        "disrupt": 1.5917,
+        "threat": 0.9754,
+        "advance": 1.2055,
+        "save": 0.8932,
+        "pass": 0.6662
+      }
+    },
+    {
+      "name": "Evolved-0-29",
+      "weights": {
+        "economy": 0.7019,
+        "land": 1.4785,
+        "defense": 1.6042,
+        "risk": 0.5822,
+        "city": 1.2228,
+        "siege": 1.2646,
+        "naval": 1.543,
+        "stock": 0.8647,
+        "disrupt": 0.8615,
+        "threat": 0.6518,
+        "advance": 1.2021,
+        "save": 1.6258,
+        "pass": 0.5816
+      }
+    },
+    {
+      "name": "Evolved-0-30",
+      "weights": {
+        "economy": 0.6765,
+        "land": 1.1517,
+        "defense": 1.5,
+        "risk": 0.5791,
+        "city": 5,
+        "siege": 0.5957,
+        "naval": 0.9755,
+        "stock": 0.8681,
+        "disrupt": 1.0016,
+        "threat": 0.652,
+        "advance": 2.3262,
+        "save": 1.0689,
+        "pass": 0.6989
+      }
+    },
+    {
+      "name": "Evolved-0-31",
+      "weights": {
+        "economy": 1.5387,
+        "land": 1.0096,
+        "defense": 1.039,
+        "risk": 1.0884,
+        "city": 1.6057,
+        "siege": 1.0102,
+        "naval": 0.9845,
+        "stock": 1.2732,
+        "disrupt": 0.6436,
+        "threat": 2.7221,
+        "advance": 1.4259,
+        "save": 0.7072,
+        "pass": 0.8531
+      }
+    },
+    {
+      "name": "Evolved-0-32",
+      "weights": {
+        "economy": 2.9993,
+        "land": 1.5705,
+        "defense": 0.6696,
+        "risk": 2.1639,
+        "city": 1.9782,
+        "siege": 0.8035,
+        "naval": 0.7224,
+        "stock": 1.3841,
+        "disrupt": 1.1506,
+        "threat": 4.4226,
+        "advance": 1.9506,
+        "save": 0.6809,
+        "pass": 0.6624
+      }
+    },
+    {
+      "name": "Evolved-0-33",
+      "weights": {
+        "economy": 2.0734,
+        "land": 0.7181,
+        "defense": 1.0832,
+        "risk": 0.8259,
+        "city": 2.0651,
+        "siege": 0.7317,
+        "naval": 1.0013,
+        "stock": 1.4645,
+        "disrupt": 1.8686,
+        "threat": 0.8007,
+        "advance": 1.2169,
+        "save": 0.9262,
+        "pass": 1.4597
+      }
+    },
+    {
+      "name": "Evolved-0-34",
+      "weights": {
+        "economy": 1.2498,
+        "land": 1.4659,
+        "defense": 1.0686,
+        "risk": 1.6784,
+        "city": 1.3531,
+        "siege": 0.9641,
+        "naval": 0.7245,
+        "stock": 0.7967,
+        "disrupt": 2.1679,
+        "threat": 0.7859,
+        "advance": 1.2283,
+        "save": 1.4333,
+        "pass": 0.207
+      }
+    },
+    {
+      "name": "Evolved-0-35",
+      "weights": {
+        "economy": 1.5526,
+        "land": 0.8811,
+        "defense": 0.6082,
+        "risk": 0.9435,
+        "city": 0.631,
+        "siege": 1.2247,
+        "naval": 1.6002,
+        "stock": 1.5102,
+        "disrupt": 1.589,
+        "threat": 1.6608,
+        "advance": 1.3866,
+        "save": 0.739,
+        "pass": 1.1834
+      }
+    },
+    {
+      "name": "Evolved-0-36",
+      "weights": {
+        "economy": 4.0655,
+        "land": 1.3181,
+        "defense": 1.3846,
+        "risk": 0.6399,
+        "city": 1.737,
+        "siege": 1.0364,
+        "naval": 1.6391,
+        "stock": 0.9908,
+        "disrupt": 0.7298,
+        "threat": 0.9555,
+        "advance": 0.9601,
+        "save": 0.6155,
+        "pass": 0.6757
+      }
+    },
+    {
+      "name": "Evolved-0-37",
+      "weights": {
+        "economy": 0.6968,
+        "land": 2.0928,
+        "defense": 1.0112,
+        "risk": 0.532,
+        "city": 1.3347,
+        "siege": 0.5893,
+        "naval": 0.5997,
+        "stock": 0.8614,
+        "disrupt": 0.6369,
+        "threat": 1.1081,
+        "advance": 0.9128,
+        "save": 1.1895,
+        "pass": 0.2834
+      }
+    },
+    {
+      "name": "Evolved-0-38",
+      "weights": {
+        "economy": 1.2264,
+        "land": 0.7866,
+        "defense": 1.4614,
+        "risk": 1.3304,
+        "city": 1.4294,
+        "siege": 0.6906,
+        "naval": 1.3129,
+        "stock": 1.8995,
+        "disrupt": 2.2426,
+        "threat": 2.5478,
+        "advance": 2.1872,
+        "save": 0.7411,
+        "pass": 0.6129
+      }
+    },
+    {
+      "name": "Evolved-0-39",
+      "weights": {
+        "economy": 0.877,
+        "land": 1.0268,
+        "defense": 0.9347,
+        "risk": 0.4759,
+        "city": 1.5921,
+        "siege": 1.2476,
+        "naval": 1.6904,
+        "stock": 0.7886,
+        "disrupt": 0.8752,
+        "threat": 4.2669,
+        "advance": 2.1236,
+        "save": 1.2169,
+        "pass": 0.9475
+      }
+    },
+    {
+      "name": "Evolved-0-40",
+      "weights": {
+        "economy": 1.3347,
+        "land": 0.6231,
+        "defense": 0.996,
+        "risk": 1.6736,
+        "city": 2.1283,
+        "siege": 0.5957,
+        "naval": 1.0954,
+        "stock": 1.4033,
+        "disrupt": 1.2297,
+        "threat": 1.0625,
+        "advance": 0.9462,
+        "save": 1.5105,
+        "pass": 1.4389
+      }
+    },
+    {
+      "name": "Evolved-0-41",
+      "weights": {
+        "economy": 2.016,
+        "land": 0.8464,
+        "defense": 2.7223,
+        "risk": 2.1999,
+        "city": 2.626,
+        "siege": 1.4823,
+        "naval": 1.5618,
+        "stock": 0.5964,
+        "disrupt": 0.6487,
+        "threat": 1.6668,
+        "advance": 0.7787,
+        "save": 0.7814,
+        "pass": 0.7593
+      }
+    },
+    {
+      "name": "Evolved-0-42",
+      "weights": {
+        "economy": 0.9839,
+        "land": 0.6946,
+        "defense": 1.4608,
+        "risk": 1.6754,
+        "city": 1.975,
+        "siege": 0.8834,
+        "naval": 1.2342,
+        "stock": 1.0488,
+        "disrupt": 1.2052,
+        "threat": 1.7585,
+        "advance": 2.149,
+        "save": 1.4793,
+        "pass": 0.7319
+      }
+    },
+    {
+      "name": "Evolved-0-43",
+      "weights": {
+        "economy": 1.26,
+        "land": 1.5233,
+        "defense": 1.1954,
+        "risk": 1.4467,
+        "city": 0.8255,
+        "siege": 0.6459,
+        "naval": 0.7764,
+        "stock": 1.8137,
+        "disrupt": 2.1211,
+        "threat": 0.7685,
+        "advance": 1.5876,
+        "save": 1.4501,
+        "pass": 0.8404
+      }
+    },
+    {
+      "name": "Evolved-0-44",
+      "weights": {
+        "economy": 1.5629,
+        "land": 2.7805,
+        "defense": 1.5615,
+        "risk": 0.9687,
+        "city": 1.4655,
+        "siege": 1.1819,
+        "naval": 1.6087,
+        "stock": 0.7568,
+        "disrupt": 0.6239,
+        "threat": 0.9821,
+        "advance": 1.2703,
+        "save": 1.6379,
+        "pass": 0.8965
+      }
+    },
+    {
+      "name": "Evolved-0-45",
+      "weights": {
+        "economy": 0.8101,
+        "land": 1.4965,
+        "defense": 1.6327,
+        "risk": 1.1184,
+        "city": 2.3895,
+        "siege": 1.3038,
+        "naval": 0.8065,
+        "stock": 0.6534,
+        "disrupt": 1.6824,
+        "threat": 3.1303,
+        "advance": 0.8785,
+        "save": 0.6867,
+        "pass": 0.6834
+      }
+    },
+    {
+      "name": "Evolved-0-46",
+      "weights": {
+        "economy": 1.7184,
+        "land": 0.6674,
+        "defense": 1.5953,
+        "risk": 1.042,
+        "city": 1.3821,
+        "siege": 0.9087,
+        "naval": 1.6285,
+        "stock": 0.974,
+        "disrupt": 0.9111,
+        "threat": 1.0672,
+        "advance": 1.3644,
+        "save": 0.8618,
+        "pass": 1.1359
+      }
+    },
+    {
+      "name": "Evolved-0-47",
+      "weights": {
+        "economy": 0.9014,
+        "land": 1.3879,
+        "defense": 1.1461,
+        "risk": 1.7356,
+        "city": 0.9966,
+        "siege": 1.2697,
+        "naval": 1.4744,
+        "stock": 1.2199,
+        "disrupt": 0.6672,
+        "threat": 1.4846,
+        "advance": 0.9929,
+        "save": 0.8808,
+        "pass": 0.88
+      }
+    },
+    {
+      "name": "Evolved-0-48",
+      "weights": {
+        "economy": 1.5174,
+        "land": 1.1236,
+        "defense": 0.8879,
+        "risk": 1.282,
+        "city": 3.0133,
+        "siege": 0.3482,
+        "naval": 1.4219,
+        "stock": 0.6556,
+        "disrupt": 0.7644,
+        "threat": 1.5764,
+        "advance": 1.0128,
+        "save": 0.793,
+        "pass": 1.3914
+      }
+    },
+    {
+      "name": "Evolved-0-49",
+      "weights": {
+        "economy": 0.684,
+        "land": 0.6744,
+        "defense": 1.0893,
+        "risk": 0.2968,
+        "city": 1.5421,
+        "siege": 0.8847,
+        "naval": 1.2527,
+        "stock": 1.7083,
+        "disrupt": 1.3763,
+        "threat": 1.2594,
+        "advance": 2.2418,
+        "save": 0.9648,
+        "pass": 1.1408
+      }
+    },
+    {
+      "name": "Evolved-0-50",
+      "weights": {
+        "economy": 1.0428,
+        "land": 1.0516,
+        "defense": 0.8826,
+        "risk": 1.6983,
+        "city": 1.9943,
+        "siege": 0.6838,
+        "naval": 1.0517,
+        "stock": 0.7916,
+        "disrupt": 0.8421,
+        "threat": 0.8287,
+        "advance": 1.3645,
+        "save": 1.2804,
+        "pass": 0.8735
+      }
+    },
+    {
+      "name": "Evolved-0-51",
+      "weights": {
+        "economy": 1.0772,
+        "land": 0.6693,
+        "defense": 0.853,
+        "risk": 1.3212,
+        "city": 0.5995,
+        "siege": 0.5983,
+        "naval": 1.03,
+        "stock": 0.6578,
+        "disrupt": 0.6893,
+        "threat": 1.6287,
+        "advance": 0.6661,
+        "save": 1.0515,
+        "pass": 0.4252
+      }
+    },
+    {
+      "name": "Evolved-0-52",
+      "weights": {
+        "economy": 1.1718,
+        "land": 0.9571,
+        "defense": 1.1241,
+        "risk": 1.2626,
+        "city": 2.141,
+        "siege": 0.6643,
+        "naval": 1.3339,
+        "stock": 1.4459,
+        "disrupt": 0.7804,
+        "threat": 1.9234,
+        "advance": 1,
+        "save": 0.637,
+        "pass": 1.3832
+      }
+    },
+    {
+      "name": "Evolved-0-53",
+      "weights": {
+        "economy": 1.0186,
+        "land": 1.2163,
+        "defense": 1.4521,
+        "risk": 1.6248,
+        "city": 2.0952,
+        "siege": 1.075,
+        "naval": 0.7912,
+        "stock": 1.2963,
+        "disrupt": 4.1685,
+        "threat": 0.991,
+        "advance": 1.0821,
+        "save": 1.0826,
+        "pass": 0.8631
+      }
+    },
+    {
+      "name": "Evolved-0-54",
+      "weights": {
+        "economy": 0.5928,
+        "land": 1.3536,
+        "defense": 1.3935,
+        "risk": 0.8223,
+        "city": 1.442,
+        "siege": 1.6328,
+        "naval": 1.2716,
+        "stock": 0.6023,
+        "disrupt": 1.5611,
+        "threat": 0.8623,
+        "advance": 1.3511,
+        "save": 1.6718,
+        "pass": 1.6877
+      }
+    },
+    {
+      "name": "Evolved-0-55",
+      "weights": {
+        "economy": 1.2198,
+        "land": 0.7956,
+        "defense": 0.976,
+        "risk": 1.5373,
+        "city": 2.3681,
+        "siege": 0.3535,
+        "naval": 0.9161,
+        "stock": 1.0997,
+        "disrupt": 4.6019,
+        "threat": 1.0646,
+        "advance": 0.6511,
+        "save": 1.6939,
+        "pass": 1.074
+      }
+    },
+    {
+      "name": "Evolved-0-56",
+      "weights": {
+        "economy": 2.4169,
+        "land": 2.0792,
+        "defense": 0.6085,
+        "risk": 0.5731,
+        "city": 0.5839,
+        "siege": 1.0518,
+        "naval": 1.4403,
+        "stock": 0.6305,
+        "disrupt": 0.6039,
+        "threat": 0.6002,
+        "advance": 1.7707,
+        "save": 0.8212,
+        "pass": 0.4535
+      }
+    },
+    {
+      "name": "Evolved-0-57",
+      "weights": {
+        "economy": 0.832,
+        "land": 0.8409,
+        "defense": 1.7042,
+        "risk": 0.7461,
+        "city": 1.9127,
+        "siege": 1.2437,
+        "naval": 1.4803,
+        "stock": 0.5888,
+        "disrupt": 1.0099,
+        "threat": 2.2159,
+        "advance": 2.3134,
+        "save": 0.9384,
+        "pass": 0.8105
+      }
+    },
+    {
+      "name": "Evolved-0-58",
+      "weights": {
+        "economy": 1.1748,
+        "land": 1.429,
+        "defense": 1.2394,
+        "risk": 0.9044,
+        "city": 1.7166,
+        "siege": 0.6097,
+        "naval": 0.6513,
+        "stock": 0.7108,
+        "disrupt": 4.2136,
+        "threat": 0.8281,
+        "advance": 0.9701,
+        "save": 1.0611,
+        "pass": 1.6379
+      }
+    },
+    {
+      "name": "Evolved-0-59",
+      "weights": {
+        "economy": 2.1078,
+        "land": 0.7833,
+        "defense": 0.9897,
+        "risk": 0.4193,
+        "city": 0.837,
+        "siege": 1.0732,
+        "naval": 1.4618,
+        "stock": 1.6593,
+        "disrupt": 1.0662,
+        "threat": 0.7398,
+        "advance": 1.1939,
+        "save": 0.679,
+        "pass": 0.2658
+      }
+    },
+    {
+      "name": "Evolved-0-60",
+      "weights": {
+        "economy": 1.0067,
+        "land": 0.9119,
+        "defense": 1.5766,
+        "risk": 0.2445,
+        "city": 3.9966,
+        "siege": 0.9628,
+        "naval": 1.4546,
+        "stock": 1.2905,
+        "disrupt": 0.7397,
+        "threat": 1.3729,
+        "advance": 0.5965,
+        "save": 0.7718,
+        "pass": 0.6409
+      }
+    },
+    {
+      "name": "Evolved-0-61",
+      "weights": {
+        "economy": 1.742,
+        "land": 1.2753,
+        "defense": 1.0203,
+        "risk": 1.8047,
+        "city": 1.0879,
+        "siege": 0.8927,
+        "naval": 0.6184,
+        "stock": 1.1892,
+        "disrupt": 1.0042,
+        "threat": 2.2463,
+        "advance": 1.4705,
+        "save": 0.9864,
+        "pass": 0.7273
+      }
+    },
+    {
+      "name": "Evolved-0-62",
+      "weights": {
+        "economy": 1.683,
+        "land": 1.3012,
+        "defense": 1.091,
+        "risk": 0.9295,
+        "city": 1.0516,
+        "siege": 1.3758,
+        "naval": 1.0867,
+        "stock": 0.6294,
+        "disrupt": 1.3462,
+        "threat": 1.6959,
+        "advance": 0.9123,
+        "save": 0.7151,
+        "pass": 1.4326
+      }
+    },
+    {
+      "name": "Evolved-0-63",
+      "weights": {
+        "economy": 1.0674,
+        "land": 0.8213,
+        "defense": 1.9175,
+        "risk": 1.8549,
+        "city": 1.2169,
+        "siege": 0.7897,
+        "naval": 0.6781,
+        "stock": 1.4961,
+        "disrupt": 0.7875,
+        "threat": 4.7136,
+        "advance": 0.7027,
+        "save": 1.0785,
+        "pass": 1.6668
+      }
+    },
+    {
+      "name": "Evolved-0-64",
+      "weights": {
+        "economy": 1.4835,
+        "land": 1.5247,
+        "defense": 0.6635,
+        "risk": 0.3932,
+        "city": 0.9009,
+        "siege": 1.3578,
+        "naval": 1.7238,
+        "stock": 1.4364,
+        "disrupt": 1.6165,
+        "threat": 0.5892,
+        "advance": 2.5167,
+        "save": 1.7049,
+        "pass": 0.2222
+      }
+    },
+    {
+      "name": "Evolved-0-65",
+      "weights": {
+        "economy": 1.7499,
+        "land": 1.196,
+        "defense": 0.598,
+        "risk": 0.8742,
+        "city": 0.7146,
+        "siege": 0.8935,
+        "naval": 0.6185,
+        "stock": 1.2188,
+        "disrupt": 1.1522,
+        "threat": 1.1327,
+        "advance": 1.2906,
+        "save": 0.5802,
+        "pass": 0.4498
+      }
+    },
+    {
+      "name": "Evolved-0-66",
+      "weights": {
+        "economy": 3.4329,
+        "land": 1.2842,
+        "defense": 0.7219,
+        "risk": 1.6959,
+        "city": 1.1651,
+        "siege": 0.7709,
+        "naval": 0.6513,
+        "stock": 1.4215,
+        "disrupt": 0.6734,
+        "threat": 1.7097,
+        "advance": 1.477,
+        "save": 0.4547,
+        "pass": 1.4859
+      }
+    },
+    {
+      "name": "Evolved-0-67",
+      "weights": {
+        "economy": 1.3093,
+        "land": 1.2783,
+        "defense": 1.027,
+        "risk": 0.6519,
+        "city": 0.7626,
+        "siege": 0.8596,
+        "naval": 1.0221,
+        "stock": 1.4831,
+        "disrupt": 1.4723,
+        "threat": 4.6038,
+        "advance": 0.7566,
+        "save": 0.8652,
+        "pass": 0.9374
+      }
+    },
+    {
+      "name": "Evolved-0-68",
+      "weights": {
+        "economy": 0.934,
+        "land": 1.3524,
+        "defense": 0.8264,
+        "risk": 1.2443,
+        "city": 1.2971,
+        "siege": 1.0809,
+        "naval": 0.6311,
+        "stock": 1.3175,
+        "disrupt": 0.9958,
+        "threat": 3.0157,
+        "advance": 1.9189,
+        "save": 1.6185,
+        "pass": 1.398
+      }
+    },
+    {
+      "name": "Evolved-0-69",
+      "weights": {
+        "economy": 0.9864,
+        "land": 0.7234,
+        "defense": 2.4982,
+        "risk": 1.394,
+        "city": 1.5783,
+        "siege": 1.472,
+        "naval": 0.712,
+        "stock": 1.4566,
+        "disrupt": 1.4871,
+        "threat": 0.8294,
+        "advance": 1.4029,
+        "save": 0.8308,
+        "pass": 1.593
+      }
+    },
+    {
+      "name": "Evolved-0-70",
+      "weights": {
+        "economy": 2.2338,
+        "land": 0.7011,
+        "defense": 0.6674,
+        "risk": 0.7397,
+        "city": 1.0005,
+        "siege": 0.6741,
+        "naval": 0.9436,
+        "stock": 0.7146,
+        "disrupt": 0.665,
+        "threat": 1.3907,
+        "advance": 0.784,
+        "save": 0.7158,
+        "pass": 0.6165
+      }
+    },
+    {
+      "name": "Evolved-0-71",
+      "weights": {
+        "economy": 1.5146,
+        "land": 0.7176,
+        "defense": 0.8959,
+        "risk": 1.5995,
+        "city": 2.5023,
+        "siege": 0.3703,
+        "naval": 0.9295,
+        "stock": 1.0842,
+        "disrupt": 0.6774,
+        "threat": 1.1434,
+        "advance": 1.6914,
+        "save": 0.7213,
+        "pass": 1.3136
+      }
+    },
+    {
+      "name": "Evolved-0-72",
+      "weights": {
+        "economy": 1.6919,
+        "land": 0.9923,
+        "defense": 1.419,
+        "risk": 0.2311,
+        "city": 2.0736,
+        "siege": 0.678,
+        "naval": 0.7477,
+        "stock": 0.8366,
+        "disrupt": 0.7387,
+        "threat": 3.4477,
+        "advance": 2.5972,
+        "save": 0.6916,
+        "pass": 0.2048
+      }
+    },
+    {
+      "name": "Evolved-0-73",
+      "weights": {
+        "economy": 1.3807,
+        "land": 1.1565,
+        "defense": 1.4374,
+        "risk": 1.3146,
+        "city": 1.7494,
+        "siege": 1.1536,
+        "naval": 1.2462,
+        "stock": 0.8409,
+        "disrupt": 1.7918,
+        "threat": 0.6023,
+        "advance": 0.6934,
+        "save": 1.0348,
+        "pass": 0.6035
+      }
+    },
+    {
+      "name": "Evolved-0-74",
+      "weights": {
+        "economy": 0.767,
+        "land": 3.2468,
+        "defense": 1.4008,
+        "risk": 0.2451,
+        "city": 0.8814,
+        "siege": 0.8415,
+        "naval": 1.4146,
+        "stock": 0.6386,
+        "disrupt": 1.4534,
+        "threat": 0.6747,
+        "advance": 1.481,
+        "save": 0.6625,
+        "pass": 0.2275
+      }
+    },
+    {
+      "name": "Evolved-0-75",
+      "weights": {
+        "economy": 1.3312,
+        "land": 1.1521,
+        "defense": 1.2661,
+        "risk": 0.2299,
+        "city": 1.4582,
+        "siege": 0.7789,
+        "naval": 1.0751,
+        "stock": 1.6694,
+        "disrupt": 1.4153,
+        "threat": 0.6119,
+        "advance": 1.211,
+        "save": 0.993,
+        "pass": 1.6746
+      }
+    },
+    {
+      "name": "Evolved-0-76",
+      "weights": {
+        "economy": 1.3205,
+        "land": 1.0833,
+        "defense": 1.52,
+        "risk": 1.0233,
+        "city": 1.1162,
+        "siege": 0.4274,
+        "naval": 0.7026,
+        "stock": 1.3995,
+        "disrupt": 0.658,
+        "threat": 1.0449,
+        "advance": 0.7509,
+        "save": 0.7845,
+        "pass": 1.5925
+      }
+    },
+    {
+      "name": "Evolved-0-77",
+      "weights": {
+        "economy": 1.0088,
+        "land": 1.1051,
+        "defense": 1.0585,
+        "risk": 1.0263,
+        "city": 1.0869,
+        "siege": 0.7312,
+        "naval": 0.7821,
+        "stock": 1.1125,
+        "disrupt": 1.049,
+        "threat": 3.1129,
+        "advance": 1.3599,
+        "save": 0.7137,
+        "pass": 1.0828
+      }
+    },
+    {
+      "name": "Evolved-0-78",
+      "weights": {
+        "economy": 0.5901,
+        "land": 1.2673,
+        "defense": 0.9273,
+        "risk": 0.8987,
+        "city": 1.2039,
+        "siege": 1.4632,
+        "naval": 0.9917,
+        "stock": 0.9092,
+        "disrupt": 2.9863,
+        "threat": 1.1091,
+        "advance": 0.6357,
+        "save": 0.7531,
+        "pass": 1.5226
+      }
+    },
+    {
+      "name": "Evolved-0-79",
+      "weights": {
+        "economy": 1.5371,
+        "land": 0.9079,
+        "defense": 1.1386,
+        "risk": 0.3607,
+        "city": 1.6114,
+        "siege": 0.9241,
+        "naval": 1.2116,
+        "stock": 1.2378,
+        "disrupt": 0.9009,
+        "threat": 1.679,
+        "advance": 1.9835,
+        "save": 0.6206,
+        "pass": 0.2971
+      }
+    },
+    {
+      "name": "Evolved-0-80",
+      "weights": {
+        "economy": 1.0939,
+        "land": 1.6711,
+        "defense": 0.66,
+        "risk": 1.5112,
+        "city": 2.8593,
+        "siege": 0.5099,
+        "naval": 0.6181,
+        "stock": 1.3134,
+        "disrupt": 1.1753,
+        "threat": 0.8107,
+        "advance": 0.7257,
+        "save": 0.7915,
+        "pass": 1.7138
+      }
+    },
+    {
+      "name": "Evolved-0-81",
+      "weights": {
+        "economy": 1.7149,
+        "land": 1.4398,
+        "defense": 1.4959,
+        "risk": 1.0139,
+        "city": 1.1544,
+        "siege": 0.653,
+        "naval": 1.0626,
+        "stock": 1.3746,
+        "disrupt": 1.3727,
+        "threat": 0.7433,
+        "advance": 2.1835,
+        "save": 0.4983,
+        "pass": 1.3606
+      }
+    },
+    {
+      "name": "Evolved-0-82",
+      "weights": {
+        "economy": 1.7009,
+        "land": 0.9029,
+        "defense": 1.3545,
+        "risk": 1.781,
+        "city": 1.0949,
+        "siege": 1.5528,
+        "naval": 1.0061,
+        "stock": 1.0558,
+        "disrupt": 0.763,
+        "threat": 3.0061,
+        "advance": 1.4531,
+        "save": 1.6068,
+        "pass": 0.7758
+      }
+    },
+    {
+      "name": "Evolved-0-83",
+      "weights": {
+        "economy": 1.7416,
+        "land": 1.7906,
+        "defense": 0.8925,
+        "risk": 1.0804,
+        "city": 1.6327,
+        "siege": 0.877,
+        "naval": 1.6255,
+        "stock": 0.688,
+        "disrupt": 4.9451,
+        "threat": 1.2753,
+        "advance": 1.3765,
+        "save": 1.3179,
+        "pass": 0.3708
+      }
+    },
+    {
+      "name": "Evolved-0-84",
+      "weights": {
+        "economy": 1.2832,
+        "land": 2.0006,
+        "defense": 0.6238,
+        "risk": 1.0684,
+        "city": 0.9546,
+        "siege": 1.2548,
+        "naval": 1.337,
+        "stock": 1.399,
+        "disrupt": 1.6194,
+        "threat": 1.2594,
+        "advance": 1.5084,
+        "save": 0.6908,
+        "pass": 0.2823
+      }
+    },
+    {
+      "name": "Evolved-0-85",
+      "weights": {
+        "economy": 1.8845,
+        "land": 0.8752,
+        "defense": 0.9646,
+        "risk": 0.7583,
+        "city": 2.6226,
+        "siege": 0.9445,
+        "naval": 1.6722,
+        "stock": 0.7376,
+        "disrupt": 0.5771,
+        "threat": 0.932,
+        "advance": 1.2614,
+        "save": 1.7001,
+        "pass": 0.9237
+      }
+    },
+    {
+      "name": "Evolved-0-86",
+      "weights": {
+        "economy": 2.1906,
+        "land": 0.7813,
+        "defense": 0.6624,
+        "risk": 0.9529,
+        "city": 1.0188,
+        "siege": 0.7537,
+        "naval": 0.6616,
+        "stock": 0.7501,
+        "disrupt": 1.4711,
+        "threat": 0.9308,
+        "advance": 1.1277,
+        "save": 1.0358,
+        "pass": 1.2358
+      }
+    },
+    {
+      "name": "Evolved-0-87",
+      "weights": {
+        "economy": 1.1903,
+        "land": 0.8984,
+        "defense": 2.6639,
+        "risk": 0.9695,
+        "city": 2.5517,
+        "siege": 0.6296,
+        "naval": 0.6969,
+        "stock": 1.3677,
+        "disrupt": 0.8433,
+        "threat": 2.5631,
+        "advance": 0.8293,
+        "save": 1.1311,
+        "pass": 1.4205
+      }
+    },
+    {
+      "name": "Evolved-0-88",
+      "weights": {
+        "economy": 1.8469,
+        "land": 0.8764,
+        "defense": 0.7807,
+        "risk": 0.635,
+        "city": 3.1534,
+        "siege": 0.5951,
+        "naval": 1.2726,
+        "stock": 0.9519,
+        "disrupt": 1.5212,
+        "threat": 1.3598,
+        "advance": 0.8482,
+        "save": 0.6881,
+        "pass": 1.7238
+      }
+    },
+    {
+      "name": "Evolved-0-89",
+      "weights": {
+        "economy": 1.5996,
+        "land": 1.1148,
+        "defense": 2.4308,
+        "risk": 0.457,
+        "city": 1.5468,
+        "siege": 0.6267,
+        "naval": 0.7714,
+        "stock": 0.7834,
+        "disrupt": 0.7282,
+        "threat": 1.8392,
+        "advance": 1.8282,
+        "save": 0.9838,
+        "pass": 0.35
+      }
+    },
+    {
+      "name": "Evolved-0-90",
+      "weights": {
+        "economy": 0.822,
+        "land": 0.6733,
+        "defense": 1.6522,
+        "risk": 0.7033,
+        "city": 2.4983,
+        "siege": 0.3644,
+        "naval": 0.5834,
+        "stock": 0.7365,
+        "disrupt": 1.1248,
+        "threat": 1.4335,
+        "advance": 0.7775,
+        "save": 1.1256,
+        "pass": 1.4296
+      }
+    },
+    {
+      "name": "Evolved-0-91",
+      "weights": {
+        "economy": 1.0462,
+        "land": 1.3413,
+        "defense": 1.2557,
+        "risk": 1.1929,
+        "city": 0.6163,
+        "siege": 1.0882,
+        "naval": 1.4609,
+        "stock": 1.4859,
+        "disrupt": 5,
+        "threat": 1.3153,
+        "advance": 1.2435,
+        "save": 0.56,
+        "pass": 0.6018
+      }
+    },
+    {
+      "name": "Evolved-0-92",
+      "weights": {
+        "economy": 3.2248,
+        "land": 1.4656,
+        "defense": 1.5792,
+        "risk": 1.4529,
+        "city": 0.9234,
+        "siege": 1.2616,
+        "naval": 0.7055,
+        "stock": 1.0366,
+        "disrupt": 0.9063,
+        "threat": 1.3869,
+        "advance": 0.9923,
+        "save": 0.6919,
+        "pass": 0.7845
+      }
+    },
+    {
+      "name": "Evolved-0-93",
+      "weights": {
+        "economy": 1.3604,
+        "land": 2.6631,
+        "defense": 1.7177,
+        "risk": 0.6208,
+        "city": 0.7855,
+        "siege": 0.9331,
+        "naval": 1.4104,
+        "stock": 0.7967,
+        "disrupt": 1.2236,
+        "threat": 0.7499,
+        "advance": 1.5859,
+        "save": 1.2392,
+        "pass": 0.9118
+      }
+    },
+    {
+      "name": "Evolved-0-94",
+      "weights": {
+        "economy": 1.8412,
+        "land": 1.2646,
+        "defense": 1.4622,
+        "risk": 1.6493,
+        "city": 1.0484,
+        "siege": 1.2264,
+        "naval": 1.3432,
+        "stock": 0.6599,
+        "disrupt": 0.9302,
+        "threat": 0.9499,
+        "advance": 1.8267,
+        "save": 0.6692,
+        "pass": 0.3669
+      }
+    },
+    {
+      "name": "Evolved-0-95",
+      "weights": {
+        "economy": 0.828,
+        "land": 0.6411,
+        "defense": 0.8721,
+        "risk": 1.029,
+        "city": 0.988,
+        "siege": 0.435,
+        "naval": 1.6579,
+        "stock": 0.6355,
+        "disrupt": 0.9383,
+        "threat": 0.7937,
+        "advance": 1.3003,
+        "save": 1.0414,
+        "pass": 1.0524
+      }
+    },
+    {
+      "name": "Evolved-0-96",
+      "weights": {
+        "economy": 0.6038,
+        "land": 1.0974,
+        "defense": 1.0658,
+        "risk": 0.8271,
+        "city": 2.7393,
+        "siege": 1.0553,
+        "naval": 1.1662,
+        "stock": 0.9768,
+        "disrupt": 0.8818,
+        "threat": 4.0378,
+        "advance": 0.8749,
+        "save": 0.6002,
+        "pass": 1.0255
+      }
+    },
+    {
+      "name": "Evolved-0-97",
+      "weights": {
+        "economy": 0.6871,
+        "land": 1.6699,
+        "defense": 0.9609,
+        "risk": 0.9517,
+        "city": 2.7393,
+        "siege": 0.7053,
+        "naval": 0.7899,
+        "stock": 1.424,
+        "disrupt": 1.2304,
+        "threat": 1.7101,
+        "advance": 1.7571,
+        "save": 1.3411,
+        "pass": 1.2931
+      }
+    },
+    {
+      "name": "Evolved-0-98",
+      "weights": {
+        "economy": 0.7631,
+        "land": 0.8181,
+        "defense": 0.8109,
+        "risk": 1.276,
+        "city": 0.9209,
+        "siege": 0.6564,
+        "naval": 0.9234,
+        "stock": 1.3835,
+        "disrupt": 2.6716,
+        "threat": 1.1908,
+        "advance": 0.9169,
+        "save": 0.6343,
+        "pass": 1.2737
+      }
+    },
+    {
+      "name": "Evolved-0-99",
+      "weights": {
+        "economy": 1.1708,
+        "land": 2.0974,
+        "defense": 0.6698,
+        "risk": 0.3203,
+        "city": 1.6427,
+        "siege": 0.7095,
+        "naval": 1.1513,
+        "stock": 1.3768,
+        "disrupt": 0.7822,
+        "threat": 0.8457,
+        "advance": 1.1424,
+        "save": 0.7724,
+        "pass": 1.0077
+      }
+    }
+  ],
+  "selected": [
+    {
+      "name": "Evolved-0-15",
+      "weights": {
+        "economy": 2.3321,
+        "land": 1.2375,
+        "defense": 1.6456,
+        "risk": 0.5299,
+        "city": 4.8195,
+        "siege": 0.5767,
+        "naval": 0.9419,
+        "stock": 1.4637,
+        "disrupt": 0.8542,
+        "threat": 0.7474,
+        "advance": 0.6188,
+        "save": 1.32,
+        "pass": 0.4508
+      }
+    },
+    {
+      "name": "Evolved-0-28",
+      "weights": {
+        "economy": 1.5486,
+        "land": 1.2295,
+        "defense": 0.8017,
+        "risk": 0.7736,
+        "city": 2.8024,
+        "siege": 0.5536,
+        "naval": 0.7441,
+        "stock": 0.8287,
+        "disrupt": 1.5917,
+        "threat": 0.9754,
+        "advance": 1.2055,
+        "save": 0.8932,
+        "pass": 0.6662
+      }
+    },
+    {
+      "name": "Evolved-0-33",
+      "weights": {
+        "economy": 2.0734,
+        "land": 0.7181,
+        "defense": 1.0832,
+        "risk": 0.8259,
+        "city": 2.0651,
+        "siege": 0.7317,
+        "naval": 1.0013,
+        "stock": 1.4645,
+        "disrupt": 1.8686,
+        "threat": 0.8007,
+        "advance": 1.2169,
+        "save": 0.9262,
+        "pass": 1.4597
+      }
+    },
+    {
+      "name": "Evolved-0-42",
+      "weights": {
+        "economy": 0.9839,
+        "land": 0.6946,
+        "defense": 1.4608,
+        "risk": 1.6754,
+        "city": 1.975,
+        "siege": 0.8834,
+        "naval": 1.2342,
+        "stock": 1.0488,
+        "disrupt": 1.2052,
+        "threat": 1.7585,
+        "advance": 2.149,
+        "save": 1.4793,
+        "pass": 0.7319
+      }
+    },
+    {
+      "name": "Evolved-0-85",
+      "weights": {
+        "economy": 1.8845,
+        "land": 0.8752,
+        "defense": 0.9646,
+        "risk": 0.7583,
+        "city": 2.6226,
+        "siege": 0.9445,
+        "naval": 1.6722,
+        "stock": 0.7376,
+        "disrupt": 0.5771,
+        "threat": 0.932,
+        "advance": 1.2614,
+        "save": 1.7001,
+        "pass": 0.9237
+      }
+    },
+    {
+      "name": "Evolved-0-11",
+      "weights": {
+        "economy": 2.2278,
+        "land": 1.6318,
+        "defense": 0.954,
+        "risk": 0.9367,
+        "city": 2.0906,
+        "siege": 0.6277,
+        "naval": 0.7625,
+        "stock": 0.9552,
+        "disrupt": 1.0576,
+        "threat": 1.5665,
+        "advance": 0.8213,
+        "save": 0.9516,
+        "pass": 0.6963
+      }
+    },
+    {
+      "name": "Evolved-0-21",
+      "weights": {
+        "economy": 2.4581,
+        "land": 0.6792,
+        "defense": 0.7168,
+        "risk": 1.6711,
+        "city": 2.3646,
+        "siege": 0.9381,
+        "naval": 0.6875,
+        "stock": 0.7077,
+        "disrupt": 1.4004,
+        "threat": 0.8077,
+        "advance": 0.964,
+        "save": 0.7222,
+        "pass": 0.8775
+      }
+    },
+    {
+      "name": "Evolved-0-30",
+      "weights": {
+        "economy": 0.6765,
+        "land": 1.1517,
+        "defense": 1.5,
+        "risk": 0.5791,
+        "city": 5,
+        "siege": 0.5957,
+        "naval": 0.9755,
+        "stock": 0.8681,
+        "disrupt": 1.0016,
+        "threat": 0.652,
+        "advance": 2.3262,
+        "save": 1.0689,
+        "pass": 0.6989
+      }
+    },
+    {
+      "name": "Evolved-0-41",
+      "weights": {
+        "economy": 2.016,
+        "land": 0.8464,
+        "defense": 2.7223,
+        "risk": 2.1999,
+        "city": 2.626,
+        "siege": 1.4823,
+        "naval": 1.5618,
+        "stock": 0.5964,
+        "disrupt": 0.6487,
+        "threat": 1.6668,
+        "advance": 0.7787,
+        "save": 0.7814,
+        "pass": 0.7593
+      }
+    },
+    {
+      "name": "Evolved-0-45",
+      "weights": {
+        "economy": 0.8101,
+        "land": 1.4965,
+        "defense": 1.6327,
+        "risk": 1.1184,
+        "city": 2.3895,
+        "siege": 1.3038,
+        "naval": 0.8065,
+        "stock": 0.6534,
+        "disrupt": 1.6824,
+        "threat": 3.1303,
+        "advance": 0.8785,
+        "save": 0.6867,
+        "pass": 0.6834
+      }
+    },
+    {
+      "name": "Evolved-0-57",
+      "weights": {
+        "economy": 0.832,
+        "land": 0.8409,
+        "defense": 1.7042,
+        "risk": 0.7461,
+        "city": 1.9127,
+        "siege": 1.2437,
+        "naval": 1.4803,
+        "stock": 0.5888,
+        "disrupt": 1.0099,
+        "threat": 2.2159,
+        "advance": 2.3134,
+        "save": 0.9384,
+        "pass": 0.8105
+      }
+    },
+    {
+      "name": "Evolved-0-2",
+      "weights": {
+        "economy": 1.6043,
+        "land": 1.7032,
+        "defense": 1.9361,
+        "risk": 1.3666,
+        "city": 2.6141,
+        "siege": 1.7125,
+        "naval": 0.8171,
+        "stock": 1.6904,
+        "disrupt": 1.5038,
+        "threat": 2.6952,
+        "advance": 0.9675,
+        "save": 0.8825,
+        "pass": 1.3907
+      }
+    },
+    {
+      "name": "Evolved-0-3",
+      "weights": {
+        "economy": 0.9315,
+        "land": 1.3462,
+        "defense": 0.6766,
+        "risk": 1.2349,
+        "city": 2.2013,
+        "siege": 0.9834,
+        "naval": 0.9782,
+        "stock": 0.933,
+        "disrupt": 1.6447,
+        "threat": 0.7447,
+        "advance": 1.5566,
+        "save": 0.7287,
+        "pass": 1.479
+      }
+    },
+    {
+      "name": "Evolved-0-38",
+      "weights": {
+        "economy": 1.2264,
+        "land": 0.7866,
+        "defense": 1.4614,
+        "risk": 1.3304,
+        "city": 1.4294,
+        "siege": 0.6906,
+        "naval": 1.3129,
+        "stock": 1.8995,
+        "disrupt": 2.2426,
+        "threat": 2.5478,
+        "advance": 2.1872,
+        "save": 0.7411,
+        "pass": 0.6129
+      }
+    },
+    {
+      "name": "Evolved-0-39",
+      "weights": {
+        "economy": 0.877,
+        "land": 1.0268,
+        "defense": 0.9347,
+        "risk": 0.4759,
+        "city": 1.5921,
+        "siege": 1.2476,
+        "naval": 1.6904,
+        "stock": 0.7886,
+        "disrupt": 0.8752,
+        "threat": 4.2669,
+        "advance": 2.1236,
+        "save": 1.2169,
+        "pass": 0.9475
+      }
+    },
+    {
+      "name": "Evolved-0-83",
+      "weights": {
+        "economy": 1.7416,
+        "land": 1.7906,
+        "defense": 0.8925,
+        "risk": 1.0804,
+        "city": 1.6327,
+        "siege": 0.877,
+        "naval": 1.6255,
+        "stock": 0.688,
+        "disrupt": 4.9451,
+        "threat": 1.2753,
+        "advance": 1.3765,
+        "save": 1.3179,
+        "pass": 0.3708
+      }
+    },
+    {
+      "name": "Evolved-0-88",
+      "weights": {
+        "economy": 1.8469,
+        "land": 0.8764,
+        "defense": 0.7807,
+        "risk": 0.635,
+        "city": 3.1534,
+        "siege": 0.5951,
+        "naval": 1.2726,
+        "stock": 0.9519,
+        "disrupt": 1.5212,
+        "threat": 1.3598,
+        "advance": 0.8482,
+        "save": 0.6881,
+        "pass": 1.7238
+      }
+    },
+    {
+      "name": "Evolved-0-90",
+      "weights": {
+        "economy": 0.822,
+        "land": 0.6733,
+        "defense": 1.6522,
+        "risk": 0.7033,
+        "city": 2.4983,
+        "siege": 0.3644,
+        "naval": 0.5834,
+        "stock": 0.7365,
+        "disrupt": 1.1248,
+        "threat": 1.4335,
+        "advance": 0.7775,
+        "save": 1.1256,
+        "pass": 1.4296
+      }
+    },
+    {
+      "name": "Evolved-0-6",
+      "weights": {
+        "economy": 2.1625,
+        "land": 0.6698,
+        "defense": 1.3799,
+        "risk": 1.1928,
+        "city": 2.084,
+        "siege": 0.6197,
+        "naval": 1.4,
+        "stock": 0.7459,
+        "disrupt": 1.3134,
+        "threat": 1.5064,
+        "advance": 1.7327,
+        "save": 0.5768,
+        "pass": 1.0056
+      }
+    },
+    {
+      "name": "Evolved-0-26",
+      "weights": {
+        "economy": 1.4664,
+        "land": 1.1496,
+        "defense": 1.198,
+        "risk": 0.8603,
+        "city": 2.699,
+        "siege": 0.5843,
+        "naval": 1.2583,
+        "stock": 1.1662,
+        "disrupt": 1.1242,
+        "threat": 0.6137,
+        "advance": 1.9166,
+        "save": 1.0263,
+        "pass": 0.6206
+      }
+    }
+  ]
+}
