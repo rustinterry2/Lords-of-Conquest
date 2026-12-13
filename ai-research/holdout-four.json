@@ -1,0 +1,4811 @@
+{
+  "config": {
+    "count": 50,
+    "water": "small",
+    "islands": "none",
+    "boundary": false,
+    "shape": "irregular",
+    "abundance": "high",
+    "complexity": "expert",
+    "chance": "high",
+    "cities": 6,
+    "startingTerritories": "random",
+    "maxYears": 40
+  },
+  "schedule": [
+    {
+      "block": 0,
+      "seed": "four-holdout-0-0",
+      "roster": [
+        "Naval",
+        "City Builder",
+        "Siege Master",
+        "Economic"
+      ]
+    },
+    {
+      "block": 0,
+      "seed": "four-holdout-0-1",
+      "roster": [
+        "Strategic",
+        "Evolved-0-28",
+        "Expansionist",
+        "Disruptor"
+      ]
+    },
+    {
+      "block": 0,
+      "seed": "four-holdout-0-2",
+      "roster": [
+        "Aggressive",
+        "Baseline",
+        "Random",
+        "Conservative"
+      ]
+    },
+    {
+      "block": 0,
+      "seed": "four-holdout-0-3",
+      "roster": [
+        "Evolved-1-16",
+        "Defensive",
+        "Evolved-3-54",
+        "Evolved-3-18"
+      ]
+    },
+    {
+      "block": 1,
+      "seed": "four-holdout-1-0",
+      "roster": [
+        "Evolved-1-16",
+        "Evolved-3-54",
+        "Strategic",
+        "Expansionist"
+      ]
+    },
+    {
+      "block": 1,
+      "seed": "four-holdout-1-1",
+      "roster": [
+        "Disruptor",
+        "Baseline",
+        "Conservative",
+        "Naval"
+      ]
+    },
+    {
+      "block": 1,
+      "seed": "four-holdout-1-2",
+      "roster": [
+        "Evolved-0-28",
+        "City Builder",
+        "Random",
+        "Defensive"
+      ]
+    },
+    {
+      "block": 1,
+      "seed": "four-holdout-1-3",
+      "roster": [
+        "Evolved-3-18",
+        "Economic",
+        "Siege Master",
+        "Aggressive"
+      ]
+    },
+    {
+      "block": 2,
+      "seed": "four-holdout-2-0",
+      "roster": [
+        "Evolved-3-54",
+        "Evolved-0-28",
+        "Defensive",
+        "Evolved-3-18"
+      ]
+    },
+    {
+      "block": 2,
+      "seed": "four-holdout-2-1",
+      "roster": [
+        "Economic",
+        "Random",
+        "Disruptor",
+        "Naval"
+      ]
+    },
+    {
+      "block": 2,
+      "seed": "four-holdout-2-2",
+      "roster": [
+        "Expansionist",
+        "Baseline",
+        "Evolved-1-16",
+        "Strategic"
+      ]
+    },
+    {
+      "block": 2,
+      "seed": "four-holdout-2-3",
+      "roster": [
+        "Siege Master",
+        "City Builder",
+        "Conservative",
+        "Aggressive"
+      ]
+    },
+    {
+      "block": 3,
+      "seed": "four-holdout-3-0",
+      "roster": [
+        "Strategic",
+        "Expansionist",
+        "Siege Master",
+        "Evolved-3-54"
+      ]
+    },
+    {
+      "block": 3,
+      "seed": "four-holdout-3-1",
+      "roster": [
+        "Evolved-1-16",
+        "Evolved-0-28",
+        "Economic",
+        "Aggressive"
+      ]
+    },
+    {
+      "block": 3,
+      "seed": "four-holdout-3-2",
+      "roster": [
+        "Evolved-3-18",
+        "Conservative",
+        "Defensive",
+        "Random"
+      ]
+    },
+    {
+      "block": 3,
+      "seed": "four-holdout-3-3",
+      "roster": [
+        "Naval",
+        "Disruptor",
+        "Baseline",
+        "City Builder"
+      ]
+    },
+    {
+      "block": 4,
+      "seed": "four-holdout-4-0",
+      "roster": [
+        "Strategic",
+        "Siege Master",
+        "Expansionist",
+        "City Builder"
+      ]
+    },
+    {
+      "block": 4,
+      "seed": "four-holdout-4-1",
+      "roster": [
+        "Evolved-0-28",
+        "Conservative",
+        "Random",
+        "Evolved-3-18"
+      ]
+    },
+    {
+      "block": 4,
+      "seed": "four-holdout-4-2",
+      "roster": [
+        "Naval",
+        "Disruptor",
+        "Baseline",
+        "Evolved-3-54"
+      ]
+    },
+    {
+      "block": 4,
+      "seed": "four-holdout-4-3",
+      "roster": [
+        "Aggressive",
+        "Defensive",
+        "Evolved-1-16",
+        "Economic"
+      ]
+    },
+    {
+      "block": 5,
+      "seed": "four-holdout-5-0",
+      "roster": [
+        "Evolved-1-16",
+        "Siege Master",
+        "Strategic",
+        "Evolved-3-54"
+      ]
+    },
+    {
+      "block": 5,
+      "seed": "four-holdout-5-1",
+      "roster": [
+        "Baseline",
+        "Defensive",
+        "Aggressive",
+        "Economic"
+      ]
+    },
+    {
+      "block": 5,
+      "seed": "four-holdout-5-2",
+      "roster": [
+        "Evolved-3-18",
+        "Random",
+        "Evolved-0-28",
+        "City Builder"
+      ]
+    },
+    {
+      "block": 5,
+      "seed": "four-holdout-5-3",
+      "roster": [
+        "Expansionist",
+        "Naval",
+        "Conservative",
+        "Disruptor"
+      ]
+    },
+    {
+      "block": 6,
+      "seed": "four-holdout-6-0",
+      "roster": [
+        "Evolved-1-16",
+        "Strategic",
+        "Siege Master",
+        "City Builder"
+      ]
+    },
+    {
+      "block": 6,
+      "seed": "four-holdout-6-1",
+      "roster": [
+        "Evolved-0-28",
+        "Expansionist",
+        "Baseline",
+        "Naval"
+      ]
+    },
+    {
+      "block": 6,
+      "seed": "four-holdout-6-2",
+      "roster": [
+        "Disruptor",
+        "Aggressive",
+        "Evolved-3-18",
+        "Evolved-3-54"
+      ]
+    },
+    {
+      "block": 6,
+      "seed": "four-holdout-6-3",
+      "roster": [
+        "Random",
+        "Conservative",
+        "Defensive",
+        "Economic"
+      ]
+    },
+    {
+      "block": 7,
+      "seed": "four-holdout-7-0",
+      "roster": [
+        "Aggressive",
+        "Conservative",
+        "Random",
+        "City Builder"
+      ]
+    },
+    {
+      "block": 7,
+      "seed": "four-holdout-7-1",
+      "roster": [
+        "Evolved-3-18",
+        "Naval",
+        "Evolved-0-28",
+        "Evolved-1-16"
+      ]
+    },
+    {
+      "block": 7,
+      "seed": "four-holdout-7-2",
+      "roster": [
+        "Evolved-3-54",
+        "Defensive",
+        "Baseline",
+        "Expansionist"
+      ]
+    },
+    {
+      "block": 7,
+      "seed": "four-holdout-7-3",
+      "roster": [
+        "Strategic",
+        "Siege Master",
+        "Economic",
+        "Disruptor"
+      ]
+    },
+    {
+      "block": 8,
+      "seed": "four-holdout-8-0",
+      "roster": [
+        "Economic",
+        "Siege Master",
+        "Evolved-3-18",
+        "Disruptor"
+      ]
+    },
+    {
+      "block": 8,
+      "seed": "four-holdout-8-1",
+      "roster": [
+        "Defensive",
+        "Baseline",
+        "Expansionist",
+        "Aggressive"
+      ]
+    },
+    {
+      "block": 8,
+      "seed": "four-holdout-8-2",
+      "roster": [
+        "Naval",
+        "Strategic",
+        "Random",
+        "Evolved-1-16"
+      ]
+    },
+    {
+      "block": 8,
+      "seed": "four-holdout-8-3",
+      "roster": [
+        "Conservative",
+        "City Builder",
+        "Evolved-0-28",
+        "Evolved-3-54"
+      ]
+    },
+    {
+      "block": 9,
+      "seed": "four-holdout-9-0",
+      "roster": [
+        "City Builder",
+        "Random",
+        "Economic",
+        "Baseline"
+      ]
+    },
+    {
+      "block": 9,
+      "seed": "four-holdout-9-1",
+      "roster": [
+        "Naval",
+        "Siege Master",
+        "Evolved-3-18",
+        "Disruptor"
+      ]
+    },
+    {
+      "block": 9,
+      "seed": "four-holdout-9-2",
+      "roster": [
+        "Conservative",
+        "Defensive",
+        "Evolved-3-54",
+        "Aggressive"
+      ]
+    },
+    {
+      "block": 9,
+      "seed": "four-holdout-9-3",
+      "roster": [
+        "Evolved-0-28",
+        "Expansionist",
+        "Evolved-1-16",
+        "Strategic"
+      ]
+    },
+    {
+      "block": 10,
+      "seed": "four-holdout-10-0",
+      "roster": [
+        "Defensive",
+        "Evolved-0-28",
+        "Evolved-3-54",
+        "Economic"
+      ]
+    },
+    {
+      "block": 10,
+      "seed": "four-holdout-10-1",
+      "roster": [
+        "Evolved-1-16",
+        "Random",
+        "City Builder",
+        "Strategic"
+      ]
+    },
+    {
+      "block": 10,
+      "seed": "four-holdout-10-2",
+      "roster": [
+        "Baseline",
+        "Naval",
+        "Conservative",
+        "Evolved-3-18"
+      ]
+    },
+    {
+      "block": 10,
+      "seed": "four-holdout-10-3",
+      "roster": [
+        "Expansionist",
+        "Aggressive",
+        "Siege Master",
+        "Disruptor"
+      ]
+    },
+    {
+      "block": 11,
+      "seed": "four-holdout-11-0",
+      "roster": [
+        "Disruptor",
+        "Evolved-0-28",
+        "Economic",
+        "Evolved-3-54"
+      ]
+    },
+    {
+      "block": 11,
+      "seed": "four-holdout-11-1",
+      "roster": [
+        "Evolved-3-18",
+        "Siege Master",
+        "Aggressive",
+        "Evolved-1-16"
+      ]
+    },
+    {
+      "block": 11,
+      "seed": "four-holdout-11-2",
+      "roster": [
+        "Strategic",
+        "Conservative",
+        "City Builder",
+        "Defensive"
+      ]
+    },
+    {
+      "block": 11,
+      "seed": "four-holdout-11-3",
+      "roster": [
+        "Baseline",
+        "Expansionist",
+        "Naval",
+        "Random"
+      ]
+    },
+    {
+      "block": 12,
+      "seed": "four-holdout-12-0",
+      "roster": [
+        "Evolved-0-28",
+        "City Builder",
+        "Aggressive",
+        "Disruptor"
+      ]
+    },
+    {
+      "block": 12,
+      "seed": "four-holdout-12-1",
+      "roster": [
+        "Evolved-3-18",
+        "Naval",
+        "Evolved-3-54",
+        "Conservative"
+      ]
+    },
+    {
+      "block": 12,
+      "seed": "four-holdout-12-2",
+      "roster": [
+        "Random",
+        "Baseline",
+        "Defensive",
+        "Evolved-1-16"
+      ]
+    },
+    {
+      "block": 12,
+      "seed": "four-holdout-12-3",
+      "roster": [
+        "Siege Master",
+        "Economic",
+        "Strategic",
+        "Expansionist"
+      ]
+    },
+    {
+      "block": 13,
+      "seed": "four-holdout-13-0",
+      "roster": [
+        "Evolved-1-16",
+        "Economic",
+        "Evolved-3-54",
+        "Evolved-0-28"
+      ]
+    },
+    {
+      "block": 13,
+      "seed": "four-holdout-13-1",
+      "roster": [
+        "Disruptor",
+        "Random",
+        "Baseline",
+        "Defensive"
+      ]
+    },
+    {
+      "block": 13,
+      "seed": "four-holdout-13-2",
+      "roster": [
+        "Evolved-3-18",
+        "Expansionist",
+        "City Builder",
+        "Naval"
+      ]
+    },
+    {
+      "block": 13,
+      "seed": "four-holdout-13-3",
+      "roster": [
+        "Aggressive",
+        "Siege Master",
+        "Strategic",
+        "Conservative"
+      ]
+    },
+    {
+      "block": 14,
+      "seed": "four-holdout-14-0",
+      "roster": [
+        "Evolved-3-54",
+        "Baseline",
+        "Siege Master",
+        "Random"
+      ]
+    },
+    {
+      "block": 14,
+      "seed": "four-holdout-14-1",
+      "roster": [
+        "Evolved-1-16",
+        "Strategic",
+        "Naval",
+        "Expansionist"
+      ]
+    },
+    {
+      "block": 14,
+      "seed": "four-holdout-14-2",
+      "roster": [
+        "Economic",
+        "Evolved-0-28",
+        "Defensive",
+        "City Builder"
+      ]
+    },
+    {
+      "block": 14,
+      "seed": "four-holdout-14-3",
+      "roster": [
+        "Aggressive",
+        "Evolved-3-18",
+        "Conservative",
+        "Disruptor"
+      ]
+    },
+    {
+      "block": 15,
+      "seed": "four-holdout-15-0",
+      "roster": [
+        "Evolved-1-16",
+        "Baseline",
+        "Siege Master",
+        "Evolved-3-54"
+      ]
+    },
+    {
+      "block": 15,
+      "seed": "four-holdout-15-1",
+      "roster": [
+        "Expansionist",
+        "Economic",
+        "Naval",
+        "Random"
+      ]
+    },
+    {
+      "block": 15,
+      "seed": "four-holdout-15-2",
+      "roster": [
+        "Strategic",
+        "Disruptor",
+        "Evolved-0-28",
+        "Conservative"
+      ]
+    },
+    {
+      "block": 15,
+      "seed": "four-holdout-15-3",
+      "roster": [
+        "City Builder",
+        "Evolved-3-18",
+        "Aggressive",
+        "Defensive"
+      ]
+    },
+    {
+      "block": 16,
+      "seed": "four-holdout-16-0",
+      "roster": [
+        "Strategic",
+        "Baseline",
+        "Defensive",
+        "Disruptor"
+      ]
+    },
+    {
+      "block": 16,
+      "seed": "four-holdout-16-1",
+      "roster": [
+        "Naval",
+        "Evolved-1-16",
+        "City Builder",
+        "Siege Master"
+      ]
+    },
+    {
+      "block": 16,
+      "seed": "four-holdout-16-2",
+      "roster": [
+        "Expansionist",
+        "Economic",
+        "Evolved-3-18",
+        "Random"
+      ]
+    },
+    {
+      "block": 16,
+      "seed": "four-holdout-16-3",
+      "roster": [
+        "Conservative",
+        "Evolved-0-28",
+        "Aggressive",
+        "Evolved-3-54"
+      ]
+    },
+    {
+      "block": 17,
+      "seed": "four-holdout-17-0",
+      "roster": [
+        "City Builder",
+        "Disruptor",
+        "Evolved-0-28",
+        "Baseline"
+      ]
+    },
+    {
+      "block": 17,
+      "seed": "four-holdout-17-1",
+      "roster": [
+        "Conservative",
+        "Evolved-3-18",
+        "Evolved-1-16",
+        "Aggressive"
+      ]
+    },
+    {
+      "block": 17,
+      "seed": "four-holdout-17-2",
+      "roster": [
+        "Siege Master",
+        "Random",
+        "Evolved-3-54",
+        "Naval"
+      ]
+    },
+    {
+      "block": 17,
+      "seed": "four-holdout-17-3",
+      "roster": [
+        "Economic",
+        "Expansionist",
+        "Strategic",
+        "Defensive"
+      ]
+    },
+    {
+      "block": 18,
+      "seed": "four-holdout-18-0",
+      "roster": [
+        "Strategic",
+        "Baseline",
+        "Naval",
+        "Evolved-3-54"
+      ]
+    },
+    {
+      "block": 18,
+      "seed": "four-holdout-18-1",
+      "roster": [
+        "Aggressive",
+        "Random",
+        "Defensive",
+        "Evolved-0-28"
+      ]
+    },
+    {
+      "block": 18,
+      "seed": "four-holdout-18-2",
+      "roster": [
+        "Evolved-1-16",
+        "Disruptor",
+        "Siege Master",
+        "Economic"
+      ]
+    },
+    {
+      "block": 18,
+      "seed": "four-holdout-18-3",
+      "roster": [
+        "Conservative",
+        "Expansionist",
+        "Evolved-3-18",
+        "City Builder"
+      ]
+    },
+    {
+      "block": 19,
+      "seed": "four-holdout-19-0",
+      "roster": [
+        "City Builder",
+        "Disruptor",
+        "Evolved-3-18",
+        "Strategic"
+      ]
+    },
+    {
+      "block": 19,
+      "seed": "four-holdout-19-1",
+      "roster": [
+        "Economic",
+        "Baseline",
+        "Siege Master",
+        "Defensive"
+      ]
+    },
+    {
+      "block": 19,
+      "seed": "four-holdout-19-2",
+      "roster": [
+        "Evolved-3-54",
+        "Conservative",
+        "Random",
+        "Expansionist"
+      ]
+    },
+    {
+      "block": 19,
+      "seed": "four-holdout-19-3",
+      "roster": [
+        "Naval",
+        "Aggressive",
+        "Evolved-0-28",
+        "Evolved-1-16"
+      ]
+    }
+  ],
+  "summary": {
+    "games": 320,
+    "finished": 320,
+    "decisions": 34102,
+    "leaderboard": [
+      {
+        "name": "Evolved-0-28",
+        "games": 80,
+        "wins": 37,
+        "draws": 0,
+        "rank": 161,
+        "winYears": 155,
+        "land": 944,
+        "cities": 434,
+        "production": 4160,
+        "attacks": 542,
+        "battleWins": 331,
+        "expected": 342.98447697882756,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 116,
+        "cityDestroyed": 0,
+        "winRate": 0.4625,
+        "pointsRate": 0.4625,
+        "meanRank": 2.0125,
+        "meanWinYears": 4.1891891891891895,
+        "elo": null,
+        "ci95": [
+          0.375,
+          0.55
+        ]
+      },
+      {
+        "name": "City Builder",
+        "games": 80,
+        "wins": 33,
+        "draws": 0,
+        "rank": 158,
+        "winYears": 142,
+        "land": 934,
+        "cities": 426,
+        "production": 4282,
+        "attacks": 559,
+        "battleWins": 341,
+        "expected": 341.9744348452909,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 130,
+        "cityDestroyed": 0,
+        "winRate": 0.4125,
+        "pointsRate": 0.4125,
+        "meanRank": 1.975,
+        "meanWinYears": 4.303030303030303,
+        "elo": null,
+        "ci95": [
+          0.2875,
+          0.55
+        ]
+      },
+      {
+        "name": "Evolved-1-16",
+        "games": 80,
+        "wins": 33,
+        "draws": 0,
+        "rank": 169,
+        "winYears": 130,
+        "land": 947,
+        "cities": 420,
+        "production": 4082,
+        "attacks": 549,
+        "battleWins": 333,
+        "expected": 334.65049381147804,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 136,
+        "cityDestroyed": 0,
+        "winRate": 0.4125,
+        "pointsRate": 0.4125,
+        "meanRank": 2.1125,
+        "meanWinYears": 3.9393939393939394,
+        "elo": null,
+        "ci95": [
+          0.3,
+          0.5375
+        ]
+      },
+      {
+        "name": "Evolved-3-54",
+        "games": 80,
+        "wins": 31,
+        "draws": 0,
+        "rank": 178.5,
+        "winYears": 146,
+        "land": 973,
+        "cities": 389,
+        "production": 4577,
+        "attacks": 593,
+        "battleWins": 390,
+        "expected": 392.4795354727137,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 101,
+        "cityDestroyed": 0,
+        "winRate": 0.3875,
+        "pointsRate": 0.3875,
+        "meanRank": 2.23125,
+        "meanWinYears": 4.709677419354839,
+        "elo": null,
+        "ci95": [
+          0.3,
+          0.4875
+        ]
+      },
+      {
+        "name": "Evolved-3-18",
+        "games": 80,
+        "wins": 30,
+        "draws": 0,
+        "rank": 176,
+        "winYears": 126,
+        "land": 902,
+        "cities": 409,
+        "production": 4121,
+        "attacks": 555,
+        "battleWins": 317,
+        "expected": 325.2516045309789,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 120,
+        "cityDestroyed": 0,
+        "winRate": 0.375,
+        "pointsRate": 0.375,
+        "meanRank": 2.2,
+        "meanWinYears": 4.2,
+        "elo": null,
+        "ci95": [
+          0.275,
+          0.475
+        ]
+      },
+      {
+        "name": "Aggressive",
+        "games": 80,
+        "wins": 22,
+        "draws": 0,
+        "rank": 192,
+        "winYears": 111,
+        "land": 1096,
+        "cities": 337,
+        "production": 4465,
+        "attacks": 612,
+        "battleWins": 418,
+        "expected": 420.09228042666456,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 129,
+        "cityDestroyed": 0,
+        "winRate": 0.275,
+        "pointsRate": 0.275,
+        "meanRank": 2.4,
+        "meanWinYears": 5.045454545454546,
+        "elo": null,
+        "ci95": [
+          0.1625,
+          0.3875
+        ]
+      },
+      {
+        "name": "Economic",
+        "games": 80,
+        "wins": 21,
+        "draws": 0,
+        "rank": 196.5,
+        "winYears": 85,
+        "land": 980,
+        "cities": 372,
+        "production": 4776,
+        "attacks": 581,
+        "battleWins": 380,
+        "expected": 390.5237774830986,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 53,
+        "cityDestroyed": 0,
+        "winRate": 0.2625,
+        "pointsRate": 0.2625,
+        "meanRank": 2.45625,
+        "meanWinYears": 4.0476190476190474,
+        "elo": null,
+        "ci95": [
+          0.175,
+          0.3625
+        ]
+      },
+      {
+        "name": "Strategic",
+        "games": 80,
+        "wins": 20,
+        "draws": 0,
+        "rank": 208.5,
+        "winYears": 98,
+        "land": 940,
+        "cities": 331,
+        "production": 4245,
+        "attacks": 564,
+        "battleWins": 341,
+        "expected": 377.51370591908983,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 71,
+        "cityDestroyed": 0,
+        "winRate": 0.25,
+        "pointsRate": 0.25,
+        "meanRank": 2.60625,
+        "meanWinYears": 4.9,
+        "elo": null,
+        "ci95": [
+          0.175,
+          0.325
+        ]
+      },
+      {
+        "name": "Disruptor",
+        "games": 80,
+        "wins": 19,
+        "draws": 0,
+        "rank": 195.5,
+        "winYears": 97,
+        "land": 1012,
+        "cities": 353,
+        "production": 4489,
+        "attacks": 595,
+        "battleWins": 395,
+        "expected": 394.1388150529478,
+        "sieges": 1,
+        "siegeWins": 0,
+        "catapultsBuilt": 1,
+        "catapultsLost": 0,
+        "unitsLost": 52,
+        "cityDestroyed": 0,
+        "winRate": 0.2375,
+        "pointsRate": 0.2375,
+        "meanRank": 2.44375,
+        "meanWinYears": 5.105263157894737,
+        "elo": null,
+        "ci95": [
+          0.1625,
+          0.3125
+        ]
+      },
+      {
+        "name": "Siege Master",
+        "games": 80,
+        "wins": 16,
+        "draws": 0,
+        "rank": 198,
+        "winYears": 79,
+        "land": 1102,
+        "cities": 323,
+        "production": 4875,
+        "attacks": 635,
+        "battleWins": 428,
+        "expected": 427.04896544028827,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 38,
+        "cityDestroyed": 0,
+        "winRate": 0.2,
+        "pointsRate": 0.2,
+        "meanRank": 2.475,
+        "meanWinYears": 4.9375,
+        "elo": null,
+        "ci95": [
+          0.1,
+          0.3
+        ]
+      },
+      {
+        "name": "Expansionist",
+        "games": 80,
+        "wins": 13,
+        "draws": 0,
+        "rank": 212,
+        "winYears": 65,
+        "land": 1132,
+        "cities": 283,
+        "production": 4448,
+        "attacks": 613,
+        "battleWins": 425,
+        "expected": 441.17246653390384,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 96,
+        "cityDestroyed": 0,
+        "winRate": 0.1625,
+        "pointsRate": 0.1625,
+        "meanRank": 2.65,
+        "meanWinYears": 5,
+        "elo": null,
+        "ci95": [
+          0.1,
+          0.2375
+        ]
+      },
+      {
+        "name": "Naval",
+        "games": 80,
+        "wins": 13,
+        "draws": 0,
+        "rank": 213,
+        "winYears": 63,
+        "land": 1096,
+        "cities": 289,
+        "production": 4410,
+        "attacks": 612,
+        "battleWins": 413,
+        "expected": 421.4031774924428,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 52,
+        "cityDestroyed": 0,
+        "winRate": 0.1625,
+        "pointsRate": 0.1625,
+        "meanRank": 2.6625,
+        "meanWinYears": 4.846153846153846,
+        "elo": null,
+        "ci95": [
+          0.0875,
+          0.25
+        ]
+      },
+      {
+        "name": "Baseline",
+        "games": 80,
+        "wins": 11,
+        "draws": 0,
+        "rank": 201,
+        "winYears": 53,
+        "land": 1042,
+        "cities": 292,
+        "production": 5325,
+        "attacks": 673,
+        "battleWins": 468,
+        "expected": 450.2486371908055,
+        "sieges": 16,
+        "siegeWins": 9,
+        "catapultsBuilt": 9,
+        "catapultsLost": 5,
+        "unitsLost": 43,
+        "cityDestroyed": 17,
+        "winRate": 0.1375,
+        "pointsRate": 0.1375,
+        "meanRank": 2.5125,
+        "meanWinYears": 4.818181818181818,
+        "elo": null,
+        "ci95": [
+          0.075,
+          0.2
+        ]
+      },
+      {
+        "name": "Defensive",
+        "games": 80,
+        "wins": 11,
+        "draws": 0,
+        "rank": 220.5,
+        "winYears": 63,
+        "land": 1201,
+        "cities": 305,
+        "production": 4693,
+        "attacks": 657,
+        "battleWins": 464,
+        "expected": 471.17871097306244,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 38,
+        "cityDestroyed": 0,
+        "winRate": 0.1375,
+        "pointsRate": 0.1375,
+        "meanRank": 2.75625,
+        "meanWinYears": 5.7272727272727275,
+        "elo": null,
+        "ci95": [
+          0.075,
+          0.2
+        ]
+      },
+      {
+        "name": "Conservative",
+        "games": 80,
+        "wins": 10,
+        "draws": 0,
+        "rank": 226,
+        "winYears": 53,
+        "land": 933,
+        "cities": 273,
+        "production": 4236,
+        "attacks": 371,
+        "battleWins": 283,
+        "expected": 281.43315090086315,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 6,
+        "cityDestroyed": 0,
+        "winRate": 0.125,
+        "pointsRate": 0.125,
+        "meanRank": 2.825,
+        "meanWinYears": 5.3,
+        "elo": null,
+        "ci95": [
+          0.0625,
+          0.1875
+        ]
+      },
+      {
+        "name": "Random",
+        "games": 80,
+        "wins": 0,
+        "draws": 0,
+        "rank": 294.5,
+        "winYears": 0,
+        "land": 766,
+        "cities": 73,
+        "production": 2794,
+        "attacks": 405,
+        "battleWins": 189,
+        "expected": 172.242716896274,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 152,
+        "cityDestroyed": 0,
+        "winRate": 0,
+        "pointsRate": 0,
+        "meanRank": 3.68125,
+        "meanWinYears": null,
+        "elo": null,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    ],
+    "matrix": {}
+  },
+  "outcomes": [
+    [
+      "four-holdout-0-0",
+      [
+        "Naval",
+        "City Builder",
+        "Siege Master",
+        "Economic"
+      ],
+      "Economic",
+      5
+    ],
+    [
+      "four-holdout-0-0",
+      [
+        "City Builder",
+        "Siege Master",
+        "Economic",
+        "Naval"
+      ],
+      "City Builder",
+      6
+    ],
+    [
+      "four-holdout-0-0",
+      [
+        "Siege Master",
+        "Economic",
+        "Naval",
+        "City Builder"
+      ],
+      "City Builder",
+      3
+    ],
+    [
+      "four-holdout-0-0",
+      [
+        "Economic",
+        "Naval",
+        "City Builder",
+        "Siege Master"
+      ],
+      "City Builder",
+      3
+    ],
+    [
+      "four-holdout-0-1",
+      [
+        "Strategic",
+        "Evolved-0-28",
+        "Expansionist",
+        "Disruptor"
+      ],
+      "Expansionist",
+      4
+    ],
+    [
+      "four-holdout-0-1",
+      [
+        "Evolved-0-28",
+        "Expansionist",
+        "Disruptor",
+        "Strategic"
+      ],
+      "Evolved-0-28",
+      4
+    ],
+    [
+      "four-holdout-0-1",
+      [
+        "Expansionist",
+        "Disruptor",
+        "Strategic",
+        "Evolved-0-28"
+      ],
+      "Strategic",
+      4
+    ],
+    [
+      "four-holdout-0-1",
+      [
+        "Disruptor",
+        "Strategic",
+        "Evolved-0-28",
+        "Expansionist"
+      ],
+      "Strategic",
+      4
+    ],
+    [
+      "four-holdout-0-2",
+      [
+        "Aggressive",
+        "Baseline",
+        "Random",
+        "Conservative"
+      ],
+      "Conservative",
+      4
+    ],
+    [
+      "four-holdout-0-2",
+      [
+        "Baseline",
+        "Random",
+        "Conservative",
+        "Aggressive"
+      ],
+      "Conservative",
+      5
+    ],
+    [
+      "four-holdout-0-2",
+      [
+        "Random",
+        "Conservative",
+        "Aggressive",
+        "Baseline"
+      ],
+      "Aggressive",
+      4
+    ],
+    [
+      "four-holdout-0-2",
+      [
+        "Conservative",
+        "Aggressive",
+        "Baseline",
+        "Random"
+      ],
+      "Baseline",
+      5
+    ],
+    [
+      "four-holdout-0-3",
+      [
+        "Evolved-1-16",
+        "Defensive",
+        "Evolved-3-54",
+        "Evolved-3-18"
+      ],
+      "Evolved-3-54",
+      5
+    ],
+    [
+      "four-holdout-0-3",
+      [
+        "Defensive",
+        "Evolved-3-54",
+        "Evolved-3-18",
+        "Evolved-1-16"
+      ],
+      "Evolved-3-18",
+      4
+    ],
+    [
+      "four-holdout-0-3",
+      [
+        "Evolved-3-54",
+        "Evolved-3-18",
+        "Evolved-1-16",
+        "Defensive"
+      ],
+      "Evolved-3-18",
+      6
+    ],
+    [
+      "four-holdout-0-3",
+      [
+        "Evolved-3-18",
+        "Evolved-1-16",
+        "Defensive",
+        "Evolved-3-54"
+      ],
+      "Evolved-1-16",
+      5
+    ],
+    [
+      "four-holdout-1-0",
+      [
+        "Evolved-1-16",
+        "Evolved-3-54",
+        "Strategic",
+        "Expansionist"
+      ],
+      "Strategic",
+      5
+    ],
+    [
+      "four-holdout-1-0",
+      [
+        "Evolved-3-54",
+        "Strategic",
+        "Expansionist",
+        "Evolved-1-16"
+      ],
+      "Expansionist",
+      6
+    ],
+    [
+      "four-holdout-1-0",
+      [
+        "Strategic",
+        "Expansionist",
+        "Evolved-1-16",
+        "Evolved-3-54"
+      ],
+      "Evolved-1-16",
+      4
+    ],
+    [
+      "four-holdout-1-0",
+      [
+        "Expansionist",
+        "Evolved-1-16",
+        "Evolved-3-54",
+        "Strategic"
+      ],
+      "Evolved-3-54",
+      6
+    ],
+    [
+      "four-holdout-1-1",
+      [
+        "Disruptor",
+        "Baseline",
+        "Conservative",
+        "Naval"
+      ],
+      "Naval",
+      4
+    ],
+    [
+      "four-holdout-1-1",
+      [
+        "Baseline",
+        "Conservative",
+        "Naval",
+        "Disruptor"
+      ],
+      "Disruptor",
+      5
+    ],
+    [
+      "four-holdout-1-1",
+      [
+        "Conservative",
+        "Naval",
+        "Disruptor",
+        "Baseline"
+      ],
+      "Naval",
+      6
+    ],
+    [
+      "four-holdout-1-1",
+      [
+        "Naval",
+        "Disruptor",
+        "Baseline",
+        "Conservative"
+      ],
+      "Disruptor",
+      5
+    ],
+    [
+      "four-holdout-1-2",
+      [
+        "Evolved-0-28",
+        "City Builder",
+        "Random",
+        "Defensive"
+      ],
+      "Evolved-0-28",
+      4
+    ],
+    [
+      "four-holdout-1-2",
+      [
+        "City Builder",
+        "Random",
+        "Defensive",
+        "Evolved-0-28"
+      ],
+      "City Builder",
+      4
+    ],
+    [
+      "four-holdout-1-2",
+      [
+        "Random",
+        "Defensive",
+        "Evolved-0-28",
+        "City Builder"
+      ],
+      "Evolved-0-28",
+      4
+    ],
+    [
+      "four-holdout-1-2",
+      [
+        "Defensive",
+        "Evolved-0-28",
+        "City Builder",
+        "Random"
+      ],
+      "City Builder",
+      4
+    ],
+    [
+      "four-holdout-1-3",
+      [
+        "Evolved-3-18",
+        "Economic",
+        "Siege Master",
+        "Aggressive"
+      ],
+      "Aggressive",
+      4
+    ],
+    [
+      "four-holdout-1-3",
+      [
+        "Economic",
+        "Siege Master",
+        "Aggressive",
+        "Evolved-3-18"
+      ],
+      "Siege Master",
+      5
+    ],
+    [
+      "four-holdout-1-3",
+      [
+        "Siege Master",
+        "Aggressive",
+        "Evolved-3-18",
+        "Economic"
+      ],
+      "Siege Master",
+      6
+    ],
+    [
+      "four-holdout-1-3",
+      [
+        "Aggressive",
+        "Evolved-3-18",
+        "Economic",
+        "Siege Master"
+      ],
+      "Aggressive",
+      5
+    ],
+    [
+      "four-holdout-2-0",
+      [
+        "Evolved-3-54",
+        "Evolved-0-28",
+        "Defensive",
+        "Evolved-3-18"
+      ],
+      "Evolved-0-28",
+      5
+    ],
+    [
+      "four-holdout-2-0",
+      [
+        "Evolved-0-28",
+        "Defensive",
+        "Evolved-3-18",
+        "Evolved-3-54"
+      ],
+      "Evolved-3-18",
+      5
+    ],
+    [
+      "four-holdout-2-0",
+      [
+        "Defensive",
+        "Evolved-3-18",
+        "Evolved-3-54",
+        "Evolved-0-28"
+      ],
+      "Defensive",
+      6
+    ],
+    [
+      "four-holdout-2-0",
+      [
+        "Evolved-3-18",
+        "Evolved-3-54",
+        "Evolved-0-28",
+        "Defensive"
+      ],
+      "Evolved-3-54",
+      5
+    ],
+    [
+      "four-holdout-2-1",
+      [
+        "Economic",
+        "Random",
+        "Disruptor",
+        "Naval"
+      ],
+      "Disruptor",
+      4
+    ],
+    [
+      "four-holdout-2-1",
+      [
+        "Random",
+        "Disruptor",
+        "Naval",
+        "Economic"
+      ],
+      "Economic",
+      4
+    ],
+    [
+      "four-holdout-2-1",
+      [
+        "Disruptor",
+        "Naval",
+        "Economic",
+        "Random"
+      ],
+      "Economic",
+      4
+    ],
+    [
+      "four-holdout-2-1",
+      [
+        "Naval",
+        "Economic",
+        "Random",
+        "Disruptor"
+      ],
+      "Disruptor",
+      5
+    ],
+    [
+      "four-holdout-2-2",
+      [
+        "Expansionist",
+        "Baseline",
+        "Evolved-1-16",
+        "Strategic"
+      ],
+      "Expansionist",
+      4
+    ],
+    [
+      "four-holdout-2-2",
+      [
+        "Baseline",
+        "Evolved-1-16",
+        "Strategic",
+        "Expansionist"
+      ],
+      "Baseline",
+      5
+    ],
+    [
+      "four-holdout-2-2",
+      [
+        "Evolved-1-16",
+        "Strategic",
+        "Expansionist",
+        "Baseline"
+      ],
+      "Evolved-1-16",
+      3
+    ],
+    [
+      "four-holdout-2-2",
+      [
+        "Strategic",
+        "Expansionist",
+        "Baseline",
+        "Evolved-1-16"
+      ],
+      "Evolved-1-16",
+      3
+    ],
+    [
+      "four-holdout-2-3",
+      [
+        "Siege Master",
+        "City Builder",
+        "Conservative",
+        "Aggressive"
+      ],
+      "City Builder",
+      5
+    ],
+    [
+      "four-holdout-2-3",
+      [
+        "City Builder",
+        "Conservative",
+        "Aggressive",
+        "Siege Master"
+      ],
+      "Aggressive",
+      5
+    ],
+    [
+      "four-holdout-2-3",
+      [
+        "Conservative",
+        "Aggressive",
+        "Siege Master",
+        "City Builder"
+      ],
+      "Conservative",
+      5
+    ],
+    [
+      "four-holdout-2-3",
+      [
+        "Aggressive",
+        "Siege Master",
+        "City Builder",
+        "Conservative"
+      ],
+      "City Builder",
+      4
+    ],
+    [
+      "four-holdout-3-0",
+      [
+        "Strategic",
+        "Expansionist",
+        "Siege Master",
+        "Evolved-3-54"
+      ],
+      "Evolved-3-54",
+      5
+    ],
+    [
+      "four-holdout-3-0",
+      [
+        "Expansionist",
+        "Siege Master",
+        "Evolved-3-54",
+        "Strategic"
+      ],
+      "Siege Master",
+      4
+    ],
+    [
+      "four-holdout-3-0",
+      [
+        "Siege Master",
+        "Evolved-3-54",
+        "Strategic",
+        "Expansionist"
+      ],
+      "Strategic",
+      6
+    ],
+    [
+      "four-holdout-3-0",
+      [
+        "Evolved-3-54",
+        "Strategic",
+        "Expansionist",
+        "Siege Master"
+      ],
+      "Evolved-3-54",
+      5
+    ],
+    [
+      "four-holdout-3-1",
+      [
+        "Evolved-1-16",
+        "Evolved-0-28",
+        "Economic",
+        "Aggressive"
+      ],
+      "Aggressive",
+      5
+    ],
+    [
+      "four-holdout-3-1",
+      [
+        "Evolved-0-28",
+        "Economic",
+        "Aggressive",
+        "Evolved-1-16"
+      ],
+      "Economic",
+      4
+    ],
+    [
+      "four-holdout-3-1",
+      [
+        "Economic",
+        "Aggressive",
+        "Evolved-1-16",
+        "Evolved-0-28"
+      ],
+      "Evolved-0-28",
+      5
+    ],
+    [
+      "four-holdout-3-1",
+      [
+        "Aggressive",
+        "Evolved-1-16",
+        "Evolved-0-28",
+        "Economic"
+      ],
+      "Evolved-0-28",
+      4
+    ],
+    [
+      "four-holdout-3-2",
+      [
+        "Evolved-3-18",
+        "Conservative",
+        "Defensive",
+        "Random"
+      ],
+      "Conservative",
+      6
+    ],
+    [
+      "four-holdout-3-2",
+      [
+        "Conservative",
+        "Defensive",
+        "Random",
+        "Evolved-3-18"
+      ],
+      "Evolved-3-18",
+      5
+    ],
+    [
+      "four-holdout-3-2",
+      [
+        "Defensive",
+        "Random",
+        "Evolved-3-18",
+        "Conservative"
+      ],
+      "Evolved-3-18",
+      4
+    ],
+    [
+      "four-holdout-3-2",
+      [
+        "Random",
+        "Evolved-3-18",
+        "Conservative",
+        "Defensive"
+      ],
+      "Evolved-3-18",
+      4
+    ],
+    [
+      "four-holdout-3-3",
+      [
+        "Naval",
+        "Disruptor",
+        "Baseline",
+        "City Builder"
+      ],
+      "Disruptor",
+      7
+    ],
+    [
+      "four-holdout-3-3",
+      [
+        "Disruptor",
+        "Baseline",
+        "City Builder",
+        "Naval"
+      ],
+      "Disruptor",
+      5
+    ],
+    [
+      "four-holdout-3-3",
+      [
+        "Baseline",
+        "City Builder",
+        "Naval",
+        "Disruptor"
+      ],
+      "City Builder",
+      3
+    ],
+    [
+      "four-holdout-3-3",
+      [
+        "City Builder",
+        "Naval",
+        "Disruptor",
+        "Baseline"
+      ],
+      "Naval",
+      5
+    ],
+    [
+      "four-holdout-4-0",
+      [
+        "Strategic",
+        "Siege Master",
+        "Expansionist",
+        "City Builder"
+      ],
+      "City Builder",
+      4
+    ],
+    [
+      "four-holdout-4-0",
+      [
+        "Siege Master",
+        "Expansionist",
+        "City Builder",
+        "Strategic"
+      ],
+      "Strategic",
+      5
+    ],
+    [
+      "four-holdout-4-0",
+      [
+        "Expansionist",
+        "City Builder",
+        "Strategic",
+        "Siege Master"
+      ],
+      "City Builder",
+      6
+    ],
+    [
+      "four-holdout-4-0",
+      [
+        "City Builder",
+        "Strategic",
+        "Siege Master",
+        "Expansionist"
+      ],
+      "City Builder",
+      5
+    ],
+    [
+      "four-holdout-4-1",
+      [
+        "Evolved-0-28",
+        "Conservative",
+        "Random",
+        "Evolved-3-18"
+      ],
+      "Evolved-0-28",
+      5
+    ],
+    [
+      "four-holdout-4-1",
+      [
+        "Conservative",
+        "Random",
+        "Evolved-3-18",
+        "Evolved-0-28"
+      ],
+      "Evolved-0-28",
+      4
+    ],
+    [
+      "four-holdout-4-1",
+      [
+        "Random",
+        "Evolved-3-18",
+        "Evolved-0-28",
+        "Conservative"
+      ],
+      "Evolved-3-18",
+      4
+    ],
+    [
+      "four-holdout-4-1",
+      [
+        "Evolved-3-18",
+        "Evolved-0-28",
+        "Conservative",
+        "Random"
+      ],
+      "Evolved-3-18",
+      4
+    ],
+    [
+      "four-holdout-4-2",
+      [
+        "Naval",
+        "Disruptor",
+        "Baseline",
+        "Evolved-3-54"
+      ],
+      "Evolved-3-54",
+      5
+    ],
+    [
+      "four-holdout-4-2",
+      [
+        "Disruptor",
+        "Baseline",
+        "Evolved-3-54",
+        "Naval"
+      ],
+      "Evolved-3-54",
+      6
+    ],
+    [
+      "four-holdout-4-2",
+      [
+        "Baseline",
+        "Evolved-3-54",
+        "Naval",
+        "Disruptor"
+      ],
+      "Naval",
+      8
+    ],
+    [
+      "four-holdout-4-2",
+      [
+        "Evolved-3-54",
+        "Naval",
+        "Disruptor",
+        "Baseline"
+      ],
+      "Naval",
+      4
+    ],
+    [
+      "four-holdout-4-3",
+      [
+        "Aggressive",
+        "Defensive",
+        "Evolved-1-16",
+        "Economic"
+      ],
+      "Evolved-1-16",
+      4
+    ],
+    [
+      "four-holdout-4-3",
+      [
+        "Defensive",
+        "Evolved-1-16",
+        "Economic",
+        "Aggressive"
+      ],
+      "Economic",
+      5
+    ],
+    [
+      "four-holdout-4-3",
+      [
+        "Evolved-1-16",
+        "Economic",
+        "Aggressive",
+        "Defensive"
+      ],
+      "Economic",
+      4
+    ],
+    [
+      "four-holdout-4-3",
+      [
+        "Economic",
+        "Aggressive",
+        "Defensive",
+        "Evolved-1-16"
+      ],
+      "Aggressive",
+      4
+    ],
+    [
+      "four-holdout-5-0",
+      [
+        "Evolved-1-16",
+        "Siege Master",
+        "Strategic",
+        "Evolved-3-54"
+      ],
+      "Strategic",
+      6
+    ],
+    [
+      "four-holdout-5-0",
+      [
+        "Siege Master",
+        "Strategic",
+        "Evolved-3-54",
+        "Evolved-1-16"
+      ],
+      "Evolved-3-54",
+      6
+    ],
+    [
+      "four-holdout-5-0",
+      [
+        "Strategic",
+        "Evolved-3-54",
+        "Evolved-1-16",
+        "Siege Master"
+      ],
+      "Evolved-1-16",
+      4
+    ],
+    [
+      "four-holdout-5-0",
+      [
+        "Evolved-3-54",
+        "Evolved-1-16",
+        "Siege Master",
+        "Strategic"
+      ],
+      "Strategic",
+      6
+    ],
+    [
+      "four-holdout-5-1",
+      [
+        "Baseline",
+        "Defensive",
+        "Aggressive",
+        "Economic"
+      ],
+      "Aggressive",
+      7
+    ],
+    [
+      "four-holdout-5-1",
+      [
+        "Defensive",
+        "Aggressive",
+        "Economic",
+        "Baseline"
+      ],
+      "Aggressive",
+      7
+    ],
+    [
+      "four-holdout-5-1",
+      [
+        "Aggressive",
+        "Economic",
+        "Baseline",
+        "Defensive"
+      ],
+      "Defensive",
+      6
+    ],
+    [
+      "four-holdout-5-1",
+      [
+        "Economic",
+        "Baseline",
+        "Defensive",
+        "Aggressive"
+      ],
+      "Aggressive",
+      6
+    ],
+    [
+      "four-holdout-5-2",
+      [
+        "Evolved-3-18",
+        "Random",
+        "Evolved-0-28",
+        "City Builder"
+      ],
+      "Evolved-3-18",
+      6
+    ],
+    [
+      "four-holdout-5-2",
+      [
+        "Random",
+        "Evolved-0-28",
+        "City Builder",
+        "Evolved-3-18"
+      ],
+      "Evolved-0-28",
+      5
+    ],
+    [
+      "four-holdout-5-2",
+      [
+        "Evolved-0-28",
+        "City Builder",
+        "Evolved-3-18",
+        "Random"
+      ],
+      "City Builder",
+      4
+    ],
+    [
+      "four-holdout-5-2",
+      [
+        "City Builder",
+        "Evolved-3-18",
+        "Random",
+        "Evolved-0-28"
+      ],
+      "City Builder",
+      4
+    ],
+    [
+      "four-holdout-5-3",
+      [
+        "Expansionist",
+        "Naval",
+        "Conservative",
+        "Disruptor"
+      ],
+      "Disruptor",
+      6
+    ],
+    [
+      "four-holdout-5-3",
+      [
+        "Naval",
+        "Conservative",
+        "Disruptor",
+        "Expansionist"
+      ],
+      "Expansionist",
+      5
+    ],
+    [
+      "four-holdout-5-3",
+      [
+        "Conservative",
+        "Disruptor",
+        "Expansionist",
+        "Naval"
+      ],
+      "Disruptor",
+      6
+    ],
+    [
+      "four-holdout-5-3",
+      [
+        "Disruptor",
+        "Expansionist",
+        "Naval",
+        "Conservative"
+      ],
+      "Naval",
+      4
+    ],
+    [
+      "four-holdout-6-0",
+      [
+        "Evolved-1-16",
+        "Strategic",
+        "Siege Master",
+        "City Builder"
+      ],
+      "Strategic",
+      5
+    ],
+    [
+      "four-holdout-6-0",
+      [
+        "Strategic",
+        "Siege Master",
+        "City Builder",
+        "Evolved-1-16"
+      ],
+      "Strategic",
+      5
+    ],
+    [
+      "four-holdout-6-0",
+      [
+        "Siege Master",
+        "City Builder",
+        "Evolved-1-16",
+        "Strategic"
+      ],
+      "Evolved-1-16",
+      4
+    ],
+    [
+      "four-holdout-6-0",
+      [
+        "City Builder",
+        "Evolved-1-16",
+        "Strategic",
+        "Siege Master"
+      ],
+      "City Builder",
+      5
+    ],
+    [
+      "four-holdout-6-1",
+      [
+        "Evolved-0-28",
+        "Expansionist",
+        "Baseline",
+        "Naval"
+      ],
+      "Naval",
+      6
+    ],
+    [
+      "four-holdout-6-1",
+      [
+        "Expansionist",
+        "Baseline",
+        "Naval",
+        "Evolved-0-28"
+      ],
+      "Evolved-0-28",
+      3
+    ],
+    [
+      "four-holdout-6-1",
+      [
+        "Baseline",
+        "Naval",
+        "Evolved-0-28",
+        "Expansionist"
+      ],
+      "Evolved-0-28",
+      7
+    ],
+    [
+      "four-holdout-6-1",
+      [
+        "Naval",
+        "Evolved-0-28",
+        "Expansionist",
+        "Baseline"
+      ],
+      "Evolved-0-28",
+      4
+    ],
+    [
+      "four-holdout-6-2",
+      [
+        "Disruptor",
+        "Aggressive",
+        "Evolved-3-18",
+        "Evolved-3-54"
+      ],
+      "Aggressive",
+      5
+    ],
+    [
+      "four-holdout-6-2",
+      [
+        "Aggressive",
+        "Evolved-3-18",
+        "Evolved-3-54",
+        "Disruptor"
+      ],
+      "Evolved-3-54",
+      4
+    ],
+    [
+      "four-holdout-6-2",
+      [
+        "Evolved-3-18",
+        "Evolved-3-54",
+        "Disruptor",
+        "Aggressive"
+      ],
+      "Aggressive",
+      4
+    ],
+    [
+      "four-holdout-6-2",
+      [
+        "Evolved-3-54",
+        "Disruptor",
+        "Aggressive",
+        "Evolved-3-18"
+      ],
+      "Aggressive",
+      5
+    ],
+    [
+      "four-holdout-6-3",
+      [
+        "Random",
+        "Conservative",
+        "Defensive",
+        "Economic"
+      ],
+      "Economic",
+      3
+    ],
+    [
+      "four-holdout-6-3",
+      [
+        "Conservative",
+        "Defensive",
+        "Economic",
+        "Random"
+      ],
+      "Conservative",
+      5
+    ],
+    [
+      "four-holdout-6-3",
+      [
+        "Defensive",
+        "Economic",
+        "Random",
+        "Conservative"
+      ],
+      "Economic",
+      5
+    ],
+    [
+      "four-holdout-6-3",
+      [
+        "Economic",
+        "Random",
+        "Conservative",
+        "Defensive"
+      ],
+      "Defensive",
+      5
+    ],
+    [
+      "four-holdout-7-0",
+      [
+        "Aggressive",
+        "Conservative",
+        "Random",
+        "City Builder"
+      ],
+      "City Builder",
+      6
+    ],
+    [
+      "four-holdout-7-0",
+      [
+        "Conservative",
+        "Random",
+        "City Builder",
+        "Aggressive"
+      ],
+      "Conservative",
+      8
+    ],
+    [
+      "four-holdout-7-0",
+      [
+        "Random",
+        "City Builder",
+        "Aggressive",
+        "Conservative"
+      ],
+      "Aggressive",
+      7
+    ],
+    [
+      "four-holdout-7-0",
+      [
+        "City Builder",
+        "Aggressive",
+        "Conservative",
+        "Random"
+      ],
+      "Aggressive",
+      7
+    ],
+    [
+      "four-holdout-7-1",
+      [
+        "Evolved-3-18",
+        "Naval",
+        "Evolved-0-28",
+        "Evolved-1-16"
+      ],
+      "Evolved-0-28",
+      4
+    ],
+    [
+      "four-holdout-7-1",
+      [
+        "Naval",
+        "Evolved-0-28",
+        "Evolved-1-16",
+        "Evolved-3-18"
+      ],
+      "Evolved-1-16",
+      5
+    ],
+    [
+      "four-holdout-7-1",
+      [
+        "Evolved-0-28",
+        "Evolved-1-16",
+        "Evolved-3-18",
+        "Naval"
+      ],
+      "Evolved-3-18",
+      4
+    ],
+    [
+      "four-holdout-7-1",
+      [
+        "Evolved-1-16",
+        "Evolved-3-18",
+        "Naval",
+        "Evolved-0-28"
+      ],
+      "Evolved-0-28",
+      4
+    ],
+    [
+      "four-holdout-7-2",
+      [
+        "Evolved-3-54",
+        "Defensive",
+        "Baseline",
+        "Expansionist"
+      ],
+      "Baseline",
+      5
+    ],
+    [
+      "four-holdout-7-2",
+      [
+        "Defensive",
+        "Baseline",
+        "Expansionist",
+        "Evolved-3-54"
+      ],
+      "Expansionist",
+      6
+    ],
+    [
+      "four-holdout-7-2",
+      [
+        "Baseline",
+        "Expansionist",
+        "Evolved-3-54",
+        "Defensive"
+      ],
+      "Evolved-3-54",
+      5
+    ],
+    [
+      "four-holdout-7-2",
+      [
+        "Expansionist",
+        "Evolved-3-54",
+        "Defensive",
+        "Baseline"
+      ],
+      "Evolved-3-54",
+      6
+    ],
+    [
+      "four-holdout-7-3",
+      [
+        "Strategic",
+        "Siege Master",
+        "Economic",
+        "Disruptor"
+      ],
+      "Economic",
+      4
+    ],
+    [
+      "four-holdout-7-3",
+      [
+        "Siege Master",
+        "Economic",
+        "Disruptor",
+        "Strategic"
+      ],
+      "Economic",
+      4
+    ],
+    [
+      "four-holdout-7-3",
+      [
+        "Economic",
+        "Disruptor",
+        "Strategic",
+        "Siege Master"
+      ],
+      "Disruptor",
+      4
+    ],
+    [
+      "four-holdout-7-3",
+      [
+        "Disruptor",
+        "Strategic",
+        "Siege Master",
+        "Economic"
+      ],
+      "Strategic",
+      6
+    ],
+    [
+      "four-holdout-8-0",
+      [
+        "Economic",
+        "Siege Master",
+        "Evolved-3-18",
+        "Disruptor"
+      ],
+      "Siege Master",
+      5
+    ],
+    [
+      "four-holdout-8-0",
+      [
+        "Siege Master",
+        "Evolved-3-18",
+        "Disruptor",
+        "Economic"
+      ],
+      "Evolved-3-18",
+      3
+    ],
+    [
+      "four-holdout-8-0",
+      [
+        "Evolved-3-18",
+        "Disruptor",
+        "Economic",
+        "Siege Master"
+      ],
+      "Evolved-3-18",
+      4
+    ],
+    [
+      "four-holdout-8-0",
+      [
+        "Disruptor",
+        "Economic",
+        "Siege Master",
+        "Evolved-3-18"
+      ],
+      "Disruptor",
+      8
+    ],
+    [
+      "four-holdout-8-1",
+      [
+        "Defensive",
+        "Baseline",
+        "Expansionist",
+        "Aggressive"
+      ],
+      "Aggressive",
+      5
+    ],
+    [
+      "four-holdout-8-1",
+      [
+        "Baseline",
+        "Expansionist",
+        "Aggressive",
+        "Defensive"
+      ],
+      "Aggressive",
+      5
+    ],
+    [
+      "four-holdout-8-1",
+      [
+        "Expansionist",
+        "Aggressive",
+        "Defensive",
+        "Baseline"
+      ],
+      "Baseline",
+      4
+    ],
+    [
+      "four-holdout-8-1",
+      [
+        "Aggressive",
+        "Defensive",
+        "Baseline",
+        "Expansionist"
+      ],
+      "Expansionist",
+      6
+    ],
+    [
+      "four-holdout-8-2",
+      [
+        "Naval",
+        "Strategic",
+        "Random",
+        "Evolved-1-16"
+      ],
+      "Strategic",
+      4
+    ],
+    [
+      "four-holdout-8-2",
+      [
+        "Strategic",
+        "Random",
+        "Evolved-1-16",
+        "Naval"
+      ],
+      "Evolved-1-16",
+      5
+    ],
+    [
+      "four-holdout-8-2",
+      [
+        "Random",
+        "Evolved-1-16",
+        "Naval",
+        "Strategic"
+      ],
+      "Evolved-1-16",
+      4
+    ],
+    [
+      "four-holdout-8-2",
+      [
+        "Evolved-1-16",
+        "Naval",
+        "Strategic",
+        "Random"
+      ],
+      "Evolved-1-16",
+      4
+    ],
+    [
+      "four-holdout-8-3",
+      [
+        "Conservative",
+        "City Builder",
+        "Evolved-0-28",
+        "Evolved-3-54"
+      ],
+      "City Builder",
+      4
+    ],
+    [
+      "four-holdout-8-3",
+      [
+        "City Builder",
+        "Evolved-0-28",
+        "Evolved-3-54",
+        "Conservative"
+      ],
+      "Evolved-0-28",
+      3
+    ],
+    [
+      "four-holdout-8-3",
+      [
+        "Evolved-0-28",
+        "Evolved-3-54",
+        "Conservative",
+        "City Builder"
+      ],
+      "Evolved-3-54",
+      4
+    ],
+    [
+      "four-holdout-8-3",
+      [
+        "Evolved-3-54",
+        "Conservative",
+        "City Builder",
+        "Evolved-0-28"
+      ],
+      "Evolved-3-54",
+      5
+    ],
+    [
+      "four-holdout-9-0",
+      [
+        "City Builder",
+        "Random",
+        "Economic",
+        "Baseline"
+      ],
+      "Economic",
+      3
+    ],
+    [
+      "four-holdout-9-0",
+      [
+        "Random",
+        "Economic",
+        "Baseline",
+        "City Builder"
+      ],
+      "City Builder",
+      4
+    ],
+    [
+      "four-holdout-9-0",
+      [
+        "Economic",
+        "Baseline",
+        "City Builder",
+        "Random"
+      ],
+      "City Builder",
+      5
+    ],
+    [
+      "four-holdout-9-0",
+      [
+        "Baseline",
+        "City Builder",
+        "Random",
+        "Economic"
+      ],
+      "City Builder",
+      4
+    ],
+    [
+      "four-holdout-9-1",
+      [
+        "Naval",
+        "Siege Master",
+        "Evolved-3-18",
+        "Disruptor"
+      ],
+      "Evolved-3-18",
+      4
+    ],
+    [
+      "four-holdout-9-1",
+      [
+        "Siege Master",
+        "Evolved-3-18",
+        "Disruptor",
+        "Naval"
+      ],
+      "Evolved-3-18",
+      5
+    ],
+    [
+      "four-holdout-9-1",
+      [
+        "Evolved-3-18",
+        "Disruptor",
+        "Naval",
+        "Siege Master"
+      ],
+      "Siege Master",
+      5
+    ],
+    [
+      "four-holdout-9-1",
+      [
+        "Disruptor",
+        "Naval",
+        "Siege Master",
+        "Evolved-3-18"
+      ],
+      "Naval",
+      5
+    ],
+    [
+      "four-holdout-9-2",
+      [
+        "Conservative",
+        "Defensive",
+        "Evolved-3-54",
+        "Aggressive"
+      ],
+      "Evolved-3-54",
+      4
+    ],
+    [
+      "four-holdout-9-2",
+      [
+        "Defensive",
+        "Evolved-3-54",
+        "Aggressive",
+        "Conservative"
+      ],
+      "Evolved-3-54",
+      5
+    ],
+    [
+      "four-holdout-9-2",
+      [
+        "Evolved-3-54",
+        "Aggressive",
+        "Conservative",
+        "Defensive"
+      ],
+      "Conservative",
+      4
+    ],
+    [
+      "four-holdout-9-2",
+      [
+        "Aggressive",
+        "Conservative",
+        "Defensive",
+        "Evolved-3-54"
+      ],
+      "Defensive",
+      5
+    ],
+    [
+      "four-holdout-9-3",
+      [
+        "Evolved-0-28",
+        "Expansionist",
+        "Evolved-1-16",
+        "Strategic"
+      ],
+      "Evolved-0-28",
+      3
+    ],
+    [
+      "four-holdout-9-3",
+      [
+        "Expansionist",
+        "Evolved-1-16",
+        "Strategic",
+        "Evolved-0-28"
+      ],
+      "Evolved-1-16",
+      4
+    ],
+    [
+      "four-holdout-9-3",
+      [
+        "Evolved-1-16",
+        "Strategic",
+        "Evolved-0-28",
+        "Expansionist"
+      ],
+      "Evolved-0-28",
+      4
+    ],
+    [
+      "four-holdout-9-3",
+      [
+        "Strategic",
+        "Evolved-0-28",
+        "Expansionist",
+        "Evolved-1-16"
+      ],
+      "Evolved-1-16",
+      5
+    ],
+    [
+      "four-holdout-10-0",
+      [
+        "Defensive",
+        "Evolved-0-28",
+        "Evolved-3-54",
+        "Economic"
+      ],
+      "Evolved-0-28",
+      4
+    ],
+    [
+      "four-holdout-10-0",
+      [
+        "Evolved-0-28",
+        "Evolved-3-54",
+        "Economic",
+        "Defensive"
+      ],
+      "Evolved-3-54",
+      4
+    ],
+    [
+      "four-holdout-10-0",
+      [
+        "Evolved-3-54",
+        "Economic",
+        "Defensive",
+        "Evolved-0-28"
+      ],
+      "Evolved-0-28",
+      5
+    ],
+    [
+      "four-holdout-10-0",
+      [
+        "Economic",
+        "Defensive",
+        "Evolved-0-28",
+        "Evolved-3-54"
+      ],
+      "Evolved-3-54",
+      7
+    ],
+    [
+      "four-holdout-10-1",
+      [
+        "Evolved-1-16",
+        "Random",
+        "City Builder",
+        "Strategic"
+      ],
+      "Evolved-1-16",
+      4
+    ],
+    [
+      "four-holdout-10-1",
+      [
+        "Random",
+        "City Builder",
+        "Strategic",
+        "Evolved-1-16"
+      ],
+      "Evolved-1-16",
+      3
+    ],
+    [
+      "four-holdout-10-1",
+      [
+        "City Builder",
+        "Strategic",
+        "Evolved-1-16",
+        "Random"
+      ],
+      "Evolved-1-16",
+      3
+    ],
+    [
+      "four-holdout-10-1",
+      [
+        "Strategic",
+        "Evolved-1-16",
+        "Random",
+        "City Builder"
+      ],
+      "Evolved-1-16",
+      3
+    ],
+    [
+      "four-holdout-10-2",
+      [
+        "Baseline",
+        "Naval",
+        "Conservative",
+        "Evolved-3-18"
+      ],
+      "Evolved-3-18",
+      5
+    ],
+    [
+      "four-holdout-10-2",
+      [
+        "Naval",
+        "Conservative",
+        "Evolved-3-18",
+        "Baseline"
+      ],
+      "Conservative",
+      7
+    ],
+    [
+      "four-holdout-10-2",
+      [
+        "Conservative",
+        "Evolved-3-18",
+        "Baseline",
+        "Naval"
+      ],
+      "Evolved-3-18",
+      7
+    ],
+    [
+      "four-holdout-10-2",
+      [
+        "Evolved-3-18",
+        "Baseline",
+        "Naval",
+        "Conservative"
+      ],
+      "Baseline",
+      6
+    ],
+    [
+      "four-holdout-10-3",
+      [
+        "Expansionist",
+        "Aggressive",
+        "Siege Master",
+        "Disruptor"
+      ],
+      "Aggressive",
+      6
+    ],
+    [
+      "four-holdout-10-3",
+      [
+        "Aggressive",
+        "Siege Master",
+        "Disruptor",
+        "Expansionist"
+      ],
+      "Aggressive",
+      4
+    ],
+    [
+      "four-holdout-10-3",
+      [
+        "Siege Master",
+        "Disruptor",
+        "Expansionist",
+        "Aggressive"
+      ],
+      "Expansionist",
+      5
+    ],
+    [
+      "four-holdout-10-3",
+      [
+        "Disruptor",
+        "Expansionist",
+        "Aggressive",
+        "Siege Master"
+      ],
+      "Disruptor",
+      5
+    ],
+    [
+      "four-holdout-11-0",
+      [
+        "Disruptor",
+        "Evolved-0-28",
+        "Economic",
+        "Evolved-3-54"
+      ],
+      "Evolved-3-54",
+      4
+    ],
+    [
+      "four-holdout-11-0",
+      [
+        "Evolved-0-28",
+        "Economic",
+        "Evolved-3-54",
+        "Disruptor"
+      ],
+      "Economic",
+      3
+    ],
+    [
+      "four-holdout-11-0",
+      [
+        "Economic",
+        "Evolved-3-54",
+        "Disruptor",
+        "Evolved-0-28"
+      ],
+      "Disruptor",
+      3
+    ],
+    [
+      "four-holdout-11-0",
+      [
+        "Evolved-3-54",
+        "Disruptor",
+        "Evolved-0-28",
+        "Economic"
+      ],
+      "Evolved-0-28",
+      3
+    ],
+    [
+      "four-holdout-11-1",
+      [
+        "Evolved-3-18",
+        "Siege Master",
+        "Aggressive",
+        "Evolved-1-16"
+      ],
+      "Evolved-3-18",
+      4
+    ],
+    [
+      "four-holdout-11-1",
+      [
+        "Siege Master",
+        "Aggressive",
+        "Evolved-1-16",
+        "Evolved-3-18"
+      ],
+      "Evolved-1-16",
+      4
+    ],
+    [
+      "four-holdout-11-1",
+      [
+        "Aggressive",
+        "Evolved-1-16",
+        "Evolved-3-18",
+        "Siege Master"
+      ],
+      "Evolved-1-16",
+      4
+    ],
+    [
+      "four-holdout-11-1",
+      [
+        "Evolved-1-16",
+        "Evolved-3-18",
+        "Siege Master",
+        "Aggressive"
+      ],
+      "Evolved-1-16",
+      3
+    ],
+    [
+      "four-holdout-11-2",
+      [
+        "Strategic",
+        "Conservative",
+        "City Builder",
+        "Defensive"
+      ],
+      "Strategic",
+      5
+    ],
+    [
+      "four-holdout-11-2",
+      [
+        "Conservative",
+        "City Builder",
+        "Defensive",
+        "Strategic"
+      ],
+      "Strategic",
+      4
+    ],
+    [
+      "four-holdout-11-2",
+      [
+        "City Builder",
+        "Defensive",
+        "Strategic",
+        "Conservative"
+      ],
+      "Conservative",
+      4
+    ],
+    [
+      "four-holdout-11-2",
+      [
+        "Defensive",
+        "Strategic",
+        "Conservative",
+        "City Builder"
+      ],
+      "City Builder",
+      4
+    ],
+    [
+      "four-holdout-11-3",
+      [
+        "Baseline",
+        "Expansionist",
+        "Naval",
+        "Random"
+      ],
+      "Baseline",
+      5
+    ],
+    [
+      "four-holdout-11-3",
+      [
+        "Expansionist",
+        "Naval",
+        "Random",
+        "Baseline"
+      ],
+      "Baseline",
+      7
+    ],
+    [
+      "four-holdout-11-3",
+      [
+        "Naval",
+        "Random",
+        "Baseline",
+        "Expansionist"
+      ],
+      "Expansionist",
+      5
+    ],
+    [
+      "four-holdout-11-3",
+      [
+        "Random",
+        "Baseline",
+        "Expansionist",
+        "Naval"
+      ],
+      "Expansionist",
+      5
+    ],
+    [
+      "four-holdout-12-0",
+      [
+        "Evolved-0-28",
+        "City Builder",
+        "Aggressive",
+        "Disruptor"
+      ],
+      "Evolved-0-28",
+      4
+    ],
+    [
+      "four-holdout-12-0",
+      [
+        "City Builder",
+        "Aggressive",
+        "Disruptor",
+        "Evolved-0-28"
+      ],
+      "Evolved-0-28",
+      4
+    ],
+    [
+      "four-holdout-12-0",
+      [
+        "Aggressive",
+        "Disruptor",
+        "Evolved-0-28",
+        "City Builder"
+      ],
+      "Disruptor",
+      4
+    ],
+    [
+      "four-holdout-12-0",
+      [
+        "Disruptor",
+        "Evolved-0-28",
+        "City Builder",
+        "Aggressive"
+      ],
+      "Evolved-0-28",
+      4
+    ],
+    [
+      "four-holdout-12-1",
+      [
+        "Evolved-3-18",
+        "Naval",
+        "Evolved-3-54",
+        "Conservative"
+      ],
+      "Evolved-3-54",
+      4
+    ],
+    [
+      "four-holdout-12-1",
+      [
+        "Naval",
+        "Evolved-3-54",
+        "Conservative",
+        "Evolved-3-18"
+      ],
+      "Evolved-3-18",
+      3
+    ],
+    [
+      "four-holdout-12-1",
+      [
+        "Evolved-3-54",
+        "Conservative",
+        "Evolved-3-18",
+        "Naval"
+      ],
+      "Evolved-3-18",
+      4
+    ],
+    [
+      "four-holdout-12-1",
+      [
+        "Conservative",
+        "Evolved-3-18",
+        "Naval",
+        "Evolved-3-54"
+      ],
+      "Evolved-3-18",
+      3
+    ],
+    [
+      "four-holdout-12-2",
+      [
+        "Random",
+        "Baseline",
+        "Defensive",
+        "Evolved-1-16"
+      ],
+      "Evolved-1-16",
+      4
+    ],
+    [
+      "four-holdout-12-2",
+      [
+        "Baseline",
+        "Defensive",
+        "Evolved-1-16",
+        "Random"
+      ],
+      "Evolved-1-16",
+      5
+    ],
+    [
+      "four-holdout-12-2",
+      [
+        "Defensive",
+        "Evolved-1-16",
+        "Random",
+        "Baseline"
+      ],
+      "Defensive",
+      5
+    ],
+    [
+      "four-holdout-12-2",
+      [
+        "Evolved-1-16",
+        "Random",
+        "Baseline",
+        "Defensive"
+      ],
+      "Evolved-1-16",
+      5
+    ],
+    [
+      "four-holdout-12-3",
+      [
+        "Siege Master",
+        "Economic",
+        "Strategic",
+        "Expansionist"
+      ],
+      "Siege Master",
+      5
+    ],
+    [
+      "four-holdout-12-3",
+      [
+        "Economic",
+        "Strategic",
+        "Expansionist",
+        "Siege Master"
+      ],
+      "Economic",
+      5
+    ],
+    [
+      "four-holdout-12-3",
+      [
+        "Strategic",
+        "Expansionist",
+        "Siege Master",
+        "Economic"
+      ],
+      "Economic",
+      5
+    ],
+    [
+      "four-holdout-12-3",
+      [
+        "Expansionist",
+        "Siege Master",
+        "Economic",
+        "Strategic"
+      ],
+      "Siege Master",
+      5
+    ],
+    [
+      "four-holdout-13-0",
+      [
+        "Evolved-1-16",
+        "Economic",
+        "Evolved-3-54",
+        "Evolved-0-28"
+      ],
+      "Evolved-0-28",
+      4
+    ],
+    [
+      "four-holdout-13-0",
+      [
+        "Economic",
+        "Evolved-3-54",
+        "Evolved-0-28",
+        "Evolved-1-16"
+      ],
+      "Evolved-1-16",
+      3
+    ],
+    [
+      "four-holdout-13-0",
+      [
+        "Evolved-3-54",
+        "Evolved-0-28",
+        "Evolved-1-16",
+        "Economic"
+      ],
+      "Evolved-1-16",
+      3
+    ],
+    [
+      "four-holdout-13-0",
+      [
+        "Evolved-0-28",
+        "Evolved-1-16",
+        "Economic",
+        "Evolved-3-54"
+      ],
+      "Evolved-1-16",
+      4
+    ],
+    [
+      "four-holdout-13-1",
+      [
+        "Disruptor",
+        "Random",
+        "Baseline",
+        "Defensive"
+      ],
+      "Disruptor",
+      5
+    ],
+    [
+      "four-holdout-13-1",
+      [
+        "Random",
+        "Baseline",
+        "Defensive",
+        "Disruptor"
+      ],
+      "Defensive",
+      6
+    ],
+    [
+      "four-holdout-13-1",
+      [
+        "Baseline",
+        "Defensive",
+        "Disruptor",
+        "Random"
+      ],
+      "Defensive",
+      6
+    ],
+    [
+      "four-holdout-13-1",
+      [
+        "Defensive",
+        "Disruptor",
+        "Random",
+        "Baseline"
+      ],
+      "Baseline",
+      4
+    ],
+    [
+      "four-holdout-13-2",
+      [
+        "Evolved-3-18",
+        "Expansionist",
+        "City Builder",
+        "Naval"
+      ],
+      "Evolved-3-18",
+      3
+    ],
+    [
+      "four-holdout-13-2",
+      [
+        "Expansionist",
+        "City Builder",
+        "Naval",
+        "Evolved-3-18"
+      ],
+      "Evolved-3-18",
+      5
+    ],
+    [
+      "four-holdout-13-2",
+      [
+        "City Builder",
+        "Naval",
+        "Evolved-3-18",
+        "Expansionist"
+      ],
+      "City Builder",
+      4
+    ],
+    [
+      "four-holdout-13-2",
+      [
+        "Naval",
+        "Evolved-3-18",
+        "Expansionist",
+        "City Builder"
+      ],
+      "Evolved-3-18",
+      5
+    ],
+    [
+      "four-holdout-13-3",
+      [
+        "Aggressive",
+        "Siege Master",
+        "Strategic",
+        "Conservative"
+      ],
+      "Conservative",
+      5
+    ],
+    [
+      "four-holdout-13-3",
+      [
+        "Siege Master",
+        "Strategic",
+        "Conservative",
+        "Aggressive"
+      ],
+      "Siege Master",
+      5
+    ],
+    [
+      "four-holdout-13-3",
+      [
+        "Strategic",
+        "Conservative",
+        "Aggressive",
+        "Siege Master"
+      ],
+      "Siege Master",
+      5
+    ],
+    [
+      "four-holdout-13-3",
+      [
+        "Conservative",
+        "Aggressive",
+        "Siege Master",
+        "Strategic"
+      ],
+      "Strategic",
+      5
+    ],
+    [
+      "four-holdout-14-0",
+      [
+        "Evolved-3-54",
+        "Baseline",
+        "Siege Master",
+        "Random"
+      ],
+      "Evolved-3-54",
+      3
+    ],
+    [
+      "four-holdout-14-0",
+      [
+        "Baseline",
+        "Siege Master",
+        "Random",
+        "Evolved-3-54"
+      ],
+      "Evolved-3-54",
+      5
+    ],
+    [
+      "four-holdout-14-0",
+      [
+        "Siege Master",
+        "Random",
+        "Evolved-3-54",
+        "Baseline"
+      ],
+      "Baseline",
+      5
+    ],
+    [
+      "four-holdout-14-0",
+      [
+        "Random",
+        "Evolved-3-54",
+        "Baseline",
+        "Siege Master"
+      ],
+      "Evolved-3-54",
+      5
+    ],
+    [
+      "four-holdout-14-1",
+      [
+        "Evolved-1-16",
+        "Strategic",
+        "Naval",
+        "Expansionist"
+      ],
+      "Expansionist",
+      4
+    ],
+    [
+      "four-holdout-14-1",
+      [
+        "Strategic",
+        "Naval",
+        "Expansionist",
+        "Evolved-1-16"
+      ],
+      "Evolved-1-16",
+      3
+    ],
+    [
+      "four-holdout-14-1",
+      [
+        "Naval",
+        "Expansionist",
+        "Evolved-1-16",
+        "Strategic"
+      ],
+      "Strategic",
+      4
+    ],
+    [
+      "four-holdout-14-1",
+      [
+        "Expansionist",
+        "Evolved-1-16",
+        "Strategic",
+        "Naval"
+      ],
+      "Naval",
+      3
+    ],
+    [
+      "four-holdout-14-2",
+      [
+        "Economic",
+        "Evolved-0-28",
+        "Defensive",
+        "City Builder"
+      ],
+      "Evolved-0-28",
+      4
+    ],
+    [
+      "four-holdout-14-2",
+      [
+        "Evolved-0-28",
+        "Defensive",
+        "City Builder",
+        "Economic"
+      ],
+      "Defensive",
+      8
+    ],
+    [
+      "four-holdout-14-2",
+      [
+        "Defensive",
+        "City Builder",
+        "Economic",
+        "Evolved-0-28"
+      ],
+      "Evolved-0-28",
+      4
+    ],
+    [
+      "four-holdout-14-2",
+      [
+        "City Builder",
+        "Economic",
+        "Evolved-0-28",
+        "Defensive"
+      ],
+      "Evolved-0-28",
+      5
+    ],
+    [
+      "four-holdout-14-3",
+      [
+        "Aggressive",
+        "Evolved-3-18",
+        "Conservative",
+        "Disruptor"
+      ],
+      "Aggressive",
+      4
+    ],
+    [
+      "four-holdout-14-3",
+      [
+        "Evolved-3-18",
+        "Conservative",
+        "Disruptor",
+        "Aggressive"
+      ],
+      "Evolved-3-18",
+      3
+    ],
+    [
+      "four-holdout-14-3",
+      [
+        "Conservative",
+        "Disruptor",
+        "Aggressive",
+        "Evolved-3-18"
+      ],
+      "Aggressive",
+      4
+    ],
+    [
+      "four-holdout-14-3",
+      [
+        "Disruptor",
+        "Aggressive",
+        "Evolved-3-18",
+        "Conservative"
+      ],
+      "Evolved-3-18",
+      4
+    ],
+    [
+      "four-holdout-15-0",
+      [
+        "Evolved-1-16",
+        "Baseline",
+        "Siege Master",
+        "Evolved-3-54"
+      ],
+      "Siege Master",
+      6
+    ],
+    [
+      "four-holdout-15-0",
+      [
+        "Baseline",
+        "Siege Master",
+        "Evolved-3-54",
+        "Evolved-1-16"
+      ],
+      "Evolved-3-54",
+      4
+    ],
+    [
+      "four-holdout-15-0",
+      [
+        "Siege Master",
+        "Evolved-3-54",
+        "Evolved-1-16",
+        "Baseline"
+      ],
+      "Evolved-1-16",
+      6
+    ],
+    [
+      "four-holdout-15-0",
+      [
+        "Evolved-3-54",
+        "Evolved-1-16",
+        "Baseline",
+        "Siege Master"
+      ],
+      "Siege Master",
+      4
+    ],
+    [
+      "four-holdout-15-1",
+      [
+        "Expansionist",
+        "Economic",
+        "Naval",
+        "Random"
+      ],
+      "Expansionist",
+      5
+    ],
+    [
+      "four-holdout-15-1",
+      [
+        "Economic",
+        "Naval",
+        "Random",
+        "Expansionist"
+      ],
+      "Expansionist",
+      5
+    ],
+    [
+      "four-holdout-15-1",
+      [
+        "Naval",
+        "Random",
+        "Expansionist",
+        "Economic"
+      ],
+      "Naval",
+      5
+    ],
+    [
+      "four-holdout-15-1",
+      [
+        "Random",
+        "Expansionist",
+        "Economic",
+        "Naval"
+      ],
+      "Economic",
+      4
+    ],
+    [
+      "four-holdout-15-2",
+      [
+        "Strategic",
+        "Disruptor",
+        "Evolved-0-28",
+        "Conservative"
+      ],
+      "Disruptor",
+      4
+    ],
+    [
+      "four-holdout-15-2",
+      [
+        "Disruptor",
+        "Evolved-0-28",
+        "Conservative",
+        "Strategic"
+      ],
+      "Evolved-0-28",
+      4
+    ],
+    [
+      "four-holdout-15-2",
+      [
+        "Evolved-0-28",
+        "Conservative",
+        "Strategic",
+        "Disruptor"
+      ],
+      "Evolved-0-28",
+      6
+    ],
+    [
+      "four-holdout-15-2",
+      [
+        "Conservative",
+        "Strategic",
+        "Disruptor",
+        "Evolved-0-28"
+      ],
+      "Strategic",
+      4
+    ],
+    [
+      "four-holdout-15-3",
+      [
+        "City Builder",
+        "Evolved-3-18",
+        "Aggressive",
+        "Defensive"
+      ],
+      "City Builder",
+      4
+    ],
+    [
+      "four-holdout-15-3",
+      [
+        "Evolved-3-18",
+        "Aggressive",
+        "Defensive",
+        "City Builder"
+      ],
+      "Evolved-3-18",
+      4
+    ],
+    [
+      "four-holdout-15-3",
+      [
+        "Aggressive",
+        "Defensive",
+        "City Builder",
+        "Evolved-3-18"
+      ],
+      "City Builder",
+      6
+    ],
+    [
+      "four-holdout-15-3",
+      [
+        "Defensive",
+        "City Builder",
+        "Evolved-3-18",
+        "Aggressive"
+      ],
+      "City Builder",
+      4
+    ],
+    [
+      "four-holdout-16-0",
+      [
+        "Strategic",
+        "Baseline",
+        "Defensive",
+        "Disruptor"
+      ],
+      "Disruptor",
+      7
+    ],
+    [
+      "four-holdout-16-0",
+      [
+        "Baseline",
+        "Defensive",
+        "Disruptor",
+        "Strategic"
+      ],
+      "Strategic",
+      7
+    ],
+    [
+      "four-holdout-16-0",
+      [
+        "Defensive",
+        "Disruptor",
+        "Strategic",
+        "Baseline"
+      ],
+      "Disruptor",
+      6
+    ],
+    [
+      "four-holdout-16-0",
+      [
+        "Disruptor",
+        "Strategic",
+        "Baseline",
+        "Defensive"
+      ],
+      "Strategic",
+      6
+    ],
+    [
+      "four-holdout-16-1",
+      [
+        "Naval",
+        "Evolved-1-16",
+        "City Builder",
+        "Siege Master"
+      ],
+      "Evolved-1-16",
+      4
+    ],
+    [
+      "four-holdout-16-1",
+      [
+        "Evolved-1-16",
+        "City Builder",
+        "Siege Master",
+        "Naval"
+      ],
+      "City Builder",
+      5
+    ],
+    [
+      "four-holdout-16-1",
+      [
+        "City Builder",
+        "Siege Master",
+        "Naval",
+        "Evolved-1-16"
+      ],
+      "Evolved-1-16",
+      4
+    ],
+    [
+      "four-holdout-16-1",
+      [
+        "Siege Master",
+        "Naval",
+        "Evolved-1-16",
+        "City Builder"
+      ],
+      "Naval",
+      4
+    ],
+    [
+      "four-holdout-16-2",
+      [
+        "Expansionist",
+        "Economic",
+        "Evolved-3-18",
+        "Random"
+      ],
+      "Economic",
+      3
+    ],
+    [
+      "four-holdout-16-2",
+      [
+        "Economic",
+        "Evolved-3-18",
+        "Random",
+        "Expansionist"
+      ],
+      "Economic",
+      3
+    ],
+    [
+      "four-holdout-16-2",
+      [
+        "Evolved-3-18",
+        "Random",
+        "Expansionist",
+        "Economic"
+      ],
+      "Economic",
+      4
+    ],
+    [
+      "four-holdout-16-2",
+      [
+        "Random",
+        "Expansionist",
+        "Economic",
+        "Evolved-3-18"
+      ],
+      "Evolved-3-18",
+      4
+    ],
+    [
+      "four-holdout-16-3",
+      [
+        "Conservative",
+        "Evolved-0-28",
+        "Aggressive",
+        "Evolved-3-54"
+      ],
+      "Aggressive",
+      4
+    ],
+    [
+      "four-holdout-16-3",
+      [
+        "Evolved-0-28",
+        "Aggressive",
+        "Evolved-3-54",
+        "Conservative"
+      ],
+      "Evolved-0-28",
+      5
+    ],
+    [
+      "four-holdout-16-3",
+      [
+        "Aggressive",
+        "Evolved-3-54",
+        "Conservative",
+        "Evolved-0-28"
+      ],
+      "Aggressive",
+      4
+    ],
+    [
+      "four-holdout-16-3",
+      [
+        "Evolved-3-54",
+        "Conservative",
+        "Evolved-0-28",
+        "Aggressive"
+      ],
+      "Evolved-3-54",
+      4
+    ],
+    [
+      "four-holdout-17-0",
+      [
+        "City Builder",
+        "Disruptor",
+        "Evolved-0-28",
+        "Baseline"
+      ],
+      "City Builder",
+      4
+    ],
+    [
+      "four-holdout-17-0",
+      [
+        "Disruptor",
+        "Evolved-0-28",
+        "Baseline",
+        "City Builder"
+      ],
+      "Disruptor",
+      4
+    ],
+    [
+      "four-holdout-17-0",
+      [
+        "Evolved-0-28",
+        "Baseline",
+        "City Builder",
+        "Disruptor"
+      ],
+      "Evolved-0-28",
+      3
+    ],
+    [
+      "four-holdout-17-0",
+      [
+        "Baseline",
+        "City Builder",
+        "Disruptor",
+        "Evolved-0-28"
+      ],
+      "Baseline",
+      3
+    ],
+    [
+      "four-holdout-17-1",
+      [
+        "Conservative",
+        "Evolved-3-18",
+        "Evolved-1-16",
+        "Aggressive"
+      ],
+      "Evolved-1-16",
+      3
+    ],
+    [
+      "four-holdout-17-1",
+      [
+        "Evolved-3-18",
+        "Evolved-1-16",
+        "Aggressive",
+        "Conservative"
+      ],
+      "Evolved-3-18",
+      3
+    ],
+    [
+      "four-holdout-17-1",
+      [
+        "Evolved-1-16",
+        "Aggressive",
+        "Conservative",
+        "Evolved-3-18"
+      ],
+      "Evolved-3-18",
+      4
+    ],
+    [
+      "four-holdout-17-1",
+      [
+        "Aggressive",
+        "Conservative",
+        "Evolved-3-18",
+        "Evolved-1-16"
+      ],
+      "Evolved-1-16",
+      4
+    ],
+    [
+      "four-holdout-17-2",
+      [
+        "Siege Master",
+        "Random",
+        "Evolved-3-54",
+        "Naval"
+      ],
+      "Siege Master",
+      4
+    ],
+    [
+      "four-holdout-17-2",
+      [
+        "Random",
+        "Evolved-3-54",
+        "Naval",
+        "Siege Master"
+      ],
+      "Naval",
+      5
+    ],
+    [
+      "four-holdout-17-2",
+      [
+        "Evolved-3-54",
+        "Naval",
+        "Siege Master",
+        "Random"
+      ],
+      "Evolved-3-54",
+      4
+    ],
+    [
+      "four-holdout-17-2",
+      [
+        "Naval",
+        "Siege Master",
+        "Random",
+        "Evolved-3-54"
+      ],
+      "Naval",
+      4
+    ],
+    [
+      "four-holdout-17-3",
+      [
+        "Economic",
+        "Expansionist",
+        "Strategic",
+        "Defensive"
+      ],
+      "Economic",
+      4
+    ],
+    [
+      "four-holdout-17-3",
+      [
+        "Expansionist",
+        "Strategic",
+        "Defensive",
+        "Economic"
+      ],
+      "Expansionist",
+      5
+    ],
+    [
+      "four-holdout-17-3",
+      [
+        "Strategic",
+        "Defensive",
+        "Economic",
+        "Expansionist"
+      ],
+      "Strategic",
+      3
+    ],
+    [
+      "four-holdout-17-3",
+      [
+        "Defensive",
+        "Economic",
+        "Expansionist",
+        "Strategic"
+      ],
+      "Defensive",
+      5
+    ],
+    [
+      "four-holdout-18-0",
+      [
+        "Strategic",
+        "Baseline",
+        "Naval",
+        "Evolved-3-54"
+      ],
+      "Evolved-3-54",
+      3
+    ],
+    [
+      "four-holdout-18-0",
+      [
+        "Baseline",
+        "Naval",
+        "Evolved-3-54",
+        "Strategic"
+      ],
+      "Strategic",
+      4
+    ],
+    [
+      "four-holdout-18-0",
+      [
+        "Naval",
+        "Evolved-3-54",
+        "Strategic",
+        "Baseline"
+      ],
+      "Baseline",
+      4
+    ],
+    [
+      "four-holdout-18-0",
+      [
+        "Evolved-3-54",
+        "Strategic",
+        "Baseline",
+        "Naval"
+      ],
+      "Evolved-3-54",
+      4
+    ],
+    [
+      "four-holdout-18-1",
+      [
+        "Aggressive",
+        "Random",
+        "Defensive",
+        "Evolved-0-28"
+      ],
+      "Evolved-0-28",
+      5
+    ],
+    [
+      "four-holdout-18-1",
+      [
+        "Random",
+        "Defensive",
+        "Evolved-0-28",
+        "Aggressive"
+      ],
+      "Evolved-0-28",
+      4
+    ],
+    [
+      "four-holdout-18-1",
+      [
+        "Defensive",
+        "Evolved-0-28",
+        "Aggressive",
+        "Random"
+      ],
+      "Evolved-0-28",
+      4
+    ],
+    [
+      "four-holdout-18-1",
+      [
+        "Evolved-0-28",
+        "Aggressive",
+        "Random",
+        "Defensive"
+      ],
+      "Defensive",
+      4
+    ],
+    [
+      "four-holdout-18-2",
+      [
+        "Evolved-1-16",
+        "Disruptor",
+        "Siege Master",
+        "Economic"
+      ],
+      "Disruptor",
+      4
+    ],
+    [
+      "four-holdout-18-2",
+      [
+        "Disruptor",
+        "Siege Master",
+        "Economic",
+        "Evolved-1-16"
+      ],
+      "Siege Master",
+      4
+    ],
+    [
+      "four-holdout-18-2",
+      [
+        "Siege Master",
+        "Economic",
+        "Evolved-1-16",
+        "Disruptor"
+      ],
+      "Siege Master",
+      5
+    ],
+    [
+      "four-holdout-18-2",
+      [
+        "Economic",
+        "Evolved-1-16",
+        "Disruptor",
+        "Siege Master"
+      ],
+      "Economic",
+      4
+    ],
+    [
+      "four-holdout-18-3",
+      [
+        "Conservative",
+        "Expansionist",
+        "Evolved-3-18",
+        "City Builder"
+      ],
+      "City Builder",
+      4
+    ],
+    [
+      "four-holdout-18-3",
+      [
+        "Expansionist",
+        "Evolved-3-18",
+        "City Builder",
+        "Conservative"
+      ],
+      "Evolved-3-18",
+      3
+    ],
+    [
+      "four-holdout-18-3",
+      [
+        "Evolved-3-18",
+        "City Builder",
+        "Conservative",
+        "Expansionist"
+      ],
+      "City Builder",
+      3
+    ],
+    [
+      "four-holdout-18-3",
+      [
+        "City Builder",
+        "Conservative",
+        "Expansionist",
+        "Evolved-3-18"
+      ],
+      "City Builder",
+      3
+    ],
+    [
+      "four-holdout-19-0",
+      [
+        "City Builder",
+        "Disruptor",
+        "Evolved-3-18",
+        "Strategic"
+      ],
+      "City Builder",
+      5
+    ],
+    [
+      "four-holdout-19-0",
+      [
+        "Disruptor",
+        "Evolved-3-18",
+        "Strategic",
+        "City Builder"
+      ],
+      "City Builder",
+      5
+    ],
+    [
+      "four-holdout-19-0",
+      [
+        "Evolved-3-18",
+        "Strategic",
+        "City Builder",
+        "Disruptor"
+      ],
+      "City Builder",
+      4
+    ],
+    [
+      "four-holdout-19-0",
+      [
+        "Strategic",
+        "City Builder",
+        "Disruptor",
+        "Evolved-3-18"
+      ],
+      "City Builder",
+      4
+    ],
+    [
+      "four-holdout-19-1",
+      [
+        "Economic",
+        "Baseline",
+        "Siege Master",
+        "Defensive"
+      ],
+      "Defensive",
+      7
+    ],
+    [
+      "four-holdout-19-1",
+      [
+        "Baseline",
+        "Siege Master",
+        "Defensive",
+        "Economic"
+      ],
+      "Economic",
+      5
+    ],
+    [
+      "four-holdout-19-1",
+      [
+        "Siege Master",
+        "Defensive",
+        "Economic",
+        "Baseline"
+      ],
+      "Siege Master",
+      5
+    ],
+    [
+      "four-holdout-19-1",
+      [
+        "Defensive",
+        "Economic",
+        "Baseline",
+        "Siege Master"
+      ],
+      "Siege Master",
+      6
+    ],
+    [
+      "four-holdout-19-2",
+      [
+        "Evolved-3-54",
+        "Conservative",
+        "Random",
+        "Expansionist"
+      ],
+      "Evolved-3-54",
+      6
+    ],
+    [
+      "four-holdout-19-2",
+      [
+        "Conservative",
+        "Random",
+        "Expansionist",
+        "Evolved-3-54"
+      ],
+      "Evolved-3-54",
+      5
+    ],
+    [
+      "four-holdout-19-2",
+      [
+        "Random",
+        "Expansionist",
+        "Evolved-3-54",
+        "Conservative"
+      ],
+      "Evolved-3-54",
+      3
+    ],
+    [
+      "four-holdout-19-2",
+      [
+        "Expansionist",
+        "Evolved-3-54",
+        "Conservative",
+        "Random"
+      ],
+      "Evolved-3-54",
+      5
+    ],
+    [
+      "four-holdout-19-3",
+      [
+        "Naval",
+        "Aggressive",
+        "Evolved-0-28",
+        "Evolved-1-16"
+      ],
+      "Evolved-1-16",
+      4
+    ],
+    [
+      "four-holdout-19-3",
+      [
+        "Aggressive",
+        "Evolved-0-28",
+        "Evolved-1-16",
+        "Naval"
+      ],
+      "Evolved-0-28",
+      3
+    ],
+    [
+      "four-holdout-19-3",
+      [
+        "Evolved-0-28",
+        "Evolved-1-16",
+        "Naval",
+        "Aggressive"
+      ],
+      "Evolved-0-28",
+      4
+    ],
+    [
+      "four-holdout-19-3",
+      [
+        "Evolved-1-16",
+        "Naval",
+        "Aggressive",
+        "Evolved-0-28"
+      ],
+      "Evolved-0-28",
+      4
+    ]
+  ]
+}
