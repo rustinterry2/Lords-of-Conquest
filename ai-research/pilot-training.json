@@ -1,0 +1,7086 @@
+{
+  "engineCommit": "15b3b69516190931bc2e1d5ac6a7e8031717f5c1",
+  "config": {
+    "count": 50,
+    "water": "small",
+    "islands": "none",
+    "boundary": false,
+    "shape": "irregular",
+    "abundance": "high",
+    "complexity": "expert",
+    "chance": "high",
+    "cities": 6,
+    "startingTerritories": "random",
+    "maxYears": 20
+  },
+  "seeds": [
+    "train-map-0"
+  ],
+  "summary": {
+    "games": 132,
+    "finished": 132,
+    "decisions": 6726,
+    "leaderboard": [
+      {
+        "name": "Economic",
+        "games": 22,
+        "wins": 18,
+        "draws": 0,
+        "rank": 26,
+        "winYears": 55,
+        "land": 570,
+        "cities": 129,
+        "production": 1396,
+        "attacks": 118,
+        "battleWins": 99,
+        "expected": 78.00294673506748,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 5,
+        "cityDestroyed": 0,
+        "winRate": 0.8181818181818182,
+        "pointsRate": 0.8181818181818182,
+        "meanRank": 1.1818181818181819,
+        "meanWinYears": 3.0555555555555554,
+        "elo": 1592.69472901512
+      },
+      {
+        "name": "Strategic",
+        "games": 22,
+        "wins": 15,
+        "draws": 0,
+        "rank": 29,
+        "winYears": 57,
+        "land": 558,
+        "cities": 159,
+        "production": 1832,
+        "attacks": 133,
+        "battleWins": 98,
+        "expected": 86.77282591599014,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 15,
+        "cityDestroyed": 0,
+        "winRate": 0.6818181818181818,
+        "pointsRate": 0.6818181818181818,
+        "meanRank": 1.3181818181818181,
+        "meanWinYears": 3.8,
+        "elo": 1546.4002890984382
+      },
+      {
+        "name": "City Builder",
+        "games": 22,
+        "wins": 14,
+        "draws": 0,
+        "rank": 30,
+        "winYears": 44,
+        "land": 555,
+        "cities": 144,
+        "production": 1535,
+        "attacks": 118,
+        "battleWins": 77,
+        "expected": 71.7812996560048,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 24,
+        "cityDestroyed": 0,
+        "winRate": 0.6363636363636364,
+        "pointsRate": 0.6363636363636364,
+        "meanRank": 1.3636363636363635,
+        "meanWinYears": 3.142857142857143,
+        "elo": 1545.6702204116862
+      },
+      {
+        "name": "Aggressive",
+        "games": 22,
+        "wins": 13,
+        "draws": 0,
+        "rank": 31,
+        "winYears": 46,
+        "land": 564,
+        "cities": 124,
+        "production": 1729,
+        "attacks": 128,
+        "battleWins": 98,
+        "expected": 85.20486895719526,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 24,
+        "cityDestroyed": 0,
+        "winRate": 0.5909090909090909,
+        "pointsRate": 0.5909090909090909,
+        "meanRank": 1.4090909090909092,
+        "meanWinYears": 3.5384615384615383,
+        "elo": 1528.8073923069749
+      },
+      {
+        "name": "Siege Master",
+        "games": 22,
+        "wins": 13,
+        "draws": 0,
+        "rank": 31,
+        "winYears": 57,
+        "land": 562,
+        "cities": 144,
+        "production": 2008,
+        "attacks": 148,
+        "battleWins": 110,
+        "expected": 95.39383675411301,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 11,
+        "cityDestroyed": 0,
+        "winRate": 0.5909090909090909,
+        "pointsRate": 0.5909090909090909,
+        "meanRank": 1.4090909090909092,
+        "meanWinYears": 4.384615384615385,
+        "elo": 1529.9511171362633
+      },
+      {
+        "name": "Naval",
+        "games": 22,
+        "wins": 12,
+        "draws": 0,
+        "rank": 32,
+        "winYears": 44,
+        "land": 575,
+        "cities": 134,
+        "production": 1684,
+        "attacks": 137,
+        "battleWins": 115,
+        "expected": 90.79564754591848,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 2,
+        "cityDestroyed": 0,
+        "winRate": 0.5454545454545454,
+        "pointsRate": 0.5454545454545454,
+        "meanRank": 1.4545454545454546,
+        "meanWinYears": 3.6666666666666665,
+        "elo": 1511.2744298493087
+      },
+      {
+        "name": "Baseline",
+        "games": 22,
+        "wins": 11,
+        "draws": 0,
+        "rank": 33,
+        "winYears": 34,
+        "land": 543,
+        "cities": 114,
+        "production": 1650,
+        "attacks": 130,
+        "battleWins": 98,
+        "expected": 82.80453966570064,
+        "sieges": 1,
+        "siegeWins": 1,
+        "catapultsBuilt": 1,
+        "catapultsLost": 1,
+        "unitsLost": 2,
+        "cityDestroyed": 2,
+        "winRate": 0.5,
+        "pointsRate": 0.5,
+        "meanRank": 1.5,
+        "meanWinYears": 3.090909090909091,
+        "elo": 1496.2165940338668
+      },
+      {
+        "name": "Disruptor",
+        "games": 22,
+        "wins": 11,
+        "draws": 0,
+        "rank": 33,
+        "winYears": 41,
+        "land": 548,
+        "cities": 134,
+        "production": 1814,
+        "attacks": 128,
+        "battleWins": 87,
+        "expected": 81.42435064550683,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 10,
+        "cityDestroyed": 0,
+        "winRate": 0.5,
+        "pointsRate": 0.5,
+        "meanRank": 1.5,
+        "meanWinYears": 3.727272727272727,
+        "elo": 1499.0790726630337
+      },
+      {
+        "name": "Expansionist",
+        "games": 22,
+        "wins": 9,
+        "draws": 0,
+        "rank": 35,
+        "winYears": 40,
+        "land": 557,
+        "cities": 109,
+        "production": 1986,
+        "attacks": 145,
+        "battleWins": 102,
+        "expected": 95.29314127715642,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 19,
+        "cityDestroyed": 0,
+        "winRate": 0.4090909090909091,
+        "pointsRate": 0.4090909090909091,
+        "meanRank": 1.5909090909090908,
+        "meanWinYears": 4.444444444444445,
+        "elo": 1466.3844976358937
+      },
+      {
+        "name": "Defensive",
+        "games": 22,
+        "wins": 8,
+        "draws": 0,
+        "rank": 36,
+        "winYears": 38,
+        "land": 563,
+        "cities": 120,
+        "production": 2009,
+        "attacks": 152,
+        "battleWins": 111,
+        "expected": 102.66577344095757,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 3,
+        "cityDestroyed": 0,
+        "winRate": 0.36363636363636365,
+        "pointsRate": 0.36363636363636365,
+        "meanRank": 1.6363636363636365,
+        "meanWinYears": 4.75,
+        "elo": 1462.7364545778426
+      },
+      {
+        "name": "Conservative",
+        "games": 22,
+        "wins": 8,
+        "draws": 0,
+        "rank": 36,
+        "winYears": 31,
+        "land": 500,
+        "cities": 120,
+        "production": 1725,
+        "attacks": 69,
+        "battleWins": 49,
+        "expected": 46.94317626499476,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 0,
+        "cityDestroyed": 0,
+        "winRate": 0.36363636363636365,
+        "pointsRate": 0.36363636363636365,
+        "meanRank": 1.6363636363636365,
+        "meanWinYears": 3.875,
+        "elo": 1459.128223083846
+      },
+      {
+        "name": "Random",
+        "games": 22,
+        "wins": 0,
+        "draws": 0,
+        "rank": 44,
+        "winYears": 0,
+        "land": 505,
+        "cities": 40,
+        "production": 1245,
+        "attacks": 80,
+        "battleWins": 44,
+        "expected": 40.07103248041578,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 40,
+        "cityDestroyed": 0,
+        "winRate": 0,
+        "pointsRate": 0,
+        "meanRank": 2,
+        "meanWinYears": null,
+        "elo": 1361.6569801877258
+      }
+    ],
+    "matrix": {
+      "Baseline": {
+        "Random": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Expansionist": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        },
+        "Defensive": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Aggressive": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Conservative": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Siege Master": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Naval": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Disruptor": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Strategic": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        }
+      },
+      "Random": {
+        "Baseline": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        },
+        "Expansionist": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        },
+        "Defensive": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        },
+        "Aggressive": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        },
+        "Conservative": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        },
+        "Siege Master": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        },
+        "Naval": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        },
+        "Disruptor": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        },
+        "Strategic": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        }
+      },
+      "Economic": {
+        "Baseline": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Random": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "Expansionist": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "Defensive": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "Aggressive": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "Conservative": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Siege Master": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "Naval": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Disruptor": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "Strategic": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        }
+      },
+      "Expansionist": {
+        "Baseline": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "Random": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        },
+        "Defensive": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "Aggressive": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        },
+        "Conservative": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Siege Master": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        },
+        "Naval": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Disruptor": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        },
+        "Strategic": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        }
+      },
+      "Defensive": {
+        "Baseline": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Random": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        },
+        "Expansionist": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        },
+        "Aggressive": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        },
+        "Conservative": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "Siege Master": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Naval": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Disruptor": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Strategic": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        }
+      },
+      "Aggressive": {
+        "Baseline": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Random": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        },
+        "Expansionist": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "Defensive": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "Conservative": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Siege Master": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Naval": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "Disruptor": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Strategic": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        }
+      },
+      "Conservative": {
+        "Baseline": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Random": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Expansionist": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Defensive": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        },
+        "Aggressive": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Siege Master": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Naval": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        },
+        "Disruptor": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Strategic": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        }
+      },
+      "Siege Master": {
+        "Baseline": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Random": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        },
+        "Expansionist": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "Defensive": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Aggressive": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Conservative": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Naval": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Disruptor": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "Strategic": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        }
+      },
+      "Naval": {
+        "Baseline": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        },
+        "Random": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Expansionist": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Defensive": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "Aggressive": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "Conservative": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "Siege Master": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Disruptor": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        },
+        "Strategic": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        }
+      },
+      "City Builder": {
+        "Baseline": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Random": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Expansionist": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Defensive": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Aggressive": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        },
+        "Conservative": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "Siege Master": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Naval": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Disruptor": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "Strategic": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        }
+      },
+      "Disruptor": {
+        "Baseline": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Random": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        },
+        "Expansionist": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "Defensive": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Aggressive": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Conservative": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Siege Master": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        },
+        "Naval": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        },
+        "Strategic": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        }
+      },
+      "Strategic": {
+        "Baseline": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "Random": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        },
+        "Expansionist": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "Defensive": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "Aggressive": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Conservative": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "Siege Master": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        },
+        "Naval": {
+          "games": 2,
+          "wins": 2,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 2,
+          "wins": 0,
+          "draws": 0
+        },
+        "Disruptor": {
+          "games": 2,
+          "wins": 1,
+          "draws": 0
+        }
+      }
+    }
+  },
+  "games": [
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Baseline",
+        "Random"
+      ],
+      "winner": "Baseline",
+      "year": 3,
+      "decisions": 37,
+      "metrics": [
+        {
+          "name": "Baseline",
+          "seat": 0,
+          "land": 26,
+          "cities": 8,
+          "production": 64,
+          "attacks": 4,
+          "wins": 2,
+          "expected": 2.4898989898989896,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Random",
+          "seat": 1,
+          "land": 24,
+          "cities": 1,
+          "production": 47,
+          "attacks": 2,
+          "wins": 1,
+          "expected": 1.0333333333333332,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Random",
+        "Baseline"
+      ],
+      "winner": "Baseline",
+      "year": 3,
+      "decisions": 39,
+      "metrics": [
+        {
+          "name": "Random",
+          "seat": 0,
+          "land": 24,
+          "cities": 1,
+          "production": 45,
+          "attacks": 4,
+          "wins": 3,
+          "expected": 2.3194444444444446,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Baseline",
+          "seat": 1,
+          "land": 26,
+          "cities": 6,
+          "production": 62,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.628366370471633,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Baseline",
+        "Economic"
+      ],
+      "winner": "Baseline",
+      "year": 3,
+      "decisions": 40,
+      "metrics": [
+        {
+          "name": "Baseline",
+          "seat": 0,
+          "land": 27,
+          "cities": 6,
+          "production": 70,
+          "attacks": 6,
+          "wins": 6,
+          "expected": 4.045588235294118,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Economic",
+          "seat": 1,
+          "land": 23,
+          "cities": 4,
+          "production": 54,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.430735930735931,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Economic",
+        "Baseline"
+      ],
+      "winner": "Economic",
+      "year": 3,
+      "decisions": 40,
+      "metrics": [
+        {
+          "name": "Economic",
+          "seat": 0,
+          "land": 27,
+          "cities": 6,
+          "production": 70,
+          "attacks": 6,
+          "wins": 6,
+          "expected": 4.045588235294118,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Baseline",
+          "seat": 1,
+          "land": 23,
+          "cities": 4,
+          "production": 54,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.4779761904761903,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Baseline",
+        "Expansionist"
+      ],
+      "winner": "Expansionist",
+      "year": 7,
+      "decisions": 101,
+      "metrics": [
+        {
+          "name": "Baseline",
+          "seat": 0,
+          "land": 23,
+          "cities": 5,
+          "production": 182,
+          "attacks": 11,
+          "wins": 7,
+          "expected": 6.334150326797386,
+          "sieges": 1,
+          "siegeWins": 1,
+          "catapultsBuilt": 1,
+          "catapultsLost": 1,
+          "unitsLost": 0,
+          "cityDestroyed": 2,
+          "rank": 2
+        },
+        {
+          "name": "Expansionist",
+          "seat": 1,
+          "land": 27,
+          "cities": 6,
+          "production": 154,
+          "attacks": 12,
+          "wins": 9,
+          "expected": 8.287261904761905,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Expansionist",
+        "Baseline"
+      ],
+      "winner": "Expansionist",
+      "year": 4,
+      "decisions": 56,
+      "metrics": [
+        {
+          "name": "Expansionist",
+          "seat": 0,
+          "land": 27,
+          "cities": 6,
+          "production": 103,
+          "attacks": 7,
+          "wins": 6,
+          "expected": 4.713892386385993,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Baseline",
+          "seat": 1,
+          "land": 23,
+          "cities": 4,
+          "production": 74,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 3.762280701754386,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Baseline",
+        "Defensive"
+      ],
+      "winner": "Baseline",
+      "year": 4,
+      "decisions": 50,
+      "metrics": [
+        {
+          "name": "Baseline",
+          "seat": 0,
+          "land": 24,
+          "cities": 6,
+          "production": 101,
+          "attacks": 7,
+          "wins": 5,
+          "expected": 4.102878787878788,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Defensive",
+          "seat": 1,
+          "land": 26,
+          "cities": 3,
+          "production": 71,
+          "attacks": 7,
+          "wins": 6,
+          "expected": 4.933333333333333,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Defensive",
+        "Baseline"
+      ],
+      "winner": "Defensive",
+      "year": 4,
+      "decisions": 56,
+      "metrics": [
+        {
+          "name": "Defensive",
+          "seat": 0,
+          "land": 28,
+          "cities": 6,
+          "production": 95,
+          "attacks": 8,
+          "wins": 7,
+          "expected": 5.185998389694041,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Baseline",
+          "seat": 1,
+          "land": 22,
+          "cities": 3,
+          "production": 69,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 3.762280701754386,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Baseline",
+        "Aggressive"
+      ],
+      "winner": "Baseline",
+      "year": 3,
+      "decisions": 40,
+      "metrics": [
+        {
+          "name": "Baseline",
+          "seat": 0,
+          "land": 27,
+          "cities": 6,
+          "production": 70,
+          "attacks": 6,
+          "wins": 6,
+          "expected": 4.045588235294118,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Aggressive",
+          "seat": 1,
+          "land": 23,
+          "cities": 4,
+          "production": 54,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.430735930735931,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Aggressive",
+        "Baseline"
+      ],
+      "winner": "Aggressive",
+      "year": 4,
+      "decisions": 56,
+      "metrics": [
+        {
+          "name": "Aggressive",
+          "seat": 0,
+          "land": 28,
+          "cities": 7,
+          "production": 103,
+          "attacks": 7,
+          "wins": 6,
+          "expected": 4.749561902055508,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Baseline",
+          "seat": 1,
+          "land": 22,
+          "cities": 4,
+          "production": 74,
+          "attacks": 6,
+          "wins": 3,
+          "expected": 3.488471177944862,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Baseline",
+        "Conservative"
+      ],
+      "winner": "Conservative",
+      "year": 4,
+      "decisions": 48,
+      "metrics": [
+        {
+          "name": "Baseline",
+          "seat": 0,
+          "land": 24,
+          "cities": 5,
+          "production": 97,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 3.700814536340852,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Conservative",
+          "seat": 1,
+          "land": 26,
+          "cities": 7,
+          "production": 82,
+          "attacks": 6,
+          "wins": 5,
+          "expected": 4.708928571428571,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Conservative",
+        "Baseline"
+      ],
+      "winner": "Baseline",
+      "year": 3,
+      "decisions": 36,
+      "metrics": [
+        {
+          "name": "Conservative",
+          "seat": 0,
+          "land": 23,
+          "cities": 5,
+          "production": 60,
+          "attacks": 2,
+          "wins": 2,
+          "expected": 1.4360902255639099,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Baseline",
+          "seat": 1,
+          "land": 27,
+          "cities": 6,
+          "production": 63,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.3462301587301586,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Baseline",
+        "Siege Master"
+      ],
+      "winner": "Baseline",
+      "year": 3,
+      "decisions": 36,
+      "metrics": [
+        {
+          "name": "Baseline",
+          "seat": 0,
+          "land": 27,
+          "cities": 6,
+          "production": 70,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.280882352941177,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Siege Master",
+          "seat": 1,
+          "land": 23,
+          "cities": 3,
+          "production": 53,
+          "attacks": 4,
+          "wins": 2,
+          "expected": 2.5166666666666666,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Siege Master",
+        "Baseline"
+      ],
+      "winner": "Siege Master",
+      "year": 4,
+      "decisions": 55,
+      "metrics": [
+        {
+          "name": "Siege Master",
+          "seat": 0,
+          "land": 28,
+          "cities": 7,
+          "production": 103,
+          "attacks": 8,
+          "wins": 8,
+          "expected": 5.403307533539731,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Baseline",
+          "seat": 1,
+          "land": 22,
+          "cities": 4,
+          "production": 73,
+          "attacks": 7,
+          "wins": 5,
+          "expected": 4.5209494324045405,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Baseline",
+        "Naval"
+      ],
+      "winner": "Baseline",
+      "year": 3,
+      "decisions": 40,
+      "metrics": [
+        {
+          "name": "Baseline",
+          "seat": 0,
+          "land": 27,
+          "cities": 6,
+          "production": 70,
+          "attacks": 6,
+          "wins": 6,
+          "expected": 4.045588235294118,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Naval",
+          "seat": 1,
+          "land": 23,
+          "cities": 4,
+          "production": 54,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.3943722943722943,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Naval",
+        "Baseline"
+      ],
+      "winner": "Baseline",
+      "year": 3,
+      "decisions": 40,
+      "metrics": [
+        {
+          "name": "Naval",
+          "seat": 0,
+          "land": 25,
+          "cities": 3,
+          "production": 69,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.3108823529411766,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Baseline",
+          "seat": 1,
+          "land": 25,
+          "cities": 6,
+          "production": 54,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.083709273182957,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Baseline",
+        "City Builder"
+      ],
+      "winner": "City Builder",
+      "year": 3,
+      "decisions": 39,
+      "metrics": [
+        {
+          "name": "Baseline",
+          "seat": 0,
+          "land": 24,
+          "cities": 4,
+          "production": 64,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.02229697547035,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "City Builder",
+          "seat": 1,
+          "land": 26,
+          "cities": 6,
+          "production": 58,
+          "attacks": 6,
+          "wins": 5,
+          "expected": 3.6827295511506035,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "City Builder",
+        "Baseline"
+      ],
+      "winner": "Baseline",
+      "year": 3,
+      "decisions": 37,
+      "metrics": [
+        {
+          "name": "City Builder",
+          "seat": 0,
+          "land": 23,
+          "cities": 4,
+          "production": 65,
+          "attacks": 4,
+          "wins": 2,
+          "expected": 2.451923076923077,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 2,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Baseline",
+          "seat": 1,
+          "land": 27,
+          "cities": 6,
+          "production": 57,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.331523378582202,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Baseline",
+        "Disruptor"
+      ],
+      "winner": "Baseline",
+      "year": 3,
+      "decisions": 39,
+      "metrics": [
+        {
+          "name": "Baseline",
+          "seat": 0,
+          "land": 27,
+          "cities": 6,
+          "production": 70,
+          "attacks": 6,
+          "wins": 6,
+          "expected": 4.045588235294118,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Disruptor",
+          "seat": 1,
+          "land": 23,
+          "cities": 4,
+          "production": 54,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.430735930735931,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Disruptor",
+        "Baseline"
+      ],
+      "winner": "Disruptor",
+      "year": 4,
+      "decisions": 56,
+      "metrics": [
+        {
+          "name": "Disruptor",
+          "seat": 0,
+          "land": 27,
+          "cities": 7,
+          "production": 103,
+          "attacks": 8,
+          "wins": 7,
+          "expected": 5.469514430091456,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Baseline",
+          "seat": 1,
+          "land": 23,
+          "cities": 5,
+          "production": 73,
+          "attacks": 7,
+          "wins": 5,
+          "expected": 4.470824119121333,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Baseline",
+        "Strategic"
+      ],
+      "winner": "Strategic",
+      "year": 3,
+      "decisions": 40,
+      "metrics": [
+        {
+          "name": "Baseline",
+          "seat": 0,
+          "land": 24,
+          "cities": 4,
+          "production": 65,
+          "attacks": 6,
+          "wins": 5,
+          "expected": 3.727425180598555,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Strategic",
+          "seat": 1,
+          "land": 26,
+          "cities": 6,
+          "production": 59,
+          "attacks": 6,
+          "wins": 6,
+          "expected": 3.9494720965309202,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Strategic",
+        "Baseline"
+      ],
+      "winner": "Strategic",
+      "year": 4,
+      "decisions": 51,
+      "metrics": [
+        {
+          "name": "Strategic",
+          "seat": 0,
+          "land": 27,
+          "cities": 10,
+          "production": 103,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 3.897089249492901,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Baseline",
+          "seat": 1,
+          "land": 23,
+          "cities": 4,
+          "production": 74,
+          "attacks": 5,
+          "wins": 2,
+          "expected": 3.0912280701754384,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Random",
+        "Economic"
+      ],
+      "winner": "Economic",
+      "year": 3,
+      "decisions": 38,
+      "metrics": [
+        {
+          "name": "Random",
+          "seat": 0,
+          "land": 26,
+          "cities": 1,
+          "production": 45,
+          "attacks": 4,
+          "wins": 3,
+          "expected": 2.3194444444444446,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Economic",
+          "seat": 1,
+          "land": 24,
+          "cities": 6,
+          "production": 62,
+          "attacks": 4,
+          "wins": 2,
+          "expected": 2.5113636363636362,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Economic",
+        "Random"
+      ],
+      "winner": "Economic",
+      "year": 3,
+      "decisions": 36,
+      "metrics": [
+        {
+          "name": "Economic",
+          "seat": 0,
+          "land": 27,
+          "cities": 8,
+          "production": 64,
+          "attacks": 5,
+          "wins": 3,
+          "expected": 3.2546048722519307,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Random",
+          "seat": 1,
+          "land": 23,
+          "cities": 1,
+          "production": 47,
+          "attacks": 3,
+          "wins": 1,
+          "expected": 1.5333333333333332,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 2,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Random",
+        "Expansionist"
+      ],
+      "winner": "Expansionist",
+      "year": 4,
+      "decisions": 55,
+      "metrics": [
+        {
+          "name": "Random",
+          "seat": 0,
+          "land": 22,
+          "cities": 2,
+          "production": 64,
+          "attacks": 3,
+          "wins": 2,
+          "expected": 1.7846638655462184,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Expansionist",
+          "seat": 1,
+          "land": 28,
+          "cities": 6,
+          "production": 85,
+          "attacks": 7,
+          "wins": 5,
+          "expected": 5.032279693486591,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Expansionist",
+        "Random"
+      ],
+      "winner": "Expansionist",
+      "year": 4,
+      "decisions": 56,
+      "metrics": [
+        {
+          "name": "Expansionist",
+          "seat": 0,
+          "land": 30,
+          "cities": 7,
+          "production": 96,
+          "attacks": 7,
+          "wins": 6,
+          "expected": 5.011089454024237,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Random",
+          "seat": 1,
+          "land": 20,
+          "cities": 3,
+          "production": 65,
+          "attacks": 3,
+          "wins": 1,
+          "expected": 1.422222222222222,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 3,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Random",
+        "Defensive"
+      ],
+      "winner": "Defensive",
+      "year": 4,
+      "decisions": 55,
+      "metrics": [
+        {
+          "name": "Random",
+          "seat": 0,
+          "land": 20,
+          "cities": 1,
+          "production": 57,
+          "attacks": 3,
+          "wins": 1,
+          "expected": 1.6153846153846154,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Defensive",
+          "seat": 1,
+          "land": 30,
+          "cities": 7,
+          "production": 86,
+          "attacks": 7,
+          "wins": 6,
+          "expected": 5.1945427121897705,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Defensive",
+        "Random"
+      ],
+      "winner": "Defensive",
+      "year": 4,
+      "decisions": 59,
+      "metrics": [
+        {
+          "name": "Defensive",
+          "seat": 0,
+          "land": 30,
+          "cities": 6,
+          "production": 101,
+          "attacks": 7,
+          "wins": 6,
+          "expected": 5.393073593073593,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Random",
+          "seat": 1,
+          "land": 20,
+          "cities": 2,
+          "production": 57,
+          "attacks": 3,
+          "wins": 1,
+          "expected": 0.42063492063492064,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 3,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Random",
+        "Aggressive"
+      ],
+      "winner": "Aggressive",
+      "year": 4,
+      "decisions": 59,
+      "metrics": [
+        {
+          "name": "Random",
+          "seat": 0,
+          "land": 20,
+          "cities": 0,
+          "production": 54,
+          "attacks": 3,
+          "wins": 1,
+          "expected": 1.757867132867133,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 2,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Aggressive",
+          "seat": 1,
+          "land": 30,
+          "cities": 6,
+          "production": 94,
+          "attacks": 7,
+          "wins": 6,
+          "expected": 4.641623364373788,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 2,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Aggressive",
+        "Random"
+      ],
+      "winner": "Aggressive",
+      "year": 3,
+      "decisions": 37,
+      "metrics": [
+        {
+          "name": "Aggressive",
+          "seat": 0,
+          "land": 28,
+          "cities": 6,
+          "production": 63,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.360994560994561,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Random",
+          "seat": 1,
+          "land": 22,
+          "cities": 1,
+          "production": 47,
+          "attacks": 2,
+          "wins": 1,
+          "expected": 1.0333333333333332,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Random",
+        "Conservative"
+      ],
+      "winner": "Conservative",
+      "year": 4,
+      "decisions": 59,
+      "metrics": [
+        {
+          "name": "Random",
+          "seat": 0,
+          "land": 24,
+          "cities": 2,
+          "production": 66,
+          "attacks": 5,
+          "wins": 3,
+          "expected": 2.370882352941176,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 2,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Conservative",
+          "seat": 1,
+          "land": 26,
+          "cities": 6,
+          "production": 86,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.520154965807139,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Conservative",
+        "Random"
+      ],
+      "winner": "Conservative",
+      "year": 4,
+      "decisions": 53,
+      "metrics": [
+        {
+          "name": "Conservative",
+          "seat": 0,
+          "land": 24,
+          "cities": 6,
+          "production": 83,
+          "attacks": 2,
+          "wins": 0,
+          "expected": 1.384453781512605,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Random",
+          "seat": 1,
+          "land": 26,
+          "cities": 5,
+          "production": 76,
+          "attacks": 3,
+          "wins": 1,
+          "expected": 1.396969696969697,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 2,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Random",
+        "Siege Master"
+      ],
+      "winner": "Siege Master",
+      "year": 4,
+      "decisions": 54,
+      "metrics": [
+        {
+          "name": "Random",
+          "seat": 0,
+          "land": 23,
+          "cities": 2,
+          "production": 65,
+          "attacks": 5,
+          "wins": 2,
+          "expected": 2.5361111111111114,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 4,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Siege Master",
+          "seat": 1,
+          "land": 27,
+          "cities": 6,
+          "production": 85,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 4.051430534732633,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Siege Master",
+        "Random"
+      ],
+      "winner": "Siege Master",
+      "year": 4,
+      "decisions": 56,
+      "metrics": [
+        {
+          "name": "Siege Master",
+          "seat": 0,
+          "land": 28,
+          "cities": 7,
+          "production": 96,
+          "attacks": 7,
+          "wins": 5,
+          "expected": 4.845086475521258,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Random",
+          "seat": 1,
+          "land": 22,
+          "cities": 3,
+          "production": 65,
+          "attacks": 4,
+          "wins": 2,
+          "expected": 1.7299145299145298,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 3,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Random",
+        "Naval"
+      ],
+      "winner": "Naval",
+      "year": 4,
+      "decisions": 61,
+      "metrics": [
+        {
+          "name": "Random",
+          "seat": 0,
+          "land": 23,
+          "cities": 1,
+          "production": 61,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 2.281959378733572,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 2,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Naval",
+          "seat": 1,
+          "land": 27,
+          "cities": 7,
+          "production": 88,
+          "attacks": 7,
+          "wins": 6,
+          "expected": 4.984794372294372,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Naval",
+        "Random"
+      ],
+      "winner": "Naval",
+      "year": 4,
+      "decisions": 60,
+      "metrics": [
+        {
+          "name": "Naval",
+          "seat": 0,
+          "land": 27,
+          "cities": 8,
+          "production": 95,
+          "attacks": 7,
+          "wins": 5,
+          "expected": 4.827424344868563,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Random",
+          "seat": 1,
+          "land": 23,
+          "cities": 3,
+          "production": 67,
+          "attacks": 5,
+          "wins": 3,
+          "expected": 2.3200466200466203,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 3,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Random",
+        "City Builder"
+      ],
+      "winner": "City Builder",
+      "year": 3,
+      "decisions": 38,
+      "metrics": [
+        {
+          "name": "Random",
+          "seat": 0,
+          "land": 26,
+          "cities": 1,
+          "production": 45,
+          "attacks": 4,
+          "wins": 3,
+          "expected": 2.3194444444444446,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "City Builder",
+          "seat": 1,
+          "land": 24,
+          "cities": 6,
+          "production": 62,
+          "attacks": 4,
+          "wins": 2,
+          "expected": 2.5113636363636362,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "City Builder",
+        "Random"
+      ],
+      "winner": "City Builder",
+      "year": 3,
+      "decisions": 36,
+      "metrics": [
+        {
+          "name": "City Builder",
+          "seat": 0,
+          "land": 27,
+          "cities": 8,
+          "production": 64,
+          "attacks": 5,
+          "wins": 3,
+          "expected": 3.2546048722519307,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Random",
+          "seat": 1,
+          "land": 23,
+          "cities": 1,
+          "production": 47,
+          "attacks": 3,
+          "wins": 1,
+          "expected": 1.5333333333333332,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 2,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Random",
+        "Disruptor"
+      ],
+      "winner": "Disruptor",
+      "year": 4,
+      "decisions": 57,
+      "metrics": [
+        {
+          "name": "Random",
+          "seat": 0,
+          "land": 26,
+          "cities": 4,
+          "production": 68,
+          "attacks": 5,
+          "wins": 3,
+          "expected": 2.7861111111111114,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 3,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Disruptor",
+          "seat": 1,
+          "land": 24,
+          "cities": 6,
+          "production": 85,
+          "attacks": 5,
+          "wins": 2,
+          "expected": 2.7851731601731604,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 3,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Disruptor",
+        "Random"
+      ],
+      "winner": "Disruptor",
+      "year": 3,
+      "decisions": 36,
+      "metrics": [
+        {
+          "name": "Disruptor",
+          "seat": 0,
+          "land": 24,
+          "cities": 7,
+          "production": 58,
+          "attacks": 4,
+          "wins": 2,
+          "expected": 1.9270334928229664,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Random",
+          "seat": 1,
+          "land": 26,
+          "cities": 2,
+          "production": 53,
+          "attacks": 4,
+          "wins": 3,
+          "expected": 2.2579322638146166,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Random",
+        "Strategic"
+      ],
+      "winner": "Strategic",
+      "year": 4,
+      "decisions": 59,
+      "metrics": [
+        {
+          "name": "Random",
+          "seat": 0,
+          "land": 23,
+          "cities": 3,
+          "production": 67,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.0129517067372853,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Strategic",
+          "seat": 1,
+          "land": 27,
+          "cities": 6,
+          "production": 86,
+          "attacks": 7,
+          "wins": 6,
+          "expected": 4.968939393939394,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Strategic",
+        "Random"
+      ],
+      "winner": "Strategic",
+      "year": 3,
+      "decisions": 37,
+      "metrics": [
+        {
+          "name": "Strategic",
+          "seat": 0,
+          "land": 31,
+          "cities": 9,
+          "production": 76,
+          "attacks": 6,
+          "wins": 6,
+          "expected": 4.508275058275058,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Random",
+          "seat": 1,
+          "land": 19,
+          "cities": 0,
+          "production": 37,
+          "attacks": 1,
+          "wins": 0,
+          "expected": 0.2857142857142857,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Economic",
+        "Expansionist"
+      ],
+      "winner": "Economic",
+      "year": 3,
+      "decisions": 39,
+      "metrics": [
+        {
+          "name": "Economic",
+          "seat": 0,
+          "land": 27,
+          "cities": 6,
+          "production": 70,
+          "attacks": 6,
+          "wins": 6,
+          "expected": 4.045588235294118,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Expansionist",
+          "seat": 1,
+          "land": 23,
+          "cities": 3,
+          "production": 53,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.303030303030303,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Expansionist",
+        "Economic"
+      ],
+      "winner": "Economic",
+      "year": 3,
+      "decisions": 39,
+      "metrics": [
+        {
+          "name": "Expansionist",
+          "seat": 0,
+          "land": 25,
+          "cities": 3,
+          "production": 69,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.3108823529411766,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Economic",
+          "seat": 1,
+          "land": 25,
+          "cities": 6,
+          "production": 54,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.2375541125541125,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Economic",
+        "Defensive"
+      ],
+      "winner": "Economic",
+      "year": 3,
+      "decisions": 40,
+      "metrics": [
+        {
+          "name": "Economic",
+          "seat": 0,
+          "land": 28,
+          "cities": 7,
+          "production": 70,
+          "attacks": 6,
+          "wins": 6,
+          "expected": 4.028921568627451,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Defensive",
+          "seat": 1,
+          "land": 22,
+          "cities": 1,
+          "production": 49,
+          "attacks": 5,
+          "wins": 3,
+          "expected": 3.3863636363636362,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 2,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Defensive",
+        "Economic"
+      ],
+      "winner": "Economic",
+      "year": 4,
+      "decisions": 57,
+      "metrics": [
+        {
+          "name": "Defensive",
+          "seat": 0,
+          "land": 24,
+          "cities": 4,
+          "production": 90,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 3.9297138047138045,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Economic",
+          "seat": 1,
+          "land": 26,
+          "cities": 8,
+          "production": 78,
+          "attacks": 7,
+          "wins": 5,
+          "expected": 4.638791274085392,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Economic",
+        "Aggressive"
+      ],
+      "winner": "Economic",
+      "year": 3,
+      "decisions": 40,
+      "metrics": [
+        {
+          "name": "Economic",
+          "seat": 0,
+          "land": 27,
+          "cities": 6,
+          "production": 70,
+          "attacks": 6,
+          "wins": 6,
+          "expected": 4.045588235294118,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Aggressive",
+          "seat": 1,
+          "land": 23,
+          "cities": 4,
+          "production": 54,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.430735930735931,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Aggressive",
+        "Economic"
+      ],
+      "winner": "Economic",
+      "year": 3,
+      "decisions": 39,
+      "metrics": [
+        {
+          "name": "Aggressive",
+          "seat": 0,
+          "land": 25,
+          "cities": 3,
+          "production": 69,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.3826064908722113,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 2,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Economic",
+          "seat": 1,
+          "land": 25,
+          "cities": 6,
+          "production": 54,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.2375541125541125,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Economic",
+        "Conservative"
+      ],
+      "winner": "Economic",
+      "year": 3,
+      "decisions": 37,
+      "metrics": [
+        {
+          "name": "Economic",
+          "seat": 0,
+          "land": 29,
+          "cities": 7,
+          "production": 68,
+          "attacks": 6,
+          "wins": 6,
+          "expected": 4.0968045112781954,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Conservative",
+          "seat": 1,
+          "land": 21,
+          "cities": 3,
+          "production": 56,
+          "attacks": 3,
+          "wins": 2,
+          "expected": 2.1517857142857144,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Conservative",
+        "Economic"
+      ],
+      "winner": "Conservative",
+      "year": 3,
+      "decisions": 36,
+      "metrics": [
+        {
+          "name": "Conservative",
+          "seat": 0,
+          "land": 23,
+          "cities": 6,
+          "production": 59,
+          "attacks": 1,
+          "wins": 1,
+          "expected": 0.5263157894736842,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Economic",
+          "seat": 1,
+          "land": 27,
+          "cities": 5,
+          "production": 65,
+          "attacks": 5,
+          "wins": 3,
+          "expected": 3.267857142857143,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Economic",
+        "Siege Master"
+      ],
+      "winner": "Economic",
+      "year": 3,
+      "decisions": 36,
+      "metrics": [
+        {
+          "name": "Economic",
+          "seat": 0,
+          "land": 27,
+          "cities": 6,
+          "production": 70,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.280882352941177,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Siege Master",
+          "seat": 1,
+          "land": 23,
+          "cities": 3,
+          "production": 53,
+          "attacks": 4,
+          "wins": 2,
+          "expected": 2.5166666666666666,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Siege Master",
+        "Economic"
+      ],
+      "winner": "Economic",
+      "year": 3,
+      "decisions": 39,
+      "metrics": [
+        {
+          "name": "Siege Master",
+          "seat": 0,
+          "land": 25,
+          "cities": 3,
+          "production": 69,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.3108823529411766,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Economic",
+          "seat": 1,
+          "land": 25,
+          "cities": 6,
+          "production": 54,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.2375541125541125,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Economic",
+        "Naval"
+      ],
+      "winner": "Economic",
+      "year": 3,
+      "decisions": 40,
+      "metrics": [
+        {
+          "name": "Economic",
+          "seat": 0,
+          "land": 27,
+          "cities": 6,
+          "production": 70,
+          "attacks": 6,
+          "wins": 6,
+          "expected": 4.045588235294118,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Naval",
+          "seat": 1,
+          "land": 23,
+          "cities": 4,
+          "production": 54,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.3943722943722943,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Naval",
+        "Economic"
+      ],
+      "winner": "Naval",
+      "year": 3,
+      "decisions": 40,
+      "metrics": [
+        {
+          "name": "Naval",
+          "seat": 0,
+          "land": 29,
+          "cities": 7,
+          "production": 69,
+          "attacks": 6,
+          "wins": 6,
+          "expected": 3.731934984520124,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Economic",
+          "seat": 1,
+          "land": 21,
+          "cities": 2,
+          "production": 54,
+          "attacks": 4,
+          "wins": 2,
+          "expected": 2.6125541125541125,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Economic",
+        "City Builder"
+      ],
+      "winner": "City Builder",
+      "year": 3,
+      "decisions": 39,
+      "metrics": [
+        {
+          "name": "Economic",
+          "seat": 0,
+          "land": 24,
+          "cities": 4,
+          "production": 64,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.051244343891403,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "City Builder",
+          "seat": 1,
+          "land": 26,
+          "cities": 6,
+          "production": 58,
+          "attacks": 6,
+          "wins": 5,
+          "expected": 3.6827295511506035,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "City Builder",
+        "Economic"
+      ],
+      "winner": "Economic",
+      "year": 3,
+      "decisions": 37,
+      "metrics": [
+        {
+          "name": "City Builder",
+          "seat": 0,
+          "land": 23,
+          "cities": 4,
+          "production": 65,
+          "attacks": 4,
+          "wins": 2,
+          "expected": 2.451923076923077,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 2,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Economic",
+          "seat": 1,
+          "land": 27,
+          "cities": 6,
+          "production": 57,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.367887014945839,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Economic",
+        "Disruptor"
+      ],
+      "winner": "Economic",
+      "year": 3,
+      "decisions": 39,
+      "metrics": [
+        {
+          "name": "Economic",
+          "seat": 0,
+          "land": 27,
+          "cities": 6,
+          "production": 70,
+          "attacks": 6,
+          "wins": 6,
+          "expected": 4.045588235294118,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Disruptor",
+          "seat": 1,
+          "land": 23,
+          "cities": 4,
+          "production": 54,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.430735930735931,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Disruptor",
+        "Economic"
+      ],
+      "winner": "Economic",
+      "year": 3,
+      "decisions": 39,
+      "metrics": [
+        {
+          "name": "Disruptor",
+          "seat": 0,
+          "land": 25,
+          "cities": 3,
+          "production": 69,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.3108823529411766,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Economic",
+          "seat": 1,
+          "land": 25,
+          "cities": 6,
+          "production": 54,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.2375541125541125,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Economic",
+        "Strategic"
+      ],
+      "winner": "Economic",
+      "year": 3,
+      "decisions": 39,
+      "metrics": [
+        {
+          "name": "Economic",
+          "seat": 0,
+          "land": 27,
+          "cities": 6,
+          "production": 70,
+          "attacks": 6,
+          "wins": 6,
+          "expected": 4.045588235294118,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Strategic",
+          "seat": 1,
+          "land": 23,
+          "cities": 4,
+          "production": 54,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.430735930735931,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Strategic",
+        "Economic"
+      ],
+      "winner": "Economic",
+      "year": 3,
+      "decisions": 39,
+      "metrics": [
+        {
+          "name": "Strategic",
+          "seat": 0,
+          "land": 25,
+          "cities": 3,
+          "production": 69,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.3108823529411766,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Economic",
+          "seat": 1,
+          "land": 25,
+          "cities": 6,
+          "production": 54,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.2375541125541125,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Expansionist",
+        "Defensive"
+      ],
+      "winner": "Expansionist",
+      "year": 4,
+      "decisions": 60,
+      "metrics": [
+        {
+          "name": "Expansionist",
+          "seat": 0,
+          "land": 24,
+          "cities": 6,
+          "production": 101,
+          "attacks": 7,
+          "wins": 5,
+          "expected": 4.57498491704374,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Defensive",
+          "seat": 1,
+          "land": 26,
+          "cities": 4,
+          "production": 71,
+          "attacks": 7,
+          "wins": 6,
+          "expected": 4.945887445887446,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Defensive",
+        "Expansionist"
+      ],
+      "winner": "Expansionist",
+      "year": 5,
+      "decisions": 80,
+      "metrics": [
+        {
+          "name": "Defensive",
+          "seat": 0,
+          "land": 21,
+          "cities": 7,
+          "production": 115,
+          "attacks": 7,
+          "wins": 4,
+          "expected": 4.4260386119257085,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Expansionist",
+          "seat": 1,
+          "land": 29,
+          "cities": 8,
+          "production": 111,
+          "attacks": 9,
+          "wins": 8,
+          "expected": 5.825004896200547,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 2,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Expansionist",
+        "Aggressive"
+      ],
+      "winner": "Aggressive",
+      "year": 3,
+      "decisions": 39,
+      "metrics": [
+        {
+          "name": "Expansionist",
+          "seat": 0,
+          "land": 25,
+          "cities": 3,
+          "production": 69,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.3108823529411766,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Aggressive",
+          "seat": 1,
+          "land": 25,
+          "cities": 6,
+          "production": 54,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.2375541125541125,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Aggressive",
+        "Expansionist"
+      ],
+      "winner": "Aggressive",
+      "year": 4,
+      "decisions": 58,
+      "metrics": [
+        {
+          "name": "Aggressive",
+          "seat": 0,
+          "land": 27,
+          "cities": 7,
+          "production": 103,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 3.86421568627451,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 2,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Expansionist",
+          "seat": 1,
+          "land": 23,
+          "cities": 3,
+          "production": 72,
+          "attacks": 5,
+          "wins": 2,
+          "expected": 3.1456228956228958,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Expansionist",
+        "Conservative"
+      ],
+      "winner": "Conservative",
+      "year": 4,
+      "decisions": 57,
+      "metrics": [
+        {
+          "name": "Expansionist",
+          "seat": 0,
+          "land": 25,
+          "cities": 5,
+          "production": 99,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 3.939166666666667,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Conservative",
+          "seat": 1,
+          "land": 25,
+          "cities": 7,
+          "production": 80,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.293233082706767,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Conservative",
+        "Expansionist"
+      ],
+      "winner": "Expansionist",
+      "year": 4,
+      "decisions": 55,
+      "metrics": [
+        {
+          "name": "Conservative",
+          "seat": 0,
+          "land": 21,
+          "cities": 5,
+          "production": 87,
+          "attacks": 1,
+          "wins": 1,
+          "expected": 0.6666666666666666,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Expansionist",
+          "seat": 1,
+          "land": 29,
+          "cities": 7,
+          "production": 85,
+          "attacks": 7,
+          "wins": 5,
+          "expected": 4.925678186547751,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 3,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Expansionist",
+        "Siege Master"
+      ],
+      "winner": "Siege Master",
+      "year": 4,
+      "decisions": 57,
+      "metrics": [
+        {
+          "name": "Expansionist",
+          "seat": 0,
+          "land": 24,
+          "cities": 4,
+          "production": 103,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 3.8578054298642535,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 2,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Siege Master",
+          "seat": 1,
+          "land": 26,
+          "cities": 8,
+          "production": 75,
+          "attacks": 7,
+          "wins": 5,
+          "expected": 4.2022523139690655,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Siege Master",
+        "Expansionist"
+      ],
+      "winner": "Siege Master",
+      "year": 6,
+      "decisions": 97,
+      "metrics": [
+        {
+          "name": "Siege Master",
+          "seat": 0,
+          "land": 25,
+          "cities": 10,
+          "production": 165,
+          "attacks": 10,
+          "wins": 7,
+          "expected": 6.718804735835751,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Expansionist",
+          "seat": 1,
+          "land": 25,
+          "cities": 7,
+          "production": 120,
+          "attacks": 10,
+          "wins": 7,
+          "expected": 6.244642127897942,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Expansionist",
+        "Naval"
+      ],
+      "winner": "Expansionist",
+      "year": 4,
+      "decisions": 61,
+      "metrics": [
+        {
+          "name": "Expansionist",
+          "seat": 0,
+          "land": 25,
+          "cities": 7,
+          "production": 99,
+          "attacks": 7,
+          "wins": 5,
+          "expected": 4.450512722571546,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Naval",
+          "seat": 1,
+          "land": 25,
+          "cities": 5,
+          "production": 79,
+          "attacks": 7,
+          "wins": 5,
+          "expected": 4.618154761904761,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Naval",
+        "Expansionist"
+      ],
+      "winner": "Naval",
+      "year": 4,
+      "decisions": 61,
+      "metrics": [
+        {
+          "name": "Naval",
+          "seat": 0,
+          "land": 29,
+          "cities": 9,
+          "production": 103,
+          "attacks": 7,
+          "wins": 6,
+          "expected": 4.359373732251521,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Expansionist",
+          "seat": 1,
+          "land": 21,
+          "cities": 1,
+          "production": 72,
+          "attacks": 5,
+          "wins": 2,
+          "expected": 3.1456228956228958,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Expansionist",
+        "City Builder"
+      ],
+      "winner": "Expansionist",
+      "year": 4,
+      "decisions": 56,
+      "metrics": [
+        {
+          "name": "Expansionist",
+          "seat": 0,
+          "land": 25,
+          "cities": 7,
+          "production": 89,
+          "attacks": 7,
+          "wins": 5,
+          "expected": 4.273466566113625,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "City Builder",
+          "seat": 1,
+          "land": 25,
+          "cities": 6,
+          "production": 83,
+          "attacks": 7,
+          "wins": 5,
+          "expected": 4.402829609726162,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "City Builder",
+        "Expansionist"
+      ],
+      "winner": "City Builder",
+      "year": 3,
+      "decisions": 36,
+      "metrics": [
+        {
+          "name": "City Builder",
+          "seat": 0,
+          "land": 27,
+          "cities": 8,
+          "production": 65,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 2.726538461538462,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Expansionist",
+          "seat": 1,
+          "land": 23,
+          "cities": 1,
+          "production": 56,
+          "attacks": 4,
+          "wins": 2,
+          "expected": 2.6363636363636362,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 2,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Expansionist",
+        "Disruptor"
+      ],
+      "winner": "Disruptor",
+      "year": 4,
+      "decisions": 57,
+      "metrics": [
+        {
+          "name": "Expansionist",
+          "seat": 0,
+          "land": 25,
+          "cities": 5,
+          "production": 103,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 3.8878054298642537,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Disruptor",
+          "seat": 1,
+          "land": 25,
+          "cities": 7,
+          "production": 76,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 3.840175595930072,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Disruptor",
+        "Expansionist"
+      ],
+      "winner": "Disruptor",
+      "year": 4,
+      "decisions": 57,
+      "metrics": [
+        {
+          "name": "Disruptor",
+          "seat": 0,
+          "land": 26,
+          "cities": 7,
+          "production": 103,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 3.8697058823529416,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Expansionist",
+          "seat": 1,
+          "land": 24,
+          "cities": 4,
+          "production": 72,
+          "attacks": 6,
+          "wins": 3,
+          "expected": 3.764670514670515,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 3,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Expansionist",
+        "Strategic"
+      ],
+      "winner": "Strategic",
+      "year": 4,
+      "decisions": 57,
+      "metrics": [
+        {
+          "name": "Expansionist",
+          "seat": 0,
+          "land": 25,
+          "cities": 5,
+          "production": 103,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 3.8878054298642537,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Strategic",
+          "seat": 1,
+          "land": 25,
+          "cities": 7,
+          "production": 76,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 3.840175595930072,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Strategic",
+        "Expansionist"
+      ],
+      "winner": "Strategic",
+      "year": 4,
+      "decisions": 56,
+      "metrics": [
+        {
+          "name": "Strategic",
+          "seat": 0,
+          "land": 25,
+          "cities": 8,
+          "production": 103,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 3.8421323529411766,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Expansionist",
+          "seat": 1,
+          "land": 25,
+          "cities": 5,
+          "production": 72,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 3.764670514670515,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Defensive",
+        "Aggressive"
+      ],
+      "winner": "Aggressive",
+      "year": 4,
+      "decisions": 57,
+      "metrics": [
+        {
+          "name": "Defensive",
+          "seat": 0,
+          "land": 23,
+          "cities": 4,
+          "production": 90,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 3.9297138047138045,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Aggressive",
+          "seat": 1,
+          "land": 27,
+          "cities": 7,
+          "production": 77,
+          "attacks": 7,
+          "wins": 6,
+          "expected": 4.762844998139116,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Aggressive",
+        "Defensive"
+      ],
+      "winner": "Aggressive",
+      "year": 4,
+      "decisions": 60,
+      "metrics": [
+        {
+          "name": "Aggressive",
+          "seat": 0,
+          "land": 24,
+          "cities": 6,
+          "production": 101,
+          "attacks": 7,
+          "wins": 5,
+          "expected": 4.626645761559448,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 2,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Defensive",
+          "seat": 1,
+          "land": 26,
+          "cities": 4,
+          "production": 71,
+          "attacks": 7,
+          "wins": 6,
+          "expected": 4.945887445887446,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Defensive",
+        "Conservative"
+      ],
+      "winner": "Defensive",
+      "year": 5,
+      "decisions": 76,
+      "metrics": [
+        {
+          "name": "Defensive",
+          "seat": 0,
+          "land": 30,
+          "cities": 10,
+          "production": 122,
+          "attacks": 8,
+          "wins": 6,
+          "expected": 5.353971594823422,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Conservative",
+          "seat": 1,
+          "land": 20,
+          "cities": 5,
+          "production": 104,
+          "attacks": 4,
+          "wins": 1,
+          "expected": 2.5956140350877193,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Conservative",
+        "Defensive"
+      ],
+      "winner": "Defensive",
+      "year": 6,
+      "decisions": 98,
+      "metrics": [
+        {
+          "name": "Conservative",
+          "seat": 0,
+          "land": 22,
+          "cities": 10,
+          "production": 131,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 2.8554029304029305,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Defensive",
+          "seat": 1,
+          "land": 28,
+          "cities": 11,
+          "production": 148,
+          "attacks": 11,
+          "wins": 7,
+          "expected": 7.09772323997548,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Defensive",
+        "Siege Master"
+      ],
+      "winner": "Defensive",
+      "year": 5,
+      "decisions": 80,
+      "metrics": [
+        {
+          "name": "Defensive",
+          "seat": 0,
+          "land": 25,
+          "cities": 9,
+          "production": 128,
+          "attacks": 9,
+          "wins": 7,
+          "expected": 6.028844861195133,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Siege Master",
+          "seat": 1,
+          "land": 25,
+          "cities": 8,
+          "production": 97,
+          "attacks": 9,
+          "wins": 7,
+          "expected": 5.663820703720083,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 2,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Siege Master",
+        "Defensive"
+      ],
+      "winner": "Siege Master",
+      "year": 5,
+      "decisions": 79,
+      "metrics": [
+        {
+          "name": "Siege Master",
+          "seat": 0,
+          "land": 23,
+          "cities": 8,
+          "production": 131,
+          "attacks": 7,
+          "wins": 4,
+          "expected": 4.392226296354085,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Defensive",
+          "seat": 1,
+          "land": 27,
+          "cities": 6,
+          "production": 96,
+          "attacks": 8,
+          "wins": 6,
+          "expected": 5.399134199134199,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Defensive",
+        "Naval"
+      ],
+      "winner": "Naval",
+      "year": 4,
+      "decisions": 57,
+      "metrics": [
+        {
+          "name": "Defensive",
+          "seat": 0,
+          "land": 23,
+          "cities": 4,
+          "production": 90,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 3.9297138047138045,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Naval",
+          "seat": 1,
+          "land": 27,
+          "cities": 7,
+          "production": 77,
+          "attacks": 7,
+          "wins": 6,
+          "expected": 4.675091575091575,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Naval",
+        "Defensive"
+      ],
+      "winner": "Naval",
+      "year": 3,
+      "decisions": 41,
+      "metrics": [
+        {
+          "name": "Naval",
+          "seat": 0,
+          "land": 27,
+          "cities": 6,
+          "production": 69,
+          "attacks": 6,
+          "wins": 6,
+          "expected": 3.731934984520124,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Defensive",
+          "seat": 1,
+          "land": 23,
+          "cities": 1,
+          "production": 49,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.318181818181818,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Defensive",
+        "City Builder"
+      ],
+      "winner": "Defensive",
+      "year": 5,
+      "decisions": 75,
+      "metrics": [
+        {
+          "name": "Defensive",
+          "seat": 0,
+          "land": 27,
+          "cities": 9,
+          "production": 127,
+          "attacks": 7,
+          "wins": 4,
+          "expected": 4.558285233285233,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "City Builder",
+          "seat": 1,
+          "land": 23,
+          "cities": 8,
+          "production": 98,
+          "attacks": 6,
+          "wins": 2,
+          "expected": 3.7540106951871657,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 3,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "City Builder",
+        "Defensive"
+      ],
+      "winner": "City Builder",
+      "year": 3,
+      "decisions": 37,
+      "metrics": [
+        {
+          "name": "City Builder",
+          "seat": 0,
+          "land": 29,
+          "cities": 9,
+          "production": 70,
+          "attacks": 6,
+          "wins": 6,
+          "expected": 3.6625,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Defensive",
+          "seat": 1,
+          "land": 21,
+          "cities": 1,
+          "production": 50,
+          "attacks": 4,
+          "wins": 2,
+          "expected": 2.553030303030303,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Defensive",
+        "Disruptor"
+      ],
+      "winner": "Defensive",
+      "year": 5,
+      "decisions": 78,
+      "metrics": [
+        {
+          "name": "Defensive",
+          "seat": 0,
+          "land": 27,
+          "cities": 9,
+          "production": 127,
+          "attacks": 8,
+          "wins": 5,
+          "expected": 5.271594146594146,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Disruptor",
+          "seat": 1,
+          "land": 23,
+          "cities": 6,
+          "production": 98,
+          "attacks": 7,
+          "wins": 3,
+          "expected": 4.145710483210483,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Disruptor",
+        "Defensive"
+      ],
+      "winner": "Disruptor",
+      "year": 4,
+      "decisions": 56,
+      "metrics": [
+        {
+          "name": "Disruptor",
+          "seat": 0,
+          "land": 25,
+          "cities": 7,
+          "production": 101,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 3.8058823529411767,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Defensive",
+          "seat": 1,
+          "land": 25,
+          "cities": 4,
+          "production": 71,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 4.017316017316017,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Defensive",
+        "Strategic"
+      ],
+      "winner": "Strategic",
+      "year": 4,
+      "decisions": 57,
+      "metrics": [
+        {
+          "name": "Defensive",
+          "seat": 0,
+          "land": 24,
+          "cities": 5,
+          "production": 91,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 3.9410185185185185,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Strategic",
+          "seat": 1,
+          "land": 26,
+          "cities": 7,
+          "production": 80,
+          "attacks": 7,
+          "wins": 5,
+          "expected": 4.434019832189168,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Strategic",
+        "Defensive"
+      ],
+      "winner": "Strategic",
+      "year": 4,
+      "decisions": 56,
+      "metrics": [
+        {
+          "name": "Strategic",
+          "seat": 0,
+          "land": 23,
+          "cities": 8,
+          "production": 101,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 3.8421323529411766,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Defensive",
+          "seat": 1,
+          "land": 27,
+          "cities": 5,
+          "production": 71,
+          "attacks": 7,
+          "wins": 6,
+          "expected": 4.926406926406926,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Aggressive",
+        "Conservative"
+      ],
+      "winner": "Conservative",
+      "year": 4,
+      "decisions": 58,
+      "metrics": [
+        {
+          "name": "Aggressive",
+          "seat": 0,
+          "land": 27,
+          "cities": 6,
+          "production": 99,
+          "attacks": 7,
+          "wins": 6,
+          "expected": 4.961684278828328,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 2,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Conservative",
+          "seat": 1,
+          "land": 23,
+          "cities": 7,
+          "production": 80,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.2353513093077524,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Conservative",
+        "Aggressive"
+      ],
+      "winner": "Aggressive",
+      "year": 4,
+      "decisions": 54,
+      "metrics": [
+        {
+          "name": "Conservative",
+          "seat": 0,
+          "land": 21,
+          "cities": 4,
+          "production": 87,
+          "attacks": 0,
+          "wins": 0,
+          "expected": 0,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Aggressive",
+          "seat": 1,
+          "land": 29,
+          "cities": 8,
+          "production": 87,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 3.9662764771460424,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 2,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Aggressive",
+        "Siege Master"
+      ],
+      "winner": "Siege Master",
+      "year": 4,
+      "decisions": 57,
+      "metrics": [
+        {
+          "name": "Aggressive",
+          "seat": 0,
+          "land": 24,
+          "cities": 4,
+          "production": 103,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 3.8578054298642535,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 2,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Siege Master",
+          "seat": 1,
+          "land": 26,
+          "cities": 8,
+          "production": 75,
+          "attacks": 7,
+          "wins": 5,
+          "expected": 4.2022523139690655,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Siege Master",
+        "Aggressive"
+      ],
+      "winner": "Aggressive",
+      "year": 3,
+      "decisions": 39,
+      "metrics": [
+        {
+          "name": "Siege Master",
+          "seat": 0,
+          "land": 25,
+          "cities": 3,
+          "production": 69,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.3108823529411766,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Aggressive",
+          "seat": 1,
+          "land": 25,
+          "cities": 6,
+          "production": 54,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.2375541125541125,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Aggressive",
+        "Naval"
+      ],
+      "winner": "Naval",
+      "year": 4,
+      "decisions": 61,
+      "metrics": [
+        {
+          "name": "Aggressive",
+          "seat": 0,
+          "land": 24,
+          "cities": 6,
+          "production": 99,
+          "attacks": 7,
+          "wins": 5,
+          "expected": 4.889849744245525,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Naval",
+          "seat": 1,
+          "land": 26,
+          "cities": 7,
+          "production": 79,
+          "attacks": 7,
+          "wins": 6,
+          "expected": 4.720497642883627,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Naval",
+        "Aggressive"
+      ],
+      "winner": "Naval",
+      "year": 3,
+      "decisions": 40,
+      "metrics": [
+        {
+          "name": "Naval",
+          "seat": 0,
+          "land": 29,
+          "cities": 7,
+          "production": 69,
+          "attacks": 6,
+          "wins": 6,
+          "expected": 3.731934984520124,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Aggressive",
+          "seat": 1,
+          "land": 21,
+          "cities": 2,
+          "production": 54,
+          "attacks": 4,
+          "wins": 2,
+          "expected": 2.6125541125541125,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Aggressive",
+        "City Builder"
+      ],
+      "winner": "Aggressive",
+      "year": 4,
+      "decisions": 57,
+      "metrics": [
+        {
+          "name": "Aggressive",
+          "seat": 0,
+          "land": 27,
+          "cities": 8,
+          "production": 90,
+          "attacks": 7,
+          "wins": 6,
+          "expected": 4.330814236364521,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "City Builder",
+          "seat": 1,
+          "land": 23,
+          "cities": 5,
+          "production": 83,
+          "attacks": 7,
+          "wins": 4,
+          "expected": 4.191104837191793,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "City Builder",
+        "Aggressive"
+      ],
+      "winner": "Aggressive",
+      "year": 3,
+      "decisions": 37,
+      "metrics": [
+        {
+          "name": "City Builder",
+          "seat": 0,
+          "land": 23,
+          "cities": 4,
+          "production": 65,
+          "attacks": 4,
+          "wins": 2,
+          "expected": 2.451923076923077,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 2,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Aggressive",
+          "seat": 1,
+          "land": 27,
+          "cities": 6,
+          "production": 57,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.4353054353054353,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Aggressive",
+        "Disruptor"
+      ],
+      "winner": "Disruptor",
+      "year": 4,
+      "decisions": 57,
+      "metrics": [
+        {
+          "name": "Aggressive",
+          "seat": 0,
+          "land": 25,
+          "cities": 5,
+          "production": 103,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 3.975199083464804,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 3,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Disruptor",
+          "seat": 1,
+          "land": 25,
+          "cities": 8,
+          "production": 76,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 3.760905760905761,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Disruptor",
+        "Aggressive"
+      ],
+      "winner": "Aggressive",
+      "year": 3,
+      "decisions": 39,
+      "metrics": [
+        {
+          "name": "Disruptor",
+          "seat": 0,
+          "land": 25,
+          "cities": 3,
+          "production": 69,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.3108823529411766,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Aggressive",
+          "seat": 1,
+          "land": 25,
+          "cities": 6,
+          "production": 54,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.2375541125541125,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Aggressive",
+        "Strategic"
+      ],
+      "winner": "Strategic",
+      "year": 4,
+      "decisions": 57,
+      "metrics": [
+        {
+          "name": "Aggressive",
+          "seat": 0,
+          "land": 25,
+          "cities": 5,
+          "production": 103,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 3.975199083464804,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 3,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Strategic",
+          "seat": 1,
+          "land": 25,
+          "cities": 8,
+          "production": 76,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 3.760905760905761,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Strategic",
+        "Aggressive"
+      ],
+      "winner": "Aggressive",
+      "year": 3,
+      "decisions": 39,
+      "metrics": [
+        {
+          "name": "Strategic",
+          "seat": 0,
+          "land": 25,
+          "cities": 3,
+          "production": 69,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.3108823529411766,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Aggressive",
+          "seat": 1,
+          "land": 25,
+          "cities": 6,
+          "production": 54,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.2375541125541125,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Conservative",
+        "Siege Master"
+      ],
+      "winner": "Siege Master",
+      "year": 4,
+      "decisions": 51,
+      "metrics": [
+        {
+          "name": "Conservative",
+          "seat": 0,
+          "land": 21,
+          "cities": 6,
+          "production": 85,
+          "attacks": 1,
+          "wins": 0,
+          "expected": 0.625,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Siege Master",
+          "seat": 1,
+          "land": 29,
+          "cities": 7,
+          "production": 90,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 3.9038677009265244,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Siege Master",
+        "Conservative"
+      ],
+      "winner": "Conservative",
+      "year": 4,
+      "decisions": 54,
+      "metrics": [
+        {
+          "name": "Siege Master",
+          "seat": 0,
+          "land": 25,
+          "cities": 5,
+          "production": 99,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 3.9611136712749615,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Conservative",
+          "seat": 1,
+          "land": 25,
+          "cities": 8,
+          "production": 80,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.2353513093077524,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Conservative",
+        "Naval"
+      ],
+      "winner": "Naval",
+      "year": 4,
+      "decisions": 54,
+      "metrics": [
+        {
+          "name": "Conservative",
+          "seat": 0,
+          "land": 19,
+          "cities": 2,
+          "production": 82,
+          "attacks": 1,
+          "wins": 0,
+          "expected": 0.5909090909090909,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Naval",
+          "seat": 1,
+          "land": 31,
+          "cities": 12,
+          "production": 93,
+          "attacks": 7,
+          "wins": 6,
+          "expected": 4.867245063365752,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Naval",
+        "Conservative"
+      ],
+      "winner": "Naval",
+      "year": 4,
+      "decisions": 59,
+      "metrics": [
+        {
+          "name": "Naval",
+          "seat": 0,
+          "land": 29,
+          "cities": 8,
+          "production": 99,
+          "attacks": 7,
+          "wins": 6,
+          "expected": 4.861113671274961,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Conservative",
+          "seat": 1,
+          "land": 21,
+          "cities": 5,
+          "production": 80,
+          "attacks": 4,
+          "wins": 2,
+          "expected": 2.6639227378791808,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Conservative",
+        "City Builder"
+      ],
+      "winner": "City Builder",
+      "year": 3,
+      "decisions": 35,
+      "metrics": [
+        {
+          "name": "Conservative",
+          "seat": 0,
+          "land": 21,
+          "cities": 3,
+          "production": 60,
+          "attacks": 1,
+          "wins": 0,
+          "expected": 0.7058823529411765,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "City Builder",
+          "seat": 1,
+          "land": 29,
+          "cities": 8,
+          "production": 63,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.2854853479853476,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "City Builder",
+        "Conservative"
+      ],
+      "winner": "City Builder",
+      "year": 3,
+      "decisions": 36,
+      "metrics": [
+        {
+          "name": "City Builder",
+          "seat": 0,
+          "land": 26,
+          "cities": 7,
+          "production": 63,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 2.8302036199095024,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Conservative",
+          "seat": 1,
+          "land": 24,
+          "cities": 3,
+          "production": 59,
+          "attacks": 4,
+          "wins": 3,
+          "expected": 2.75,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Conservative",
+        "Disruptor"
+      ],
+      "winner": "Disruptor",
+      "year": 3,
+      "decisions": 35,
+      "metrics": [
+        {
+          "name": "Conservative",
+          "seat": 0,
+          "land": 21,
+          "cities": 3,
+          "production": 60,
+          "attacks": 1,
+          "wins": 0,
+          "expected": 0.7058823529411765,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Disruptor",
+          "seat": 1,
+          "land": 29,
+          "cities": 8,
+          "production": 63,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.2854853479853476,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Disruptor",
+        "Conservative"
+      ],
+      "winner": "Conservative",
+      "year": 4,
+      "decisions": 57,
+      "metrics": [
+        {
+          "name": "Disruptor",
+          "seat": 0,
+          "land": 23,
+          "cities": 5,
+          "production": 98,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 3.7603383458646618,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Conservative",
+          "seat": 1,
+          "land": 27,
+          "cities": 9,
+          "production": 82,
+          "attacks": 6,
+          "wins": 6,
+          "expected": 4.201046798029557,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Conservative",
+        "Strategic"
+      ],
+      "winner": "Strategic",
+      "year": 3,
+      "decisions": 35,
+      "metrics": [
+        {
+          "name": "Conservative",
+          "seat": 0,
+          "land": 21,
+          "cities": 3,
+          "production": 60,
+          "attacks": 1,
+          "wins": 0,
+          "expected": 0.7058823529411765,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Strategic",
+          "seat": 1,
+          "land": 29,
+          "cities": 8,
+          "production": 63,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.2854853479853476,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Strategic",
+        "Conservative"
+      ],
+      "winner": "Strategic",
+      "year": 4,
+      "decisions": 56,
+      "metrics": [
+        {
+          "name": "Strategic",
+          "seat": 0,
+          "land": 25,
+          "cities": 11,
+          "production": 98,
+          "attacks": 7,
+          "wins": 6,
+          "expected": 4.406328320802005,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 2,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Conservative",
+          "seat": 1,
+          "land": 25,
+          "cities": 7,
+          "production": 82,
+          "attacks": 6,
+          "wins": 6,
+          "expected": 4.385302197802198,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Siege Master",
+        "Naval"
+      ],
+      "winner": "Siege Master",
+      "year": 4,
+      "decisions": 59,
+      "metrics": [
+        {
+          "name": "Siege Master",
+          "seat": 0,
+          "land": 27,
+          "cities": 8,
+          "production": 103,
+          "attacks": 8,
+          "wins": 8,
+          "expected": 5.186640866873065,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Naval",
+          "seat": 1,
+          "land": 23,
+          "cities": 5,
+          "production": 75,
+          "attacks": 7,
+          "wins": 6,
+          "expected": 4.691316526610644,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Naval",
+        "Siege Master"
+      ],
+      "winner": "Naval",
+      "year": 4,
+      "decisions": 61,
+      "metrics": [
+        {
+          "name": "Naval",
+          "seat": 0,
+          "land": 28,
+          "cities": 8,
+          "production": 103,
+          "attacks": 8,
+          "wins": 7,
+          "expected": 5.431346749226006,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Siege Master",
+          "seat": 1,
+          "land": 22,
+          "cities": 4,
+          "production": 74,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 3.7067632850241545,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Siege Master",
+        "City Builder"
+      ],
+      "winner": "Siege Master",
+      "year": 4,
+      "decisions": 57,
+      "metrics": [
+        {
+          "name": "Siege Master",
+          "seat": 0,
+          "land": 27,
+          "cities": 8,
+          "production": 90,
+          "attacks": 7,
+          "wins": 6,
+          "expected": 4.227852531025905,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "City Builder",
+          "seat": 1,
+          "land": 23,
+          "cities": 5,
+          "production": 83,
+          "attacks": 7,
+          "wins": 4,
+          "expected": 4.191104837191793,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "City Builder",
+        "Siege Master"
+      ],
+      "winner": "City Builder",
+      "year": 3,
+      "decisions": 35,
+      "metrics": [
+        {
+          "name": "City Builder",
+          "seat": 0,
+          "land": 27,
+          "cities": 8,
+          "production": 65,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 2.9019230769230773,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Siege Master",
+          "seat": 1,
+          "land": 23,
+          "cities": 2,
+          "production": 57,
+          "attacks": 4,
+          "wins": 2,
+          "expected": 2.6392156862745098,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Siege Master",
+        "Disruptor"
+      ],
+      "winner": "Siege Master",
+      "year": 5,
+      "decisions": 78,
+      "metrics": [
+        {
+          "name": "Siege Master",
+          "seat": 0,
+          "land": 27,
+          "cities": 11,
+          "production": 137,
+          "attacks": 9,
+          "wins": 8,
+          "expected": 6.040176119519426,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Disruptor",
+          "seat": 1,
+          "land": 23,
+          "cities": 6,
+          "production": 98,
+          "attacks": 8,
+          "wins": 6,
+          "expected": 5.183319260718641,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Disruptor",
+        "Siege Master"
+      ],
+      "winner": "Siege Master",
+      "year": 4,
+      "decisions": 57,
+      "metrics": [
+        {
+          "name": "Disruptor",
+          "seat": 0,
+          "land": 25,
+          "cities": 6,
+          "production": 103,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 3.828858061443201,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Siege Master",
+          "seat": 1,
+          "land": 25,
+          "cities": 7,
+          "production": 75,
+          "attacks": 7,
+          "wins": 4,
+          "expected": 4.26107584338083,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 2,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Siege Master",
+        "Strategic"
+      ],
+      "winner": "Siege Master",
+      "year": 5,
+      "decisions": 78,
+      "metrics": [
+        {
+          "name": "Siege Master",
+          "seat": 0,
+          "land": 28,
+          "cities": 11,
+          "production": 137,
+          "attacks": 9,
+          "wins": 8,
+          "expected": 6.029759452852759,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Strategic",
+          "seat": 1,
+          "land": 22,
+          "cities": 7,
+          "production": 98,
+          "attacks": 8,
+          "wins": 5,
+          "expected": 5.006461675579322,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Strategic",
+        "Siege Master"
+      ],
+      "winner": "Strategic",
+      "year": 4,
+      "decisions": 56,
+      "metrics": [
+        {
+          "name": "Strategic",
+          "seat": 0,
+          "land": 25,
+          "cities": 8,
+          "production": 103,
+          "attacks": 7,
+          "wins": 5,
+          "expected": 4.52373949579832,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 3,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Siege Master",
+          "seat": 1,
+          "land": 25,
+          "cities": 7,
+          "production": 75,
+          "attacks": 7,
+          "wins": 5,
+          "expected": 4.303092650103519,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Naval",
+        "City Builder"
+      ],
+      "winner": "City Builder",
+      "year": 3,
+      "decisions": 39,
+      "metrics": [
+        {
+          "name": "Naval",
+          "seat": 0,
+          "land": 24,
+          "cities": 4,
+          "production": 64,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.02229697547035,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "City Builder",
+          "seat": 1,
+          "land": 26,
+          "cities": 6,
+          "production": 58,
+          "attacks": 6,
+          "wins": 5,
+          "expected": 3.6827295511506035,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "City Builder",
+        "Naval"
+      ],
+      "winner": "Naval",
+      "year": 3,
+      "decisions": 37,
+      "metrics": [
+        {
+          "name": "City Builder",
+          "seat": 0,
+          "land": 23,
+          "cities": 4,
+          "production": 65,
+          "attacks": 4,
+          "wins": 2,
+          "expected": 2.451923076923077,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 2,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Naval",
+          "seat": 1,
+          "land": 27,
+          "cities": 6,
+          "production": 57,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.331523378582202,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Naval",
+        "Disruptor"
+      ],
+      "winner": "Disruptor",
+      "year": 3,
+      "decisions": 39,
+      "metrics": [
+        {
+          "name": "Naval",
+          "seat": 0,
+          "land": 25,
+          "cities": 3,
+          "production": 69,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.3108823529411766,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Disruptor",
+          "seat": 1,
+          "land": 25,
+          "cities": 6,
+          "production": 54,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.2125541125541126,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Disruptor",
+        "Naval"
+      ],
+      "winner": "Disruptor",
+      "year": 4,
+      "decisions": 59,
+      "metrics": [
+        {
+          "name": "Disruptor",
+          "seat": 0,
+          "land": 27,
+          "cities": 7,
+          "production": 103,
+          "attacks": 7,
+          "wins": 6,
+          "expected": 4.666640866873065,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Naval",
+          "seat": 1,
+          "land": 23,
+          "cities": 6,
+          "production": 75,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 3.7969556243550047,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Naval",
+        "Strategic"
+      ],
+      "winner": "Strategic",
+      "year": 3,
+      "decisions": 39,
+      "metrics": [
+        {
+          "name": "Naval",
+          "seat": 0,
+          "land": 25,
+          "cities": 3,
+          "production": 69,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.3108823529411766,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "Strategic",
+          "seat": 1,
+          "land": 25,
+          "cities": 6,
+          "production": 54,
+          "attacks": 5,
+          "wins": 4,
+          "expected": 3.2375541125541125,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Strategic",
+        "Naval"
+      ],
+      "winner": "Strategic",
+      "year": 4,
+      "decisions": 59,
+      "metrics": [
+        {
+          "name": "Strategic",
+          "seat": 0,
+          "land": 27,
+          "cities": 9,
+          "production": 103,
+          "attacks": 8,
+          "wins": 8,
+          "expected": 5.309477124183006,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Naval",
+          "seat": 1,
+          "land": 23,
+          "cities": 5,
+          "production": 75,
+          "attacks": 7,
+          "wins": 6,
+          "expected": 4.691316526610644,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "City Builder",
+        "Disruptor"
+      ],
+      "winner": "City Builder",
+      "year": 4,
+      "decisions": 53,
+      "metrics": [
+        {
+          "name": "City Builder",
+          "seat": 0,
+          "land": 24,
+          "cities": 10,
+          "production": 93,
+          "attacks": 5,
+          "wins": 2,
+          "expected": 2.9241452991452994,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 2,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Disruptor",
+          "seat": 1,
+          "land": 26,
+          "cities": 7,
+          "production": 84,
+          "attacks": 6,
+          "wins": 3,
+          "expected": 4.0623314593902835,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Disruptor",
+        "City Builder"
+      ],
+      "winner": "City Builder",
+      "year": 3,
+      "decisions": 37,
+      "metrics": [
+        {
+          "name": "Disruptor",
+          "seat": 0,
+          "land": 23,
+          "cities": 4,
+          "production": 64,
+          "attacks": 4,
+          "wins": 2,
+          "expected": 2.257591093117409,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "City Builder",
+          "seat": 1,
+          "land": 27,
+          "cities": 6,
+          "production": 58,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 3.6827295511506035,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "City Builder",
+        "Strategic"
+      ],
+      "winner": "City Builder",
+      "year": 4,
+      "decisions": 53,
+      "metrics": [
+        {
+          "name": "City Builder",
+          "seat": 0,
+          "land": 24,
+          "cities": 10,
+          "production": 93,
+          "attacks": 5,
+          "wins": 2,
+          "expected": 2.9241452991452994,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 2,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Strategic",
+          "seat": 1,
+          "land": 26,
+          "cities": 7,
+          "production": 84,
+          "attacks": 6,
+          "wins": 3,
+          "expected": 4.0623314593902835,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Strategic",
+        "City Builder"
+      ],
+      "winner": "City Builder",
+      "year": 3,
+      "decisions": 37,
+      "metrics": [
+        {
+          "name": "Strategic",
+          "seat": 0,
+          "land": 23,
+          "cities": 4,
+          "production": 64,
+          "attacks": 4,
+          "wins": 2,
+          "expected": 2.286538461538462,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 2,
+          "cityDestroyed": 0,
+          "rank": 2
+        },
+        {
+          "name": "City Builder",
+          "seat": 1,
+          "land": 27,
+          "cities": 6,
+          "production": 58,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 3.6827295511506035,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Disruptor",
+        "Strategic"
+      ],
+      "winner": "Disruptor",
+      "year": 4,
+      "decisions": 54,
+      "metrics": [
+        {
+          "name": "Disruptor",
+          "seat": 0,
+          "land": 27,
+          "cities": 8,
+          "production": 103,
+          "attacks": 6,
+          "wins": 4,
+          "expected": 3.8878054298642537,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Strategic",
+          "seat": 1,
+          "land": 23,
+          "cities": 6,
+          "production": 76,
+          "attacks": 5,
+          "wins": 2,
+          "expected": 3.1894771894771896,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "seed": "train-map-0",
+      "seats": [
+        "Strategic",
+        "Disruptor"
+      ],
+      "winner": "Strategic",
+      "year": 5,
+      "decisions": 74,
+      "metrics": [
+        {
+          "name": "Strategic",
+          "seat": 0,
+          "land": 25,
+          "cities": 14,
+          "production": 137,
+          "attacks": 7,
+          "wins": 4,
+          "expected": 4.369790398918188,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 1
+        },
+        {
+          "name": "Disruptor",
+          "seat": 1,
+          "land": 25,
+          "cities": 8,
+          "production": 98,
+          "attacks": 7,
+          "wins": 4,
+          "expected": 4.192088941913626,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "rank": 2
+        }
+      ]
+    }
+  ]
+}
