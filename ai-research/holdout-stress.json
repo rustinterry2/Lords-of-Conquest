@@ -1,0 +1,8882 @@
+[
+  {
+    "name": "Short city game, selected territories",
+    "cfg": {
+      "count": 30,
+      "water": "medium",
+      "islands": "none",
+      "boundary": false,
+      "shape": "irregular",
+      "abundance": "high",
+      "complexity": "expert",
+      "chance": "medium",
+      "cities": 3,
+      "startingTerritories": "selected",
+      "maxYears": 40
+    },
+    "schedule": [
+      {
+        "block": 0,
+        "seed": "stress-test-0-0-0",
+        "roster": [
+          "Disruptor",
+          "Evolved-3-54",
+          "Evolved-3-18",
+          "Defensive"
+        ]
+      },
+      {
+        "block": 0,
+        "seed": "stress-test-0-0-1",
+        "roster": [
+          "Naval",
+          "Economic",
+          "City Builder",
+          "Expansionist"
+        ]
+      },
+      {
+        "block": 0,
+        "seed": "stress-test-0-0-2",
+        "roster": [
+          "Conservative",
+          "Baseline",
+          "Aggressive",
+          "Evolved-0-28"
+        ]
+      },
+      {
+        "block": 0,
+        "seed": "stress-test-0-0-3",
+        "roster": [
+          "Strategic",
+          "Siege Master",
+          "Random",
+          "Evolved-1-16"
+        ]
+      },
+      {
+        "block": 1,
+        "seed": "stress-test-0-1-0",
+        "roster": [
+          "City Builder",
+          "Evolved-0-28",
+          "Evolved-3-18",
+          "Evolved-3-54"
+        ]
+      },
+      {
+        "block": 1,
+        "seed": "stress-test-0-1-1",
+        "roster": [
+          "Strategic",
+          "Baseline",
+          "Random",
+          "Expansionist"
+        ]
+      },
+      {
+        "block": 1,
+        "seed": "stress-test-0-1-2",
+        "roster": [
+          "Conservative",
+          "Defensive",
+          "Aggressive",
+          "Siege Master"
+        ]
+      },
+      {
+        "block": 1,
+        "seed": "stress-test-0-1-3",
+        "roster": [
+          "Naval",
+          "Evolved-1-16",
+          "Disruptor",
+          "Economic"
+        ]
+      },
+      {
+        "block": 2,
+        "seed": "stress-test-0-2-0",
+        "roster": [
+          "Strategic",
+          "Conservative",
+          "City Builder",
+          "Evolved-3-18"
+        ]
+      },
+      {
+        "block": 2,
+        "seed": "stress-test-0-2-1",
+        "roster": [
+          "Defensive",
+          "Aggressive",
+          "Evolved-3-54",
+          "Disruptor"
+        ]
+      },
+      {
+        "block": 2,
+        "seed": "stress-test-0-2-2",
+        "roster": [
+          "Siege Master",
+          "Random",
+          "Expansionist",
+          "Baseline"
+        ]
+      },
+      {
+        "block": 2,
+        "seed": "stress-test-0-2-3",
+        "roster": [
+          "Naval",
+          "Evolved-1-16",
+          "Economic",
+          "Evolved-0-28"
+        ]
+      },
+      {
+        "block": 3,
+        "seed": "stress-test-0-3-0",
+        "roster": [
+          "Economic",
+          "City Builder",
+          "Evolved-3-54",
+          "Naval"
+        ]
+      },
+      {
+        "block": 3,
+        "seed": "stress-test-0-3-1",
+        "roster": [
+          "Expansionist",
+          "Baseline",
+          "Disruptor",
+          "Defensive"
+        ]
+      },
+      {
+        "block": 3,
+        "seed": "stress-test-0-3-2",
+        "roster": [
+          "Strategic",
+          "Evolved-3-18",
+          "Evolved-1-16",
+          "Siege Master"
+        ]
+      },
+      {
+        "block": 3,
+        "seed": "stress-test-0-3-3",
+        "roster": [
+          "Conservative",
+          "Evolved-0-28",
+          "Aggressive",
+          "Random"
+        ]
+      },
+      {
+        "block": 4,
+        "seed": "stress-test-0-4-0",
+        "roster": [
+          "Evolved-3-54",
+          "Evolved-1-16",
+          "Disruptor",
+          "Strategic"
+        ]
+      },
+      {
+        "block": 4,
+        "seed": "stress-test-0-4-1",
+        "roster": [
+          "Defensive",
+          "Evolved-3-18",
+          "Naval",
+          "Economic"
+        ]
+      },
+      {
+        "block": 4,
+        "seed": "stress-test-0-4-2",
+        "roster": [
+          "Baseline",
+          "Siege Master",
+          "Expansionist",
+          "Random"
+        ]
+      },
+      {
+        "block": 4,
+        "seed": "stress-test-0-4-3",
+        "roster": [
+          "City Builder",
+          "Aggressive",
+          "Evolved-0-28",
+          "Conservative"
+        ]
+      },
+      {
+        "block": 5,
+        "seed": "stress-test-0-5-0",
+        "roster": [
+          "Evolved-1-16",
+          "City Builder",
+          "Evolved-3-18",
+          "Economic"
+        ]
+      },
+      {
+        "block": 5,
+        "seed": "stress-test-0-5-1",
+        "roster": [
+          "Naval",
+          "Conservative",
+          "Aggressive",
+          "Siege Master"
+        ]
+      },
+      {
+        "block": 5,
+        "seed": "stress-test-0-5-2",
+        "roster": [
+          "Disruptor",
+          "Baseline",
+          "Random",
+          "Evolved-3-54"
+        ]
+      },
+      {
+        "block": 5,
+        "seed": "stress-test-0-5-3",
+        "roster": [
+          "Defensive",
+          "Strategic",
+          "Expansionist",
+          "Evolved-0-28"
+        ]
+      },
+      {
+        "block": 6,
+        "seed": "stress-test-0-6-0",
+        "roster": [
+          "Evolved-1-16",
+          "Evolved-3-54",
+          "Economic",
+          "Evolved-3-18"
+        ]
+      },
+      {
+        "block": 6,
+        "seed": "stress-test-0-6-1",
+        "roster": [
+          "Baseline",
+          "Naval",
+          "Random",
+          "Aggressive"
+        ]
+      },
+      {
+        "block": 6,
+        "seed": "stress-test-0-6-2",
+        "roster": [
+          "Evolved-0-28",
+          "Defensive",
+          "Expansionist",
+          "Strategic"
+        ]
+      },
+      {
+        "block": 6,
+        "seed": "stress-test-0-6-3",
+        "roster": [
+          "City Builder",
+          "Siege Master",
+          "Disruptor",
+          "Conservative"
+        ]
+      },
+      {
+        "block": 7,
+        "seed": "stress-test-0-7-0",
+        "roster": [
+          "Evolved-0-28",
+          "Evolved-1-16",
+          "Naval",
+          "Evolved-3-18"
+        ]
+      },
+      {
+        "block": 7,
+        "seed": "stress-test-0-7-1",
+        "roster": [
+          "Baseline",
+          "Siege Master",
+          "Disruptor",
+          "Strategic"
+        ]
+      },
+      {
+        "block": 7,
+        "seed": "stress-test-0-7-2",
+        "roster": [
+          "Expansionist",
+          "Economic",
+          "Conservative",
+          "Aggressive"
+        ]
+      },
+      {
+        "block": 7,
+        "seed": "stress-test-0-7-3",
+        "roster": [
+          "Evolved-3-54",
+          "Defensive",
+          "City Builder",
+          "Random"
+        ]
+      }
+    ],
+    "summary": {
+      "games": 128,
+      "finished": 128,
+      "decisions": 12786,
+      "leaderboard": [
+        {
+          "name": "Strategic",
+          "games": 32,
+          "wins": 12,
+          "draws": 0,
+          "rank": 66.5,
+          "winYears": 50,
+          "land": 282,
+          "cities": 71,
+          "production": 792,
+          "attacks": 161,
+          "battleWins": 150,
+          "expected": 150.5,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 4,
+          "cityDestroyed": 0,
+          "winRate": 0.375,
+          "pointsRate": 0.375,
+          "meanRank": 2.078125,
+          "meanWinYears": 4.166666666666667,
+          "elo": null,
+          "ci95": [
+            0.25,
+            0.5
+          ]
+        },
+        {
+          "name": "Expansionist",
+          "games": 32,
+          "wins": 12,
+          "draws": 0,
+          "rank": 68,
+          "winYears": 46,
+          "land": 306,
+          "cities": 53,
+          "production": 937,
+          "attacks": 190,
+          "battleWins": 178,
+          "expected": 177.5,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 3,
+          "cityDestroyed": 0,
+          "winRate": 0.375,
+          "pointsRate": 0.375,
+          "meanRank": 2.125,
+          "meanWinYears": 3.8333333333333335,
+          "elo": null,
+          "ci95": [
+            0.1875,
+            0.53125
+          ]
+        },
+        {
+          "name": "Conservative",
+          "games": 32,
+          "wins": 11,
+          "draws": 0,
+          "rank": 74.5,
+          "winYears": 43,
+          "land": 238,
+          "cities": 51,
+          "production": 732,
+          "attacks": 123,
+          "battleWins": 123,
+          "expected": 123,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "winRate": 0.34375,
+          "pointsRate": 0.34375,
+          "meanRank": 2.328125,
+          "meanWinYears": 3.909090909090909,
+          "elo": null,
+          "ci95": [
+            0.21875,
+            0.5
+          ]
+        },
+        {
+          "name": "Evolved-3-54",
+          "games": 32,
+          "wins": 11,
+          "draws": 0,
+          "rank": 76,
+          "winYears": 45,
+          "land": 269,
+          "cities": 68,
+          "production": 920,
+          "attacks": 180,
+          "battleWins": 170,
+          "expected": 171.5,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 6,
+          "cityDestroyed": 0,
+          "winRate": 0.34375,
+          "pointsRate": 0.34375,
+          "meanRank": 2.375,
+          "meanWinYears": 4.090909090909091,
+          "elo": null,
+          "ci95": [
+            0.21875,
+            0.5
+          ]
+        },
+        {
+          "name": "City Builder",
+          "games": 32,
+          "wins": 11,
+          "draws": 0,
+          "rank": 76,
+          "winYears": 38,
+          "land": 252,
+          "cities": 55,
+          "production": 766,
+          "attacks": 135,
+          "battleWins": 126,
+          "expected": 124.5,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 3,
+          "cityDestroyed": 0,
+          "winRate": 0.34375,
+          "pointsRate": 0.34375,
+          "meanRank": 2.375,
+          "meanWinYears": 3.4545454545454546,
+          "elo": null,
+          "ci95": [
+            0.15625,
+            0.5
+          ]
+        },
+        {
+          "name": "Evolved-1-16",
+          "games": 32,
+          "wins": 10,
+          "draws": 0,
+          "rank": 71,
+          "winYears": 36,
+          "land": 278,
+          "cities": 52,
+          "production": 823,
+          "attacks": 186,
+          "battleWins": 168,
+          "expected": 170,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 12,
+          "cityDestroyed": 0,
+          "winRate": 0.3125,
+          "pointsRate": 0.3125,
+          "meanRank": 2.21875,
+          "meanWinYears": 3.6,
+          "elo": null,
+          "ci95": [
+            0.1875,
+            0.46875
+          ]
+        },
+        {
+          "name": "Defensive",
+          "games": 32,
+          "wins": 10,
+          "draws": 0,
+          "rank": 73.5,
+          "winYears": 38,
+          "land": 253,
+          "cities": 53,
+          "production": 817,
+          "attacks": 125,
+          "battleWins": 123,
+          "expected": 122,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "winRate": 0.3125,
+          "pointsRate": 0.3125,
+          "meanRank": 2.296875,
+          "meanWinYears": 3.8,
+          "elo": null,
+          "ci95": [
+            0.09375,
+            0.5625
+          ]
+        },
+        {
+          "name": "Economic",
+          "games": 32,
+          "wins": 9,
+          "draws": 0,
+          "rank": 77,
+          "winYears": 35,
+          "land": 258,
+          "cities": 43,
+          "production": 711,
+          "attacks": 154,
+          "battleWins": 150,
+          "expected": 150.5,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 5,
+          "cityDestroyed": 0,
+          "winRate": 0.28125,
+          "pointsRate": 0.28125,
+          "meanRank": 2.40625,
+          "meanWinYears": 3.888888888888889,
+          "elo": null,
+          "ci95": [
+            0.0625,
+            0.5
+          ]
+        },
+        {
+          "name": "Evolved-3-18",
+          "games": 32,
+          "wins": 8,
+          "draws": 0,
+          "rank": 76,
+          "winYears": 29,
+          "land": 239,
+          "cities": 51,
+          "production": 776,
+          "attacks": 147,
+          "battleWins": 132,
+          "expected": 127.5,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 7,
+          "cityDestroyed": 0,
+          "winRate": 0.25,
+          "pointsRate": 0.25,
+          "meanRank": 2.375,
+          "meanWinYears": 3.625,
+          "elo": null,
+          "ci95": [
+            0.125,
+            0.375
+          ]
+        },
+        {
+          "name": "Evolved-0-28",
+          "games": 32,
+          "wins": 8,
+          "draws": 0,
+          "rank": 87,
+          "winYears": 29,
+          "land": 226,
+          "cities": 39,
+          "production": 783,
+          "attacks": 147,
+          "battleWins": 133,
+          "expected": 134,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 9,
+          "cityDestroyed": 0,
+          "winRate": 0.25,
+          "pointsRate": 0.25,
+          "meanRank": 2.71875,
+          "meanWinYears": 3.625,
+          "elo": null,
+          "ci95": [
+            0.0625,
+            0.4375
+          ]
+        },
+        {
+          "name": "Aggressive",
+          "games": 32,
+          "wins": 7,
+          "draws": 0,
+          "rank": 78,
+          "winYears": 24,
+          "land": 248,
+          "cities": 39,
+          "production": 831,
+          "attacks": 155,
+          "battleWins": 141,
+          "expected": 142,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 7,
+          "cityDestroyed": 0,
+          "winRate": 0.21875,
+          "pointsRate": 0.21875,
+          "meanRank": 2.4375,
+          "meanWinYears": 3.4285714285714284,
+          "elo": null,
+          "ci95": [
+            0.03125,
+            0.46875
+          ]
+        },
+        {
+          "name": "Disruptor",
+          "games": 32,
+          "wins": 7,
+          "draws": 0,
+          "rank": 78.5,
+          "winYears": 33,
+          "land": 266,
+          "cities": 56,
+          "production": 900,
+          "attacks": 158,
+          "battleWins": 148,
+          "expected": 150.5,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 5,
+          "cityDestroyed": 0,
+          "winRate": 0.21875,
+          "pointsRate": 0.21875,
+          "meanRank": 2.453125,
+          "meanWinYears": 4.714285714285714,
+          "elo": null,
+          "ci95": [
+            0,
+            0.40625
+          ]
+        },
+        {
+          "name": "Baseline",
+          "games": 32,
+          "wins": 5,
+          "draws": 0,
+          "rank": 77.5,
+          "winYears": 22,
+          "land": 278,
+          "cities": 36,
+          "production": 904,
+          "attacks": 145,
+          "battleWins": 142,
+          "expected": 141.5,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 2,
+          "cityDestroyed": 0,
+          "winRate": 0.15625,
+          "pointsRate": 0.15625,
+          "meanRank": 2.421875,
+          "meanWinYears": 4.4,
+          "elo": null,
+          "ci95": [
+            0.0625,
+            0.21875
+          ]
+        },
+        {
+          "name": "Siege Master",
+          "games": 32,
+          "wins": 4,
+          "draws": 0,
+          "rank": 89.5,
+          "winYears": 14,
+          "land": 211,
+          "cities": 22,
+          "production": 730,
+          "attacks": 136,
+          "battleWins": 125,
+          "expected": 126,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 4,
+          "cityDestroyed": 0,
+          "winRate": 0.125,
+          "pointsRate": 0.125,
+          "meanRank": 2.796875,
+          "meanWinYears": 3.5,
+          "elo": null,
+          "ci95": [
+            0.03125,
+            0.21875
+          ]
+        },
+        {
+          "name": "Naval",
+          "games": 32,
+          "wins": 3,
+          "draws": 0,
+          "rank": 85.5,
+          "winYears": 14,
+          "land": 212,
+          "cities": 34,
+          "production": 697,
+          "attacks": 125,
+          "battleWins": 119,
+          "expected": 121,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "winRate": 0.09375,
+          "pointsRate": 0.09375,
+          "meanRank": 2.671875,
+          "meanWinYears": 4.666666666666667,
+          "elo": null,
+          "ci95": [
+            0,
+            0.21875
+          ]
+        },
+        {
+          "name": "Random",
+          "games": 32,
+          "wins": 0,
+          "draws": 0,
+          "rank": 125.5,
+          "winYears": 0,
+          "land": 24,
+          "cities": 1,
+          "production": 216,
+          "attacks": 19,
+          "battleWins": 10,
+          "expected": 13,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 5,
+          "cityDestroyed": 0,
+          "winRate": 0,
+          "pointsRate": 0,
+          "meanRank": 3.921875,
+          "meanWinYears": null,
+          "elo": null,
+          "ci95": [
+            0,
+            0
+          ]
+        }
+      ],
+      "matrix": {}
+    },
+    "outcomes": [
+      [
+        "stress-test-0-0-0",
+        [
+          "Disruptor",
+          "Evolved-3-54",
+          "Evolved-3-18",
+          "Defensive"
+        ],
+        "Evolved-3-18",
+        4
+      ],
+      [
+        "stress-test-0-0-0",
+        [
+          "Evolved-3-54",
+          "Evolved-3-18",
+          "Defensive",
+          "Disruptor"
+        ],
+        "Defensive",
+        3
+      ],
+      [
+        "stress-test-0-0-0",
+        [
+          "Evolved-3-18",
+          "Defensive",
+          "Disruptor",
+          "Evolved-3-54"
+        ],
+        "Evolved-3-54",
+        3
+      ],
+      [
+        "stress-test-0-0-0",
+        [
+          "Defensive",
+          "Disruptor",
+          "Evolved-3-54",
+          "Evolved-3-18"
+        ],
+        "Evolved-3-18",
+        3
+      ],
+      [
+        "stress-test-0-0-1",
+        [
+          "Naval",
+          "Economic",
+          "City Builder",
+          "Expansionist"
+        ],
+        "Naval",
+        4
+      ],
+      [
+        "stress-test-0-0-1",
+        [
+          "Economic",
+          "City Builder",
+          "Expansionist",
+          "Naval"
+        ],
+        "Expansionist",
+        4
+      ],
+      [
+        "stress-test-0-0-1",
+        [
+          "City Builder",
+          "Expansionist",
+          "Naval",
+          "Economic"
+        ],
+        "Expansionist",
+        4
+      ],
+      [
+        "stress-test-0-0-1",
+        [
+          "Expansionist",
+          "Naval",
+          "Economic",
+          "City Builder"
+        ],
+        "Naval",
+        6
+      ],
+      [
+        "stress-test-0-0-2",
+        [
+          "Conservative",
+          "Baseline",
+          "Aggressive",
+          "Evolved-0-28"
+        ],
+        "Evolved-0-28",
+        3
+      ],
+      [
+        "stress-test-0-0-2",
+        [
+          "Baseline",
+          "Aggressive",
+          "Evolved-0-28",
+          "Conservative"
+        ],
+        "Baseline",
+        8
+      ],
+      [
+        "stress-test-0-0-2",
+        [
+          "Aggressive",
+          "Evolved-0-28",
+          "Conservative",
+          "Baseline"
+        ],
+        "Evolved-0-28",
+        5
+      ],
+      [
+        "stress-test-0-0-2",
+        [
+          "Evolved-0-28",
+          "Conservative",
+          "Baseline",
+          "Aggressive"
+        ],
+        "Evolved-0-28",
+        4
+      ],
+      [
+        "stress-test-0-0-3",
+        [
+          "Strategic",
+          "Siege Master",
+          "Random",
+          "Evolved-1-16"
+        ],
+        "Evolved-1-16",
+        4
+      ],
+      [
+        "stress-test-0-0-3",
+        [
+          "Siege Master",
+          "Random",
+          "Evolved-1-16",
+          "Strategic"
+        ],
+        "Evolved-1-16",
+        3
+      ],
+      [
+        "stress-test-0-0-3",
+        [
+          "Random",
+          "Evolved-1-16",
+          "Strategic",
+          "Siege Master"
+        ],
+        "Evolved-1-16",
+        3
+      ],
+      [
+        "stress-test-0-0-3",
+        [
+          "Evolved-1-16",
+          "Strategic",
+          "Siege Master",
+          "Random"
+        ],
+        "Strategic",
+        4
+      ],
+      [
+        "stress-test-0-1-0",
+        [
+          "City Builder",
+          "Evolved-0-28",
+          "Evolved-3-18",
+          "Evolved-3-54"
+        ],
+        "City Builder",
+        3
+      ],
+      [
+        "stress-test-0-1-0",
+        [
+          "Evolved-0-28",
+          "Evolved-3-18",
+          "Evolved-3-54",
+          "City Builder"
+        ],
+        "City Builder",
+        4
+      ],
+      [
+        "stress-test-0-1-0",
+        [
+          "Evolved-3-18",
+          "Evolved-3-54",
+          "City Builder",
+          "Evolved-0-28"
+        ],
+        "Evolved-3-54",
+        4
+      ],
+      [
+        "stress-test-0-1-0",
+        [
+          "Evolved-3-54",
+          "City Builder",
+          "Evolved-0-28",
+          "Evolved-3-18"
+        ],
+        "Evolved-3-54",
+        3
+      ],
+      [
+        "stress-test-0-1-1",
+        [
+          "Strategic",
+          "Baseline",
+          "Random",
+          "Expansionist"
+        ],
+        "Strategic",
+        6
+      ],
+      [
+        "stress-test-0-1-1",
+        [
+          "Baseline",
+          "Random",
+          "Expansionist",
+          "Strategic"
+        ],
+        "Strategic",
+        5
+      ],
+      [
+        "stress-test-0-1-1",
+        [
+          "Random",
+          "Expansionist",
+          "Strategic",
+          "Baseline"
+        ],
+        "Baseline",
+        3
+      ],
+      [
+        "stress-test-0-1-1",
+        [
+          "Expansionist",
+          "Strategic",
+          "Baseline",
+          "Random"
+        ],
+        "Strategic",
+        5
+      ],
+      [
+        "stress-test-0-1-2",
+        [
+          "Conservative",
+          "Defensive",
+          "Aggressive",
+          "Siege Master"
+        ],
+        "Defensive",
+        4
+      ],
+      [
+        "stress-test-0-1-2",
+        [
+          "Defensive",
+          "Aggressive",
+          "Siege Master",
+          "Conservative"
+        ],
+        "Defensive",
+        5
+      ],
+      [
+        "stress-test-0-1-2",
+        [
+          "Aggressive",
+          "Siege Master",
+          "Conservative",
+          "Defensive"
+        ],
+        "Conservative",
+        5
+      ],
+      [
+        "stress-test-0-1-2",
+        [
+          "Siege Master",
+          "Conservative",
+          "Defensive",
+          "Aggressive"
+        ],
+        "Defensive",
+        4
+      ],
+      [
+        "stress-test-0-1-3",
+        [
+          "Naval",
+          "Evolved-1-16",
+          "Disruptor",
+          "Economic"
+        ],
+        "Disruptor",
+        5
+      ],
+      [
+        "stress-test-0-1-3",
+        [
+          "Evolved-1-16",
+          "Disruptor",
+          "Economic",
+          "Naval"
+        ],
+        "Disruptor",
+        6
+      ],
+      [
+        "stress-test-0-1-3",
+        [
+          "Disruptor",
+          "Economic",
+          "Naval",
+          "Evolved-1-16"
+        ],
+        "Naval",
+        4
+      ],
+      [
+        "stress-test-0-1-3",
+        [
+          "Economic",
+          "Naval",
+          "Evolved-1-16",
+          "Disruptor"
+        ],
+        "Evolved-1-16",
+        4
+      ],
+      [
+        "stress-test-0-2-0",
+        [
+          "Strategic",
+          "Conservative",
+          "City Builder",
+          "Evolved-3-18"
+        ],
+        "City Builder",
+        3
+      ],
+      [
+        "stress-test-0-2-0",
+        [
+          "Conservative",
+          "City Builder",
+          "Evolved-3-18",
+          "Strategic"
+        ],
+        "City Builder",
+        3
+      ],
+      [
+        "stress-test-0-2-0",
+        [
+          "City Builder",
+          "Evolved-3-18",
+          "Strategic",
+          "Conservative"
+        ],
+        "Strategic",
+        5
+      ],
+      [
+        "stress-test-0-2-0",
+        [
+          "Evolved-3-18",
+          "Strategic",
+          "Conservative",
+          "City Builder"
+        ],
+        "Conservative",
+        3
+      ],
+      [
+        "stress-test-0-2-1",
+        [
+          "Defensive",
+          "Aggressive",
+          "Evolved-3-54",
+          "Disruptor"
+        ],
+        "Disruptor",
+        4
+      ],
+      [
+        "stress-test-0-2-1",
+        [
+          "Aggressive",
+          "Evolved-3-54",
+          "Disruptor",
+          "Defensive"
+        ],
+        "Disruptor",
+        5
+      ],
+      [
+        "stress-test-0-2-1",
+        [
+          "Evolved-3-54",
+          "Disruptor",
+          "Defensive",
+          "Aggressive"
+        ],
+        "Evolved-3-54",
+        5
+      ],
+      [
+        "stress-test-0-2-1",
+        [
+          "Disruptor",
+          "Defensive",
+          "Aggressive",
+          "Evolved-3-54"
+        ],
+        "Disruptor",
+        5
+      ],
+      [
+        "stress-test-0-2-2",
+        [
+          "Siege Master",
+          "Random",
+          "Expansionist",
+          "Baseline"
+        ],
+        "Expansionist",
+        4
+      ],
+      [
+        "stress-test-0-2-2",
+        [
+          "Random",
+          "Expansionist",
+          "Baseline",
+          "Siege Master"
+        ],
+        "Expansionist",
+        4
+      ],
+      [
+        "stress-test-0-2-2",
+        [
+          "Expansionist",
+          "Baseline",
+          "Siege Master",
+          "Random"
+        ],
+        "Baseline",
+        3
+      ],
+      [
+        "stress-test-0-2-2",
+        [
+          "Baseline",
+          "Siege Master",
+          "Random",
+          "Expansionist"
+        ],
+        "Siege Master",
+        4
+      ],
+      [
+        "stress-test-0-2-3",
+        [
+          "Naval",
+          "Evolved-1-16",
+          "Economic",
+          "Evolved-0-28"
+        ],
+        "Evolved-1-16",
+        3
+      ],
+      [
+        "stress-test-0-2-3",
+        [
+          "Evolved-1-16",
+          "Economic",
+          "Evolved-0-28",
+          "Naval"
+        ],
+        "Evolved-0-28",
+        3
+      ],
+      [
+        "stress-test-0-2-3",
+        [
+          "Economic",
+          "Evolved-0-28",
+          "Naval",
+          "Evolved-1-16"
+        ],
+        "Evolved-0-28",
+        3
+      ],
+      [
+        "stress-test-0-2-3",
+        [
+          "Evolved-0-28",
+          "Naval",
+          "Evolved-1-16",
+          "Economic"
+        ],
+        "Evolved-1-16",
+        3
+      ],
+      [
+        "stress-test-0-3-0",
+        [
+          "Economic",
+          "City Builder",
+          "Evolved-3-54",
+          "Naval"
+        ],
+        "Economic",
+        3
+      ],
+      [
+        "stress-test-0-3-0",
+        [
+          "City Builder",
+          "Evolved-3-54",
+          "Naval",
+          "Economic"
+        ],
+        "Economic",
+        4
+      ],
+      [
+        "stress-test-0-3-0",
+        [
+          "Evolved-3-54",
+          "Naval",
+          "Economic",
+          "City Builder"
+        ],
+        "Evolved-3-54",
+        5
+      ],
+      [
+        "stress-test-0-3-0",
+        [
+          "Naval",
+          "Economic",
+          "City Builder",
+          "Evolved-3-54"
+        ],
+        "Economic",
+        4
+      ],
+      [
+        "stress-test-0-3-1",
+        [
+          "Expansionist",
+          "Baseline",
+          "Disruptor",
+          "Defensive"
+        ],
+        "Defensive",
+        4
+      ],
+      [
+        "stress-test-0-3-1",
+        [
+          "Baseline",
+          "Disruptor",
+          "Defensive",
+          "Expansionist"
+        ],
+        "Defensive",
+        3
+      ],
+      [
+        "stress-test-0-3-1",
+        [
+          "Disruptor",
+          "Defensive",
+          "Expansionist",
+          "Baseline"
+        ],
+        "Defensive",
+        4
+      ],
+      [
+        "stress-test-0-3-1",
+        [
+          "Defensive",
+          "Expansionist",
+          "Baseline",
+          "Disruptor"
+        ],
+        "Defensive",
+        4
+      ],
+      [
+        "stress-test-0-3-2",
+        [
+          "Strategic",
+          "Evolved-3-18",
+          "Evolved-1-16",
+          "Siege Master"
+        ],
+        "Evolved-3-18",
+        4
+      ],
+      [
+        "stress-test-0-3-2",
+        [
+          "Evolved-3-18",
+          "Evolved-1-16",
+          "Siege Master",
+          "Strategic"
+        ],
+        "Evolved-3-18",
+        5
+      ],
+      [
+        "stress-test-0-3-2",
+        [
+          "Evolved-1-16",
+          "Siege Master",
+          "Strategic",
+          "Evolved-3-18"
+        ],
+        "Evolved-1-16",
+        3
+      ],
+      [
+        "stress-test-0-3-2",
+        [
+          "Siege Master",
+          "Strategic",
+          "Evolved-3-18",
+          "Evolved-1-16"
+        ],
+        "Strategic",
+        5
+      ],
+      [
+        "stress-test-0-3-3",
+        [
+          "Conservative",
+          "Evolved-0-28",
+          "Aggressive",
+          "Random"
+        ],
+        "Evolved-0-28",
+        4
+      ],
+      [
+        "stress-test-0-3-3",
+        [
+          "Evolved-0-28",
+          "Aggressive",
+          "Random",
+          "Conservative"
+        ],
+        "Conservative",
+        4
+      ],
+      [
+        "stress-test-0-3-3",
+        [
+          "Aggressive",
+          "Random",
+          "Conservative",
+          "Evolved-0-28"
+        ],
+        "Conservative",
+        5
+      ],
+      [
+        "stress-test-0-3-3",
+        [
+          "Random",
+          "Conservative",
+          "Evolved-0-28",
+          "Aggressive"
+        ],
+        "Conservative",
+        4
+      ],
+      [
+        "stress-test-0-4-0",
+        [
+          "Evolved-3-54",
+          "Evolved-1-16",
+          "Disruptor",
+          "Strategic"
+        ],
+        "Evolved-1-16",
+        5
+      ],
+      [
+        "stress-test-0-4-0",
+        [
+          "Evolved-1-16",
+          "Disruptor",
+          "Strategic",
+          "Evolved-3-54"
+        ],
+        "Disruptor",
+        4
+      ],
+      [
+        "stress-test-0-4-0",
+        [
+          "Disruptor",
+          "Strategic",
+          "Evolved-3-54",
+          "Evolved-1-16"
+        ],
+        "Disruptor",
+        4
+      ],
+      [
+        "stress-test-0-4-0",
+        [
+          "Strategic",
+          "Evolved-3-54",
+          "Evolved-1-16",
+          "Disruptor"
+        ],
+        "Strategic",
+        3
+      ],
+      [
+        "stress-test-0-4-1",
+        [
+          "Defensive",
+          "Evolved-3-18",
+          "Naval",
+          "Economic"
+        ],
+        "Evolved-3-18",
+        3
+      ],
+      [
+        "stress-test-0-4-1",
+        [
+          "Evolved-3-18",
+          "Naval",
+          "Economic",
+          "Defensive"
+        ],
+        "Economic",
+        4
+      ],
+      [
+        "stress-test-0-4-1",
+        [
+          "Naval",
+          "Economic",
+          "Defensive",
+          "Evolved-3-18"
+        ],
+        "Economic",
+        5
+      ],
+      [
+        "stress-test-0-4-1",
+        [
+          "Economic",
+          "Defensive",
+          "Evolved-3-18",
+          "Naval"
+        ],
+        "Economic",
+        3
+      ],
+      [
+        "stress-test-0-4-2",
+        [
+          "Baseline",
+          "Siege Master",
+          "Expansionist",
+          "Random"
+        ],
+        "Expansionist",
+        4
+      ],
+      [
+        "stress-test-0-4-2",
+        [
+          "Siege Master",
+          "Expansionist",
+          "Random",
+          "Baseline"
+        ],
+        "Expansionist",
+        3
+      ],
+      [
+        "stress-test-0-4-2",
+        [
+          "Expansionist",
+          "Random",
+          "Baseline",
+          "Siege Master"
+        ],
+        "Expansionist",
+        4
+      ],
+      [
+        "stress-test-0-4-2",
+        [
+          "Random",
+          "Baseline",
+          "Siege Master",
+          "Expansionist"
+        ],
+        "Siege Master",
+        3
+      ],
+      [
+        "stress-test-0-4-3",
+        [
+          "City Builder",
+          "Aggressive",
+          "Evolved-0-28",
+          "Conservative"
+        ],
+        "City Builder",
+        3
+      ],
+      [
+        "stress-test-0-4-3",
+        [
+          "Aggressive",
+          "Evolved-0-28",
+          "Conservative",
+          "City Builder"
+        ],
+        "City Builder",
+        5
+      ],
+      [
+        "stress-test-0-4-3",
+        [
+          "Evolved-0-28",
+          "Conservative",
+          "City Builder",
+          "Aggressive"
+        ],
+        "Conservative",
+        4
+      ],
+      [
+        "stress-test-0-4-3",
+        [
+          "Conservative",
+          "City Builder",
+          "Aggressive",
+          "Evolved-0-28"
+        ],
+        "City Builder",
+        3
+      ],
+      [
+        "stress-test-0-5-0",
+        [
+          "Evolved-1-16",
+          "City Builder",
+          "Evolved-3-18",
+          "Economic"
+        ],
+        "Economic",
+        4
+      ],
+      [
+        "stress-test-0-5-0",
+        [
+          "City Builder",
+          "Evolved-3-18",
+          "Economic",
+          "Evolved-1-16"
+        ],
+        "City Builder",
+        4
+      ],
+      [
+        "stress-test-0-5-0",
+        [
+          "Evolved-3-18",
+          "Economic",
+          "Evolved-1-16",
+          "City Builder"
+        ],
+        "Evolved-3-18",
+        3
+      ],
+      [
+        "stress-test-0-5-0",
+        [
+          "Economic",
+          "Evolved-1-16",
+          "City Builder",
+          "Evolved-3-18"
+        ],
+        "Evolved-1-16",
+        4
+      ],
+      [
+        "stress-test-0-5-1",
+        [
+          "Naval",
+          "Conservative",
+          "Aggressive",
+          "Siege Master"
+        ],
+        "Aggressive",
+        4
+      ],
+      [
+        "stress-test-0-5-1",
+        [
+          "Conservative",
+          "Aggressive",
+          "Siege Master",
+          "Naval"
+        ],
+        "Aggressive",
+        3
+      ],
+      [
+        "stress-test-0-5-1",
+        [
+          "Aggressive",
+          "Siege Master",
+          "Naval",
+          "Conservative"
+        ],
+        "Conservative",
+        4
+      ],
+      [
+        "stress-test-0-5-1",
+        [
+          "Siege Master",
+          "Naval",
+          "Conservative",
+          "Aggressive"
+        ],
+        "Aggressive",
+        4
+      ],
+      [
+        "stress-test-0-5-2",
+        [
+          "Disruptor",
+          "Baseline",
+          "Random",
+          "Evolved-3-54"
+        ],
+        "Evolved-3-54",
+        4
+      ],
+      [
+        "stress-test-0-5-2",
+        [
+          "Baseline",
+          "Random",
+          "Evolved-3-54",
+          "Disruptor"
+        ],
+        "Evolved-3-54",
+        5
+      ],
+      [
+        "stress-test-0-5-2",
+        [
+          "Random",
+          "Evolved-3-54",
+          "Disruptor",
+          "Baseline"
+        ],
+        "Baseline",
+        3
+      ],
+      [
+        "stress-test-0-5-2",
+        [
+          "Evolved-3-54",
+          "Disruptor",
+          "Baseline",
+          "Random"
+        ],
+        "Evolved-3-54",
+        3
+      ],
+      [
+        "stress-test-0-5-3",
+        [
+          "Defensive",
+          "Strategic",
+          "Expansionist",
+          "Evolved-0-28"
+        ],
+        "Expansionist",
+        3
+      ],
+      [
+        "stress-test-0-5-3",
+        [
+          "Strategic",
+          "Expansionist",
+          "Evolved-0-28",
+          "Defensive"
+        ],
+        "Strategic",
+        4
+      ],
+      [
+        "stress-test-0-5-3",
+        [
+          "Expansionist",
+          "Evolved-0-28",
+          "Defensive",
+          "Strategic"
+        ],
+        "Defensive",
+        4
+      ],
+      [
+        "stress-test-0-5-3",
+        [
+          "Evolved-0-28",
+          "Defensive",
+          "Strategic",
+          "Expansionist"
+        ],
+        "Expansionist",
+        3
+      ],
+      [
+        "stress-test-0-6-0",
+        [
+          "Evolved-1-16",
+          "Evolved-3-54",
+          "Economic",
+          "Evolved-3-18"
+        ],
+        "Evolved-3-54",
+        5
+      ],
+      [
+        "stress-test-0-6-0",
+        [
+          "Evolved-3-54",
+          "Economic",
+          "Evolved-3-18",
+          "Evolved-1-16"
+        ],
+        "Evolved-3-18",
+        4
+      ],
+      [
+        "stress-test-0-6-0",
+        [
+          "Economic",
+          "Evolved-3-18",
+          "Evolved-1-16",
+          "Evolved-3-54"
+        ],
+        "Economic",
+        5
+      ],
+      [
+        "stress-test-0-6-0",
+        [
+          "Evolved-3-18",
+          "Evolved-1-16",
+          "Evolved-3-54",
+          "Economic"
+        ],
+        "Economic",
+        3
+      ],
+      [
+        "stress-test-0-6-1",
+        [
+          "Baseline",
+          "Naval",
+          "Random",
+          "Aggressive"
+        ],
+        "Baseline",
+        5
+      ],
+      [
+        "stress-test-0-6-1",
+        [
+          "Naval",
+          "Random",
+          "Aggressive",
+          "Baseline"
+        ],
+        "Aggressive",
+        3
+      ],
+      [
+        "stress-test-0-6-1",
+        [
+          "Random",
+          "Aggressive",
+          "Baseline",
+          "Naval"
+        ],
+        "Aggressive",
+        3
+      ],
+      [
+        "stress-test-0-6-1",
+        [
+          "Aggressive",
+          "Baseline",
+          "Naval",
+          "Random"
+        ],
+        "Aggressive",
+        4
+      ],
+      [
+        "stress-test-0-6-2",
+        [
+          "Evolved-0-28",
+          "Defensive",
+          "Expansionist",
+          "Strategic"
+        ],
+        "Expansionist",
+        5
+      ],
+      [
+        "stress-test-0-6-2",
+        [
+          "Defensive",
+          "Expansionist",
+          "Strategic",
+          "Evolved-0-28"
+        ],
+        "Defensive",
+        3
+      ],
+      [
+        "stress-test-0-6-2",
+        [
+          "Expansionist",
+          "Strategic",
+          "Evolved-0-28",
+          "Defensive"
+        ],
+        "Expansionist",
+        3
+      ],
+      [
+        "stress-test-0-6-2",
+        [
+          "Strategic",
+          "Evolved-0-28",
+          "Defensive",
+          "Expansionist"
+        ],
+        "Strategic",
+        3
+      ],
+      [
+        "stress-test-0-6-3",
+        [
+          "City Builder",
+          "Siege Master",
+          "Disruptor",
+          "Conservative"
+        ],
+        "City Builder",
+        3
+      ],
+      [
+        "stress-test-0-6-3",
+        [
+          "Siege Master",
+          "Disruptor",
+          "Conservative",
+          "City Builder"
+        ],
+        "Siege Master",
+        4
+      ],
+      [
+        "stress-test-0-6-3",
+        [
+          "Disruptor",
+          "Conservative",
+          "City Builder",
+          "Siege Master"
+        ],
+        "Conservative",
+        3
+      ],
+      [
+        "stress-test-0-6-3",
+        [
+          "Conservative",
+          "City Builder",
+          "Siege Master",
+          "Disruptor"
+        ],
+        "Conservative",
+        4
+      ],
+      [
+        "stress-test-0-7-0",
+        [
+          "Evolved-0-28",
+          "Evolved-1-16",
+          "Naval",
+          "Evolved-3-18"
+        ],
+        "Evolved-3-18",
+        3
+      ],
+      [
+        "stress-test-0-7-0",
+        [
+          "Evolved-1-16",
+          "Naval",
+          "Evolved-3-18",
+          "Evolved-0-28"
+        ],
+        "Evolved-1-16",
+        4
+      ],
+      [
+        "stress-test-0-7-0",
+        [
+          "Naval",
+          "Evolved-3-18",
+          "Evolved-0-28",
+          "Evolved-1-16"
+        ],
+        "Evolved-0-28",
+        3
+      ],
+      [
+        "stress-test-0-7-0",
+        [
+          "Evolved-3-18",
+          "Evolved-0-28",
+          "Evolved-1-16",
+          "Naval"
+        ],
+        "Evolved-0-28",
+        4
+      ],
+      [
+        "stress-test-0-7-1",
+        [
+          "Baseline",
+          "Siege Master",
+          "Disruptor",
+          "Strategic"
+        ],
+        "Strategic",
+        4
+      ],
+      [
+        "stress-test-0-7-1",
+        [
+          "Siege Master",
+          "Disruptor",
+          "Strategic",
+          "Baseline"
+        ],
+        "Strategic",
+        3
+      ],
+      [
+        "stress-test-0-7-1",
+        [
+          "Disruptor",
+          "Strategic",
+          "Baseline",
+          "Siege Master"
+        ],
+        "Strategic",
+        3
+      ],
+      [
+        "stress-test-0-7-1",
+        [
+          "Strategic",
+          "Baseline",
+          "Siege Master",
+          "Disruptor"
+        ],
+        "Siege Master",
+        3
+      ],
+      [
+        "stress-test-0-7-2",
+        [
+          "Expansionist",
+          "Economic",
+          "Conservative",
+          "Aggressive"
+        ],
+        "Aggressive",
+        3
+      ],
+      [
+        "stress-test-0-7-2",
+        [
+          "Economic",
+          "Conservative",
+          "Aggressive",
+          "Expansionist"
+        ],
+        "Expansionist",
+        5
+      ],
+      [
+        "stress-test-0-7-2",
+        [
+          "Conservative",
+          "Aggressive",
+          "Expansionist",
+          "Economic"
+        ],
+        "Conservative",
+        3
+      ],
+      [
+        "stress-test-0-7-2",
+        [
+          "Aggressive",
+          "Expansionist",
+          "Economic",
+          "Conservative"
+        ],
+        "Conservative",
+        4
+      ],
+      [
+        "stress-test-0-7-3",
+        [
+          "Evolved-3-54",
+          "Defensive",
+          "City Builder",
+          "Random"
+        ],
+        "City Builder",
+        4
+      ],
+      [
+        "stress-test-0-7-3",
+        [
+          "Defensive",
+          "City Builder",
+          "Random",
+          "Evolved-3-54"
+        ],
+        "City Builder",
+        3
+      ],
+      [
+        "stress-test-0-7-3",
+        [
+          "City Builder",
+          "Random",
+          "Evolved-3-54",
+          "Defensive"
+        ],
+        "Evolved-3-54",
+        4
+      ],
+      [
+        "stress-test-0-7-3",
+        [
+          "Random",
+          "Evolved-3-54",
+          "Defensive",
+          "City Builder"
+        ],
+        "Evolved-3-54",
+        4
+      ]
+    ]
+  },
+  {
+    "name": "Island-rich naval game",
+    "cfg": {
+      "count": 40,
+      "water": "large",
+      "islands": "some",
+      "boundary": false,
+      "shape": "irregular",
+      "abundance": "high",
+      "complexity": "expert",
+      "chance": "high",
+      "cities": 6,
+      "startingTerritories": "random",
+      "maxYears": 40
+    },
+    "schedule": [
+      {
+        "block": 0,
+        "seed": "stress-test-1-0-0",
+        "roster": [
+          "Aggressive",
+          "Conservative",
+          "Siege Master",
+          "Evolved-3-54"
+        ]
+      },
+      {
+        "block": 0,
+        "seed": "stress-test-1-0-1",
+        "roster": [
+          "Evolved-3-18",
+          "Evolved-1-16",
+          "City Builder",
+          "Evolved-0-28"
+        ]
+      },
+      {
+        "block": 0,
+        "seed": "stress-test-1-0-2",
+        "roster": [
+          "Disruptor",
+          "Defensive",
+          "Economic",
+          "Expansionist"
+        ]
+      },
+      {
+        "block": 0,
+        "seed": "stress-test-1-0-3",
+        "roster": [
+          "Naval",
+          "Random",
+          "Baseline",
+          "Strategic"
+        ]
+      },
+      {
+        "block": 1,
+        "seed": "stress-test-1-1-0",
+        "roster": [
+          "Disruptor",
+          "Evolved-0-28",
+          "Evolved-1-16",
+          "Evolved-3-18"
+        ]
+      },
+      {
+        "block": 1,
+        "seed": "stress-test-1-1-1",
+        "roster": [
+          "Evolved-3-54",
+          "Random",
+          "City Builder",
+          "Conservative"
+        ]
+      },
+      {
+        "block": 1,
+        "seed": "stress-test-1-1-2",
+        "roster": [
+          "Siege Master",
+          "Naval",
+          "Expansionist",
+          "Strategic"
+        ]
+      },
+      {
+        "block": 1,
+        "seed": "stress-test-1-1-3",
+        "roster": [
+          "Baseline",
+          "Defensive",
+          "Aggressive",
+          "Economic"
+        ]
+      },
+      {
+        "block": 2,
+        "seed": "stress-test-1-2-0",
+        "roster": [
+          "Defensive",
+          "Conservative",
+          "Disruptor",
+          "Baseline"
+        ]
+      },
+      {
+        "block": 2,
+        "seed": "stress-test-1-2-1",
+        "roster": [
+          "Naval",
+          "Evolved-3-18",
+          "Expansionist",
+          "Evolved-0-28"
+        ]
+      },
+      {
+        "block": 2,
+        "seed": "stress-test-1-2-2",
+        "roster": [
+          "Evolved-1-16",
+          "Random",
+          "Economic",
+          "Strategic"
+        ]
+      },
+      {
+        "block": 2,
+        "seed": "stress-test-1-2-3",
+        "roster": [
+          "Aggressive",
+          "Evolved-3-54",
+          "City Builder",
+          "Siege Master"
+        ]
+      },
+      {
+        "block": 3,
+        "seed": "stress-test-1-3-0",
+        "roster": [
+          "Siege Master",
+          "Expansionist",
+          "Conservative",
+          "Disruptor"
+        ]
+      },
+      {
+        "block": 3,
+        "seed": "stress-test-1-3-1",
+        "roster": [
+          "Evolved-1-16",
+          "Naval",
+          "City Builder",
+          "Evolved-0-28"
+        ]
+      },
+      {
+        "block": 3,
+        "seed": "stress-test-1-3-2",
+        "roster": [
+          "Random",
+          "Economic",
+          "Strategic",
+          "Defensive"
+        ]
+      },
+      {
+        "block": 3,
+        "seed": "stress-test-1-3-3",
+        "roster": [
+          "Aggressive",
+          "Evolved-3-54",
+          "Evolved-3-18",
+          "Baseline"
+        ]
+      },
+      {
+        "block": 4,
+        "seed": "stress-test-1-4-0",
+        "roster": [
+          "Evolved-3-18",
+          "Random",
+          "Strategic",
+          "Evolved-3-54"
+        ]
+      },
+      {
+        "block": 4,
+        "seed": "stress-test-1-4-1",
+        "roster": [
+          "Economic",
+          "Siege Master",
+          "Aggressive",
+          "Disruptor"
+        ]
+      },
+      {
+        "block": 4,
+        "seed": "stress-test-1-4-2",
+        "roster": [
+          "Baseline",
+          "Naval",
+          "Evolved-0-28",
+          "Evolved-1-16"
+        ]
+      },
+      {
+        "block": 4,
+        "seed": "stress-test-1-4-3",
+        "roster": [
+          "City Builder",
+          "Conservative",
+          "Expansionist",
+          "Defensive"
+        ]
+      },
+      {
+        "block": 5,
+        "seed": "stress-test-1-5-0",
+        "roster": [
+          "Evolved-3-54",
+          "Baseline",
+          "Disruptor",
+          "Strategic"
+        ]
+      },
+      {
+        "block": 5,
+        "seed": "stress-test-1-5-1",
+        "roster": [
+          "Siege Master",
+          "Conservative",
+          "Aggressive",
+          "Economic"
+        ]
+      },
+      {
+        "block": 5,
+        "seed": "stress-test-1-5-2",
+        "roster": [
+          "Evolved-1-16",
+          "Evolved-0-28",
+          "City Builder",
+          "Defensive"
+        ]
+      },
+      {
+        "block": 5,
+        "seed": "stress-test-1-5-3",
+        "roster": [
+          "Random",
+          "Evolved-3-18",
+          "Naval",
+          "Expansionist"
+        ]
+      },
+      {
+        "block": 6,
+        "seed": "stress-test-1-6-0",
+        "roster": [
+          "Defensive",
+          "Economic",
+          "Random",
+          "Naval"
+        ]
+      },
+      {
+        "block": 6,
+        "seed": "stress-test-1-6-1",
+        "roster": [
+          "Baseline",
+          "Expansionist",
+          "City Builder",
+          "Evolved-0-28"
+        ]
+      },
+      {
+        "block": 6,
+        "seed": "stress-test-1-6-2",
+        "roster": [
+          "Evolved-3-18",
+          "Conservative",
+          "Evolved-1-16",
+          "Siege Master"
+        ]
+      },
+      {
+        "block": 6,
+        "seed": "stress-test-1-6-3",
+        "roster": [
+          "Strategic",
+          "Aggressive",
+          "Disruptor",
+          "Evolved-3-54"
+        ]
+      },
+      {
+        "block": 7,
+        "seed": "stress-test-1-7-0",
+        "roster": [
+          "Siege Master",
+          "Evolved-3-54",
+          "Naval",
+          "Evolved-3-18"
+        ]
+      },
+      {
+        "block": 7,
+        "seed": "stress-test-1-7-1",
+        "roster": [
+          "Baseline",
+          "Disruptor",
+          "Evolved-1-16",
+          "Aggressive"
+        ]
+      },
+      {
+        "block": 7,
+        "seed": "stress-test-1-7-2",
+        "roster": [
+          "Expansionist",
+          "City Builder",
+          "Conservative",
+          "Evolved-0-28"
+        ]
+      },
+      {
+        "block": 7,
+        "seed": "stress-test-1-7-3",
+        "roster": [
+          "Defensive",
+          "Random",
+          "Economic",
+          "Strategic"
+        ]
+      }
+    ],
+    "summary": {
+      "games": 128,
+      "finished": 128,
+      "decisions": 13817,
+      "leaderboard": [
+        {
+          "name": "Evolved-3-18",
+          "games": 32,
+          "wins": 13,
+          "draws": 0,
+          "rank": 77,
+          "winYears": 58,
+          "land": 261,
+          "cities": 126,
+          "production": 1391,
+          "attacks": 220,
+          "battleWins": 119,
+          "expected": 126.99255706598906,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 57,
+          "cityDestroyed": 0,
+          "winRate": 0.40625,
+          "pointsRate": 0.40625,
+          "meanRank": 2.40625,
+          "meanWinYears": 4.461538461538462,
+          "elo": null,
+          "ci95": [
+            0.25,
+            0.5625
+          ]
+        },
+        {
+          "name": "Evolved-0-28",
+          "games": 32,
+          "wins": 12,
+          "draws": 0,
+          "rank": 65,
+          "winYears": 59,
+          "land": 330,
+          "cities": 143,
+          "production": 1516,
+          "attacks": 248,
+          "battleWins": 165,
+          "expected": 155.20543464691946,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 42,
+          "cityDestroyed": 0,
+          "winRate": 0.375,
+          "pointsRate": 0.375,
+          "meanRank": 2.03125,
+          "meanWinYears": 4.916666666666667,
+          "elo": null,
+          "ci95": [
+            0.21875,
+            0.53125
+          ]
+        },
+        {
+          "name": "Economic",
+          "games": 32,
+          "wins": 12,
+          "draws": 0,
+          "rank": 70,
+          "winYears": 56,
+          "land": 332,
+          "cities": 140,
+          "production": 1755,
+          "attacks": 262,
+          "battleWins": 193,
+          "expected": 173.0627989298866,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 32,
+          "cityDestroyed": 0,
+          "winRate": 0.375,
+          "pointsRate": 0.375,
+          "meanRank": 2.1875,
+          "meanWinYears": 4.666666666666667,
+          "elo": null,
+          "ci95": [
+            0.1875,
+            0.59375
+          ]
+        },
+        {
+          "name": "City Builder",
+          "games": 32,
+          "wins": 12,
+          "draws": 0,
+          "rank": 71,
+          "winYears": 57,
+          "land": 303,
+          "cities": 132,
+          "production": 1505,
+          "attacks": 251,
+          "battleWins": 157,
+          "expected": 151.16316498983792,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 57,
+          "cityDestroyed": 0,
+          "winRate": 0.375,
+          "pointsRate": 0.375,
+          "meanRank": 2.21875,
+          "meanWinYears": 4.75,
+          "elo": null,
+          "ci95": [
+            0.28125,
+            0.46875
+          ]
+        },
+        {
+          "name": "Evolved-3-54",
+          "games": 32,
+          "wins": 12,
+          "draws": 0,
+          "rank": 74,
+          "winYears": 57,
+          "land": 311,
+          "cities": 125,
+          "production": 1510,
+          "attacks": 236,
+          "battleWins": 150,
+          "expected": 156.40471572327527,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 44,
+          "cityDestroyed": 0,
+          "winRate": 0.375,
+          "pointsRate": 0.375,
+          "meanRank": 2.3125,
+          "meanWinYears": 4.75,
+          "elo": null,
+          "ci95": [
+            0.21875,
+            0.5625
+          ]
+        },
+        {
+          "name": "Evolved-1-16",
+          "games": 32,
+          "wins": 11,
+          "draws": 0,
+          "rank": 68.5,
+          "winYears": 48,
+          "land": 332,
+          "cities": 151,
+          "production": 1495,
+          "attacks": 239,
+          "battleWins": 154,
+          "expected": 145.9387399061115,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 49,
+          "cityDestroyed": 0,
+          "winRate": 0.34375,
+          "pointsRate": 0.34375,
+          "meanRank": 2.140625,
+          "meanWinYears": 4.363636363636363,
+          "elo": null,
+          "ci95": [
+            0.21875,
+            0.46875
+          ]
+        },
+        {
+          "name": "Aggressive",
+          "games": 32,
+          "wins": 10,
+          "draws": 0,
+          "rank": 66.5,
+          "winYears": 51,
+          "land": 364,
+          "cities": 140,
+          "production": 1700,
+          "attacks": 277,
+          "battleWins": 192,
+          "expected": 185.93891425565033,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 58,
+          "cityDestroyed": 0,
+          "winRate": 0.3125,
+          "pointsRate": 0.3125,
+          "meanRank": 2.078125,
+          "meanWinYears": 5.1,
+          "elo": null,
+          "ci95": [
+            0.1875,
+            0.4375
+          ]
+        },
+        {
+          "name": "Strategic",
+          "games": 32,
+          "wins": 10,
+          "draws": 0,
+          "rank": 75,
+          "winYears": 48,
+          "land": 323,
+          "cities": 127,
+          "production": 1528,
+          "attacks": 242,
+          "battleWins": 158,
+          "expected": 157.28764448564252,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 38,
+          "cityDestroyed": 0,
+          "winRate": 0.3125,
+          "pointsRate": 0.3125,
+          "meanRank": 2.34375,
+          "meanWinYears": 4.8,
+          "elo": null,
+          "ci95": [
+            0.15625,
+            0.4375
+          ]
+        },
+        {
+          "name": "Disruptor",
+          "games": 32,
+          "wins": 9,
+          "draws": 0,
+          "rank": 74,
+          "winYears": 46,
+          "land": 329,
+          "cities": 119,
+          "production": 1479,
+          "attacks": 251,
+          "battleWins": 169,
+          "expected": 161.692575101186,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 1,
+          "catapultsLost": 1,
+          "unitsLost": 42,
+          "cityDestroyed": 0,
+          "winRate": 0.28125,
+          "pointsRate": 0.28125,
+          "meanRank": 2.3125,
+          "meanWinYears": 5.111111111111111,
+          "elo": null,
+          "ci95": [
+            0.125,
+            0.46875
+          ]
+        },
+        {
+          "name": "Defensive",
+          "games": 32,
+          "wins": 9,
+          "draws": 0,
+          "rank": 82,
+          "winYears": 59,
+          "land": 364,
+          "cities": 99,
+          "production": 1664,
+          "attacks": 271,
+          "battleWins": 193,
+          "expected": 189.3008486571198,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 16,
+          "cityDestroyed": 0,
+          "winRate": 0.28125,
+          "pointsRate": 0.28125,
+          "meanRank": 2.5625,
+          "meanWinYears": 6.555555555555555,
+          "elo": null,
+          "ci95": [
+            0.1875,
+            0.375
+          ]
+        },
+        {
+          "name": "Expansionist",
+          "games": 32,
+          "wins": 7,
+          "draws": 0,
+          "rank": 80.5,
+          "winYears": 36,
+          "land": 374,
+          "cities": 100,
+          "production": 1652,
+          "attacks": 274,
+          "battleWins": 188,
+          "expected": 192.79107788208,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 54,
+          "cityDestroyed": 0,
+          "winRate": 0.21875,
+          "pointsRate": 0.21875,
+          "meanRank": 2.515625,
+          "meanWinYears": 5.142857142857143,
+          "elo": null,
+          "ci95": [
+            0.09375,
+            0.34375
+          ]
+        },
+        {
+          "name": "Baseline",
+          "games": 32,
+          "wins": 6,
+          "draws": 0,
+          "rank": 82,
+          "winYears": 28,
+          "land": 315,
+          "cities": 108,
+          "production": 1507,
+          "attacks": 254,
+          "battleWins": 161,
+          "expected": 164.6446385080947,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 29,
+          "cityDestroyed": 0,
+          "winRate": 0.1875,
+          "pointsRate": 0.1875,
+          "meanRank": 2.5625,
+          "meanWinYears": 4.666666666666667,
+          "elo": null,
+          "ci95": [
+            0.0625,
+            0.3125
+          ]
+        },
+        {
+          "name": "Naval",
+          "games": 32,
+          "wins": 3,
+          "draws": 0,
+          "rank": 84,
+          "winYears": 17,
+          "land": 369,
+          "cities": 96,
+          "production": 1625,
+          "attacks": 258,
+          "battleWins": 184,
+          "expected": 177.88226085028467,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 42,
+          "cityDestroyed": 0,
+          "winRate": 0.09375,
+          "pointsRate": 0.09375,
+          "meanRank": 2.625,
+          "meanWinYears": 5.666666666666667,
+          "elo": null,
+          "ci95": [
+            0,
+            0.1875
+          ]
+        },
+        {
+          "name": "Siege Master",
+          "games": 32,
+          "wins": 1,
+          "draws": 0,
+          "rank": 96,
+          "winYears": 4,
+          "land": 316,
+          "cities": 79,
+          "production": 1586,
+          "attacks": 244,
+          "battleWins": 158,
+          "expected": 160.43424301610287,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 20,
+          "cityDestroyed": 0,
+          "winRate": 0.03125,
+          "pointsRate": 0.03125,
+          "meanRank": 3,
+          "meanWinYears": 4,
+          "elo": null,
+          "ci95": [
+            0,
+            0.09375
+          ]
+        },
+        {
+          "name": "Conservative",
+          "games": 32,
+          "wins": 1,
+          "draws": 0,
+          "rank": 97,
+          "winYears": 4,
+          "land": 285,
+          "cities": 76,
+          "production": 1406,
+          "attacks": 123,
+          "battleWins": 103,
+          "expected": 94.54773278272705,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 1,
+          "cityDestroyed": 0,
+          "winRate": 0.03125,
+          "pointsRate": 0.03125,
+          "meanRank": 3.03125,
+          "meanWinYears": 4,
+          "elo": null,
+          "ci95": [
+            0,
+            0.09375
+          ]
+        },
+        {
+          "name": "Random",
+          "games": 32,
+          "wins": 0,
+          "draws": 0,
+          "rank": 117.5,
+          "winYears": 0,
+          "land": 212,
+          "cities": 18,
+          "production": 922,
+          "attacks": 153,
+          "battleWins": 73,
+          "expected": 66.51992240473665,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 44,
+          "cityDestroyed": 0,
+          "winRate": 0,
+          "pointsRate": 0,
+          "meanRank": 3.671875,
+          "meanWinYears": null,
+          "elo": null,
+          "ci95": [
+            0,
+            0
+          ]
+        }
+      ],
+      "matrix": {}
+    },
+    "outcomes": [
+      [
+        "stress-test-1-0-0",
+        [
+          "Aggressive",
+          "Conservative",
+          "Siege Master",
+          "Evolved-3-54"
+        ],
+        "Evolved-3-54",
+        4
+      ],
+      [
+        "stress-test-1-0-0",
+        [
+          "Conservative",
+          "Siege Master",
+          "Evolved-3-54",
+          "Aggressive"
+        ],
+        "Evolved-3-54",
+        5
+      ],
+      [
+        "stress-test-1-0-0",
+        [
+          "Siege Master",
+          "Evolved-3-54",
+          "Aggressive",
+          "Conservative"
+        ],
+        "Aggressive",
+        6
+      ],
+      [
+        "stress-test-1-0-0",
+        [
+          "Evolved-3-54",
+          "Aggressive",
+          "Conservative",
+          "Siege Master"
+        ],
+        "Evolved-3-54",
+        5
+      ],
+      [
+        "stress-test-1-0-1",
+        [
+          "Evolved-3-18",
+          "Evolved-1-16",
+          "City Builder",
+          "Evolved-0-28"
+        ],
+        "Evolved-3-18",
+        4
+      ],
+      [
+        "stress-test-1-0-1",
+        [
+          "Evolved-1-16",
+          "City Builder",
+          "Evolved-0-28",
+          "Evolved-3-18"
+        ],
+        "Evolved-1-16",
+        4
+      ],
+      [
+        "stress-test-1-0-1",
+        [
+          "City Builder",
+          "Evolved-0-28",
+          "Evolved-3-18",
+          "Evolved-1-16"
+        ],
+        "City Builder",
+        4
+      ],
+      [
+        "stress-test-1-0-1",
+        [
+          "Evolved-0-28",
+          "Evolved-3-18",
+          "Evolved-1-16",
+          "City Builder"
+        ],
+        "Evolved-3-18",
+        6
+      ],
+      [
+        "stress-test-1-0-2",
+        [
+          "Disruptor",
+          "Defensive",
+          "Economic",
+          "Expansionist"
+        ],
+        "Disruptor",
+        4
+      ],
+      [
+        "stress-test-1-0-2",
+        [
+          "Defensive",
+          "Economic",
+          "Expansionist",
+          "Disruptor"
+        ],
+        "Defensive",
+        5
+      ],
+      [
+        "stress-test-1-0-2",
+        [
+          "Economic",
+          "Expansionist",
+          "Disruptor",
+          "Defensive"
+        ],
+        "Disruptor",
+        4
+      ],
+      [
+        "stress-test-1-0-2",
+        [
+          "Expansionist",
+          "Disruptor",
+          "Defensive",
+          "Economic"
+        ],
+        "Expansionist",
+        5
+      ],
+      [
+        "stress-test-1-0-3",
+        [
+          "Naval",
+          "Random",
+          "Baseline",
+          "Strategic"
+        ],
+        "Baseline",
+        4
+      ],
+      [
+        "stress-test-1-0-3",
+        [
+          "Random",
+          "Baseline",
+          "Strategic",
+          "Naval"
+        ],
+        "Naval",
+        5
+      ],
+      [
+        "stress-test-1-0-3",
+        [
+          "Baseline",
+          "Strategic",
+          "Naval",
+          "Random"
+        ],
+        "Strategic",
+        4
+      ],
+      [
+        "stress-test-1-0-3",
+        [
+          "Strategic",
+          "Naval",
+          "Random",
+          "Baseline"
+        ],
+        "Strategic",
+        6
+      ],
+      [
+        "stress-test-1-1-0",
+        [
+          "Disruptor",
+          "Evolved-0-28",
+          "Evolved-1-16",
+          "Evolved-3-18"
+        ],
+        "Evolved-0-28",
+        5
+      ],
+      [
+        "stress-test-1-1-0",
+        [
+          "Evolved-0-28",
+          "Evolved-1-16",
+          "Evolved-3-18",
+          "Disruptor"
+        ],
+        "Evolved-1-16",
+        7
+      ],
+      [
+        "stress-test-1-1-0",
+        [
+          "Evolved-1-16",
+          "Evolved-3-18",
+          "Disruptor",
+          "Evolved-0-28"
+        ],
+        "Evolved-0-28",
+        3
+      ],
+      [
+        "stress-test-1-1-0",
+        [
+          "Evolved-3-18",
+          "Disruptor",
+          "Evolved-0-28",
+          "Evolved-1-16"
+        ],
+        "Evolved-1-16",
+        3
+      ],
+      [
+        "stress-test-1-1-1",
+        [
+          "Evolved-3-54",
+          "Random",
+          "City Builder",
+          "Conservative"
+        ],
+        "Conservative",
+        4
+      ],
+      [
+        "stress-test-1-1-1",
+        [
+          "Random",
+          "City Builder",
+          "Conservative",
+          "Evolved-3-54"
+        ],
+        "Evolved-3-54",
+        4
+      ],
+      [
+        "stress-test-1-1-1",
+        [
+          "City Builder",
+          "Conservative",
+          "Evolved-3-54",
+          "Random"
+        ],
+        "City Builder",
+        4
+      ],
+      [
+        "stress-test-1-1-1",
+        [
+          "Conservative",
+          "Evolved-3-54",
+          "Random",
+          "City Builder"
+        ],
+        "City Builder",
+        4
+      ],
+      [
+        "stress-test-1-1-2",
+        [
+          "Siege Master",
+          "Naval",
+          "Expansionist",
+          "Strategic"
+        ],
+        "Strategic",
+        7
+      ],
+      [
+        "stress-test-1-1-2",
+        [
+          "Naval",
+          "Expansionist",
+          "Strategic",
+          "Siege Master"
+        ],
+        "Expansionist",
+        6
+      ],
+      [
+        "stress-test-1-1-2",
+        [
+          "Expansionist",
+          "Strategic",
+          "Siege Master",
+          "Naval"
+        ],
+        "Strategic",
+        4
+      ],
+      [
+        "stress-test-1-1-2",
+        [
+          "Strategic",
+          "Siege Master",
+          "Naval",
+          "Expansionist"
+        ],
+        "Expansionist",
+        5
+      ],
+      [
+        "stress-test-1-1-3",
+        [
+          "Baseline",
+          "Defensive",
+          "Aggressive",
+          "Economic"
+        ],
+        "Economic",
+        4
+      ],
+      [
+        "stress-test-1-1-3",
+        [
+          "Defensive",
+          "Aggressive",
+          "Economic",
+          "Baseline"
+        ],
+        "Defensive",
+        6
+      ],
+      [
+        "stress-test-1-1-3",
+        [
+          "Aggressive",
+          "Economic",
+          "Baseline",
+          "Defensive"
+        ],
+        "Aggressive",
+        5
+      ],
+      [
+        "stress-test-1-1-3",
+        [
+          "Economic",
+          "Baseline",
+          "Defensive",
+          "Aggressive"
+        ],
+        "Baseline",
+        6
+      ],
+      [
+        "stress-test-1-2-0",
+        [
+          "Defensive",
+          "Conservative",
+          "Disruptor",
+          "Baseline"
+        ],
+        "Disruptor",
+        6
+      ],
+      [
+        "stress-test-1-2-0",
+        [
+          "Conservative",
+          "Disruptor",
+          "Baseline",
+          "Defensive"
+        ],
+        "Baseline",
+        5
+      ],
+      [
+        "stress-test-1-2-0",
+        [
+          "Disruptor",
+          "Baseline",
+          "Defensive",
+          "Conservative"
+        ],
+        "Defensive",
+        7
+      ],
+      [
+        "stress-test-1-2-0",
+        [
+          "Baseline",
+          "Defensive",
+          "Conservative",
+          "Disruptor"
+        ],
+        "Baseline",
+        4
+      ],
+      [
+        "stress-test-1-2-1",
+        [
+          "Naval",
+          "Evolved-3-18",
+          "Expansionist",
+          "Evolved-0-28"
+        ],
+        "Evolved-3-18",
+        4
+      ],
+      [
+        "stress-test-1-2-1",
+        [
+          "Evolved-3-18",
+          "Expansionist",
+          "Evolved-0-28",
+          "Naval"
+        ],
+        "Expansionist",
+        5
+      ],
+      [
+        "stress-test-1-2-1",
+        [
+          "Expansionist",
+          "Evolved-0-28",
+          "Naval",
+          "Evolved-3-18"
+        ],
+        "Evolved-0-28",
+        5
+      ],
+      [
+        "stress-test-1-2-1",
+        [
+          "Evolved-0-28",
+          "Naval",
+          "Evolved-3-18",
+          "Expansionist"
+        ],
+        "Evolved-0-28",
+        5
+      ],
+      [
+        "stress-test-1-2-2",
+        [
+          "Evolved-1-16",
+          "Random",
+          "Economic",
+          "Strategic"
+        ],
+        "Economic",
+        4
+      ],
+      [
+        "stress-test-1-2-2",
+        [
+          "Random",
+          "Economic",
+          "Strategic",
+          "Evolved-1-16"
+        ],
+        "Strategic",
+        4
+      ],
+      [
+        "stress-test-1-2-2",
+        [
+          "Economic",
+          "Strategic",
+          "Evolved-1-16",
+          "Random"
+        ],
+        "Economic",
+        5
+      ],
+      [
+        "stress-test-1-2-2",
+        [
+          "Strategic",
+          "Evolved-1-16",
+          "Random",
+          "Economic"
+        ],
+        "Evolved-1-16",
+        5
+      ],
+      [
+        "stress-test-1-2-3",
+        [
+          "Aggressive",
+          "Evolved-3-54",
+          "City Builder",
+          "Siege Master"
+        ],
+        "Evolved-3-54",
+        5
+      ],
+      [
+        "stress-test-1-2-3",
+        [
+          "Evolved-3-54",
+          "City Builder",
+          "Siege Master",
+          "Aggressive"
+        ],
+        "City Builder",
+        5
+      ],
+      [
+        "stress-test-1-2-3",
+        [
+          "City Builder",
+          "Siege Master",
+          "Aggressive",
+          "Evolved-3-54"
+        ],
+        "Aggressive",
+        6
+      ],
+      [
+        "stress-test-1-2-3",
+        [
+          "Siege Master",
+          "Aggressive",
+          "Evolved-3-54",
+          "City Builder"
+        ],
+        "Aggressive",
+        6
+      ],
+      [
+        "stress-test-1-3-0",
+        [
+          "Siege Master",
+          "Expansionist",
+          "Conservative",
+          "Disruptor"
+        ],
+        "Disruptor",
+        6
+      ],
+      [
+        "stress-test-1-3-0",
+        [
+          "Expansionist",
+          "Conservative",
+          "Disruptor",
+          "Siege Master"
+        ],
+        "Expansionist",
+        5
+      ],
+      [
+        "stress-test-1-3-0",
+        [
+          "Conservative",
+          "Disruptor",
+          "Siege Master",
+          "Expansionist"
+        ],
+        "Disruptor",
+        5
+      ],
+      [
+        "stress-test-1-3-0",
+        [
+          "Disruptor",
+          "Siege Master",
+          "Expansionist",
+          "Conservative"
+        ],
+        "Disruptor",
+        4
+      ],
+      [
+        "stress-test-1-3-1",
+        [
+          "Evolved-1-16",
+          "Naval",
+          "City Builder",
+          "Evolved-0-28"
+        ],
+        "Evolved-1-16",
+        4
+      ],
+      [
+        "stress-test-1-3-1",
+        [
+          "Naval",
+          "City Builder",
+          "Evolved-0-28",
+          "Evolved-1-16"
+        ],
+        "City Builder",
+        5
+      ],
+      [
+        "stress-test-1-3-1",
+        [
+          "City Builder",
+          "Evolved-0-28",
+          "Evolved-1-16",
+          "Naval"
+        ],
+        "Evolved-1-16",
+        4
+      ],
+      [
+        "stress-test-1-3-1",
+        [
+          "Evolved-0-28",
+          "Evolved-1-16",
+          "Naval",
+          "City Builder"
+        ],
+        "City Builder",
+        3
+      ],
+      [
+        "stress-test-1-3-2",
+        [
+          "Random",
+          "Economic",
+          "Strategic",
+          "Defensive"
+        ],
+        "Economic",
+        4
+      ],
+      [
+        "stress-test-1-3-2",
+        [
+          "Economic",
+          "Strategic",
+          "Defensive",
+          "Random"
+        ],
+        "Economic",
+        4
+      ],
+      [
+        "stress-test-1-3-2",
+        [
+          "Strategic",
+          "Defensive",
+          "Random",
+          "Economic"
+        ],
+        "Economic",
+        5
+      ],
+      [
+        "stress-test-1-3-2",
+        [
+          "Defensive",
+          "Random",
+          "Economic",
+          "Strategic"
+        ],
+        "Economic",
+        6
+      ],
+      [
+        "stress-test-1-3-3",
+        [
+          "Aggressive",
+          "Evolved-3-54",
+          "Evolved-3-18",
+          "Baseline"
+        ],
+        "Evolved-3-18",
+        4
+      ],
+      [
+        "stress-test-1-3-3",
+        [
+          "Evolved-3-54",
+          "Evolved-3-18",
+          "Baseline",
+          "Aggressive"
+        ],
+        "Aggressive",
+        5
+      ],
+      [
+        "stress-test-1-3-3",
+        [
+          "Evolved-3-18",
+          "Baseline",
+          "Aggressive",
+          "Evolved-3-54"
+        ],
+        "Aggressive",
+        5
+      ],
+      [
+        "stress-test-1-3-3",
+        [
+          "Baseline",
+          "Aggressive",
+          "Evolved-3-54",
+          "Evolved-3-18"
+        ],
+        "Evolved-3-54",
+        4
+      ],
+      [
+        "stress-test-1-4-0",
+        [
+          "Evolved-3-18",
+          "Random",
+          "Strategic",
+          "Evolved-3-54"
+        ],
+        "Evolved-3-54",
+        4
+      ],
+      [
+        "stress-test-1-4-0",
+        [
+          "Random",
+          "Strategic",
+          "Evolved-3-54",
+          "Evolved-3-18"
+        ],
+        "Evolved-3-18",
+        4
+      ],
+      [
+        "stress-test-1-4-0",
+        [
+          "Strategic",
+          "Evolved-3-54",
+          "Evolved-3-18",
+          "Random"
+        ],
+        "Evolved-3-54",
+        4
+      ],
+      [
+        "stress-test-1-4-0",
+        [
+          "Evolved-3-54",
+          "Evolved-3-18",
+          "Random",
+          "Strategic"
+        ],
+        "Evolved-3-18",
+        4
+      ],
+      [
+        "stress-test-1-4-1",
+        [
+          "Economic",
+          "Siege Master",
+          "Aggressive",
+          "Disruptor"
+        ],
+        "Disruptor",
+        5
+      ],
+      [
+        "stress-test-1-4-1",
+        [
+          "Siege Master",
+          "Aggressive",
+          "Disruptor",
+          "Economic"
+        ],
+        "Economic",
+        5
+      ],
+      [
+        "stress-test-1-4-1",
+        [
+          "Aggressive",
+          "Disruptor",
+          "Economic",
+          "Siege Master"
+        ],
+        "Aggressive",
+        3
+      ],
+      [
+        "stress-test-1-4-1",
+        [
+          "Disruptor",
+          "Economic",
+          "Siege Master",
+          "Aggressive"
+        ],
+        "Disruptor",
+        7
+      ],
+      [
+        "stress-test-1-4-2",
+        [
+          "Baseline",
+          "Naval",
+          "Evolved-0-28",
+          "Evolved-1-16"
+        ],
+        "Evolved-0-28",
+        4
+      ],
+      [
+        "stress-test-1-4-2",
+        [
+          "Naval",
+          "Evolved-0-28",
+          "Evolved-1-16",
+          "Baseline"
+        ],
+        "Evolved-1-16",
+        3
+      ],
+      [
+        "stress-test-1-4-2",
+        [
+          "Evolved-0-28",
+          "Evolved-1-16",
+          "Baseline",
+          "Naval"
+        ],
+        "Evolved-1-16",
+        3
+      ],
+      [
+        "stress-test-1-4-2",
+        [
+          "Evolved-1-16",
+          "Baseline",
+          "Naval",
+          "Evolved-0-28"
+        ],
+        "Evolved-0-28",
+        6
+      ],
+      [
+        "stress-test-1-4-3",
+        [
+          "City Builder",
+          "Conservative",
+          "Expansionist",
+          "Defensive"
+        ],
+        "Defensive",
+        10
+      ],
+      [
+        "stress-test-1-4-3",
+        [
+          "Conservative",
+          "Expansionist",
+          "Defensive",
+          "City Builder"
+        ],
+        "Defensive",
+        7
+      ],
+      [
+        "stress-test-1-4-3",
+        [
+          "Expansionist",
+          "Defensive",
+          "City Builder",
+          "Conservative"
+        ],
+        "City Builder",
+        5
+      ],
+      [
+        "stress-test-1-4-3",
+        [
+          "Defensive",
+          "City Builder",
+          "Conservative",
+          "Expansionist"
+        ],
+        "City Builder",
+        6
+      ],
+      [
+        "stress-test-1-5-0",
+        [
+          "Evolved-3-54",
+          "Baseline",
+          "Disruptor",
+          "Strategic"
+        ],
+        "Evolved-3-54",
+        5
+      ],
+      [
+        "stress-test-1-5-0",
+        [
+          "Baseline",
+          "Disruptor",
+          "Strategic",
+          "Evolved-3-54"
+        ],
+        "Strategic",
+        5
+      ],
+      [
+        "stress-test-1-5-0",
+        [
+          "Disruptor",
+          "Strategic",
+          "Evolved-3-54",
+          "Baseline"
+        ],
+        "Baseline",
+        4
+      ],
+      [
+        "stress-test-1-5-0",
+        [
+          "Strategic",
+          "Evolved-3-54",
+          "Baseline",
+          "Disruptor"
+        ],
+        "Strategic",
+        5
+      ],
+      [
+        "stress-test-1-5-1",
+        [
+          "Siege Master",
+          "Conservative",
+          "Aggressive",
+          "Economic"
+        ],
+        "Economic",
+        4
+      ],
+      [
+        "stress-test-1-5-1",
+        [
+          "Conservative",
+          "Aggressive",
+          "Economic",
+          "Siege Master"
+        ],
+        "Aggressive",
+        5
+      ],
+      [
+        "stress-test-1-5-1",
+        [
+          "Aggressive",
+          "Economic",
+          "Siege Master",
+          "Conservative"
+        ],
+        "Economic",
+        4
+      ],
+      [
+        "stress-test-1-5-1",
+        [
+          "Economic",
+          "Siege Master",
+          "Conservative",
+          "Aggressive"
+        ],
+        "Aggressive",
+        6
+      ],
+      [
+        "stress-test-1-5-2",
+        [
+          "Evolved-1-16",
+          "Evolved-0-28",
+          "City Builder",
+          "Defensive"
+        ],
+        "City Builder",
+        7
+      ],
+      [
+        "stress-test-1-5-2",
+        [
+          "Evolved-0-28",
+          "City Builder",
+          "Defensive",
+          "Evolved-1-16"
+        ],
+        "Defensive",
+        6
+      ],
+      [
+        "stress-test-1-5-2",
+        [
+          "City Builder",
+          "Defensive",
+          "Evolved-1-16",
+          "Evolved-0-28"
+        ],
+        "City Builder",
+        5
+      ],
+      [
+        "stress-test-1-5-2",
+        [
+          "Defensive",
+          "Evolved-1-16",
+          "Evolved-0-28",
+          "City Builder"
+        ],
+        "Evolved-0-28",
+        5
+      ],
+      [
+        "stress-test-1-5-3",
+        [
+          "Random",
+          "Evolved-3-18",
+          "Naval",
+          "Expansionist"
+        ],
+        "Evolved-3-18",
+        4
+      ],
+      [
+        "stress-test-1-5-3",
+        [
+          "Evolved-3-18",
+          "Naval",
+          "Expansionist",
+          "Random"
+        ],
+        "Expansionist",
+        5
+      ],
+      [
+        "stress-test-1-5-3",
+        [
+          "Naval",
+          "Expansionist",
+          "Random",
+          "Evolved-3-18"
+        ],
+        "Expansionist",
+        5
+      ],
+      [
+        "stress-test-1-5-3",
+        [
+          "Expansionist",
+          "Random",
+          "Evolved-3-18",
+          "Naval"
+        ],
+        "Evolved-3-18",
+        4
+      ],
+      [
+        "stress-test-1-6-0",
+        [
+          "Defensive",
+          "Economic",
+          "Random",
+          "Naval"
+        ],
+        "Defensive",
+        6
+      ],
+      [
+        "stress-test-1-6-0",
+        [
+          "Economic",
+          "Random",
+          "Naval",
+          "Defensive"
+        ],
+        "Economic",
+        6
+      ],
+      [
+        "stress-test-1-6-0",
+        [
+          "Random",
+          "Naval",
+          "Defensive",
+          "Economic"
+        ],
+        "Defensive",
+        7
+      ],
+      [
+        "stress-test-1-6-0",
+        [
+          "Naval",
+          "Defensive",
+          "Economic",
+          "Random"
+        ],
+        "Naval",
+        7
+      ],
+      [
+        "stress-test-1-6-1",
+        [
+          "Baseline",
+          "Expansionist",
+          "City Builder",
+          "Evolved-0-28"
+        ],
+        "Evolved-0-28",
+        5
+      ],
+      [
+        "stress-test-1-6-1",
+        [
+          "Expansionist",
+          "City Builder",
+          "Evolved-0-28",
+          "Baseline"
+        ],
+        "Evolved-0-28",
+        6
+      ],
+      [
+        "stress-test-1-6-1",
+        [
+          "City Builder",
+          "Evolved-0-28",
+          "Baseline",
+          "Expansionist"
+        ],
+        "Baseline",
+        5
+      ],
+      [
+        "stress-test-1-6-1",
+        [
+          "Evolved-0-28",
+          "Baseline",
+          "Expansionist",
+          "City Builder"
+        ],
+        "City Builder",
+        4
+      ],
+      [
+        "stress-test-1-6-2",
+        [
+          "Evolved-3-18",
+          "Conservative",
+          "Evolved-1-16",
+          "Siege Master"
+        ],
+        "Evolved-3-18",
+        6
+      ],
+      [
+        "stress-test-1-6-2",
+        [
+          "Conservative",
+          "Evolved-1-16",
+          "Siege Master",
+          "Evolved-3-18"
+        ],
+        "Evolved-3-18",
+        3
+      ],
+      [
+        "stress-test-1-6-2",
+        [
+          "Evolved-1-16",
+          "Siege Master",
+          "Evolved-3-18",
+          "Conservative"
+        ],
+        "Siege Master",
+        4
+      ],
+      [
+        "stress-test-1-6-2",
+        [
+          "Siege Master",
+          "Evolved-3-18",
+          "Conservative",
+          "Evolved-1-16"
+        ],
+        "Evolved-1-16",
+        4
+      ],
+      [
+        "stress-test-1-6-3",
+        [
+          "Strategic",
+          "Aggressive",
+          "Disruptor",
+          "Evolved-3-54"
+        ],
+        "Evolved-3-54",
+        5
+      ],
+      [
+        "stress-test-1-6-3",
+        [
+          "Aggressive",
+          "Disruptor",
+          "Evolved-3-54",
+          "Strategic"
+        ],
+        "Evolved-3-54",
+        6
+      ],
+      [
+        "stress-test-1-6-3",
+        [
+          "Disruptor",
+          "Evolved-3-54",
+          "Strategic",
+          "Aggressive"
+        ],
+        "Strategic",
+        5
+      ],
+      [
+        "stress-test-1-6-3",
+        [
+          "Evolved-3-54",
+          "Strategic",
+          "Aggressive",
+          "Disruptor"
+        ],
+        "Evolved-3-54",
+        6
+      ],
+      [
+        "stress-test-1-7-0",
+        [
+          "Siege Master",
+          "Evolved-3-54",
+          "Naval",
+          "Evolved-3-18"
+        ],
+        "Naval",
+        5
+      ],
+      [
+        "stress-test-1-7-0",
+        [
+          "Evolved-3-54",
+          "Naval",
+          "Evolved-3-18",
+          "Siege Master"
+        ],
+        "Evolved-3-18",
+        5
+      ],
+      [
+        "stress-test-1-7-0",
+        [
+          "Naval",
+          "Evolved-3-18",
+          "Siege Master",
+          "Evolved-3-54"
+        ],
+        "Evolved-3-18",
+        6
+      ],
+      [
+        "stress-test-1-7-0",
+        [
+          "Evolved-3-18",
+          "Siege Master",
+          "Evolved-3-54",
+          "Naval"
+        ],
+        "Evolved-3-18",
+        4
+      ],
+      [
+        "stress-test-1-7-1",
+        [
+          "Baseline",
+          "Disruptor",
+          "Evolved-1-16",
+          "Aggressive"
+        ],
+        "Aggressive",
+        4
+      ],
+      [
+        "stress-test-1-7-1",
+        [
+          "Disruptor",
+          "Evolved-1-16",
+          "Aggressive",
+          "Baseline"
+        ],
+        "Evolved-1-16",
+        6
+      ],
+      [
+        "stress-test-1-7-1",
+        [
+          "Evolved-1-16",
+          "Aggressive",
+          "Baseline",
+          "Disruptor"
+        ],
+        "Disruptor",
+        5
+      ],
+      [
+        "stress-test-1-7-1",
+        [
+          "Aggressive",
+          "Baseline",
+          "Disruptor",
+          "Evolved-1-16"
+        ],
+        "Evolved-1-16",
+        5
+      ],
+      [
+        "stress-test-1-7-2",
+        [
+          "Expansionist",
+          "City Builder",
+          "Conservative",
+          "Evolved-0-28"
+        ],
+        "Evolved-0-28",
+        4
+      ],
+      [
+        "stress-test-1-7-2",
+        [
+          "City Builder",
+          "Conservative",
+          "Evolved-0-28",
+          "Expansionist"
+        ],
+        "City Builder",
+        5
+      ],
+      [
+        "stress-test-1-7-2",
+        [
+          "Conservative",
+          "Evolved-0-28",
+          "Expansionist",
+          "City Builder"
+        ],
+        "Evolved-0-28",
+        6
+      ],
+      [
+        "stress-test-1-7-2",
+        [
+          "Evolved-0-28",
+          "Expansionist",
+          "City Builder",
+          "Conservative"
+        ],
+        "Evolved-0-28",
+        5
+      ],
+      [
+        "stress-test-1-7-3",
+        [
+          "Defensive",
+          "Random",
+          "Economic",
+          "Strategic"
+        ],
+        "Strategic",
+        3
+      ],
+      [
+        "stress-test-1-7-3",
+        [
+          "Random",
+          "Economic",
+          "Strategic",
+          "Defensive"
+        ],
+        "Strategic",
+        5
+      ],
+      [
+        "stress-test-1-7-3",
+        [
+          "Economic",
+          "Strategic",
+          "Defensive",
+          "Random"
+        ],
+        "Defensive",
+        5
+      ],
+      [
+        "stress-test-1-7-3",
+        [
+          "Strategic",
+          "Defensive",
+          "Random",
+          "Economic"
+        ],
+        "Economic",
+        5
+      ]
+    ]
+  },
+  {
+    "name": "Total conquest",
+    "cfg": {
+      "count": 30,
+      "water": "small",
+      "islands": "none",
+      "boundary": false,
+      "shape": "irregular",
+      "abundance": "high",
+      "complexity": "expert",
+      "chance": "high",
+      "cities": "all",
+      "startingTerritories": "random",
+      "maxYears": 40
+    },
+    "schedule": [
+      {
+        "block": 0,
+        "seed": "stress-test-2-0-0",
+        "roster": [
+          "Baseline",
+          "City Builder",
+          "Strategic",
+          "Expansionist"
+        ]
+      },
+      {
+        "block": 0,
+        "seed": "stress-test-2-0-1",
+        "roster": [
+          "Naval",
+          "Evolved-3-18",
+          "Defensive",
+          "Evolved-3-54"
+        ]
+      },
+      {
+        "block": 0,
+        "seed": "stress-test-2-0-2",
+        "roster": [
+          "Aggressive",
+          "Evolved-0-28",
+          "Disruptor",
+          "Random"
+        ]
+      },
+      {
+        "block": 0,
+        "seed": "stress-test-2-0-3",
+        "roster": [
+          "Siege Master",
+          "Evolved-1-16",
+          "Economic",
+          "Conservative"
+        ]
+      },
+      {
+        "block": 1,
+        "seed": "stress-test-2-1-0",
+        "roster": [
+          "Economic",
+          "Siege Master",
+          "Evolved-3-54",
+          "Baseline"
+        ]
+      },
+      {
+        "block": 1,
+        "seed": "stress-test-2-1-1",
+        "roster": [
+          "Evolved-0-28",
+          "Strategic",
+          "Naval",
+          "Disruptor"
+        ]
+      },
+      {
+        "block": 1,
+        "seed": "stress-test-2-1-2",
+        "roster": [
+          "Expansionist",
+          "Defensive",
+          "Random",
+          "Evolved-1-16"
+        ]
+      },
+      {
+        "block": 1,
+        "seed": "stress-test-2-1-3",
+        "roster": [
+          "City Builder",
+          "Conservative",
+          "Aggressive",
+          "Evolved-3-18"
+        ]
+      },
+      {
+        "block": 2,
+        "seed": "stress-test-2-2-0",
+        "roster": [
+          "Conservative",
+          "Baseline",
+          "Naval",
+          "Evolved-1-16"
+        ]
+      },
+      {
+        "block": 2,
+        "seed": "stress-test-2-2-1",
+        "roster": [
+          "Defensive",
+          "Evolved-3-18",
+          "Evolved-3-54",
+          "Random"
+        ]
+      },
+      {
+        "block": 2,
+        "seed": "stress-test-2-2-2",
+        "roster": [
+          "Strategic",
+          "Evolved-0-28",
+          "City Builder",
+          "Expansionist"
+        ]
+      },
+      {
+        "block": 2,
+        "seed": "stress-test-2-2-3",
+        "roster": [
+          "Aggressive",
+          "Economic",
+          "Disruptor",
+          "Siege Master"
+        ]
+      },
+      {
+        "block": 3,
+        "seed": "stress-test-2-3-0",
+        "roster": [
+          "Naval",
+          "Evolved-3-54",
+          "Evolved-1-16",
+          "Evolved-3-18"
+        ]
+      },
+      {
+        "block": 3,
+        "seed": "stress-test-2-3-1",
+        "roster": [
+          "Baseline",
+          "Random",
+          "Defensive",
+          "Evolved-0-28"
+        ]
+      },
+      {
+        "block": 3,
+        "seed": "stress-test-2-3-2",
+        "roster": [
+          "Disruptor",
+          "City Builder",
+          "Economic",
+          "Expansionist"
+        ]
+      },
+      {
+        "block": 3,
+        "seed": "stress-test-2-3-3",
+        "roster": [
+          "Strategic",
+          "Conservative",
+          "Aggressive",
+          "Siege Master"
+        ]
+      },
+      {
+        "block": 4,
+        "seed": "stress-test-2-4-0",
+        "roster": [
+          "City Builder",
+          "Aggressive",
+          "Evolved-3-18",
+          "Disruptor"
+        ]
+      },
+      {
+        "block": 4,
+        "seed": "stress-test-2-4-1",
+        "roster": [
+          "Economic",
+          "Conservative",
+          "Strategic",
+          "Random"
+        ]
+      },
+      {
+        "block": 4,
+        "seed": "stress-test-2-4-2",
+        "roster": [
+          "Naval",
+          "Siege Master",
+          "Evolved-1-16",
+          "Evolved-0-28"
+        ]
+      },
+      {
+        "block": 4,
+        "seed": "stress-test-2-4-3",
+        "roster": [
+          "Evolved-3-54",
+          "Expansionist",
+          "Baseline",
+          "Defensive"
+        ]
+      },
+      {
+        "block": 5,
+        "seed": "stress-test-2-5-0",
+        "roster": [
+          "Baseline",
+          "Strategic",
+          "Siege Master",
+          "Aggressive"
+        ]
+      },
+      {
+        "block": 5,
+        "seed": "stress-test-2-5-1",
+        "roster": [
+          "Conservative",
+          "City Builder",
+          "Naval",
+          "Evolved-0-28"
+        ]
+      },
+      {
+        "block": 5,
+        "seed": "stress-test-2-5-2",
+        "roster": [
+          "Evolved-3-54",
+          "Economic",
+          "Expansionist",
+          "Disruptor"
+        ]
+      },
+      {
+        "block": 5,
+        "seed": "stress-test-2-5-3",
+        "roster": [
+          "Defensive",
+          "Evolved-3-18",
+          "Random",
+          "Evolved-1-16"
+        ]
+      },
+      {
+        "block": 6,
+        "seed": "stress-test-2-6-0",
+        "roster": [
+          "Naval",
+          "Expansionist",
+          "Conservative",
+          "Aggressive"
+        ]
+      },
+      {
+        "block": 6,
+        "seed": "stress-test-2-6-1",
+        "roster": [
+          "Random",
+          "Baseline",
+          "Economic",
+          "Disruptor"
+        ]
+      },
+      {
+        "block": 6,
+        "seed": "stress-test-2-6-2",
+        "roster": [
+          "Evolved-0-28",
+          "Evolved-1-16",
+          "Siege Master",
+          "City Builder"
+        ]
+      },
+      {
+        "block": 6,
+        "seed": "stress-test-2-6-3",
+        "roster": [
+          "Evolved-3-18",
+          "Defensive",
+          "Evolved-3-54",
+          "Strategic"
+        ]
+      },
+      {
+        "block": 7,
+        "seed": "stress-test-2-7-0",
+        "roster": [
+          "Strategic",
+          "Expansionist",
+          "Disruptor",
+          "Evolved-0-28"
+        ]
+      },
+      {
+        "block": 7,
+        "seed": "stress-test-2-7-1",
+        "roster": [
+          "City Builder",
+          "Baseline",
+          "Naval",
+          "Siege Master"
+        ]
+      },
+      {
+        "block": 7,
+        "seed": "stress-test-2-7-2",
+        "roster": [
+          "Evolved-3-18",
+          "Aggressive",
+          "Conservative",
+          "Random"
+        ]
+      },
+      {
+        "block": 7,
+        "seed": "stress-test-2-7-3",
+        "roster": [
+          "Economic",
+          "Defensive",
+          "Evolved-3-54",
+          "Evolved-1-16"
+        ]
+      }
+    ],
+    "summary": {
+      "games": 128,
+      "finished": 97,
+      "decisions": 56032,
+      "leaderboard": [
+        {
+          "name": "Aggressive",
+          "games": 32,
+          "wins": 12,
+          "draws": 5,
+          "rank": 67,
+          "winYears": 315,
+          "land": 425,
+          "cities": 389,
+          "production": 12205,
+          "attacks": 1242,
+          "battleWins": 721,
+          "expected": 709.1557676835253,
+          "sieges": 221,
+          "siegeWins": 175,
+          "catapultsBuilt": 88,
+          "catapultsLost": 42,
+          "unitsLost": 340,
+          "cityDestroyed": 215,
+          "winRate": 0.375,
+          "pointsRate": 0.453125,
+          "meanRank": 2.09375,
+          "meanWinYears": 26.25,
+          "elo": null,
+          "ci95": [
+            0.21875,
+            0.53125
+          ]
+        },
+        {
+          "name": "Expansionist",
+          "games": 32,
+          "wins": 9,
+          "draws": 13,
+          "rank": 62,
+          "winYears": 215,
+          "land": 440,
+          "cities": 398,
+          "production": 12076,
+          "attacks": 1375,
+          "battleWins": 764,
+          "expected": 760.840527225203,
+          "sieges": 214,
+          "siegeWins": 150,
+          "catapultsBuilt": 81,
+          "catapultsLost": 50,
+          "unitsLost": 155,
+          "cityDestroyed": 266,
+          "winRate": 0.28125,
+          "pointsRate": 0.484375,
+          "meanRank": 1.9375,
+          "meanWinYears": 23.88888888888889,
+          "elo": null,
+          "ci95": [
+            0.125,
+            0.40625
+          ]
+        },
+        {
+          "name": "Evolved-0-28",
+          "games": 32,
+          "wins": 9,
+          "draws": 9,
+          "rank": 77.5,
+          "winYears": 268,
+          "land": 298,
+          "cities": 283,
+          "production": 8911,
+          "attacks": 1012,
+          "battleWins": 597,
+          "expected": 567.9112515940321,
+          "sieges": 249,
+          "siegeWins": 193,
+          "catapultsBuilt": 103,
+          "catapultsLost": 53,
+          "unitsLost": 226,
+          "cityDestroyed": 311,
+          "winRate": 0.28125,
+          "pointsRate": 0.421875,
+          "meanRank": 2.421875,
+          "meanWinYears": 29.77777777777778,
+          "elo": null,
+          "ci95": [
+            0.15625,
+            0.40625
+          ]
+        },
+        {
+          "name": "Siege Master",
+          "games": 32,
+          "wins": 9,
+          "draws": 5,
+          "rank": 78.5,
+          "winYears": 250,
+          "land": 296,
+          "cities": 244,
+          "production": 9357,
+          "attacks": 958,
+          "battleWins": 584,
+          "expected": 576.1576841611512,
+          "sieges": 258,
+          "siegeWins": 198,
+          "catapultsBuilt": 74,
+          "catapultsLost": 37,
+          "unitsLost": 141,
+          "cityDestroyed": 306,
+          "winRate": 0.28125,
+          "pointsRate": 0.359375,
+          "meanRank": 2.453125,
+          "meanWinYears": 27.77777777777778,
+          "elo": null,
+          "ci95": [
+            0.15625,
+            0.40625
+          ]
+        },
+        {
+          "name": "Strategic",
+          "games": 32,
+          "wins": 7,
+          "draws": 10,
+          "rank": 76,
+          "winYears": 170,
+          "land": 301,
+          "cities": 275,
+          "production": 10702,
+          "attacks": 1160,
+          "battleWins": 649,
+          "expected": 644.8204475524554,
+          "sieges": 252,
+          "siegeWins": 176,
+          "catapultsBuilt": 92,
+          "catapultsLost": 61,
+          "unitsLost": 98,
+          "cityDestroyed": 332,
+          "winRate": 0.21875,
+          "pointsRate": 0.375,
+          "meanRank": 2.375,
+          "meanWinYears": 24.285714285714285,
+          "elo": null,
+          "ci95": [
+            0.09375,
+            0.34375
+          ]
+        },
+        {
+          "name": "Disruptor",
+          "games": 32,
+          "wins": 7,
+          "draws": 6,
+          "rank": 77,
+          "winYears": 184,
+          "land": 278,
+          "cities": 247,
+          "production": 9495,
+          "attacks": 1024,
+          "battleWins": 571,
+          "expected": 579.5399504852097,
+          "sieges": 151,
+          "siegeWins": 106,
+          "catapultsBuilt": 55,
+          "catapultsLost": 35,
+          "unitsLost": 138,
+          "cityDestroyed": 143,
+          "winRate": 0.21875,
+          "pointsRate": 0.3125,
+          "meanRank": 2.40625,
+          "meanWinYears": 26.285714285714285,
+          "elo": null,
+          "ci95": [
+            0.09375,
+            0.375
+          ]
+        },
+        {
+          "name": "Evolved-1-16",
+          "games": 32,
+          "wins": 7,
+          "draws": 4,
+          "rank": 79.5,
+          "winYears": 207,
+          "land": 242,
+          "cities": 225,
+          "production": 7767,
+          "attacks": 1015,
+          "battleWins": 555,
+          "expected": 533.661532055027,
+          "sieges": 135,
+          "siegeWins": 110,
+          "catapultsBuilt": 61,
+          "catapultsLost": 23,
+          "unitsLost": 348,
+          "cityDestroyed": 180,
+          "winRate": 0.21875,
+          "pointsRate": 0.28125,
+          "meanRank": 2.484375,
+          "meanWinYears": 29.571428571428573,
+          "elo": null,
+          "ci95": [
+            0.0625,
+            0.375
+          ]
+        },
+        {
+          "name": "Defensive",
+          "games": 32,
+          "wins": 6,
+          "draws": 9,
+          "rank": 77.5,
+          "winYears": 141,
+          "land": 273,
+          "cities": 246,
+          "production": 10311,
+          "attacks": 1011,
+          "battleWins": 595,
+          "expected": 590.4980674404137,
+          "sieges": 160,
+          "siegeWins": 114,
+          "catapultsBuilt": 64,
+          "catapultsLost": 23,
+          "unitsLost": 38,
+          "cityDestroyed": 233,
+          "winRate": 0.1875,
+          "pointsRate": 0.328125,
+          "meanRank": 2.421875,
+          "meanWinYears": 23.5,
+          "elo": null,
+          "ci95": [
+            0.0625,
+            0.34375
+          ]
+        },
+        {
+          "name": "Evolved-3-18",
+          "games": 32,
+          "wins": 6,
+          "draws": 10,
+          "rank": 80,
+          "winYears": 165,
+          "land": 243,
+          "cities": 233,
+          "production": 8581,
+          "attacks": 926,
+          "battleWins": 499,
+          "expected": 484.62516427560183,
+          "sieges": 93,
+          "siegeWins": 69,
+          "catapultsBuilt": 44,
+          "catapultsLost": 26,
+          "unitsLost": 320,
+          "cityDestroyed": 89,
+          "winRate": 0.1875,
+          "pointsRate": 0.34375,
+          "meanRank": 2.5,
+          "meanWinYears": 27.5,
+          "elo": null,
+          "ci95": [
+            0.0625,
+            0.3125
+          ]
+        },
+        {
+          "name": "Evolved-3-54",
+          "games": 32,
+          "wins": 6,
+          "draws": 10,
+          "rank": 81,
+          "winYears": 181,
+          "land": 233,
+          "cities": 215,
+          "production": 8673,
+          "attacks": 1066,
+          "battleWins": 565,
+          "expected": 597.3687323957649,
+          "sieges": 210,
+          "siegeWins": 148,
+          "catapultsBuilt": 51,
+          "catapultsLost": 28,
+          "unitsLost": 143,
+          "cityDestroyed": 238,
+          "winRate": 0.1875,
+          "pointsRate": 0.34375,
+          "meanRank": 2.53125,
+          "meanWinYears": 30.166666666666668,
+          "elo": null,
+          "ci95": [
+            0.0625,
+            0.34375
+          ]
+        },
+        {
+          "name": "Baseline",
+          "games": 32,
+          "wins": 5,
+          "draws": 6,
+          "rank": 83,
+          "winYears": 121,
+          "land": 178,
+          "cities": 79,
+          "production": 7400,
+          "attacks": 816,
+          "battleWins": 448,
+          "expected": 462.39960453941467,
+          "sieges": 155,
+          "siegeWins": 106,
+          "catapultsBuilt": 60,
+          "catapultsLost": 33,
+          "unitsLost": 40,
+          "cityDestroyed": 188,
+          "winRate": 0.15625,
+          "pointsRate": 0.25,
+          "meanRank": 2.59375,
+          "meanWinYears": 24.2,
+          "elo": null,
+          "ci95": [
+            0.0625,
+            0.21875
+          ]
+        },
+        {
+          "name": "Economic",
+          "games": 32,
+          "wins": 5,
+          "draws": 6,
+          "rank": 83,
+          "winYears": 133,
+          "land": 207,
+          "cities": 194,
+          "production": 7906,
+          "attacks": 841,
+          "battleWins": 456,
+          "expected": 485.32979701207245,
+          "sieges": 186,
+          "siegeWins": 135,
+          "catapultsBuilt": 70,
+          "catapultsLost": 37,
+          "unitsLost": 80,
+          "cityDestroyed": 218,
+          "winRate": 0.15625,
+          "pointsRate": 0.25,
+          "meanRank": 2.59375,
+          "meanWinYears": 26.6,
+          "elo": null,
+          "ci95": [
+            0.0625,
+            0.25
+          ]
+        },
+        {
+          "name": "City Builder",
+          "games": 32,
+          "wins": 4,
+          "draws": 13,
+          "rank": 79,
+          "winYears": 108,
+          "land": 233,
+          "cities": 217,
+          "production": 8970,
+          "attacks": 1039,
+          "battleWins": 517,
+          "expected": 518.3583333887697,
+          "sieges": 141,
+          "siegeWins": 90,
+          "catapultsBuilt": 57,
+          "catapultsLost": 31,
+          "unitsLost": 126,
+          "cityDestroyed": 197,
+          "winRate": 0.125,
+          "pointsRate": 0.328125,
+          "meanRank": 2.46875,
+          "meanWinYears": 27,
+          "elo": null,
+          "ci95": [
+            0,
+            0.25
+          ]
+        },
+        {
+          "name": "Naval",
+          "games": 32,
+          "wins": 4,
+          "draws": 6,
+          "rank": 82,
+          "winYears": 107,
+          "land": 163,
+          "cities": 135,
+          "production": 7727,
+          "attacks": 903,
+          "battleWins": 507,
+          "expected": 507.22580160083334,
+          "sieges": 110,
+          "siegeWins": 86,
+          "catapultsBuilt": 30,
+          "catapultsLost": 18,
+          "unitsLost": 63,
+          "cityDestroyed": 167,
+          "winRate": 0.125,
+          "pointsRate": 0.21875,
+          "meanRank": 2.5625,
+          "meanWinYears": 26.75,
+          "elo": null,
+          "ci95": [
+            0.03125,
+            0.25
+          ]
+        },
+        {
+          "name": "Conservative",
+          "games": 32,
+          "wins": 1,
+          "draws": 8,
+          "rank": 99,
+          "winYears": 15,
+          "land": 30,
+          "cities": 29,
+          "production": 1716,
+          "attacks": 99,
+          "battleWins": 76,
+          "expected": 73.98631067846891,
+          "sieges": 10,
+          "siegeWins": 9,
+          "catapultsBuilt": 3,
+          "catapultsLost": 0,
+          "unitsLost": 2,
+          "cityDestroyed": 16,
+          "winRate": 0.03125,
+          "pointsRate": 0.15625,
+          "meanRank": 3.09375,
+          "meanWinYears": 15,
+          "elo": null,
+          "ci95": [
+            0,
+            0.09375
+          ]
+        },
+        {
+          "name": "Random",
+          "games": 32,
+          "wins": 0,
+          "draws": 4,
+          "rank": 98,
+          "winYears": 0,
+          "land": 0,
+          "cities": 0,
+          "production": 1428,
+          "attacks": 344,
+          "battleWins": 98,
+          "expected": 101.90347568685483,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 199,
+          "cityDestroyed": 0,
+          "winRate": 0,
+          "pointsRate": 0.0625,
+          "meanRank": 3.0625,
+          "meanWinYears": null,
+          "elo": null,
+          "ci95": [
+            0,
+            0
+          ]
+        }
+      ],
+      "matrix": {}
+    },
+    "outcomes": [
+      [
+        "stress-test-2-0-0",
+        [
+          "Baseline",
+          "City Builder",
+          "Strategic",
+          "Expansionist"
+        ],
+        null,
+        40
+      ],
+      [
+        "stress-test-2-0-0",
+        [
+          "City Builder",
+          "Strategic",
+          "Expansionist",
+          "Baseline"
+        ],
+        "Strategic",
+        18
+      ],
+      [
+        "stress-test-2-0-0",
+        [
+          "Strategic",
+          "Expansionist",
+          "Baseline",
+          "City Builder"
+        ],
+        "Expansionist",
+        25
+      ],
+      [
+        "stress-test-2-0-0",
+        [
+          "Expansionist",
+          "Baseline",
+          "City Builder",
+          "Strategic"
+        ],
+        "Strategic",
+        29
+      ],
+      [
+        "stress-test-2-0-1",
+        [
+          "Naval",
+          "Evolved-3-18",
+          "Defensive",
+          "Evolved-3-54"
+        ],
+        "Defensive",
+        21
+      ],
+      [
+        "stress-test-2-0-1",
+        [
+          "Evolved-3-18",
+          "Defensive",
+          "Evolved-3-54",
+          "Naval"
+        ],
+        "Evolved-3-18",
+        21
+      ],
+      [
+        "stress-test-2-0-1",
+        [
+          "Defensive",
+          "Evolved-3-54",
+          "Naval",
+          "Evolved-3-18"
+        ],
+        "Evolved-3-54",
+        31
+      ],
+      [
+        "stress-test-2-0-1",
+        [
+          "Evolved-3-54",
+          "Naval",
+          "Evolved-3-18",
+          "Defensive"
+        ],
+        null,
+        40
+      ],
+      [
+        "stress-test-2-0-2",
+        [
+          "Aggressive",
+          "Evolved-0-28",
+          "Disruptor",
+          "Random"
+        ],
+        "Evolved-0-28",
+        28
+      ],
+      [
+        "stress-test-2-0-2",
+        [
+          "Evolved-0-28",
+          "Disruptor",
+          "Random",
+          "Aggressive"
+        ],
+        "Aggressive",
+        22
+      ],
+      [
+        "stress-test-2-0-2",
+        [
+          "Disruptor",
+          "Random",
+          "Aggressive",
+          "Evolved-0-28"
+        ],
+        "Aggressive",
+        24
+      ],
+      [
+        "stress-test-2-0-2",
+        [
+          "Random",
+          "Aggressive",
+          "Evolved-0-28",
+          "Disruptor"
+        ],
+        "Evolved-0-28",
+        17
+      ],
+      [
+        "stress-test-2-0-3",
+        [
+          "Siege Master",
+          "Evolved-1-16",
+          "Economic",
+          "Conservative"
+        ],
+        "Siege Master",
+        27
+      ],
+      [
+        "stress-test-2-0-3",
+        [
+          "Evolved-1-16",
+          "Economic",
+          "Conservative",
+          "Siege Master"
+        ],
+        null,
+        40
+      ],
+      [
+        "stress-test-2-0-3",
+        [
+          "Economic",
+          "Conservative",
+          "Siege Master",
+          "Evolved-1-16"
+        ],
+        null,
+        40
+      ],
+      [
+        "stress-test-2-0-3",
+        [
+          "Conservative",
+          "Siege Master",
+          "Evolved-1-16",
+          "Economic"
+        ],
+        "Economic",
+        19
+      ],
+      [
+        "stress-test-2-1-0",
+        [
+          "Economic",
+          "Siege Master",
+          "Evolved-3-54",
+          "Baseline"
+        ],
+        "Siege Master",
+        37
+      ],
+      [
+        "stress-test-2-1-0",
+        [
+          "Siege Master",
+          "Evolved-3-54",
+          "Baseline",
+          "Economic"
+        ],
+        "Siege Master",
+        17
+      ],
+      [
+        "stress-test-2-1-0",
+        [
+          "Evolved-3-54",
+          "Baseline",
+          "Economic",
+          "Siege Master"
+        ],
+        "Baseline",
+        30
+      ],
+      [
+        "stress-test-2-1-0",
+        [
+          "Baseline",
+          "Economic",
+          "Siege Master",
+          "Evolved-3-54"
+        ],
+        null,
+        40
+      ],
+      [
+        "stress-test-2-1-1",
+        [
+          "Evolved-0-28",
+          "Strategic",
+          "Naval",
+          "Disruptor"
+        ],
+        "Evolved-0-28",
+        37
+      ],
+      [
+        "stress-test-2-1-1",
+        [
+          "Strategic",
+          "Naval",
+          "Disruptor",
+          "Evolved-0-28"
+        ],
+        "Evolved-0-28",
+        30
+      ],
+      [
+        "stress-test-2-1-1",
+        [
+          "Naval",
+          "Disruptor",
+          "Evolved-0-28",
+          "Strategic"
+        ],
+        "Disruptor",
+        21
+      ],
+      [
+        "stress-test-2-1-1",
+        [
+          "Disruptor",
+          "Evolved-0-28",
+          "Strategic",
+          "Naval"
+        ],
+        null,
+        40
+      ],
+      [
+        "stress-test-2-1-2",
+        [
+          "Expansionist",
+          "Defensive",
+          "Random",
+          "Evolved-1-16"
+        ],
+        "Expansionist",
+        18
+      ],
+      [
+        "stress-test-2-1-2",
+        [
+          "Defensive",
+          "Random",
+          "Evolved-1-16",
+          "Expansionist"
+        ],
+        "Evolved-1-16",
+        39
+      ],
+      [
+        "stress-test-2-1-2",
+        [
+          "Random",
+          "Evolved-1-16",
+          "Expansionist",
+          "Defensive"
+        ],
+        "Expansionist",
+        28
+      ],
+      [
+        "stress-test-2-1-2",
+        [
+          "Evolved-1-16",
+          "Expansionist",
+          "Defensive",
+          "Random"
+        ],
+        "Evolved-1-16",
+        30
+      ],
+      [
+        "stress-test-2-1-3",
+        [
+          "City Builder",
+          "Conservative",
+          "Aggressive",
+          "Evolved-3-18"
+        ],
+        "Evolved-3-18",
+        27
+      ],
+      [
+        "stress-test-2-1-3",
+        [
+          "Conservative",
+          "Aggressive",
+          "Evolved-3-18",
+          "City Builder"
+        ],
+        null,
+        40
+      ],
+      [
+        "stress-test-2-1-3",
+        [
+          "Aggressive",
+          "Evolved-3-18",
+          "City Builder",
+          "Conservative"
+        ],
+        "Evolved-3-18",
+        35
+      ],
+      [
+        "stress-test-2-1-3",
+        [
+          "Evolved-3-18",
+          "City Builder",
+          "Conservative",
+          "Aggressive"
+        ],
+        "City Builder",
+        40
+      ],
+      [
+        "stress-test-2-2-0",
+        [
+          "Conservative",
+          "Baseline",
+          "Naval",
+          "Evolved-1-16"
+        ],
+        "Evolved-1-16",
+        23
+      ],
+      [
+        "stress-test-2-2-0",
+        [
+          "Baseline",
+          "Naval",
+          "Evolved-1-16",
+          "Conservative"
+        ],
+        "Naval",
+        30
+      ],
+      [
+        "stress-test-2-2-0",
+        [
+          "Naval",
+          "Evolved-1-16",
+          "Conservative",
+          "Baseline"
+        ],
+        "Evolved-1-16",
+        37
+      ],
+      [
+        "stress-test-2-2-0",
+        [
+          "Evolved-1-16",
+          "Conservative",
+          "Baseline",
+          "Naval"
+        ],
+        "Baseline",
+        25
+      ],
+      [
+        "stress-test-2-2-1",
+        [
+          "Defensive",
+          "Evolved-3-18",
+          "Evolved-3-54",
+          "Random"
+        ],
+        "Evolved-3-18",
+        36
+      ],
+      [
+        "stress-test-2-2-1",
+        [
+          "Evolved-3-18",
+          "Evolved-3-54",
+          "Random",
+          "Defensive"
+        ],
+        "Evolved-3-54",
+        30
+      ],
+      [
+        "stress-test-2-2-1",
+        [
+          "Evolved-3-54",
+          "Random",
+          "Defensive",
+          "Evolved-3-18"
+        ],
+        null,
+        40
+      ],
+      [
+        "stress-test-2-2-1",
+        [
+          "Random",
+          "Defensive",
+          "Evolved-3-18",
+          "Evolved-3-54"
+        ],
+        "Evolved-3-54",
+        25
+      ],
+      [
+        "stress-test-2-2-2",
+        [
+          "Strategic",
+          "Evolved-0-28",
+          "City Builder",
+          "Expansionist"
+        ],
+        null,
+        40
+      ],
+      [
+        "stress-test-2-2-2",
+        [
+          "Evolved-0-28",
+          "City Builder",
+          "Expansionist",
+          "Strategic"
+        ],
+        null,
+        40
+      ],
+      [
+        "stress-test-2-2-2",
+        [
+          "City Builder",
+          "Expansionist",
+          "Strategic",
+          "Evolved-0-28"
+        ],
+        null,
+        40
+      ],
+      [
+        "stress-test-2-2-2",
+        [
+          "Expansionist",
+          "Strategic",
+          "Evolved-0-28",
+          "City Builder"
+        ],
+        null,
+        40
+      ],
+      [
+        "stress-test-2-2-3",
+        [
+          "Aggressive",
+          "Economic",
+          "Disruptor",
+          "Siege Master"
+        ],
+        "Economic",
+        24
+      ],
+      [
+        "stress-test-2-2-3",
+        [
+          "Economic",
+          "Disruptor",
+          "Siege Master",
+          "Aggressive"
+        ],
+        "Disruptor",
+        27
+      ],
+      [
+        "stress-test-2-2-3",
+        [
+          "Disruptor",
+          "Siege Master",
+          "Aggressive",
+          "Economic"
+        ],
+        "Aggressive",
+        20
+      ],
+      [
+        "stress-test-2-2-3",
+        [
+          "Siege Master",
+          "Aggressive",
+          "Economic",
+          "Disruptor"
+        ],
+        "Aggressive",
+        25
+      ],
+      [
+        "stress-test-2-3-0",
+        [
+          "Naval",
+          "Evolved-3-54",
+          "Evolved-1-16",
+          "Evolved-3-18"
+        ],
+        "Evolved-3-54",
+        32
+      ],
+      [
+        "stress-test-2-3-0",
+        [
+          "Evolved-3-54",
+          "Evolved-1-16",
+          "Evolved-3-18",
+          "Naval"
+        ],
+        "Naval",
+        34
+      ],
+      [
+        "stress-test-2-3-0",
+        [
+          "Evolved-1-16",
+          "Evolved-3-18",
+          "Naval",
+          "Evolved-3-54"
+        ],
+        "Evolved-3-54",
+        30
+      ],
+      [
+        "stress-test-2-3-0",
+        [
+          "Evolved-3-18",
+          "Naval",
+          "Evolved-3-54",
+          "Evolved-1-16"
+        ],
+        "Naval",
+        18
+      ],
+      [
+        "stress-test-2-3-1",
+        [
+          "Baseline",
+          "Random",
+          "Defensive",
+          "Evolved-0-28"
+        ],
+        "Defensive",
+        24
+      ],
+      [
+        "stress-test-2-3-1",
+        [
+          "Random",
+          "Defensive",
+          "Evolved-0-28",
+          "Baseline"
+        ],
+        "Baseline",
+        24
+      ],
+      [
+        "stress-test-2-3-1",
+        [
+          "Defensive",
+          "Evolved-0-28",
+          "Baseline",
+          "Random"
+        ],
+        "Defensive",
+        20
+      ],
+      [
+        "stress-test-2-3-1",
+        [
+          "Evolved-0-28",
+          "Baseline",
+          "Random",
+          "Defensive"
+        ],
+        "Evolved-0-28",
+        35
+      ],
+      [
+        "stress-test-2-3-2",
+        [
+          "Disruptor",
+          "City Builder",
+          "Economic",
+          "Expansionist"
+        ],
+        null,
+        40
+      ],
+      [
+        "stress-test-2-3-2",
+        [
+          "City Builder",
+          "Economic",
+          "Expansionist",
+          "Disruptor"
+        ],
+        null,
+        40
+      ],
+      [
+        "stress-test-2-3-2",
+        [
+          "Economic",
+          "Expansionist",
+          "Disruptor",
+          "City Builder"
+        ],
+        "Expansionist",
+        19
+      ],
+      [
+        "stress-test-2-3-2",
+        [
+          "Expansionist",
+          "Disruptor",
+          "City Builder",
+          "Economic"
+        ],
+        "Disruptor",
+        18
+      ],
+      [
+        "stress-test-2-3-3",
+        [
+          "Strategic",
+          "Conservative",
+          "Aggressive",
+          "Siege Master"
+        ],
+        "Aggressive",
+        35
+      ],
+      [
+        "stress-test-2-3-3",
+        [
+          "Conservative",
+          "Aggressive",
+          "Siege Master",
+          "Strategic"
+        ],
+        "Siege Master",
+        36
+      ],
+      [
+        "stress-test-2-3-3",
+        [
+          "Aggressive",
+          "Siege Master",
+          "Strategic",
+          "Conservative"
+        ],
+        "Aggressive",
+        36
+      ],
+      [
+        "stress-test-2-3-3",
+        [
+          "Siege Master",
+          "Strategic",
+          "Conservative",
+          "Aggressive"
+        ],
+        "Strategic",
+        28
+      ],
+      [
+        "stress-test-2-4-0",
+        [
+          "City Builder",
+          "Aggressive",
+          "Evolved-3-18",
+          "Disruptor"
+        ],
+        "Aggressive",
+        26
+      ],
+      [
+        "stress-test-2-4-0",
+        [
+          "Aggressive",
+          "Evolved-3-18",
+          "Disruptor",
+          "City Builder"
+        ],
+        "Disruptor",
+        35
+      ],
+      [
+        "stress-test-2-4-0",
+        [
+          "Evolved-3-18",
+          "Disruptor",
+          "City Builder",
+          "Aggressive"
+        ],
+        null,
+        40
+      ],
+      [
+        "stress-test-2-4-0",
+        [
+          "Disruptor",
+          "City Builder",
+          "Aggressive",
+          "Evolved-3-18"
+        ],
+        "Disruptor",
+        34
+      ],
+      [
+        "stress-test-2-4-1",
+        [
+          "Economic",
+          "Conservative",
+          "Strategic",
+          "Random"
+        ],
+        "Strategic",
+        24
+      ],
+      [
+        "stress-test-2-4-1",
+        [
+          "Conservative",
+          "Strategic",
+          "Random",
+          "Economic"
+        ],
+        "Economic",
+        26
+      ],
+      [
+        "stress-test-2-4-1",
+        [
+          "Strategic",
+          "Random",
+          "Economic",
+          "Conservative"
+        ],
+        "Conservative",
+        15
+      ],
+      [
+        "stress-test-2-4-1",
+        [
+          "Random",
+          "Economic",
+          "Conservative",
+          "Strategic"
+        ],
+        "Strategic",
+        23
+      ],
+      [
+        "stress-test-2-4-2",
+        [
+          "Naval",
+          "Siege Master",
+          "Evolved-1-16",
+          "Evolved-0-28"
+        ],
+        "Siege Master",
+        16
+      ],
+      [
+        "stress-test-2-4-2",
+        [
+          "Siege Master",
+          "Evolved-1-16",
+          "Evolved-0-28",
+          "Naval"
+        ],
+        "Evolved-0-28",
+        30
+      ],
+      [
+        "stress-test-2-4-2",
+        [
+          "Evolved-1-16",
+          "Evolved-0-28",
+          "Naval",
+          "Siege Master"
+        ],
+        "Naval",
+        25
+      ],
+      [
+        "stress-test-2-4-2",
+        [
+          "Evolved-0-28",
+          "Naval",
+          "Siege Master",
+          "Evolved-1-16"
+        ],
+        "Siege Master",
+        34
+      ],
+      [
+        "stress-test-2-4-3",
+        [
+          "Evolved-3-54",
+          "Expansionist",
+          "Baseline",
+          "Defensive"
+        ],
+        null,
+        40
+      ],
+      [
+        "stress-test-2-4-3",
+        [
+          "Expansionist",
+          "Baseline",
+          "Defensive",
+          "Evolved-3-54"
+        ],
+        "Expansionist",
+        18
+      ],
+      [
+        "stress-test-2-4-3",
+        [
+          "Baseline",
+          "Defensive",
+          "Evolved-3-54",
+          "Expansionist"
+        ],
+        null,
+        40
+      ],
+      [
+        "stress-test-2-4-3",
+        [
+          "Defensive",
+          "Evolved-3-54",
+          "Expansionist",
+          "Baseline"
+        ],
+        null,
+        40
+      ],
+      [
+        "stress-test-2-5-0",
+        [
+          "Baseline",
+          "Strategic",
+          "Siege Master",
+          "Aggressive"
+        ],
+        "Aggressive",
+        30
+      ],
+      [
+        "stress-test-2-5-0",
+        [
+          "Strategic",
+          "Siege Master",
+          "Aggressive",
+          "Baseline"
+        ],
+        "Siege Master",
+        19
+      ],
+      [
+        "stress-test-2-5-0",
+        [
+          "Siege Master",
+          "Aggressive",
+          "Baseline",
+          "Strategic"
+        ],
+        "Siege Master",
+        28
+      ],
+      [
+        "stress-test-2-5-0",
+        [
+          "Aggressive",
+          "Baseline",
+          "Strategic",
+          "Siege Master"
+        ],
+        "Strategic",
+        20
+      ],
+      [
+        "stress-test-2-5-1",
+        [
+          "Conservative",
+          "City Builder",
+          "Naval",
+          "Evolved-0-28"
+        ],
+        null,
+        40
+      ],
+      [
+        "stress-test-2-5-1",
+        [
+          "City Builder",
+          "Naval",
+          "Evolved-0-28",
+          "Conservative"
+        ],
+        "City Builder",
+        17
+      ],
+      [
+        "stress-test-2-5-1",
+        [
+          "Naval",
+          "Evolved-0-28",
+          "Conservative",
+          "City Builder"
+        ],
+        null,
+        40
+      ],
+      [
+        "stress-test-2-5-1",
+        [
+          "Evolved-0-28",
+          "Conservative",
+          "City Builder",
+          "Naval"
+        ],
+        "Evolved-0-28",
+        36
+      ],
+      [
+        "stress-test-2-5-2",
+        [
+          "Evolved-3-54",
+          "Economic",
+          "Expansionist",
+          "Disruptor"
+        ],
+        "Expansionist",
+        24
+      ],
+      [
+        "stress-test-2-5-2",
+        [
+          "Economic",
+          "Expansionist",
+          "Disruptor",
+          "Evolved-3-54"
+        ],
+        "Economic",
+        40
+      ],
+      [
+        "stress-test-2-5-2",
+        [
+          "Expansionist",
+          "Disruptor",
+          "Evolved-3-54",
+          "Economic"
+        ],
+        "Expansionist",
+        29
+      ],
+      [
+        "stress-test-2-5-2",
+        [
+          "Disruptor",
+          "Evolved-3-54",
+          "Economic",
+          "Expansionist"
+        ],
+        null,
+        40
+      ],
+      [
+        "stress-test-2-5-3",
+        [
+          "Defensive",
+          "Evolved-3-18",
+          "Random",
+          "Evolved-1-16"
+        ],
+        "Evolved-1-16",
+        38
+      ],
+      [
+        "stress-test-2-5-3",
+        [
+          "Evolved-3-18",
+          "Random",
+          "Evolved-1-16",
+          "Defensive"
+        ],
+        "Defensive",
+        21
+      ],
+      [
+        "stress-test-2-5-3",
+        [
+          "Random",
+          "Evolved-1-16",
+          "Defensive",
+          "Evolved-3-18"
+        ],
+        null,
+        40
+      ],
+      [
+        "stress-test-2-5-3",
+        [
+          "Evolved-1-16",
+          "Defensive",
+          "Evolved-3-18",
+          "Random"
+        ],
+        "Defensive",
+        32
+      ],
+      [
+        "stress-test-2-6-0",
+        [
+          "Naval",
+          "Expansionist",
+          "Conservative",
+          "Aggressive"
+        ],
+        "Aggressive",
+        25
+      ],
+      [
+        "stress-test-2-6-0",
+        [
+          "Expansionist",
+          "Conservative",
+          "Aggressive",
+          "Naval"
+        ],
+        null,
+        40
+      ],
+      [
+        "stress-test-2-6-0",
+        [
+          "Conservative",
+          "Aggressive",
+          "Naval",
+          "Expansionist"
+        ],
+        "Aggressive",
+        35
+      ],
+      [
+        "stress-test-2-6-0",
+        [
+          "Aggressive",
+          "Naval",
+          "Expansionist",
+          "Conservative"
+        ],
+        "Aggressive",
+        18
+      ],
+      [
+        "stress-test-2-6-1",
+        [
+          "Random",
+          "Baseline",
+          "Economic",
+          "Disruptor"
+        ],
+        "Economic",
+        24
+      ],
+      [
+        "stress-test-2-6-1",
+        [
+          "Baseline",
+          "Economic",
+          "Disruptor",
+          "Random"
+        ],
+        "Disruptor",
+        23
+      ],
+      [
+        "stress-test-2-6-1",
+        [
+          "Economic",
+          "Disruptor",
+          "Random",
+          "Baseline"
+        ],
+        "Disruptor",
+        26
+      ],
+      [
+        "stress-test-2-6-1",
+        [
+          "Disruptor",
+          "Random",
+          "Baseline",
+          "Economic"
+        ],
+        "Baseline",
+        26
+      ],
+      [
+        "stress-test-2-6-2",
+        [
+          "Evolved-0-28",
+          "Evolved-1-16",
+          "Siege Master",
+          "City Builder"
+        ],
+        "Evolved-0-28",
+        35
+      ],
+      [
+        "stress-test-2-6-2",
+        [
+          "Evolved-1-16",
+          "Siege Master",
+          "City Builder",
+          "Evolved-0-28"
+        ],
+        "Siege Master",
+        36
+      ],
+      [
+        "stress-test-2-6-2",
+        [
+          "Siege Master",
+          "City Builder",
+          "Evolved-0-28",
+          "Evolved-1-16"
+        ],
+        null,
+        40
+      ],
+      [
+        "stress-test-2-6-2",
+        [
+          "City Builder",
+          "Evolved-0-28",
+          "Evolved-1-16",
+          "Siege Master"
+        ],
+        "Evolved-0-28",
+        20
+      ],
+      [
+        "stress-test-2-6-3",
+        [
+          "Evolved-3-18",
+          "Defensive",
+          "Evolved-3-54",
+          "Strategic"
+        ],
+        null,
+        40
+      ],
+      [
+        "stress-test-2-6-3",
+        [
+          "Defensive",
+          "Evolved-3-54",
+          "Strategic",
+          "Evolved-3-18"
+        ],
+        null,
+        40
+      ],
+      [
+        "stress-test-2-6-3",
+        [
+          "Evolved-3-54",
+          "Strategic",
+          "Evolved-3-18",
+          "Defensive"
+        ],
+        "Evolved-3-18",
+        23
+      ],
+      [
+        "stress-test-2-6-3",
+        [
+          "Strategic",
+          "Evolved-3-18",
+          "Defensive",
+          "Evolved-3-54"
+        ],
+        null,
+        40
+      ],
+      [
+        "stress-test-2-7-0",
+        [
+          "Strategic",
+          "Expansionist",
+          "Disruptor",
+          "Evolved-0-28"
+        ],
+        null,
+        40
+      ],
+      [
+        "stress-test-2-7-0",
+        [
+          "Expansionist",
+          "Disruptor",
+          "Evolved-0-28",
+          "Strategic"
+        ],
+        "Expansionist",
+        34
+      ],
+      [
+        "stress-test-2-7-0",
+        [
+          "Disruptor",
+          "Evolved-0-28",
+          "Strategic",
+          "Expansionist"
+        ],
+        "Expansionist",
+        20
+      ],
+      [
+        "stress-test-2-7-0",
+        [
+          "Evolved-0-28",
+          "Strategic",
+          "Expansionist",
+          "Disruptor"
+        ],
+        "Strategic",
+        28
+      ],
+      [
+        "stress-test-2-7-1",
+        [
+          "City Builder",
+          "Baseline",
+          "Naval",
+          "Siege Master"
+        ],
+        "Baseline",
+        16
+      ],
+      [
+        "stress-test-2-7-1",
+        [
+          "Baseline",
+          "Naval",
+          "Siege Master",
+          "City Builder"
+        ],
+        null,
+        40
+      ],
+      [
+        "stress-test-2-7-1",
+        [
+          "Naval",
+          "Siege Master",
+          "City Builder",
+          "Baseline"
+        ],
+        "City Builder",
+        34
+      ],
+      [
+        "stress-test-2-7-1",
+        [
+          "Siege Master",
+          "City Builder",
+          "Baseline",
+          "Naval"
+        ],
+        "City Builder",
+        17
+      ],
+      [
+        "stress-test-2-7-2",
+        [
+          "Evolved-3-18",
+          "Aggressive",
+          "Conservative",
+          "Random"
+        ],
+        null,
+        40
+      ],
+      [
+        "stress-test-2-7-2",
+        [
+          "Aggressive",
+          "Conservative",
+          "Random",
+          "Evolved-3-18"
+        ],
+        "Evolved-3-18",
+        23
+      ],
+      [
+        "stress-test-2-7-2",
+        [
+          "Conservative",
+          "Random",
+          "Evolved-3-18",
+          "Aggressive"
+        ],
+        "Aggressive",
+        19
+      ],
+      [
+        "stress-test-2-7-2",
+        [
+          "Random",
+          "Evolved-3-18",
+          "Aggressive",
+          "Conservative"
+        ],
+        null,
+        40
+      ],
+      [
+        "stress-test-2-7-3",
+        [
+          "Economic",
+          "Defensive",
+          "Evolved-3-54",
+          "Evolved-1-16"
+        ],
+        "Defensive",
+        23
+      ],
+      [
+        "stress-test-2-7-3",
+        [
+          "Defensive",
+          "Evolved-3-54",
+          "Evolved-1-16",
+          "Economic"
+        ],
+        "Evolved-1-16",
+        24
+      ],
+      [
+        "stress-test-2-7-3",
+        [
+          "Evolved-3-54",
+          "Evolved-1-16",
+          "Economic",
+          "Defensive"
+        ],
+        "Evolved-1-16",
+        16
+      ],
+      [
+        "stress-test-2-7-3",
+        [
+          "Evolved-1-16",
+          "Economic",
+          "Defensive",
+          "Evolved-3-54"
+        ],
+        "Evolved-3-54",
+        33
+      ]
+    ]
+  },
+  {
+    "name": "Low chance",
+    "cfg": {
+      "count": 30,
+      "water": "small",
+      "islands": "none",
+      "boundary": false,
+      "shape": "irregular",
+      "abundance": "high",
+      "complexity": "expert",
+      "chance": "low",
+      "cities": 6,
+      "startingTerritories": "random",
+      "maxYears": 40
+    },
+    "schedule": [
+      {
+        "block": 0,
+        "seed": "stress-test-3-0-0",
+        "roster": [
+          "Defensive",
+          "Evolved-3-18",
+          "Evolved-3-54",
+          "Conservative"
+        ]
+      },
+      {
+        "block": 0,
+        "seed": "stress-test-3-0-1",
+        "roster": [
+          "City Builder",
+          "Siege Master",
+          "Naval",
+          "Disruptor"
+        ]
+      },
+      {
+        "block": 0,
+        "seed": "stress-test-3-0-2",
+        "roster": [
+          "Baseline",
+          "Strategic",
+          "Random",
+          "Evolved-0-28"
+        ]
+      },
+      {
+        "block": 0,
+        "seed": "stress-test-3-0-3",
+        "roster": [
+          "Evolved-1-16",
+          "Aggressive",
+          "Expansionist",
+          "Economic"
+        ]
+      },
+      {
+        "block": 1,
+        "seed": "stress-test-3-1-0",
+        "roster": [
+          "Evolved-1-16",
+          "Evolved-0-28",
+          "Expansionist",
+          "Strategic"
+        ]
+      },
+      {
+        "block": 1,
+        "seed": "stress-test-3-1-1",
+        "roster": [
+          "City Builder",
+          "Baseline",
+          "Disruptor",
+          "Economic"
+        ]
+      },
+      {
+        "block": 1,
+        "seed": "stress-test-3-1-2",
+        "roster": [
+          "Naval",
+          "Defensive",
+          "Aggressive",
+          "Random"
+        ]
+      },
+      {
+        "block": 1,
+        "seed": "stress-test-3-1-3",
+        "roster": [
+          "Evolved-3-54",
+          "Siege Master",
+          "Conservative",
+          "Evolved-3-18"
+        ]
+      },
+      {
+        "block": 2,
+        "seed": "stress-test-3-2-0",
+        "roster": [
+          "Aggressive",
+          "Evolved-1-16",
+          "Defensive",
+          "Naval"
+        ]
+      },
+      {
+        "block": 2,
+        "seed": "stress-test-3-2-1",
+        "roster": [
+          "Conservative",
+          "Evolved-3-54",
+          "Evolved-3-18",
+          "Random"
+        ]
+      },
+      {
+        "block": 2,
+        "seed": "stress-test-3-2-2",
+        "roster": [
+          "Disruptor",
+          "Siege Master",
+          "Strategic",
+          "Expansionist"
+        ]
+      },
+      {
+        "block": 2,
+        "seed": "stress-test-3-2-3",
+        "roster": [
+          "Evolved-0-28",
+          "Economic",
+          "City Builder",
+          "Baseline"
+        ]
+      },
+      {
+        "block": 3,
+        "seed": "stress-test-3-3-0",
+        "roster": [
+          "Siege Master",
+          "Strategic",
+          "Evolved-3-18",
+          "Expansionist"
+        ]
+      },
+      {
+        "block": 3,
+        "seed": "stress-test-3-3-1",
+        "roster": [
+          "Conservative",
+          "Evolved-0-28",
+          "Economic",
+          "Evolved-1-16"
+        ]
+      },
+      {
+        "block": 3,
+        "seed": "stress-test-3-3-2",
+        "roster": [
+          "Aggressive",
+          "Evolved-3-54",
+          "Random",
+          "City Builder"
+        ]
+      },
+      {
+        "block": 3,
+        "seed": "stress-test-3-3-3",
+        "roster": [
+          "Baseline",
+          "Naval",
+          "Disruptor",
+          "Defensive"
+        ]
+      },
+      {
+        "block": 4,
+        "seed": "stress-test-3-4-0",
+        "roster": [
+          "Evolved-1-16",
+          "Strategic",
+          "Baseline",
+          "Evolved-3-54"
+        ]
+      },
+      {
+        "block": 4,
+        "seed": "stress-test-3-4-1",
+        "roster": [
+          "Economic",
+          "Expansionist",
+          "Siege Master",
+          "Evolved-0-28"
+        ]
+      },
+      {
+        "block": 4,
+        "seed": "stress-test-3-4-2",
+        "roster": [
+          "City Builder",
+          "Random",
+          "Conservative",
+          "Defensive"
+        ]
+      },
+      {
+        "block": 4,
+        "seed": "stress-test-3-4-3",
+        "roster": [
+          "Aggressive",
+          "Disruptor",
+          "Evolved-3-18",
+          "Naval"
+        ]
+      },
+      {
+        "block": 5,
+        "seed": "stress-test-3-5-0",
+        "roster": [
+          "Strategic",
+          "Random",
+          "Evolved-3-18",
+          "Evolved-3-54"
+        ]
+      },
+      {
+        "block": 5,
+        "seed": "stress-test-3-5-1",
+        "roster": [
+          "Defensive",
+          "Aggressive",
+          "Economic",
+          "Naval"
+        ]
+      },
+      {
+        "block": 5,
+        "seed": "stress-test-3-5-2",
+        "roster": [
+          "Siege Master",
+          "Evolved-1-16",
+          "City Builder",
+          "Expansionist"
+        ]
+      },
+      {
+        "block": 5,
+        "seed": "stress-test-3-5-3",
+        "roster": [
+          "Evolved-0-28",
+          "Conservative",
+          "Baseline",
+          "Disruptor"
+        ]
+      },
+      {
+        "block": 6,
+        "seed": "stress-test-3-6-0",
+        "roster": [
+          "Baseline",
+          "Evolved-1-16",
+          "Disruptor",
+          "Evolved-3-18"
+        ]
+      },
+      {
+        "block": 6,
+        "seed": "stress-test-3-6-1",
+        "roster": [
+          "Evolved-3-54",
+          "City Builder",
+          "Siege Master",
+          "Defensive"
+        ]
+      },
+      {
+        "block": 6,
+        "seed": "stress-test-3-6-2",
+        "roster": [
+          "Random",
+          "Aggressive",
+          "Expansionist",
+          "Strategic"
+        ]
+      },
+      {
+        "block": 6,
+        "seed": "stress-test-3-6-3",
+        "roster": [
+          "Evolved-0-28",
+          "Conservative",
+          "Naval",
+          "Economic"
+        ]
+      },
+      {
+        "block": 7,
+        "seed": "stress-test-3-7-0",
+        "roster": [
+          "Disruptor",
+          "Aggressive",
+          "Economic",
+          "City Builder"
+        ]
+      },
+      {
+        "block": 7,
+        "seed": "stress-test-3-7-1",
+        "roster": [
+          "Random",
+          "Evolved-3-54",
+          "Expansionist",
+          "Conservative"
+        ]
+      },
+      {
+        "block": 7,
+        "seed": "stress-test-3-7-2",
+        "roster": [
+          "Evolved-3-18",
+          "Baseline",
+          "Evolved-0-28",
+          "Siege Master"
+        ]
+      },
+      {
+        "block": 7,
+        "seed": "stress-test-3-7-3",
+        "roster": [
+          "Evolved-1-16",
+          "Defensive",
+          "Naval",
+          "Strategic"
+        ]
+      }
+    ],
+    "summary": {
+      "games": 128,
+      "finished": 128,
+      "decisions": 12878,
+      "leaderboard": [
+        {
+          "name": "Expansionist",
+          "games": 32,
+          "wins": 11,
+          "draws": 0,
+          "rank": 70,
+          "winYears": 54,
+          "land": 292,
+          "cities": 113,
+          "production": 1275,
+          "attacks": 258,
+          "battleWins": 258,
+          "expected": 258,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "winRate": 0.34375,
+          "pointsRate": 0.34375,
+          "meanRank": 2.1875,
+          "meanWinYears": 4.909090909090909,
+          "elo": null,
+          "ci95": [
+            0.1875,
+            0.5
+          ]
+        },
+        {
+          "name": "Naval",
+          "games": 32,
+          "wins": 11,
+          "draws": 0,
+          "rank": 73.5,
+          "winYears": 63,
+          "land": 277,
+          "cities": 102,
+          "production": 1270,
+          "attacks": 262,
+          "battleWins": 262,
+          "expected": 262,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "winRate": 0.34375,
+          "pointsRate": 0.34375,
+          "meanRank": 2.296875,
+          "meanWinYears": 5.7272727272727275,
+          "elo": null,
+          "ci95": [
+            0.1875,
+            0.5
+          ]
+        },
+        {
+          "name": "Evolved-3-18",
+          "games": 32,
+          "wins": 10,
+          "draws": 0,
+          "rank": 76,
+          "winYears": 52,
+          "land": 241,
+          "cities": 115,
+          "production": 1318,
+          "attacks": 248,
+          "battleWins": 248,
+          "expected": 248,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "winRate": 0.3125,
+          "pointsRate": 0.3125,
+          "meanRank": 2.375,
+          "meanWinYears": 5.2,
+          "elo": null,
+          "ci95": [
+            0.125,
+            0.5
+          ]
+        },
+        {
+          "name": "City Builder",
+          "games": 32,
+          "wins": 9,
+          "draws": 0,
+          "rank": 72,
+          "winYears": 50,
+          "land": 266,
+          "cities": 91,
+          "production": 1295,
+          "attacks": 276,
+          "battleWins": 276,
+          "expected": 276,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "winRate": 0.28125,
+          "pointsRate": 0.28125,
+          "meanRank": 2.25,
+          "meanWinYears": 5.555555555555555,
+          "elo": null,
+          "ci95": [
+            0.125,
+            0.4375
+          ]
+        },
+        {
+          "name": "Aggressive",
+          "games": 32,
+          "wins": 9,
+          "draws": 0,
+          "rank": 74.5,
+          "winYears": 43,
+          "land": 263,
+          "cities": 93,
+          "production": 1253,
+          "attacks": 253,
+          "battleWins": 253,
+          "expected": 253,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "winRate": 0.28125,
+          "pointsRate": 0.28125,
+          "meanRank": 2.328125,
+          "meanWinYears": 4.777777777777778,
+          "elo": null,
+          "ci95": [
+            0.15625,
+            0.40625
+          ]
+        },
+        {
+          "name": "Defensive",
+          "games": 32,
+          "wins": 9,
+          "draws": 0,
+          "rank": 75.5,
+          "winYears": 49,
+          "land": 254,
+          "cities": 78,
+          "production": 1182,
+          "attacks": 257,
+          "battleWins": 257,
+          "expected": 257,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "winRate": 0.28125,
+          "pointsRate": 0.28125,
+          "meanRank": 2.359375,
+          "meanWinYears": 5.444444444444445,
+          "elo": null,
+          "ci95": [
+            0.1875,
+            0.375
+          ]
+        },
+        {
+          "name": "Evolved-0-28",
+          "games": 32,
+          "wins": 9,
+          "draws": 0,
+          "rank": 81,
+          "winYears": 44,
+          "land": 225,
+          "cities": 81,
+          "production": 1089,
+          "attacks": 235,
+          "battleWins": 235,
+          "expected": 235,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "winRate": 0.28125,
+          "pointsRate": 0.28125,
+          "meanRank": 2.53125,
+          "meanWinYears": 4.888888888888889,
+          "elo": null,
+          "ci95": [
+            0.1875,
+            0.375
+          ]
+        },
+        {
+          "name": "Siege Master",
+          "games": 32,
+          "wins": 9,
+          "draws": 0,
+          "rank": 83,
+          "winYears": 48,
+          "land": 221,
+          "cities": 75,
+          "production": 1133,
+          "attacks": 241,
+          "battleWins": 241,
+          "expected": 241,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "winRate": 0.28125,
+          "pointsRate": 0.28125,
+          "meanRank": 2.59375,
+          "meanWinYears": 5.333333333333333,
+          "elo": null,
+          "ci95": [
+            0.125,
+            0.46875
+          ]
+        },
+        {
+          "name": "Conservative",
+          "games": 32,
+          "wins": 8,
+          "draws": 0,
+          "rank": 76.5,
+          "winYears": 41,
+          "land": 266,
+          "cities": 91,
+          "production": 1239,
+          "attacks": 256,
+          "battleWins": 256,
+          "expected": 256,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "winRate": 0.25,
+          "pointsRate": 0.25,
+          "meanRank": 2.390625,
+          "meanWinYears": 5.125,
+          "elo": null,
+          "ci95": [
+            0.125,
+            0.375
+          ]
+        },
+        {
+          "name": "Disruptor",
+          "games": 32,
+          "wins": 8,
+          "draws": 0,
+          "rank": 80.5,
+          "winYears": 41,
+          "land": 240,
+          "cities": 82,
+          "production": 1132,
+          "attacks": 244,
+          "battleWins": 244,
+          "expected": 244,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "winRate": 0.25,
+          "pointsRate": 0.25,
+          "meanRank": 2.515625,
+          "meanWinYears": 5.125,
+          "elo": null,
+          "ci95": [
+            0.15625,
+            0.34375
+          ]
+        },
+        {
+          "name": "Economic",
+          "games": 32,
+          "wins": 8,
+          "draws": 0,
+          "rank": 80.5,
+          "winYears": 47,
+          "land": 260,
+          "cities": 81,
+          "production": 1281,
+          "attacks": 271,
+          "battleWins": 271,
+          "expected": 271,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "winRate": 0.25,
+          "pointsRate": 0.25,
+          "meanRank": 2.515625,
+          "meanWinYears": 5.875,
+          "elo": null,
+          "ci95": [
+            0.125,
+            0.375
+          ]
+        },
+        {
+          "name": "Strategic",
+          "games": 32,
+          "wins": 8,
+          "draws": 0,
+          "rank": 81,
+          "winYears": 37,
+          "land": 232,
+          "cities": 77,
+          "production": 1045,
+          "attacks": 226,
+          "battleWins": 226,
+          "expected": 226,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "winRate": 0.25,
+          "pointsRate": 0.25,
+          "meanRank": 2.53125,
+          "meanWinYears": 4.625,
+          "elo": null,
+          "ci95": [
+            0.125,
+            0.375
+          ]
+        },
+        {
+          "name": "Evolved-3-54",
+          "games": 32,
+          "wins": 7,
+          "draws": 0,
+          "rank": 75.5,
+          "winYears": 35,
+          "land": 286,
+          "cities": 113,
+          "production": 1290,
+          "attacks": 270,
+          "battleWins": 270,
+          "expected": 270,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "winRate": 0.21875,
+          "pointsRate": 0.21875,
+          "meanRank": 2.359375,
+          "meanWinYears": 5,
+          "elo": null,
+          "ci95": [
+            0.09375,
+            0.40625
+          ]
+        },
+        {
+          "name": "Evolved-1-16",
+          "games": 32,
+          "wins": 6,
+          "draws": 0,
+          "rank": 84,
+          "winYears": 23,
+          "land": 216,
+          "cities": 71,
+          "production": 966,
+          "attacks": 232,
+          "battleWins": 232,
+          "expected": 232,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "winRate": 0.1875,
+          "pointsRate": 0.1875,
+          "meanRank": 2.625,
+          "meanWinYears": 3.8333333333333335,
+          "elo": null,
+          "ci95": [
+            0.09375,
+            0.3125
+          ]
+        },
+        {
+          "name": "Baseline",
+          "games": 32,
+          "wins": 5,
+          "draws": 0,
+          "rank": 81,
+          "winYears": 29,
+          "land": 232,
+          "cities": 65,
+          "production": 1162,
+          "attacks": 241,
+          "battleWins": 241,
+          "expected": 241,
+          "sieges": 2,
+          "siegeWins": 2,
+          "catapultsBuilt": 1,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 6,
+          "winRate": 0.15625,
+          "pointsRate": 0.15625,
+          "meanRank": 2.53125,
+          "meanWinYears": 5.8,
+          "elo": null,
+          "ci95": [
+            0.03125,
+            0.28125
+          ]
+        },
+        {
+          "name": "Random",
+          "games": 32,
+          "wins": 1,
+          "draws": 0,
+          "rank": 115.5,
+          "winYears": 5,
+          "land": 69,
+          "cities": 7,
+          "production": 514,
+          "attacks": 77,
+          "battleWins": 77,
+          "expected": 77,
+          "sieges": 0,
+          "siegeWins": 0,
+          "catapultsBuilt": 0,
+          "catapultsLost": 0,
+          "unitsLost": 0,
+          "cityDestroyed": 0,
+          "winRate": 0.03125,
+          "pointsRate": 0.03125,
+          "meanRank": 3.609375,
+          "meanWinYears": 5,
+          "elo": null,
+          "ci95": [
+            0,
+            0.09375
+          ]
+        }
+      ],
+      "matrix": {}
+    },
+    "outcomes": [
+      [
+        "stress-test-3-0-0",
+        [
+          "Defensive",
+          "Evolved-3-18",
+          "Evolved-3-54",
+          "Conservative"
+        ],
+        "Defensive",
+        5
+      ],
+      [
+        "stress-test-3-0-0",
+        [
+          "Evolved-3-18",
+          "Evolved-3-54",
+          "Conservative",
+          "Defensive"
+        ],
+        "Defensive",
+        4
+      ],
+      [
+        "stress-test-3-0-0",
+        [
+          "Evolved-3-54",
+          "Conservative",
+          "Defensive",
+          "Evolved-3-18"
+        ],
+        "Conservative",
+        4
+      ],
+      [
+        "stress-test-3-0-0",
+        [
+          "Conservative",
+          "Defensive",
+          "Evolved-3-18",
+          "Evolved-3-54"
+        ],
+        "Conservative",
+        6
+      ],
+      [
+        "stress-test-3-0-1",
+        [
+          "City Builder",
+          "Siege Master",
+          "Naval",
+          "Disruptor"
+        ],
+        "City Builder",
+        4
+      ],
+      [
+        "stress-test-3-0-1",
+        [
+          "Siege Master",
+          "Naval",
+          "Disruptor",
+          "City Builder"
+        ],
+        "Naval",
+        6
+      ],
+      [
+        "stress-test-3-0-1",
+        [
+          "Naval",
+          "Disruptor",
+          "City Builder",
+          "Siege Master"
+        ],
+        "City Builder",
+        6
+      ],
+      [
+        "stress-test-3-0-1",
+        [
+          "Disruptor",
+          "City Builder",
+          "Siege Master",
+          "Naval"
+        ],
+        "Disruptor",
+        4
+      ],
+      [
+        "stress-test-3-0-2",
+        [
+          "Baseline",
+          "Strategic",
+          "Random",
+          "Evolved-0-28"
+        ],
+        "Evolved-0-28",
+        4
+      ],
+      [
+        "stress-test-3-0-2",
+        [
+          "Strategic",
+          "Random",
+          "Evolved-0-28",
+          "Baseline"
+        ],
+        "Baseline",
+        8
+      ],
+      [
+        "stress-test-3-0-2",
+        [
+          "Random",
+          "Evolved-0-28",
+          "Baseline",
+          "Strategic"
+        ],
+        "Evolved-0-28",
+        5
+      ],
+      [
+        "stress-test-3-0-2",
+        [
+          "Evolved-0-28",
+          "Baseline",
+          "Strategic",
+          "Random"
+        ],
+        "Random",
+        5
+      ],
+      [
+        "stress-test-3-0-3",
+        [
+          "Evolved-1-16",
+          "Aggressive",
+          "Expansionist",
+          "Economic"
+        ],
+        "Economic",
+        5
+      ],
+      [
+        "stress-test-3-0-3",
+        [
+          "Aggressive",
+          "Expansionist",
+          "Economic",
+          "Evolved-1-16"
+        ],
+        "Expansionist",
+        5
+      ],
+      [
+        "stress-test-3-0-3",
+        [
+          "Expansionist",
+          "Economic",
+          "Evolved-1-16",
+          "Aggressive"
+        ],
+        "Expansionist",
+        5
+      ],
+      [
+        "stress-test-3-0-3",
+        [
+          "Economic",
+          "Evolved-1-16",
+          "Aggressive",
+          "Expansionist"
+        ],
+        "Economic",
+        5
+      ],
+      [
+        "stress-test-3-1-0",
+        [
+          "Evolved-1-16",
+          "Evolved-0-28",
+          "Expansionist",
+          "Strategic"
+        ],
+        "Strategic",
+        4
+      ],
+      [
+        "stress-test-3-1-0",
+        [
+          "Evolved-0-28",
+          "Expansionist",
+          "Strategic",
+          "Evolved-1-16"
+        ],
+        "Evolved-1-16",
+        4
+      ],
+      [
+        "stress-test-3-1-0",
+        [
+          "Expansionist",
+          "Strategic",
+          "Evolved-1-16",
+          "Evolved-0-28"
+        ],
+        "Evolved-0-28",
+        4
+      ],
+      [
+        "stress-test-3-1-0",
+        [
+          "Strategic",
+          "Evolved-1-16",
+          "Evolved-0-28",
+          "Expansionist"
+        ],
+        "Expansionist",
+        4
+      ],
+      [
+        "stress-test-3-1-1",
+        [
+          "City Builder",
+          "Baseline",
+          "Disruptor",
+          "Economic"
+        ],
+        "City Builder",
+        5
+      ],
+      [
+        "stress-test-3-1-1",
+        [
+          "Baseline",
+          "Disruptor",
+          "Economic",
+          "City Builder"
+        ],
+        "Disruptor",
+        7
+      ],
+      [
+        "stress-test-3-1-1",
+        [
+          "Disruptor",
+          "Economic",
+          "City Builder",
+          "Baseline"
+        ],
+        "Disruptor",
+        5
+      ],
+      [
+        "stress-test-3-1-1",
+        [
+          "Economic",
+          "City Builder",
+          "Baseline",
+          "Disruptor"
+        ],
+        "Economic",
+        5
+      ],
+      [
+        "stress-test-3-1-2",
+        [
+          "Naval",
+          "Defensive",
+          "Aggressive",
+          "Random"
+        ],
+        "Aggressive",
+        3
+      ],
+      [
+        "stress-test-3-1-2",
+        [
+          "Defensive",
+          "Aggressive",
+          "Random",
+          "Naval"
+        ],
+        "Defensive",
+        5
+      ],
+      [
+        "stress-test-3-1-2",
+        [
+          "Aggressive",
+          "Random",
+          "Naval",
+          "Defensive"
+        ],
+        "Naval",
+        4
+      ],
+      [
+        "stress-test-3-1-2",
+        [
+          "Random",
+          "Naval",
+          "Defensive",
+          "Aggressive"
+        ],
+        "Aggressive",
+        4
+      ],
+      [
+        "stress-test-3-1-3",
+        [
+          "Evolved-3-54",
+          "Siege Master",
+          "Conservative",
+          "Evolved-3-18"
+        ],
+        "Siege Master",
+        4
+      ],
+      [
+        "stress-test-3-1-3",
+        [
+          "Siege Master",
+          "Conservative",
+          "Evolved-3-18",
+          "Evolved-3-54"
+        ],
+        "Siege Master",
+        5
+      ],
+      [
+        "stress-test-3-1-3",
+        [
+          "Conservative",
+          "Evolved-3-18",
+          "Evolved-3-54",
+          "Siege Master"
+        ],
+        "Evolved-3-18",
+        5
+      ],
+      [
+        "stress-test-3-1-3",
+        [
+          "Evolved-3-18",
+          "Evolved-3-54",
+          "Siege Master",
+          "Conservative"
+        ],
+        "Evolved-3-54",
+        5
+      ],
+      [
+        "stress-test-3-2-0",
+        [
+          "Aggressive",
+          "Evolved-1-16",
+          "Defensive",
+          "Naval"
+        ],
+        "Naval",
+        7
+      ],
+      [
+        "stress-test-3-2-0",
+        [
+          "Evolved-1-16",
+          "Defensive",
+          "Naval",
+          "Aggressive"
+        ],
+        "Naval",
+        7
+      ],
+      [
+        "stress-test-3-2-0",
+        [
+          "Defensive",
+          "Naval",
+          "Aggressive",
+          "Evolved-1-16"
+        ],
+        "Defensive",
+        7
+      ],
+      [
+        "stress-test-3-2-0",
+        [
+          "Naval",
+          "Aggressive",
+          "Evolved-1-16",
+          "Defensive"
+        ],
+        "Defensive",
+        7
+      ],
+      [
+        "stress-test-3-2-1",
+        [
+          "Conservative",
+          "Evolved-3-54",
+          "Evolved-3-18",
+          "Random"
+        ],
+        "Evolved-3-54",
+        8
+      ],
+      [
+        "stress-test-3-2-1",
+        [
+          "Evolved-3-54",
+          "Evolved-3-18",
+          "Random",
+          "Conservative"
+        ],
+        "Evolved-3-18",
+        5
+      ],
+      [
+        "stress-test-3-2-1",
+        [
+          "Evolved-3-18",
+          "Random",
+          "Conservative",
+          "Evolved-3-54"
+        ],
+        "Evolved-3-18",
+        7
+      ],
+      [
+        "stress-test-3-2-1",
+        [
+          "Random",
+          "Conservative",
+          "Evolved-3-54",
+          "Evolved-3-18"
+        ],
+        "Evolved-3-18",
+        5
+      ],
+      [
+        "stress-test-3-2-2",
+        [
+          "Disruptor",
+          "Siege Master",
+          "Strategic",
+          "Expansionist"
+        ],
+        "Siege Master",
+        6
+      ],
+      [
+        "stress-test-3-2-2",
+        [
+          "Siege Master",
+          "Strategic",
+          "Expansionist",
+          "Disruptor"
+        ],
+        "Strategic",
+        5
+      ],
+      [
+        "stress-test-3-2-2",
+        [
+          "Strategic",
+          "Expansionist",
+          "Disruptor",
+          "Siege Master"
+        ],
+        "Disruptor",
+        5
+      ],
+      [
+        "stress-test-3-2-2",
+        [
+          "Expansionist",
+          "Disruptor",
+          "Siege Master",
+          "Strategic"
+        ],
+        "Siege Master",
+        5
+      ],
+      [
+        "stress-test-3-2-3",
+        [
+          "Evolved-0-28",
+          "Economic",
+          "City Builder",
+          "Baseline"
+        ],
+        "Evolved-0-28",
+        6
+      ],
+      [
+        "stress-test-3-2-3",
+        [
+          "Economic",
+          "City Builder",
+          "Baseline",
+          "Evolved-0-28"
+        ],
+        "Economic",
+        7
+      ],
+      [
+        "stress-test-3-2-3",
+        [
+          "City Builder",
+          "Baseline",
+          "Evolved-0-28",
+          "Economic"
+        ],
+        "Baseline",
+        7
+      ],
+      [
+        "stress-test-3-2-3",
+        [
+          "Baseline",
+          "Evolved-0-28",
+          "Economic",
+          "City Builder"
+        ],
+        "Evolved-0-28",
+        8
+      ],
+      [
+        "stress-test-3-3-0",
+        [
+          "Siege Master",
+          "Strategic",
+          "Evolved-3-18",
+          "Expansionist"
+        ],
+        "Evolved-3-18",
+        6
+      ],
+      [
+        "stress-test-3-3-0",
+        [
+          "Strategic",
+          "Evolved-3-18",
+          "Expansionist",
+          "Siege Master"
+        ],
+        "Expansionist",
+        6
+      ],
+      [
+        "stress-test-3-3-0",
+        [
+          "Evolved-3-18",
+          "Expansionist",
+          "Siege Master",
+          "Strategic"
+        ],
+        "Evolved-3-18",
+        5
+      ],
+      [
+        "stress-test-3-3-0",
+        [
+          "Expansionist",
+          "Siege Master",
+          "Strategic",
+          "Evolved-3-18"
+        ],
+        "Evolved-3-18",
+        7
+      ],
+      [
+        "stress-test-3-3-1",
+        [
+          "Conservative",
+          "Evolved-0-28",
+          "Economic",
+          "Evolved-1-16"
+        ],
+        "Conservative",
+        5
+      ],
+      [
+        "stress-test-3-3-1",
+        [
+          "Evolved-0-28",
+          "Economic",
+          "Evolved-1-16",
+          "Conservative"
+        ],
+        "Evolved-1-16",
+        5
+      ],
+      [
+        "stress-test-3-3-1",
+        [
+          "Economic",
+          "Evolved-1-16",
+          "Conservative",
+          "Evolved-0-28"
+        ],
+        "Evolved-0-28",
+        4
+      ],
+      [
+        "stress-test-3-3-1",
+        [
+          "Evolved-1-16",
+          "Conservative",
+          "Evolved-0-28",
+          "Economic"
+        ],
+        "Economic",
+        4
+      ],
+      [
+        "stress-test-3-3-2",
+        [
+          "Aggressive",
+          "Evolved-3-54",
+          "Random",
+          "City Builder"
+        ],
+        "Aggressive",
+        4
+      ],
+      [
+        "stress-test-3-3-2",
+        [
+          "Evolved-3-54",
+          "Random",
+          "City Builder",
+          "Aggressive"
+        ],
+        "Evolved-3-54",
+        4
+      ],
+      [
+        "stress-test-3-3-2",
+        [
+          "Random",
+          "City Builder",
+          "Aggressive",
+          "Evolved-3-54"
+        ],
+        "Evolved-3-54",
+        4
+      ],
+      [
+        "stress-test-3-3-2",
+        [
+          "City Builder",
+          "Aggressive",
+          "Evolved-3-54",
+          "Random"
+        ],
+        "Evolved-3-54",
+        5
+      ],
+      [
+        "stress-test-3-3-3",
+        [
+          "Baseline",
+          "Naval",
+          "Disruptor",
+          "Defensive"
+        ],
+        "Defensive",
+        5
+      ],
+      [
+        "stress-test-3-3-3",
+        [
+          "Naval",
+          "Disruptor",
+          "Defensive",
+          "Baseline"
+        ],
+        "Naval",
+        5
+      ],
+      [
+        "stress-test-3-3-3",
+        [
+          "Disruptor",
+          "Defensive",
+          "Baseline",
+          "Naval"
+        ],
+        "Naval",
+        5
+      ],
+      [
+        "stress-test-3-3-3",
+        [
+          "Defensive",
+          "Baseline",
+          "Naval",
+          "Disruptor"
+        ],
+        "Naval",
+        5
+      ],
+      [
+        "stress-test-3-4-0",
+        [
+          "Evolved-1-16",
+          "Strategic",
+          "Baseline",
+          "Evolved-3-54"
+        ],
+        "Strategic",
+        5
+      ],
+      [
+        "stress-test-3-4-0",
+        [
+          "Strategic",
+          "Baseline",
+          "Evolved-3-54",
+          "Evolved-1-16"
+        ],
+        "Evolved-1-16",
+        4
+      ],
+      [
+        "stress-test-3-4-0",
+        [
+          "Baseline",
+          "Evolved-3-54",
+          "Evolved-1-16",
+          "Strategic"
+        ],
+        "Evolved-1-16",
+        4
+      ],
+      [
+        "stress-test-3-4-0",
+        [
+          "Evolved-3-54",
+          "Evolved-1-16",
+          "Strategic",
+          "Baseline"
+        ],
+        "Strategic",
+        4
+      ],
+      [
+        "stress-test-3-4-1",
+        [
+          "Economic",
+          "Expansionist",
+          "Siege Master",
+          "Evolved-0-28"
+        ],
+        "Expansionist",
+        6
+      ],
+      [
+        "stress-test-3-4-1",
+        [
+          "Expansionist",
+          "Siege Master",
+          "Evolved-0-28",
+          "Economic"
+        ],
+        "Siege Master",
+        7
+      ],
+      [
+        "stress-test-3-4-1",
+        [
+          "Siege Master",
+          "Evolved-0-28",
+          "Economic",
+          "Expansionist"
+        ],
+        "Economic",
+        8
+      ],
+      [
+        "stress-test-3-4-1",
+        [
+          "Evolved-0-28",
+          "Economic",
+          "Expansionist",
+          "Siege Master"
+        ],
+        "Economic",
+        6
+      ],
+      [
+        "stress-test-3-4-2",
+        [
+          "City Builder",
+          "Random",
+          "Conservative",
+          "Defensive"
+        ],
+        "Conservative",
+        6
+      ],
+      [
+        "stress-test-3-4-2",
+        [
+          "Random",
+          "Conservative",
+          "Defensive",
+          "City Builder"
+        ],
+        "Defensive",
+        7
+      ],
+      [
+        "stress-test-3-4-2",
+        [
+          "Conservative",
+          "Defensive",
+          "City Builder",
+          "Random"
+        ],
+        "Conservative",
+        7
+      ],
+      [
+        "stress-test-3-4-2",
+        [
+          "Defensive",
+          "City Builder",
+          "Random",
+          "Conservative"
+        ],
+        "City Builder",
+        4
+      ],
+      [
+        "stress-test-3-4-3",
+        [
+          "Aggressive",
+          "Disruptor",
+          "Evolved-3-18",
+          "Naval"
+        ],
+        "Aggressive",
+        5
+      ],
+      [
+        "stress-test-3-4-3",
+        [
+          "Disruptor",
+          "Evolved-3-18",
+          "Naval",
+          "Aggressive"
+        ],
+        "Disruptor",
+        5
+      ],
+      [
+        "stress-test-3-4-3",
+        [
+          "Evolved-3-18",
+          "Naval",
+          "Aggressive",
+          "Disruptor"
+        ],
+        "Aggressive",
+        5
+      ],
+      [
+        "stress-test-3-4-3",
+        [
+          "Naval",
+          "Aggressive",
+          "Disruptor",
+          "Evolved-3-18"
+        ],
+        "Evolved-3-18",
+        4
+      ],
+      [
+        "stress-test-3-5-0",
+        [
+          "Strategic",
+          "Random",
+          "Evolved-3-18",
+          "Evolved-3-54"
+        ],
+        "Strategic",
+        5
+      ],
+      [
+        "stress-test-3-5-0",
+        [
+          "Random",
+          "Evolved-3-18",
+          "Evolved-3-54",
+          "Strategic"
+        ],
+        "Evolved-3-18",
+        4
+      ],
+      [
+        "stress-test-3-5-0",
+        [
+          "Evolved-3-18",
+          "Evolved-3-54",
+          "Strategic",
+          "Random"
+        ],
+        "Strategic",
+        5
+      ],
+      [
+        "stress-test-3-5-0",
+        [
+          "Evolved-3-54",
+          "Strategic",
+          "Random",
+          "Evolved-3-18"
+        ],
+        "Evolved-3-54",
+        3
+      ],
+      [
+        "stress-test-3-5-1",
+        [
+          "Defensive",
+          "Aggressive",
+          "Economic",
+          "Naval"
+        ],
+        "Defensive",
+        5
+      ],
+      [
+        "stress-test-3-5-1",
+        [
+          "Aggressive",
+          "Economic",
+          "Naval",
+          "Defensive"
+        ],
+        "Aggressive",
+        5
+      ],
+      [
+        "stress-test-3-5-1",
+        [
+          "Economic",
+          "Naval",
+          "Defensive",
+          "Aggressive"
+        ],
+        "Economic",
+        7
+      ],
+      [
+        "stress-test-3-5-1",
+        [
+          "Naval",
+          "Defensive",
+          "Aggressive",
+          "Economic"
+        ],
+        "Naval",
+        6
+      ],
+      [
+        "stress-test-3-5-2",
+        [
+          "Siege Master",
+          "Evolved-1-16",
+          "City Builder",
+          "Expansionist"
+        ],
+        "Evolved-1-16",
+        3
+      ],
+      [
+        "stress-test-3-5-2",
+        [
+          "Evolved-1-16",
+          "City Builder",
+          "Expansionist",
+          "Siege Master"
+        ],
+        "City Builder",
+        3
+      ],
+      [
+        "stress-test-3-5-2",
+        [
+          "City Builder",
+          "Expansionist",
+          "Siege Master",
+          "Evolved-1-16"
+        ],
+        "Expansionist",
+        4
+      ],
+      [
+        "stress-test-3-5-2",
+        [
+          "Expansionist",
+          "Siege Master",
+          "Evolved-1-16",
+          "City Builder"
+        ],
+        "Siege Master",
+        4
+      ],
+      [
+        "stress-test-3-5-3",
+        [
+          "Evolved-0-28",
+          "Conservative",
+          "Baseline",
+          "Disruptor"
+        ],
+        "Baseline",
+        3
+      ],
+      [
+        "stress-test-3-5-3",
+        [
+          "Conservative",
+          "Baseline",
+          "Disruptor",
+          "Evolved-0-28"
+        ],
+        "Disruptor",
+        4
+      ],
+      [
+        "stress-test-3-5-3",
+        [
+          "Baseline",
+          "Disruptor",
+          "Evolved-0-28",
+          "Conservative"
+        ],
+        "Evolved-0-28",
+        4
+      ],
+      [
+        "stress-test-3-5-3",
+        [
+          "Disruptor",
+          "Evolved-0-28",
+          "Conservative",
+          "Baseline"
+        ],
+        "Conservative",
+        4
+      ],
+      [
+        "stress-test-3-6-0",
+        [
+          "Baseline",
+          "Evolved-1-16",
+          "Disruptor",
+          "Evolved-3-18"
+        ],
+        "Baseline",
+        5
+      ],
+      [
+        "stress-test-3-6-0",
+        [
+          "Evolved-1-16",
+          "Disruptor",
+          "Evolved-3-18",
+          "Baseline"
+        ],
+        "Baseline",
+        6
+      ],
+      [
+        "stress-test-3-6-0",
+        [
+          "Disruptor",
+          "Evolved-3-18",
+          "Baseline",
+          "Evolved-1-16"
+        ],
+        "Disruptor",
+        6
+      ],
+      [
+        "stress-test-3-6-0",
+        [
+          "Evolved-3-18",
+          "Baseline",
+          "Evolved-1-16",
+          "Disruptor"
+        ],
+        "Evolved-3-18",
+        4
+      ],
+      [
+        "stress-test-3-6-1",
+        [
+          "Evolved-3-54",
+          "City Builder",
+          "Siege Master",
+          "Defensive"
+        ],
+        "Evolved-3-54",
+        6
+      ],
+      [
+        "stress-test-3-6-1",
+        [
+          "City Builder",
+          "Siege Master",
+          "Defensive",
+          "Evolved-3-54"
+        ],
+        "City Builder",
+        8
+      ],
+      [
+        "stress-test-3-6-1",
+        [
+          "Siege Master",
+          "Defensive",
+          "Evolved-3-54",
+          "City Builder"
+        ],
+        "City Builder",
+        8
+      ],
+      [
+        "stress-test-3-6-1",
+        [
+          "Defensive",
+          "Evolved-3-54",
+          "City Builder",
+          "Siege Master"
+        ],
+        "City Builder",
+        7
+      ],
+      [
+        "stress-test-3-6-2",
+        [
+          "Random",
+          "Aggressive",
+          "Expansionist",
+          "Strategic"
+        ],
+        "Aggressive",
+        5
+      ],
+      [
+        "stress-test-3-6-2",
+        [
+          "Aggressive",
+          "Expansionist",
+          "Strategic",
+          "Random"
+        ],
+        "Strategic",
+        6
+      ],
+      [
+        "stress-test-3-6-2",
+        [
+          "Expansionist",
+          "Strategic",
+          "Random",
+          "Aggressive"
+        ],
+        "Expansionist",
+        6
+      ],
+      [
+        "stress-test-3-6-2",
+        [
+          "Strategic",
+          "Random",
+          "Aggressive",
+          "Expansionist"
+        ],
+        "Expansionist",
+        4
+      ],
+      [
+        "stress-test-3-6-3",
+        [
+          "Evolved-0-28",
+          "Conservative",
+          "Naval",
+          "Economic"
+        ],
+        "Naval",
+        6
+      ],
+      [
+        "stress-test-3-6-3",
+        [
+          "Conservative",
+          "Naval",
+          "Economic",
+          "Evolved-0-28"
+        ],
+        "Evolved-0-28",
+        4
+      ],
+      [
+        "stress-test-3-6-3",
+        [
+          "Naval",
+          "Economic",
+          "Evolved-0-28",
+          "Conservative"
+        ],
+        "Conservative",
+        5
+      ],
+      [
+        "stress-test-3-6-3",
+        [
+          "Economic",
+          "Evolved-0-28",
+          "Conservative",
+          "Naval"
+        ],
+        "Naval",
+        6
+      ],
+      [
+        "stress-test-3-7-0",
+        [
+          "Disruptor",
+          "Aggressive",
+          "Economic",
+          "City Builder"
+        ],
+        "Aggressive",
+        7
+      ],
+      [
+        "stress-test-3-7-0",
+        [
+          "Aggressive",
+          "Economic",
+          "City Builder",
+          "Disruptor"
+        ],
+        "City Builder",
+        5
+      ],
+      [
+        "stress-test-3-7-0",
+        [
+          "Economic",
+          "City Builder",
+          "Disruptor",
+          "Aggressive"
+        ],
+        "Disruptor",
+        5
+      ],
+      [
+        "stress-test-3-7-0",
+        [
+          "City Builder",
+          "Disruptor",
+          "Aggressive",
+          "Economic"
+        ],
+        "Aggressive",
+        5
+      ],
+      [
+        "stress-test-3-7-1",
+        [
+          "Random",
+          "Evolved-3-54",
+          "Expansionist",
+          "Conservative"
+        ],
+        "Expansionist",
+        4
+      ],
+      [
+        "stress-test-3-7-1",
+        [
+          "Evolved-3-54",
+          "Expansionist",
+          "Conservative",
+          "Random"
+        ],
+        "Expansionist",
+        5
+      ],
+      [
+        "stress-test-3-7-1",
+        [
+          "Expansionist",
+          "Conservative",
+          "Random",
+          "Evolved-3-54"
+        ],
+        "Expansionist",
+        5
+      ],
+      [
+        "stress-test-3-7-1",
+        [
+          "Conservative",
+          "Random",
+          "Evolved-3-54",
+          "Expansionist"
+        ],
+        "Conservative",
+        4
+      ],
+      [
+        "stress-test-3-7-2",
+        [
+          "Evolved-3-18",
+          "Baseline",
+          "Evolved-0-28",
+          "Siege Master"
+        ],
+        "Evolved-0-28",
+        5
+      ],
+      [
+        "stress-test-3-7-2",
+        [
+          "Baseline",
+          "Evolved-0-28",
+          "Siege Master",
+          "Evolved-3-18"
+        ],
+        "Siege Master",
+        7
+      ],
+      [
+        "stress-test-3-7-2",
+        [
+          "Evolved-0-28",
+          "Siege Master",
+          "Evolved-3-18",
+          "Baseline"
+        ],
+        "Siege Master",
+        5
+      ],
+      [
+        "stress-test-3-7-2",
+        [
+          "Siege Master",
+          "Evolved-3-18",
+          "Baseline",
+          "Evolved-0-28"
+        ],
+        "Siege Master",
+        5
+      ],
+      [
+        "stress-test-3-7-3",
+        [
+          "Evolved-1-16",
+          "Defensive",
+          "Naval",
+          "Strategic"
+        ],
+        "Strategic",
+        3
+      ],
+      [
+        "stress-test-3-7-3",
+        [
+          "Defensive",
+          "Naval",
+          "Strategic",
+          "Evolved-1-16"
+        ],
+        "Evolved-1-16",
+        3
+      ],
+      [
+        "stress-test-3-7-3",
+        [
+          "Naval",
+          "Strategic",
+          "Evolved-1-16",
+          "Defensive"
+        ],
+        "Defensive",
+        4
+      ],
+      [
+        "stress-test-3-7-3",
+        [
+          "Strategic",
+          "Evolved-1-16",
+          "Defensive",
+          "Naval"
+        ],
+        "Naval",
+        6
+      ]
+    ]
+  }
+]
