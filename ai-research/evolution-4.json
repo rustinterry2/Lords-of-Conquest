@@ -1,0 +1,8380 @@
+{
+  "generation": 4,
+  "config": {
+    "count": 50,
+    "water": "small",
+    "islands": "none",
+    "boundary": false,
+    "shape": "irregular",
+    "abundance": "high",
+    "complexity": "expert",
+    "chance": "high",
+    "cities": 6,
+    "startingTerritories": "random",
+    "maxYears": 40
+  },
+  "seeds": [
+    "evolution-map-4-0",
+    "evolution-map-4-1",
+    "evolution-map-4-2",
+    "evolution-map-4-3"
+  ],
+  "parents": [
+    {
+      "name": "Evolved-3-18",
+      "weights": {
+        "economy": 1.7431,
+        "land": 1.4837,
+        "defense": 1.5986,
+        "risk": 0.6347,
+        "city": 3.4879,
+        "siege": 0.5833,
+        "naval": 1.0613,
+        "stock": 1.1225,
+        "disrupt": 2.8218,
+        "threat": 0.6528,
+        "advance": 2.8076,
+        "save": 1.2817,
+        "pass": 1.1371
+      }
+    },
+    {
+      "name": "Evolved-3-31",
+      "weights": {
+        "economy": 1.0225,
+        "land": 1.0758,
+        "defense": 0.9839,
+        "risk": 1.0472,
+        "city": 4.0261,
+        "siege": 0.4029,
+        "naval": 3.0392,
+        "stock": 0.5352,
+        "disrupt": 0.951,
+        "threat": 0.7584,
+        "advance": 1.8431,
+        "save": 2.2073,
+        "pass": 0.3939
+      }
+    },
+    {
+      "name": "Evolved-3-54",
+      "weights": {
+        "economy": 4.2413,
+        "land": 3.7494,
+        "defense": 0.9537,
+        "risk": 1.8642,
+        "city": 3.8406,
+        "siege": 1.4659,
+        "naval": 1.1902,
+        "stock": 1.9598,
+        "disrupt": 1.4772,
+        "threat": 0.7894,
+        "advance": 0.5315,
+        "save": 0.6438,
+        "pass": 0.9327
+      }
+    },
+    {
+      "name": "Evolved-3-69",
+      "weights": {
+        "economy": 1.1485,
+        "land": 2.0833,
+        "defense": 1.8589,
+        "risk": 0.609,
+        "city": 5,
+        "siege": 0.7596,
+        "naval": 0.4943,
+        "stock": 0.2346,
+        "disrupt": 1.397,
+        "threat": 0.3943,
+        "advance": 0.4419,
+        "save": 0.6191,
+        "pass": 0.2083
+      }
+    },
+    {
+      "name": "Evolved-3-27",
+      "weights": {
+        "economy": 1.7327,
+        "land": 1.1536,
+        "defense": 0.8566,
+        "risk": 0.5295,
+        "city": 3.1904,
+        "siege": 0.9151,
+        "naval": 1.5468,
+        "stock": 0.3922,
+        "disrupt": 2.1101,
+        "threat": 0.8029,
+        "advance": 1.3005,
+        "save": 0.8257,
+        "pass": 1.1436
+      }
+    },
+    {
+      "name": "Evolved-3-75",
+      "weights": {
+        "economy": 0.9091,
+        "land": 0.8503,
+        "defense": 0.2835,
+        "risk": 1.4805,
+        "city": 2.8661,
+        "siege": 0.8935,
+        "naval": 0.8529,
+        "stock": 0.7701,
+        "disrupt": 0.4049,
+        "threat": 1.7999,
+        "advance": 0.5644,
+        "save": 0.4646,
+        "pass": 0.5698
+      }
+    },
+    {
+      "name": "Evolved-3-16",
+      "weights": {
+        "economy": 2.3111,
+        "land": 3.2735,
+        "defense": 1.007,
+        "risk": 0.4112,
+        "city": 5,
+        "siege": 0.5533,
+        "naval": 0.5821,
+        "stock": 1.6538,
+        "disrupt": 1.4076,
+        "threat": 0.7406,
+        "advance": 0.6205,
+        "save": 2.0558,
+        "pass": 1.2217
+      }
+    },
+    {
+      "name": "Evolved-3-20",
+      "weights": {
+        "economy": 0.9606,
+        "land": 0.3747,
+        "defense": 0.9873,
+        "risk": 1.2149,
+        "city": 4.6277,
+        "siege": 1.0869,
+        "naval": 0.6776,
+        "stock": 0.9114,
+        "disrupt": 3.3632,
+        "threat": 1.5083,
+        "advance": 1.0294,
+        "save": 0.48,
+        "pass": 0.4404
+      }
+    },
+    {
+      "name": "Evolved-3-24",
+      "weights": {
+        "economy": 0.8202,
+        "land": 1.0278,
+        "defense": 1.4289,
+        "risk": 0.7837,
+        "city": 3.8533,
+        "siege": 0.8493,
+        "naval": 0.6968,
+        "stock": 0.6761,
+        "disrupt": 2.7686,
+        "threat": 1.9791,
+        "advance": 1.6589,
+        "save": 1.0149,
+        "pass": 0.4421
+      }
+    },
+    {
+      "name": "Evolved-3-52",
+      "weights": {
+        "economy": 1.8774,
+        "land": 0.6245,
+        "defense": 1.3073,
+        "risk": 0.9459,
+        "city": 5,
+        "siege": 0.9969,
+        "naval": 0.7993,
+        "stock": 0.5956,
+        "disrupt": 1.9127,
+        "threat": 0.3621,
+        "advance": 2.0179,
+        "save": 0.9422,
+        "pass": 0.1958
+      }
+    },
+    {
+      "name": "Evolved-3-55",
+      "weights": {
+        "economy": 1.2982,
+        "land": 4.1312,
+        "defense": 0.3341,
+        "risk": 0.3393,
+        "city": 3.5518,
+        "siege": 0.2533,
+        "naval": 0.3128,
+        "stock": 2.1814,
+        "disrupt": 0.8652,
+        "threat": 0.6822,
+        "advance": 0.5036,
+        "save": 1.6858,
+        "pass": 0.6244
+      }
+    },
+    {
+      "name": "Evolved-3-88",
+      "weights": {
+        "economy": 0.4662,
+        "land": 3.1606,
+        "defense": 1.078,
+        "risk": 0.2473,
+        "city": 5,
+        "siege": 0.15,
+        "naval": 0.8624,
+        "stock": 0.3346,
+        "disrupt": 0.856,
+        "threat": 1.0751,
+        "advance": 1.2048,
+        "save": 0.7691,
+        "pass": 0.588
+      }
+    },
+    {
+      "name": "Evolved-3-1",
+      "weights": {
+        "economy": 0.8753,
+        "land": 3.9014,
+        "defense": 0.6628,
+        "risk": 0.4441,
+        "city": 5,
+        "siege": 2.3908,
+        "naval": 0.2195,
+        "stock": 1.8396,
+        "disrupt": 1.5257,
+        "threat": 1.1673,
+        "advance": 0.7606,
+        "save": 0.339,
+        "pass": 2.1737
+      }
+    },
+    {
+      "name": "Evolved-3-22",
+      "weights": {
+        "economy": 0.7645,
+        "land": 2.2574,
+        "defense": 0.8245,
+        "risk": 0.4975,
+        "city": 3.9788,
+        "siege": 4.9975,
+        "naval": 0.9835,
+        "stock": 1.5231,
+        "disrupt": 1.8665,
+        "threat": 0.5563,
+        "advance": 0.6158,
+        "save": 1.7799,
+        "pass": 0.3612
+      }
+    },
+    {
+      "name": "Evolved-3-26",
+      "weights": {
+        "economy": 1.9489,
+        "land": 0.5103,
+        "defense": 0.5358,
+        "risk": 0.6832,
+        "city": 4.703,
+        "siege": 2.547,
+        "naval": 0.3773,
+        "stock": 1.0383,
+        "disrupt": 0.6666,
+        "threat": 1.1305,
+        "advance": 0.7985,
+        "save": 0.3544,
+        "pass": 0.364
+      }
+    },
+    {
+      "name": "Evolved-3-29",
+      "weights": {
+        "economy": 1.7151,
+        "land": 3.3399,
+        "defense": 0.4459,
+        "risk": 2.4874,
+        "city": 5,
+        "siege": 0.5875,
+        "naval": 1.0708,
+        "stock": 0.4067,
+        "disrupt": 0.4746,
+        "threat": 1.0317,
+        "advance": 1.6903,
+        "save": 1.7511,
+        "pass": 0.6603
+      }
+    },
+    {
+      "name": "Evolved-3-49",
+      "weights": {
+        "economy": 0.7384,
+        "land": 1.8484,
+        "defense": 1.104,
+        "risk": 0.4386,
+        "city": 4.2895,
+        "siege": 0.6732,
+        "naval": 0.3838,
+        "stock": 2.7422,
+        "disrupt": 1.9061,
+        "threat": 0.5884,
+        "advance": 0.7074,
+        "save": 1.798,
+        "pass": 3.2542
+      }
+    },
+    {
+      "name": "Evolved-3-50",
+      "weights": {
+        "economy": 2.0136,
+        "land": 0.9866,
+        "defense": 0.8566,
+        "risk": 0.3462,
+        "city": 2.7185,
+        "siege": 0.6214,
+        "naval": 0.4941,
+        "stock": 0.659,
+        "disrupt": 1.9342,
+        "threat": 0.7253,
+        "advance": 1.0306,
+        "save": 1.2111,
+        "pass": 0.6071
+      }
+    },
+    {
+      "name": "Evolved-3-59",
+      "weights": {
+        "economy": 3.599,
+        "land": 0.7214,
+        "defense": 0.7077,
+        "risk": 0.6681,
+        "city": 3.8098,
+        "siege": 2.374,
+        "naval": 0.499,
+        "stock": 1.4793,
+        "disrupt": 1.3942,
+        "threat": 0.931,
+        "advance": 1.8768,
+        "save": 0.4658,
+        "pass": 1.3837
+      }
+    },
+    {
+      "name": "Evolved-3-62",
+      "weights": {
+        "economy": 0.9358,
+        "land": 1.5082,
+        "defense": 0.8723,
+        "risk": 0.3712,
+        "city": 5,
+        "siege": 1.0466,
+        "naval": 0.6371,
+        "stock": 2.0295,
+        "disrupt": 2.3891,
+        "threat": 0.7702,
+        "advance": 0.9675,
+        "save": 1.2885,
+        "pass": 1.2043
+      }
+    }
+  ],
+  "opponents": [
+    {
+      "name": "Baseline",
+      "baseline": true
+    },
+    {
+      "name": "City Builder",
+      "weights": {
+        "economy": 1.4,
+        "land": 1,
+        "defense": 1,
+        "risk": 1,
+        "city": 3.2,
+        "siege": 0.6,
+        "naval": 1,
+        "stock": 1,
+        "disrupt": 1,
+        "threat": 1,
+        "advance": 1,
+        "save": 1,
+        "pass": 1
+      }
+    },
+    {
+      "name": "Economic",
+      "weights": {
+        "economy": 2.5,
+        "land": 1,
+        "defense": 1,
+        "risk": 1.3,
+        "city": 1.6,
+        "siege": 1,
+        "naval": 1,
+        "stock": 1,
+        "disrupt": 1,
+        "threat": 1,
+        "advance": 1,
+        "save": 0.7,
+        "pass": 1
+      }
+    }
+  ],
+  "population": [
+    {
+      "name": "Evolved-4-0",
+      "weights": {
+        "economy": 1.9239,
+        "land": 3.8426,
+        "defense": 2.1878,
+        "risk": 0.391,
+        "city": 3.0322,
+        "siege": 3.7796,
+        "naval": 0.9128,
+        "stock": 1.6591,
+        "disrupt": 3.1085,
+        "threat": 0.5984,
+        "advance": 2.1392,
+        "save": 1.4537,
+        "pass": 1.5411
+      }
+    },
+    {
+      "name": "Evolved-4-1",
+      "weights": {
+        "economy": 0.6561,
+        "land": 0.8237,
+        "defense": 0.6948,
+        "risk": 0.5147,
+        "city": 2.3485,
+        "siege": 0.3125,
+        "naval": 1.7543,
+        "stock": 0.7495,
+        "disrupt": 1.2524,
+        "threat": 0.5907,
+        "advance": 0.6674,
+        "save": 1.0305,
+        "pass": 0.5088
+      }
+    },
+    {
+      "name": "Evolved-4-2",
+      "weights": {
+        "economy": 3.3116,
+        "land": 2.3335,
+        "defense": 1.6365,
+        "risk": 1.7996,
+        "city": 5,
+        "siege": 1.1937,
+        "naval": 0.3595,
+        "stock": 3.1544,
+        "disrupt": 1.4419,
+        "threat": 0.3306,
+        "advance": 0.4152,
+        "save": 1.1009,
+        "pass": 0.15
+      }
+    },
+    {
+      "name": "Evolved-4-3",
+      "weights": {
+        "economy": 1.9555,
+        "land": 1.7383,
+        "defense": 1.2151,
+        "risk": 0.8539,
+        "city": 2.1608,
+        "siege": 0.5704,
+        "naval": 0.5247,
+        "stock": 0.1941,
+        "disrupt": 1.2012,
+        "threat": 0.4925,
+        "advance": 0.2552,
+        "save": 0.4884,
+        "pass": 1.5097
+      }
+    },
+    {
+      "name": "Evolved-4-4",
+      "weights": {
+        "economy": 2.5426,
+        "land": 0.792,
+        "defense": 1.3847,
+        "risk": 0.4514,
+        "city": 1.9613,
+        "siege": 1.3749,
+        "naval": 0.6445,
+        "stock": 0.9138,
+        "disrupt": 1.686,
+        "threat": 1.1082,
+        "advance": 0.6287,
+        "save": 1.0711,
+        "pass": 1.663
+      }
+    },
+    {
+      "name": "Evolved-4-5",
+      "weights": {
+        "economy": 3.323,
+        "land": 0.5364,
+        "defense": 0.4301,
+        "risk": 0.4913,
+        "city": 1.8045,
+        "siege": 0.6387,
+        "naval": 0.4876,
+        "stock": 0.8897,
+        "disrupt": 0.421,
+        "threat": 1.6279,
+        "advance": 1.0629,
+        "save": 0.4405,
+        "pass": 1.0024
+      }
+    },
+    {
+      "name": "Evolved-4-6",
+      "weights": {
+        "economy": 2.3045,
+        "land": 3.7739,
+        "defense": 0.7037,
+        "risk": 1.9127,
+        "city": 4.1361,
+        "siege": 0.5791,
+        "naval": 0.4183,
+        "stock": 0.4222,
+        "disrupt": 0.6188,
+        "threat": 0.6888,
+        "advance": 1.6746,
+        "save": 1.4777,
+        "pass": 0.6337
+      }
+    },
+    {
+      "name": "Evolved-4-7",
+      "weights": {
+        "economy": 1.2521,
+        "land": 1.5024,
+        "defense": 1.1474,
+        "risk": 0.2531,
+        "city": 2.8228,
+        "siege": 0.6971,
+        "naval": 0.5486,
+        "stock": 1.1749,
+        "disrupt": 2.3073,
+        "threat": 0.6919,
+        "advance": 0.8229,
+        "save": 1.6121,
+        "pass": 0.5659
+      }
+    },
+    {
+      "name": "Evolved-4-8",
+      "weights": {
+        "economy": 1.4553,
+        "land": 0.7853,
+        "defense": 1.2515,
+        "risk": 0.5433,
+        "city": 4.0798,
+        "siege": 0.8001,
+        "naval": 0.4426,
+        "stock": 0.3931,
+        "disrupt": 1.1006,
+        "threat": 1.1821,
+        "advance": 1.2806,
+        "save": 0.5976,
+        "pass": 0.2842
+      }
+    },
+    {
+      "name": "Evolved-4-9",
+      "weights": {
+        "economy": 3.6359,
+        "land": 2.8538,
+        "defense": 0.7907,
+        "risk": 1.043,
+        "city": 5,
+        "siege": 1.9739,
+        "naval": 0.8692,
+        "stock": 1.1576,
+        "disrupt": 1.7962,
+        "threat": 0.5381,
+        "advance": 1.7123,
+        "save": 1.0966,
+        "pass": 0.8265
+      }
+    },
+    {
+      "name": "Evolved-4-10",
+      "weights": {
+        "economy": 0.8415,
+        "land": 5,
+        "defense": 0.3782,
+        "risk": 0.3333,
+        "city": 5,
+        "siege": 3.1552,
+        "naval": 0.3076,
+        "stock": 2.4751,
+        "disrupt": 1.1948,
+        "threat": 1.9711,
+        "advance": 0.4109,
+        "save": 1.3653,
+        "pass": 1.4794
+      }
+    },
+    {
+      "name": "Evolved-4-11",
+      "weights": {
+        "economy": 1.4645,
+        "land": 4.7141,
+        "defense": 0.5088,
+        "risk": 3.1313,
+        "city": 3.1717,
+        "siege": 0.236,
+        "naval": 1.3883,
+        "stock": 0.2511,
+        "disrupt": 0.9999,
+        "threat": 1.3857,
+        "advance": 1.4098,
+        "save": 0.5005,
+        "pass": 0.559
+      }
+    },
+    {
+      "name": "Evolved-4-12",
+      "weights": {
+        "economy": 1.2172,
+        "land": 2.2514,
+        "defense": 0.7197,
+        "risk": 0.5214,
+        "city": 3.487,
+        "siege": 5,
+        "naval": 0.7857,
+        "stock": 1.8145,
+        "disrupt": 1.5933,
+        "threat": 1.9574,
+        "advance": 0.5743,
+        "save": 0.3386,
+        "pass": 0.4188
+      }
+    },
+    {
+      "name": "Evolved-4-13",
+      "weights": {
+        "economy": 1.115,
+        "land": 0.5546,
+        "defense": 0.2253,
+        "risk": 1.9474,
+        "city": 2.7318,
+        "siege": 5,
+        "naval": 1.2829,
+        "stock": 1.6267,
+        "disrupt": 3.0126,
+        "threat": 1.7168,
+        "advance": 0.3434,
+        "save": 2.4891,
+        "pass": 0.3705
+      }
+    },
+    {
+      "name": "Evolved-4-14",
+      "weights": {
+        "economy": 2.4231,
+        "land": 0.3037,
+        "defense": 0.9175,
+        "risk": 0.4799,
+        "city": 2.8419,
+        "siege": 0.658,
+        "naval": 0.8281,
+        "stock": 1.3292,
+        "disrupt": 2.1432,
+        "threat": 0.6674,
+        "advance": 0.9438,
+        "save": 0.2492,
+        "pass": 0.5349
+      }
+    },
+    {
+      "name": "Evolved-4-15",
+      "weights": {
+        "economy": 1.0585,
+        "land": 5,
+        "defense": 0.2691,
+        "risk": 2.4174,
+        "city": 5,
+        "siege": 2.0701,
+        "naval": 0.3614,
+        "stock": 0.3825,
+        "disrupt": 1.4421,
+        "threat": 1.2678,
+        "advance": 2.3474,
+        "save": 0.5176,
+        "pass": 0.9193
+      }
+    },
+    {
+      "name": "Evolved-4-16",
+      "weights": {
+        "economy": 0.6975,
+        "land": 1.7006,
+        "defense": 1.5631,
+        "risk": 0.2604,
+        "city": 2.8918,
+        "siege": 0.9265,
+        "naval": 0.2484,
+        "stock": 3.1209,
+        "disrupt": 1.6085,
+        "threat": 0.514,
+        "advance": 0.5667,
+        "save": 2.1858,
+        "pass": 5
+      }
+    },
+    {
+      "name": "Evolved-4-17",
+      "weights": {
+        "economy": 1.6041,
+        "land": 4.8888,
+        "defense": 0.4882,
+        "risk": 0.2722,
+        "city": 4.4242,
+        "siege": 0.4637,
+        "naval": 0.295,
+        "stock": 0.9203,
+        "disrupt": 0.4518,
+        "threat": 1.1065,
+        "advance": 1.4353,
+        "save": 2.7952,
+        "pass": 0.9245
+      }
+    },
+    {
+      "name": "Evolved-4-18",
+      "weights": {
+        "economy": 0.4488,
+        "land": 0.644,
+        "defense": 1.2506,
+        "risk": 0.4268,
+        "city": 4.8977,
+        "siege": 2.0163,
+        "naval": 0.2715,
+        "stock": 1.0841,
+        "disrupt": 1.009,
+        "threat": 0.6001,
+        "advance": 0.8999,
+        "save": 1.3507,
+        "pass": 0.8689
+      }
+    },
+    {
+      "name": "Evolved-4-19",
+      "weights": {
+        "economy": 0.5668,
+        "land": 2.4942,
+        "defense": 1.3774,
+        "risk": 0.6495,
+        "city": 4.1704,
+        "siege": 0.6061,
+        "naval": 1.2586,
+        "stock": 0.6027,
+        "disrupt": 2.7364,
+        "threat": 0.7336,
+        "advance": 1.2047,
+        "save": 1.3859,
+        "pass": 1.804
+      }
+    },
+    {
+      "name": "Evolved-4-20",
+      "weights": {
+        "economy": 0.7788,
+        "land": 0.3713,
+        "defense": 0.6644,
+        "risk": 0.9806,
+        "city": 2.5263,
+        "siege": 1.0335,
+        "naval": 0.8425,
+        "stock": 0.6,
+        "disrupt": 3.285,
+        "threat": 0.9514,
+        "advance": 2.7439,
+        "save": 0.7264,
+        "pass": 0.4893
+      }
+    },
+    {
+      "name": "Evolved-4-21",
+      "weights": {
+        "economy": 1.741,
+        "land": 1.3443,
+        "defense": 3.0742,
+        "risk": 0.6092,
+        "city": 3.0053,
+        "siege": 0.3967,
+        "naval": 3.0437,
+        "stock": 0.4917,
+        "disrupt": 1.3863,
+        "threat": 0.2892,
+        "advance": 3.0053,
+        "save": 3.6911,
+        "pass": 0.1543
+      }
+    },
+    {
+      "name": "Evolved-4-22",
+      "weights": {
+        "economy": 1.5731,
+        "land": 5,
+        "defense": 0.8163,
+        "risk": 0.9416,
+        "city": 5,
+        "siege": 1.1143,
+        "naval": 1.3313,
+        "stock": 0.6991,
+        "disrupt": 2.5212,
+        "threat": 0.4927,
+        "advance": 1.3701,
+        "save": 0.6654,
+        "pass": 0.2481
+      }
+    },
+    {
+      "name": "Evolved-4-23",
+      "weights": {
+        "economy": 0.6737,
+        "land": 3.0861,
+        "defense": 1.275,
+        "risk": 0.5728,
+        "city": 2.9118,
+        "siege": 0.6906,
+        "naval": 0.4782,
+        "stock": 0.1926,
+        "disrupt": 0.9624,
+        "threat": 0.2658,
+        "advance": 0.5384,
+        "save": 0.5207,
+        "pass": 0.2856
+      }
+    },
+    {
+      "name": "Evolved-4-24",
+      "weights": {
+        "economy": 0.5055,
+        "land": 5,
+        "defense": 0.9768,
+        "risk": 0.794,
+        "city": 5,
+        "siege": 0.1683,
+        "naval": 2.2906,
+        "stock": 0.2657,
+        "disrupt": 1.2791,
+        "threat": 1.0316,
+        "advance": 0.7991,
+        "save": 1.424,
+        "pass": 0.5443
+      }
+    },
+    {
+      "name": "Evolved-4-25",
+      "weights": {
+        "economy": 0.6216,
+        "land": 0.787,
+        "defense": 0.1928,
+        "risk": 1.0897,
+        "city": 2.6282,
+        "siege": 0.428,
+        "naval": 0.6301,
+        "stock": 1.064,
+        "disrupt": 0.3381,
+        "threat": 2.4786,
+        "advance": 3.4792,
+        "save": 0.3158,
+        "pass": 1.3431
+      }
+    },
+    {
+      "name": "Evolved-4-26",
+      "weights": {
+        "economy": 1.4871,
+        "land": 0.8333,
+        "defense": 0.9786,
+        "risk": 0.238,
+        "city": 5,
+        "siege": 0.5293,
+        "naval": 0.4895,
+        "stock": 2.6749,
+        "disrupt": 4.3261,
+        "threat": 1.2207,
+        "advance": 0.5383,
+        "save": 1.4521,
+        "pass": 0.5134
+      }
+    },
+    {
+      "name": "Evolved-4-27",
+      "weights": {
+        "economy": 1.1294,
+        "land": 2.2569,
+        "defense": 1.015,
+        "risk": 1.8841,
+        "city": 4.2535,
+        "siege": 1.6761,
+        "naval": 0.2029,
+        "stock": 1.2329,
+        "disrupt": 0.8825,
+        "threat": 1.0159,
+        "advance": 0.8719,
+        "save": 0.2404,
+        "pass": 1.7382
+      }
+    },
+    {
+      "name": "Evolved-4-28",
+      "weights": {
+        "economy": 5,
+        "land": 0.5552,
+        "defense": 0.7523,
+        "risk": 0.4956,
+        "city": 4.9193,
+        "siege": 2.0933,
+        "naval": 1.202,
+        "stock": 0.412,
+        "disrupt": 2.4559,
+        "threat": 1.3124,
+        "advance": 2.2509,
+        "save": 0.7552,
+        "pass": 2.3649
+      }
+    },
+    {
+      "name": "Evolved-4-29",
+      "weights": {
+        "economy": 1.505,
+        "land": 1.6633,
+        "defense": 1.4034,
+        "risk": 0.547,
+        "city": 3.3753,
+        "siege": 5,
+        "naval": 0.5973,
+        "stock": 0.569,
+        "disrupt": 2.8301,
+        "threat": 0.2439,
+        "advance": 0.511,
+        "save": 1.7512,
+        "pass": 0.2567
+      }
+    },
+    {
+      "name": "Evolved-4-30",
+      "weights": {
+        "economy": 1.1434,
+        "land": 5,
+        "defense": 0.3468,
+        "risk": 0.475,
+        "city": 3.4207,
+        "siege": 0.2219,
+        "naval": 0.328,
+        "stock": 1.6689,
+        "disrupt": 0.7002,
+        "threat": 1.1107,
+        "advance": 0.3753,
+        "save": 1.9018,
+        "pass": 0.6124
+      }
+    },
+    {
+      "name": "Evolved-4-31",
+      "weights": {
+        "economy": 0.5789,
+        "land": 0.4179,
+        "defense": 0.7244,
+        "risk": 1.0921,
+        "city": 3.0202,
+        "siege": 1.0743,
+        "naval": 1.3596,
+        "stock": 0.2128,
+        "disrupt": 1.4392,
+        "threat": 0.4048,
+        "advance": 1.589,
+        "save": 0.9718,
+        "pass": 0.2325
+      }
+    },
+    {
+      "name": "Evolved-4-32",
+      "weights": {
+        "economy": 3.2037,
+        "land": 2.7751,
+        "defense": 0.8574,
+        "risk": 0.583,
+        "city": 5,
+        "siege": 1.8554,
+        "naval": 0.2821,
+        "stock": 1.3227,
+        "disrupt": 0.9903,
+        "threat": 0.6777,
+        "advance": 0.6618,
+        "save": 0.2292,
+        "pass": 3.5475
+      }
+    },
+    {
+      "name": "Evolved-4-33",
+      "weights": {
+        "economy": 2.6007,
+        "land": 4.8801,
+        "defense": 0.8604,
+        "risk": 0.4017,
+        "city": 2.3886,
+        "siege": 5,
+        "naval": 1.6819,
+        "stock": 3.128,
+        "disrupt": 1.596,
+        "threat": 1.0756,
+        "advance": 0.4291,
+        "save": 0.4181,
+        "pass": 0.5298
+      }
+    },
+    {
+      "name": "Evolved-4-34",
+      "weights": {
+        "economy": 1.2629,
+        "land": 1.0836,
+        "defense": 0.7449,
+        "risk": 0.5087,
+        "city": 4.995,
+        "siege": 0.6793,
+        "naval": 0.2774,
+        "stock": 0.268,
+        "disrupt": 2.767,
+        "threat": 1.1014,
+        "advance": 1.2269,
+        "save": 1.0616,
+        "pass": 0.2443
+      }
+    },
+    {
+      "name": "Evolved-4-35",
+      "weights": {
+        "economy": 1.7161,
+        "land": 0.713,
+        "defense": 0.372,
+        "risk": 1.8343,
+        "city": 4.7314,
+        "siege": 1.5398,
+        "naval": 0.874,
+        "stock": 0.513,
+        "disrupt": 1.2166,
+        "threat": 0.6218,
+        "advance": 2.3411,
+        "save": 0.6549,
+        "pass": 0.15
+      }
+    },
+    {
+      "name": "Evolved-4-36",
+      "weights": {
+        "economy": 1.8731,
+        "land": 0.6803,
+        "defense": 0.608,
+        "risk": 0.646,
+        "city": 3.5001,
+        "siege": 2.0847,
+        "naval": 0.4339,
+        "stock": 2.3483,
+        "disrupt": 1.1419,
+        "threat": 0.546,
+        "advance": 1.1197,
+        "save": 0.5564,
+        "pass": 0.3319
+      }
+    },
+    {
+      "name": "Evolved-4-37",
+      "weights": {
+        "economy": 0.8089,
+        "land": 1.0509,
+        "defense": 0.6375,
+        "risk": 1.3523,
+        "city": 4.2447,
+        "siege": 0.7263,
+        "naval": 0.4318,
+        "stock": 0.456,
+        "disrupt": 2.0361,
+        "threat": 1.9638,
+        "advance": 1.1482,
+        "save": 1.3128,
+        "pass": 0.3372
+      }
+    },
+    {
+      "name": "Evolved-4-38",
+      "weights": {
+        "economy": 3.3642,
+        "land": 0.4605,
+        "defense": 0.4955,
+        "risk": 0.4877,
+        "city": 5,
+        "siege": 1.3319,
+        "naval": 0.5341,
+        "stock": 3.2108,
+        "disrupt": 1.6606,
+        "threat": 0.4597,
+        "advance": 1.5454,
+        "save": 0.9427,
+        "pass": 1.9918
+      }
+    },
+    {
+      "name": "Evolved-4-39",
+      "weights": {
+        "economy": 0.6231,
+        "land": 1.6198,
+        "defense": 1.1219,
+        "risk": 0.2224,
+        "city": 5,
+        "siege": 1.8458,
+        "naval": 0.494,
+        "stock": 1.7991,
+        "disrupt": 1.2747,
+        "threat": 1.015,
+        "advance": 1.6975,
+        "save": 0.2741,
+        "pass": 1.2812
+      }
+    },
+    {
+      "name": "Evolved-4-40",
+      "weights": {
+        "economy": 2.6589,
+        "land": 3.0757,
+        "defense": 1.2766,
+        "risk": 0.5574,
+        "city": 5,
+        "siege": 0.7093,
+        "naval": 1.3338,
+        "stock": 0.6834,
+        "disrupt": 1.5702,
+        "threat": 0.4456,
+        "advance": 0.3851,
+        "save": 3.1783,
+        "pass": 1.6534
+      }
+    },
+    {
+      "name": "Evolved-4-41",
+      "weights": {
+        "economy": 0.695,
+        "land": 0.9523,
+        "defense": 0.7453,
+        "risk": 0.6894,
+        "city": 3.2243,
+        "siege": 2.435,
+        "naval": 0.15,
+        "stock": 2.2912,
+        "disrupt": 0.6019,
+        "threat": 0.5703,
+        "advance": 0.6808,
+        "save": 3.1582,
+        "pass": 1.3774
+      }
+    },
+    {
+      "name": "Evolved-4-42",
+      "weights": {
+        "economy": 3.0521,
+        "land": 0.9474,
+        "defense": 1.586,
+        "risk": 2.1648,
+        "city": 2.2512,
+        "siege": 1.5901,
+        "naval": 1.8825,
+        "stock": 1.5909,
+        "disrupt": 2.0278,
+        "threat": 0.7326,
+        "advance": 0.4069,
+        "save": 0.5019,
+        "pass": 0.9683
+      }
+    },
+    {
+      "name": "Evolved-4-43",
+      "weights": {
+        "economy": 0.8975,
+        "land": 1.4405,
+        "defense": 0.5876,
+        "risk": 0.5634,
+        "city": 2.6916,
+        "siege": 0.7714,
+        "naval": 1.6407,
+        "stock": 0.2998,
+        "disrupt": 1.601,
+        "threat": 0.2453,
+        "advance": 0.3551,
+        "save": 0.3919,
+        "pass": 0.8657
+      }
+    },
+    {
+      "name": "Evolved-4-44",
+      "weights": {
+        "economy": 1.2099,
+        "land": 0.9763,
+        "defense": 0.778,
+        "risk": 0.7177,
+        "city": 3.3703,
+        "siege": 0.5673,
+        "naval": 1.5758,
+        "stock": 0.2471,
+        "disrupt": 1.3159,
+        "threat": 0.6282,
+        "advance": 1.3164,
+        "save": 0.5789,
+        "pass": 1.2114
+      }
+    },
+    {
+      "name": "Evolved-4-45",
+      "weights": {
+        "economy": 1.7146,
+        "land": 0.6061,
+        "defense": 0.5998,
+        "risk": 0.417,
+        "city": 2.5058,
+        "siege": 1.2823,
+        "naval": 0.9019,
+        "stock": 1.0109,
+        "disrupt": 0.2442,
+        "threat": 0.7437,
+        "advance": 1.015,
+        "save": 1.2462,
+        "pass": 1.5137
+      }
+    },
+    {
+      "name": "Evolved-4-46",
+      "weights": {
+        "economy": 3.1289,
+        "land": 5,
+        "defense": 0.561,
+        "risk": 0.628,
+        "city": 2.9777,
+        "siege": 0.455,
+        "naval": 0.2907,
+        "stock": 0.9114,
+        "disrupt": 1.8971,
+        "threat": 1.1143,
+        "advance": 1.4147,
+        "save": 3.2767,
+        "pass": 1.2348
+      }
+    },
+    {
+      "name": "Evolved-4-47",
+      "weights": {
+        "economy": 1.0853,
+        "land": 0.318,
+        "defense": 0.6276,
+        "risk": 1.3908,
+        "city": 5,
+        "siege": 1.9756,
+        "naval": 0.15,
+        "stock": 3.1661,
+        "disrupt": 1.1003,
+        "threat": 2.4219,
+        "advance": 0.6138,
+        "save": 0.2952,
+        "pass": 0.343
+      }
+    },
+    {
+      "name": "Evolved-4-48",
+      "weights": {
+        "economy": 0.5984,
+        "land": 0.8559,
+        "defense": 1.1073,
+        "risk": 0.6978,
+        "city": 4.7559,
+        "siege": 4.1427,
+        "naval": 0.8013,
+        "stock": 1.4842,
+        "disrupt": 1.8944,
+        "threat": 2.6879,
+        "advance": 0.5866,
+        "save": 2.8735,
+        "pass": 0.2551
+      }
+    },
+    {
+      "name": "Evolved-4-49",
+      "weights": {
+        "economy": 1.3486,
+        "land": 0.8074,
+        "defense": 0.8048,
+        "risk": 0.1863,
+        "city": 3.1621,
+        "siege": 0.7345,
+        "naval": 0.5037,
+        "stock": 0.2393,
+        "disrupt": 1.7753,
+        "threat": 1.7563,
+        "advance": 1.7813,
+        "save": 1.4355,
+        "pass": 0.15
+      }
+    },
+    {
+      "name": "Evolved-4-50",
+      "weights": {
+        "economy": 1.2258,
+        "land": 2.5299,
+        "defense": 0.3352,
+        "risk": 0.4302,
+        "city": 1.6255,
+        "siege": 0.4067,
+        "naval": 0.2852,
+        "stock": 1.0567,
+        "disrupt": 1.6828,
+        "threat": 0.4727,
+        "advance": 0.2914,
+        "save": 0.8423,
+        "pass": 0.6689
+      }
+    },
+    {
+      "name": "Evolved-4-51",
+      "weights": {
+        "economy": 0.6294,
+        "land": 1.6052,
+        "defense": 0.7782,
+        "risk": 0.8083,
+        "city": 4.5762,
+        "siege": 0.6832,
+        "naval": 1.1854,
+        "stock": 0.2806,
+        "disrupt": 0.5493,
+        "threat": 1.2272,
+        "advance": 1.5695,
+        "save": 0.8697,
+        "pass": 0.6456
+      }
+    },
+    {
+      "name": "Evolved-4-52",
+      "weights": {
+        "economy": 3.6482,
+        "land": 1.2359,
+        "defense": 0.6968,
+        "risk": 0.7377,
+        "city": 3.9798,
+        "siege": 2.4122,
+        "naval": 0.3418,
+        "stock": 1.5366,
+        "disrupt": 2.3529,
+        "threat": 1.8702,
+        "advance": 0.9775,
+        "save": 0.2182,
+        "pass": 2.0835
+      }
+    },
+    {
+      "name": "Evolved-4-53",
+      "weights": {
+        "economy": 5,
+        "land": 4.4844,
+        "defense": 1.2756,
+        "risk": 1.2038,
+        "city": 5,
+        "siege": 2.5135,
+        "naval": 0.6791,
+        "stock": 1.9966,
+        "disrupt": 1.746,
+        "threat": 0.6375,
+        "advance": 0.5361,
+        "save": 1.8843,
+        "pass": 1.0633
+      }
+    },
+    {
+      "name": "Evolved-4-54",
+      "weights": {
+        "economy": 1.4528,
+        "land": 0.4182,
+        "defense": 0.5233,
+        "risk": 0.4112,
+        "city": 4.6749,
+        "siege": 1.384,
+        "naval": 0.2954,
+        "stock": 0.8446,
+        "disrupt": 1.1681,
+        "threat": 0.5523,
+        "advance": 0.7512,
+        "save": 0.3623,
+        "pass": 1.074
+      }
+    },
+    {
+      "name": "Evolved-4-55",
+      "weights": {
+        "economy": 1.827,
+        "land": 4.0021,
+        "defense": 0.292,
+        "risk": 0.214,
+        "city": 5,
+        "siege": 0.9129,
+        "naval": 0.3744,
+        "stock": 1.1061,
+        "disrupt": 0.3836,
+        "threat": 0.9036,
+        "advance": 1.2068,
+        "save": 2.8871,
+        "pass": 0.8998
+      }
+    },
+    {
+      "name": "Evolved-4-56",
+      "weights": {
+        "economy": 0.941,
+        "land": 2.016,
+        "defense": 1.2799,
+        "risk": 0.1554,
+        "city": 3.1719,
+        "siege": 0.7344,
+        "naval": 0.5367,
+        "stock": 0.2475,
+        "disrupt": 0.5628,
+        "threat": 1.0989,
+        "advance": 0.5175,
+        "save": 1.4089,
+        "pass": 3.1712
+      }
+    },
+    {
+      "name": "Evolved-4-57",
+      "weights": {
+        "economy": 2.4964,
+        "land": 0.7278,
+        "defense": 0.6404,
+        "risk": 0.3586,
+        "city": 4.2292,
+        "siege": 0.7866,
+        "naval": 1.6911,
+        "stock": 0.94,
+        "disrupt": 1.597,
+        "threat": 0.6712,
+        "advance": 0.7263,
+        "save": 1.2215,
+        "pass": 0.6076
+      }
+    },
+    {
+      "name": "Evolved-4-58",
+      "weights": {
+        "economy": 1.2338,
+        "land": 2.7388,
+        "defense": 0.5284,
+        "risk": 0.4996,
+        "city": 2.8298,
+        "siege": 3.139,
+        "naval": 0.3605,
+        "stock": 0.953,
+        "disrupt": 1.2606,
+        "threat": 0.4793,
+        "advance": 0.6633,
+        "save": 0.7746,
+        "pass": 0.3062
+      }
+    },
+    {
+      "name": "Evolved-4-59",
+      "weights": {
+        "economy": 0.4457,
+        "land": 3.4323,
+        "defense": 1.4637,
+        "risk": 0.409,
+        "city": 5,
+        "siege": 0.6507,
+        "naval": 1.4133,
+        "stock": 0.9378,
+        "disrupt": 3.7278,
+        "threat": 0.4546,
+        "advance": 0.4012,
+        "save": 1.8344,
+        "pass": 1.4113
+      }
+    },
+    {
+      "name": "Evolved-4-60",
+      "weights": {
+        "economy": 2.0876,
+        "land": 5,
+        "defense": 0.7386,
+        "risk": 2.2997,
+        "city": 3.6644,
+        "siege": 0.512,
+        "naval": 0.6771,
+        "stock": 1.5583,
+        "disrupt": 2.6632,
+        "threat": 0.4657,
+        "advance": 2.1238,
+        "save": 2.0046,
+        "pass": 1.4479
+      }
+    },
+    {
+      "name": "Evolved-4-61",
+      "weights": {
+        "economy": 0.8012,
+        "land": 0.7105,
+        "defense": 0.7584,
+        "risk": 1.3531,
+        "city": 2.6167,
+        "siege": 1.3903,
+        "naval": 4.4053,
+        "stock": 3.1666,
+        "disrupt": 0.7351,
+        "threat": 1.2926,
+        "advance": 2.0088,
+        "save": 0.6268,
+        "pass": 0.5013
+      }
+    },
+    {
+      "name": "Evolved-4-62",
+      "weights": {
+        "economy": 5,
+        "land": 0.2461,
+        "defense": 0.7643,
+        "risk": 1.4846,
+        "city": 2.3683,
+        "siege": 1.0113,
+        "naval": 0.5493,
+        "stock": 1.5082,
+        "disrupt": 2.1305,
+        "threat": 1.156,
+        "advance": 0.7717,
+        "save": 0.7232,
+        "pass": 1.1399
+      }
+    },
+    {
+      "name": "Evolved-4-63",
+      "weights": {
+        "economy": 0.8658,
+        "land": 1.2035,
+        "defense": 2.4203,
+        "risk": 0.4115,
+        "city": 5,
+        "siege": 1.0209,
+        "naval": 0.3998,
+        "stock": 0.1664,
+        "disrupt": 1.0788,
+        "threat": 0.9997,
+        "advance": 0.7489,
+        "save": 0.6761,
+        "pass": 3.4452
+      }
+    },
+    {
+      "name": "Evolved-4-64",
+      "weights": {
+        "economy": 5,
+        "land": 0.9787,
+        "defense": 0.6948,
+        "risk": 0.7518,
+        "city": 2.3431,
+        "siege": 4.0756,
+        "naval": 1.5908,
+        "stock": 0.566,
+        "disrupt": 2.0322,
+        "threat": 1.3914,
+        "advance": 1.1683,
+        "save": 0.9612,
+        "pass": 1.2736
+      }
+    },
+    {
+      "name": "Evolved-4-65",
+      "weights": {
+        "economy": 0.7638,
+        "land": 0.6248,
+        "defense": 0.2896,
+        "risk": 0.8981,
+        "city": 5,
+        "siege": 1.1114,
+        "naval": 1.0606,
+        "stock": 2.7233,
+        "disrupt": 0.3734,
+        "threat": 0.8207,
+        "advance": 0.7234,
+        "save": 0.3445,
+        "pass": 0.7161
+      }
+    },
+    {
+      "name": "Evolved-4-66",
+      "weights": {
+        "economy": 2.9489,
+        "land": 0.879,
+        "defense": 0.5966,
+        "risk": 0.4313,
+        "city": 5,
+        "siege": 0.9188,
+        "naval": 0.9524,
+        "stock": 0.7495,
+        "disrupt": 0.9443,
+        "threat": 1.1601,
+        "advance": 0.8814,
+        "save": 0.4295,
+        "pass": 1.1287
+      }
+    },
+    {
+      "name": "Evolved-4-67",
+      "weights": {
+        "economy": 3.5314,
+        "land": 0.895,
+        "defense": 0.6803,
+        "risk": 1.7738,
+        "city": 4.317,
+        "siege": 0.8014,
+        "naval": 0.4012,
+        "stock": 0.6368,
+        "disrupt": 2.3905,
+        "threat": 0.8048,
+        "advance": 1.5217,
+        "save": 0.3734,
+        "pass": 1.2449
+      }
+    },
+    {
+      "name": "Evolved-4-68",
+      "weights": {
+        "economy": 1.6607,
+        "land": 1.0117,
+        "defense": 1.7137,
+        "risk": 1.2364,
+        "city": 5,
+        "siege": 0.546,
+        "naval": 1.0362,
+        "stock": 0.631,
+        "disrupt": 1.7738,
+        "threat": 2.649,
+        "advance": 1.103,
+        "save": 1.7571,
+        "pass": 0.4722
+      }
+    },
+    {
+      "name": "Evolved-4-69",
+      "weights": {
+        "economy": 2.9301,
+        "land": 0.4436,
+        "defense": 1.2468,
+        "risk": 1.0098,
+        "city": 4.3498,
+        "siege": 1.7509,
+        "naval": 0.6798,
+        "stock": 2.3461,
+        "disrupt": 3.2511,
+        "threat": 0.4843,
+        "advance": 1.4583,
+        "save": 1.3744,
+        "pass": 0.185
+      }
+    },
+    {
+      "name": "Evolved-4-70",
+      "weights": {
+        "economy": 0.7685,
+        "land": 2.8026,
+        "defense": 1.1091,
+        "risk": 0.4217,
+        "city": 5,
+        "siege": 0.4315,
+        "naval": 0.8412,
+        "stock": 2.3552,
+        "disrupt": 0.931,
+        "threat": 0.4292,
+        "advance": 1.555,
+        "save": 0.3828,
+        "pass": 1.7049
+      }
+    },
+    {
+      "name": "Evolved-4-71",
+      "weights": {
+        "economy": 0.9415,
+        "land": 2.1874,
+        "defense": 0.638,
+        "risk": 0.3748,
+        "city": 4.269,
+        "siege": 1.3254,
+        "naval": 1.0202,
+        "stock": 3.2902,
+        "disrupt": 0.8324,
+        "threat": 1.2691,
+        "advance": 1.0114,
+        "save": 0.9774,
+        "pass": 0.4907
+      }
+    },
+    {
+      "name": "Evolved-4-72",
+      "weights": {
+        "economy": 1.0733,
+        "land": 0.5168,
+        "defense": 1.0471,
+        "risk": 0.8573,
+        "city": 5,
+        "siege": 1.4913,
+        "naval": 0.415,
+        "stock": 0.8594,
+        "disrupt": 5,
+        "threat": 1.8357,
+        "advance": 0.7305,
+        "save": 0.3595,
+        "pass": 0.3322
+      }
+    },
+    {
+      "name": "Evolved-4-73",
+      "weights": {
+        "economy": 0.6727,
+        "land": 0.6368,
+        "defense": 0.1823,
+        "risk": 1.0823,
+        "city": 2.5082,
+        "siege": 0.5351,
+        "naval": 0.7592,
+        "stock": 1.1848,
+        "disrupt": 0.5883,
+        "threat": 0.3377,
+        "advance": 0.641,
+        "save": 1.806,
+        "pass": 0.5112
+      }
+    },
+    {
+      "name": "Evolved-4-74",
+      "weights": {
+        "economy": 1.4892,
+        "land": 1.5795,
+        "defense": 0.9874,
+        "risk": 0.7746,
+        "city": 3.9248,
+        "siege": 0.5445,
+        "naval": 0.9761,
+        "stock": 1.604,
+        "disrupt": 0.7122,
+        "threat": 0.814,
+        "advance": 3.6965,
+        "save": 1.6505,
+        "pass": 1.3851
+      }
+    },
+    {
+      "name": "Evolved-4-75",
+      "weights": {
+        "economy": 2.347,
+        "land": 5,
+        "defense": 0.6299,
+        "risk": 3.5783,
+        "city": 3.5448,
+        "siege": 0.9024,
+        "naval": 1.0901,
+        "stock": 0.2837,
+        "disrupt": 2.7122,
+        "threat": 0.595,
+        "advance": 1.4517,
+        "save": 1.1697,
+        "pass": 0.6597
+      }
+    },
+    {
+      "name": "Evolved-4-76",
+      "weights": {
+        "economy": 3.1498,
+        "land": 2.4563,
+        "defense": 1.7245,
+        "risk": 0.7098,
+        "city": 5,
+        "siege": 0.8014,
+        "naval": 0.2861,
+        "stock": 4.0783,
+        "disrupt": 1.8361,
+        "threat": 0.8862,
+        "advance": 0.905,
+        "save": 2.5099,
+        "pass": 1.56
+      }
+    },
+    {
+      "name": "Evolved-4-77",
+      "weights": {
+        "economy": 0.7509,
+        "land": 1.3443,
+        "defense": 1.0623,
+        "risk": 0.4601,
+        "city": 5,
+        "siege": 1.7739,
+        "naval": 0.4348,
+        "stock": 1.2129,
+        "disrupt": 1.4341,
+        "threat": 1.6869,
+        "advance": 1.1257,
+        "save": 1.0584,
+        "pass": 0.9388
+      }
+    },
+    {
+      "name": "Evolved-4-78",
+      "weights": {
+        "economy": 5,
+        "land": 0.4365,
+        "defense": 1.635,
+        "risk": 1.0026,
+        "city": 2.6133,
+        "siege": 3.1586,
+        "naval": 0.279,
+        "stock": 1.8199,
+        "disrupt": 1.3332,
+        "threat": 0.9874,
+        "advance": 1.8244,
+        "save": 1.4192,
+        "pass": 3.1091
+      }
+    },
+    {
+      "name": "Evolved-4-79",
+      "weights": {
+        "economy": 1.8371,
+        "land": 1.134,
+        "defense": 0.9818,
+        "risk": 0.52,
+        "city": 4.6724,
+        "siege": 1.2292,
+        "naval": 0.3751,
+        "stock": 1.532,
+        "disrupt": 2.2258,
+        "threat": 1.196,
+        "advance": 0.9209,
+        "save": 0.7644,
+        "pass": 2.0608
+      }
+    },
+    {
+      "name": "Evolved-4-80",
+      "weights": {
+        "economy": 1.886,
+        "land": 0.4949,
+        "defense": 1.404,
+        "risk": 0.4304,
+        "city": 3.9669,
+        "siege": 0.4101,
+        "naval": 0.5798,
+        "stock": 0.7823,
+        "disrupt": 0.7924,
+        "threat": 0.9521,
+        "advance": 3.1185,
+        "save": 1.4309,
+        "pass": 1.4965
+      }
+    },
+    {
+      "name": "Evolved-4-81",
+      "weights": {
+        "economy": 0.7388,
+        "land": 1.7087,
+        "defense": 1.1319,
+        "risk": 0.8183,
+        "city": 5,
+        "siege": 0.8626,
+        "naval": 1.8873,
+        "stock": 0.3156,
+        "disrupt": 1.8806,
+        "threat": 0.5915,
+        "advance": 0.2756,
+        "save": 1.0273,
+        "pass": 0.4214
+      }
+    },
+    {
+      "name": "Evolved-4-82",
+      "weights": {
+        "economy": 1.1608,
+        "land": 5,
+        "defense": 0.5963,
+        "risk": 1.9155,
+        "city": 3.1182,
+        "siege": 1.5562,
+        "naval": 0.9751,
+        "stock": 1.2323,
+        "disrupt": 1.8196,
+        "threat": 0.491,
+        "advance": 1.3643,
+        "save": 0.5079,
+        "pass": 0.8084
+      }
+    },
+    {
+      "name": "Evolved-4-83",
+      "weights": {
+        "economy": 1.8732,
+        "land": 2.1781,
+        "defense": 0.9408,
+        "risk": 0.95,
+        "city": 3.7319,
+        "siege": 0.703,
+        "naval": 0.3138,
+        "stock": 0.2511,
+        "disrupt": 1.3958,
+        "threat": 0.6283,
+        "advance": 0.3672,
+        "save": 0.4893,
+        "pass": 0.1785
+      }
+    },
+    {
+      "name": "Evolved-4-84",
+      "weights": {
+        "economy": 0.5405,
+        "land": 0.9106,
+        "defense": 1.0712,
+        "risk": 0.2504,
+        "city": 4.3066,
+        "siege": 1.4089,
+        "naval": 1.6461,
+        "stock": 1.5619,
+        "disrupt": 1.7347,
+        "threat": 1.0351,
+        "advance": 1.0421,
+        "save": 0.7598,
+        "pass": 0.9675
+      }
+    },
+    {
+      "name": "Evolved-4-85",
+      "weights": {
+        "economy": 0.7528,
+        "land": 1.1121,
+        "defense": 0.2437,
+        "risk": 0.2992,
+        "city": 2.3982,
+        "siege": 0.7055,
+        "naval": 0.5551,
+        "stock": 0.7259,
+        "disrupt": 2.5092,
+        "threat": 0.5231,
+        "advance": 0.9652,
+        "save": 1.5457,
+        "pass": 0.3947
+      }
+    },
+    {
+      "name": "Evolved-4-86",
+      "weights": {
+        "economy": 1.213,
+        "land": 3.1214,
+        "defense": 0.5372,
+        "risk": 1.5176,
+        "city": 5,
+        "siege": 0.58,
+        "naval": 0.8408,
+        "stock": 1.4367,
+        "disrupt": 0.2876,
+        "threat": 1.2298,
+        "advance": 0.8033,
+        "save": 2.4315,
+        "pass": 0.8727
+      }
+    },
+    {
+      "name": "Evolved-4-87",
+      "weights": {
+        "economy": 0.8033,
+        "land": 0.3172,
+        "defense": 0.8189,
+        "risk": 0.2333,
+        "city": 4.5469,
+        "siege": 1.2467,
+        "naval": 1.334,
+        "stock": 0.667,
+        "disrupt": 0.9146,
+        "threat": 0.9787,
+        "advance": 1.3558,
+        "save": 0.6359,
+        "pass": 0.4006
+      }
+    },
+    {
+      "name": "Evolved-4-88",
+      "weights": {
+        "economy": 0.9852,
+        "land": 0.978,
+        "defense": 1.2816,
+        "risk": 0.8314,
+        "city": 2.4403,
+        "siege": 0.7782,
+        "naval": 0.6114,
+        "stock": 0.8839,
+        "disrupt": 2.752,
+        "threat": 3.2374,
+        "advance": 2.588,
+        "save": 1.7455,
+        "pass": 0.3526
+      }
+    },
+    {
+      "name": "Evolved-4-89",
+      "weights": {
+        "economy": 0.978,
+        "land": 1.0463,
+        "defense": 0.9045,
+        "risk": 0.6204,
+        "city": 5,
+        "siege": 1.6081,
+        "naval": 0.6343,
+        "stock": 0.6841,
+        "disrupt": 1.4044,
+        "threat": 0.2362,
+        "advance": 1.4229,
+        "save": 0.8492,
+        "pass": 1.1688
+      }
+    },
+    {
+      "name": "Evolved-4-90",
+      "weights": {
+        "economy": 0.5261,
+        "land": 3.05,
+        "defense": 0.2549,
+        "risk": 0.349,
+        "city": 3.4422,
+        "siege": 0.2641,
+        "naval": 0.9558,
+        "stock": 1.7724,
+        "disrupt": 1.0979,
+        "threat": 1.151,
+        "advance": 0.8423,
+        "save": 0.6447,
+        "pass": 0.4763
+      }
+    },
+    {
+      "name": "Evolved-4-91",
+      "weights": {
+        "economy": 0.7248,
+        "land": 3.7039,
+        "defense": 0.9908,
+        "risk": 0.3707,
+        "city": 4.3169,
+        "siege": 0.15,
+        "naval": 1.3912,
+        "stock": 2.5499,
+        "disrupt": 0.7365,
+        "threat": 1.8545,
+        "advance": 0.7459,
+        "save": 0.5065,
+        "pass": 0.5173
+      }
+    },
+    {
+      "name": "Evolved-4-92",
+      "weights": {
+        "economy": 0.8561,
+        "land": 2.6088,
+        "defense": 0.9867,
+        "risk": 0.4327,
+        "city": 5,
+        "siege": 0.5619,
+        "naval": 0.4509,
+        "stock": 1.8396,
+        "disrupt": 1.8742,
+        "threat": 0.5329,
+        "advance": 0.702,
+        "save": 2.7611,
+        "pass": 2.1619
+      }
+    },
+    {
+      "name": "Evolved-4-93",
+      "weights": {
+        "economy": 0.4237,
+        "land": 2.5633,
+        "defense": 1.3276,
+        "risk": 0.3499,
+        "city": 5,
+        "siege": 4.4133,
+        "naval": 1.4163,
+        "stock": 1.8557,
+        "disrupt": 1.808,
+        "threat": 0.8599,
+        "advance": 0.4911,
+        "save": 2.7804,
+        "pass": 0.7582
+      }
+    },
+    {
+      "name": "Evolved-4-94",
+      "weights": {
+        "economy": 2.397,
+        "land": 0.3332,
+        "defense": 0.4662,
+        "risk": 0.4013,
+        "city": 4.9759,
+        "siege": 3.5675,
+        "naval": 0.3649,
+        "stock": 0.62,
+        "disrupt": 0.8632,
+        "threat": 1.6179,
+        "advance": 1.2387,
+        "save": 1.1502,
+        "pass": 0.5303
+      }
+    },
+    {
+      "name": "Evolved-4-95",
+      "weights": {
+        "economy": 1.0999,
+        "land": 1.2401,
+        "defense": 0.5188,
+        "risk": 2.0465,
+        "city": 4.6993,
+        "siege": 0.5012,
+        "naval": 0.3014,
+        "stock": 0.8708,
+        "disrupt": 3.3367,
+        "threat": 1.0446,
+        "advance": 0.8954,
+        "save": 2.414,
+        "pass": 0.4098
+      }
+    },
+    {
+      "name": "Evolved-4-96",
+      "weights": {
+        "economy": 4.8503,
+        "land": 3.0699,
+        "defense": 1.5722,
+        "risk": 0.7524,
+        "city": 5,
+        "siege": 2.188,
+        "naval": 0.386,
+        "stock": 1.7235,
+        "disrupt": 1.7171,
+        "threat": 0.37,
+        "advance": 0.7065,
+        "save": 2.5464,
+        "pass": 1.9114
+      }
+    },
+    {
+      "name": "Evolved-4-97",
+      "weights": {
+        "economy": 1.7863,
+        "land": 0.2777,
+        "defense": 1.2545,
+        "risk": 1.9101,
+        "city": 2.1787,
+        "siege": 0.4983,
+        "naval": 0.4367,
+        "stock": 0.3836,
+        "disrupt": 3.2873,
+        "threat": 1.065,
+        "advance": 1.4148,
+        "save": 0.9556,
+        "pass": 0.377
+      }
+    },
+    {
+      "name": "Evolved-4-98",
+      "weights": {
+        "economy": 4.8232,
+        "land": 3.9907,
+        "defense": 1.2168,
+        "risk": 0.3871,
+        "city": 5,
+        "siege": 2.3722,
+        "naval": 0.5283,
+        "stock": 1.7601,
+        "disrupt": 1.4588,
+        "threat": 1.0563,
+        "advance": 0.4884,
+        "save": 0.5732,
+        "pass": 1.6434
+      }
+    },
+    {
+      "name": "Evolved-4-99",
+      "weights": {
+        "economy": 0.9804,
+        "land": 1.4166,
+        "defense": 1.269,
+        "risk": 0.4111,
+        "city": 5,
+        "siege": 0.9144,
+        "naval": 0.8979,
+        "stock": 1.7159,
+        "disrupt": 1.5439,
+        "threat": 0.7717,
+        "advance": 0.5785,
+        "save": 1.2404,
+        "pass": 0.2158
+      }
+    }
+  ],
+  "summary": {
+    "games": 2400,
+    "finished": 2400,
+    "decisions": 103635,
+    "leaderboard": [
+      {
+        "name": "Evolved-4-6",
+        "games": 24,
+        "wins": 19,
+        "draws": 0,
+        "rank": 29,
+        "winYears": 63,
+        "land": 620,
+        "cities": 240,
+        "production": 2137,
+        "attacks": 134,
+        "battleWins": 95,
+        "expected": 91.29455709185149,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 35,
+        "cityDestroyed": 0,
+        "winRate": 0.7916666666666666,
+        "pointsRate": 0.7916666666666666,
+        "meanRank": 1.2083333333333333,
+        "meanWinYears": 3.3157894736842106,
+        "elo": 1578.6731830315475
+      },
+      {
+        "name": "Evolved-4-73",
+        "games": 24,
+        "wins": 19,
+        "draws": 0,
+        "rank": 29,
+        "winYears": 61,
+        "land": 603,
+        "cities": 225,
+        "production": 1982,
+        "attacks": 114,
+        "battleWins": 75,
+        "expected": 71.16460365982711,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 14,
+        "cityDestroyed": 0,
+        "winRate": 0.7916666666666666,
+        "pointsRate": 0.7916666666666666,
+        "meanRank": 1.2083333333333333,
+        "meanWinYears": 3.210526315789474,
+        "elo": 1579.0986124805381
+      },
+      {
+        "name": "Evolved-4-86",
+        "games": 24,
+        "wins": 19,
+        "draws": 0,
+        "rank": 29,
+        "winYears": 60,
+        "land": 616,
+        "cities": 230,
+        "production": 2024,
+        "attacks": 129,
+        "battleWins": 89,
+        "expected": 84.22156461850767,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 29,
+        "cityDestroyed": 0,
+        "winRate": 0.7916666666666666,
+        "pointsRate": 0.7916666666666666,
+        "meanRank": 1.2083333333333333,
+        "meanWinYears": 3.1578947368421053,
+        "elo": 1573.7111665890804
+      },
+      {
+        "name": "Evolved-4-10",
+        "games": 24,
+        "wins": 18,
+        "draws": 0,
+        "rank": 30,
+        "winYears": 58,
+        "land": 594,
+        "cities": 217,
+        "production": 1976,
+        "attacks": 126,
+        "battleWins": 83,
+        "expected": 80.82514310949666,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 34,
+        "cityDestroyed": 0,
+        "winRate": 0.75,
+        "pointsRate": 0.75,
+        "meanRank": 1.25,
+        "meanWinYears": 3.2222222222222223,
+        "elo": 1566.8796664889123
+      },
+      {
+        "name": "Evolved-4-18",
+        "games": 24,
+        "wins": 18,
+        "draws": 0,
+        "rank": 30,
+        "winYears": 57,
+        "land": 614,
+        "cities": 228,
+        "production": 1963,
+        "attacks": 123,
+        "battleWins": 91,
+        "expected": 77.62563695913576,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 23,
+        "cityDestroyed": 0,
+        "winRate": 0.75,
+        "pointsRate": 0.75,
+        "meanRank": 1.25,
+        "meanWinYears": 3.1666666666666665,
+        "elo": 1561.6718849138524
+      },
+      {
+        "name": "Evolved-4-70",
+        "games": 24,
+        "wins": 18,
+        "draws": 0,
+        "rank": 30,
+        "winYears": 56,
+        "land": 601,
+        "cities": 213,
+        "production": 1951,
+        "attacks": 124,
+        "battleWins": 79,
+        "expected": 78.59841213596009,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 39,
+        "cityDestroyed": 0,
+        "winRate": 0.75,
+        "pointsRate": 0.75,
+        "meanRank": 1.25,
+        "meanWinYears": 3.111111111111111,
+        "elo": 1557.1824154562235
+      },
+      {
+        "name": "Evolved-4-48",
+        "games": 24,
+        "wins": 17,
+        "draws": 0,
+        "rank": 31,
+        "winYears": 52,
+        "land": 593,
+        "cities": 204,
+        "production": 1919,
+        "attacks": 120,
+        "battleWins": 77,
+        "expected": 75.28353616052364,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 33,
+        "cityDestroyed": 0,
+        "winRate": 0.7083333333333334,
+        "pointsRate": 0.7083333333333334,
+        "meanRank": 1.2916666666666667,
+        "meanWinYears": 3.0588235294117645,
+        "elo": 1556.7513382520751
+      },
+      {
+        "name": "Evolved-4-53",
+        "games": 24,
+        "wins": 17,
+        "draws": 0,
+        "rank": 31,
+        "winYears": 54,
+        "land": 609,
+        "cities": 207,
+        "production": 1961,
+        "attacks": 126,
+        "battleWins": 86,
+        "expected": 83.76169397879755,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 35,
+        "cityDestroyed": 0,
+        "winRate": 0.7083333333333334,
+        "pointsRate": 0.7083333333333334,
+        "meanRank": 1.2916666666666667,
+        "meanWinYears": 3.176470588235294,
+        "elo": 1553.5412011611709
+      },
+      {
+        "name": "Evolved-4-90",
+        "games": 24,
+        "wins": 17,
+        "draws": 0,
+        "rank": 31,
+        "winYears": 53,
+        "land": 609,
+        "cities": 221,
+        "production": 1982,
+        "attacks": 124,
+        "battleWins": 80,
+        "expected": 80.53632815926613,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 33,
+        "cityDestroyed": 0,
+        "winRate": 0.7083333333333334,
+        "pointsRate": 0.7083333333333334,
+        "meanRank": 1.2916666666666667,
+        "meanWinYears": 3.1176470588235294,
+        "elo": 1544.7607245225272
+      },
+      {
+        "name": "Evolved-4-93",
+        "games": 24,
+        "wins": 17,
+        "draws": 0,
+        "rank": 31,
+        "winYears": 51,
+        "land": 599,
+        "cities": 204,
+        "production": 1874,
+        "attacks": 126,
+        "battleWins": 86,
+        "expected": 80.20791582142203,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 32,
+        "cityDestroyed": 0,
+        "winRate": 0.7083333333333334,
+        "pointsRate": 0.7083333333333334,
+        "meanRank": 1.2916666666666667,
+        "meanWinYears": 3,
+        "elo": 1545.9886119631724
+      },
+      {
+        "name": "Evolved-4-95",
+        "games": 24,
+        "wins": 17,
+        "draws": 0,
+        "rank": 31,
+        "winYears": 52,
+        "land": 604,
+        "cities": 208,
+        "production": 1946,
+        "attacks": 117,
+        "battleWins": 85,
+        "expected": 75.46600452052397,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 23,
+        "cityDestroyed": 0,
+        "winRate": 0.7083333333333334,
+        "pointsRate": 0.7083333333333334,
+        "meanRank": 1.2916666666666667,
+        "meanWinYears": 3.0588235294117645,
+        "elo": 1553.1062305406072
+      },
+      {
+        "name": "Evolved-4-13",
+        "games": 24,
+        "wins": 16,
+        "draws": 0,
+        "rank": 32,
+        "winYears": 49,
+        "land": 614,
+        "cities": 200,
+        "production": 1962,
+        "attacks": 118,
+        "battleWins": 81,
+        "expected": 76.76694186704248,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 18,
+        "cityDestroyed": 0,
+        "winRate": 0.6666666666666666,
+        "pointsRate": 0.6666666666666666,
+        "meanRank": 1.3333333333333333,
+        "meanWinYears": 3.0625,
+        "elo": 1535.6775136403994
+      },
+      {
+        "name": "Evolved-4-15",
+        "games": 24,
+        "wins": 16,
+        "draws": 0,
+        "rank": 32,
+        "winYears": 52,
+        "land": 599,
+        "cities": 221,
+        "production": 2046,
+        "attacks": 123,
+        "battleWins": 80,
+        "expected": 81.71652116578925,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 35,
+        "cityDestroyed": 0,
+        "winRate": 0.6666666666666666,
+        "pointsRate": 0.6666666666666666,
+        "meanRank": 1.3333333333333333,
+        "meanWinYears": 3.25,
+        "elo": 1541.1955759057225
+      },
+      {
+        "name": "Evolved-4-27",
+        "games": 24,
+        "wins": 16,
+        "draws": 0,
+        "rank": 32,
+        "winYears": 51,
+        "land": 595,
+        "cities": 221,
+        "production": 2020,
+        "attacks": 124,
+        "battleWins": 81,
+        "expected": 82.01773206617197,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 25,
+        "cityDestroyed": 0,
+        "winRate": 0.6666666666666666,
+        "pointsRate": 0.6666666666666666,
+        "meanRank": 1.3333333333333333,
+        "meanWinYears": 3.1875,
+        "elo": 1542.480520914297
+      },
+      {
+        "name": "Evolved-4-37",
+        "games": 24,
+        "wins": 16,
+        "draws": 0,
+        "rank": 32,
+        "winYears": 48,
+        "land": 600,
+        "cities": 206,
+        "production": 1911,
+        "attacks": 117,
+        "battleWins": 79,
+        "expected": 75.08501933596831,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 28,
+        "cityDestroyed": 0,
+        "winRate": 0.6666666666666666,
+        "pointsRate": 0.6666666666666666,
+        "meanRank": 1.3333333333333333,
+        "meanWinYears": 3,
+        "elo": 1538.9246105304724
+      },
+      {
+        "name": "Evolved-4-55",
+        "games": 24,
+        "wins": 16,
+        "draws": 0,
+        "rank": 32,
+        "winYears": 50,
+        "land": 605,
+        "cities": 209,
+        "production": 1951,
+        "attacks": 120,
+        "battleWins": 81,
+        "expected": 75.5743489732923,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 27,
+        "cityDestroyed": 0,
+        "winRate": 0.6666666666666666,
+        "pointsRate": 0.6666666666666666,
+        "meanRank": 1.3333333333333333,
+        "meanWinYears": 3.125,
+        "elo": 1535.0967527209707
+      },
+      {
+        "name": "Evolved-4-71",
+        "games": 24,
+        "wins": 16,
+        "draws": 0,
+        "rank": 32,
+        "winYears": 50,
+        "land": 598,
+        "cities": 209,
+        "production": 1967,
+        "attacks": 118,
+        "battleWins": 69,
+        "expected": 73.92872917257509,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 33,
+        "cityDestroyed": 0,
+        "winRate": 0.6666666666666666,
+        "pointsRate": 0.6666666666666666,
+        "meanRank": 1.3333333333333333,
+        "meanWinYears": 3.125,
+        "elo": 1531.0879040262787
+      },
+      {
+        "name": "Evolved-4-83",
+        "games": 24,
+        "wins": 16,
+        "draws": 0,
+        "rank": 32,
+        "winYears": 49,
+        "land": 610,
+        "cities": 208,
+        "production": 1951,
+        "attacks": 121,
+        "battleWins": 81,
+        "expected": 78.25307141744753,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 29,
+        "cityDestroyed": 0,
+        "winRate": 0.6666666666666666,
+        "pointsRate": 0.6666666666666666,
+        "meanRank": 1.3333333333333333,
+        "meanWinYears": 3.0625,
+        "elo": 1534.0482667694394
+      },
+      {
+        "name": "Evolved-4-5",
+        "games": 24,
+        "wins": 15,
+        "draws": 0,
+        "rank": 33,
+        "winYears": 48,
+        "land": 600,
+        "cities": 209,
+        "production": 1995,
+        "attacks": 119,
+        "battleWins": 74,
+        "expected": 78.08591516375371,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 29,
+        "cityDestroyed": 0,
+        "winRate": 0.625,
+        "pointsRate": 0.625,
+        "meanRank": 1.375,
+        "meanWinYears": 3.2,
+        "elo": 1523.8045974331376
+      },
+      {
+        "name": "Evolved-4-19",
+        "games": 24,
+        "wins": 15,
+        "draws": 0,
+        "rank": 33,
+        "winYears": 46,
+        "land": 598,
+        "cities": 202,
+        "production": 1915,
+        "attacks": 127,
+        "battleWins": 87,
+        "expected": 82.91425658534791,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 35,
+        "cityDestroyed": 0,
+        "winRate": 0.625,
+        "pointsRate": 0.625,
+        "meanRank": 1.375,
+        "meanWinYears": 3.066666666666667,
+        "elo": 1522.2347168664323
+      },
+      {
+        "name": "Evolved-4-23",
+        "games": 24,
+        "wins": 15,
+        "draws": 0,
+        "rank": 33,
+        "winYears": 47,
+        "land": 598,
+        "cities": 171,
+        "production": 1925,
+        "attacks": 116,
+        "battleWins": 68,
+        "expected": 80.43745462798996,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 51,
+        "cityDestroyed": 0,
+        "winRate": 0.625,
+        "pointsRate": 0.625,
+        "meanRank": 1.375,
+        "meanWinYears": 3.1333333333333333,
+        "elo": 1521.8955795293182
+      },
+      {
+        "name": "Evolved-4-24",
+        "games": 24,
+        "wins": 15,
+        "draws": 0,
+        "rank": 33,
+        "winYears": 48,
+        "land": 603,
+        "cities": 206,
+        "production": 1999,
+        "attacks": 120,
+        "battleWins": 79,
+        "expected": 79.6562363617896,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 42,
+        "cityDestroyed": 0,
+        "winRate": 0.625,
+        "pointsRate": 0.625,
+        "meanRank": 1.375,
+        "meanWinYears": 3.2,
+        "elo": 1512.7243267369745
+      },
+      {
+        "name": "Evolved-4-32",
+        "games": 24,
+        "wins": 15,
+        "draws": 0,
+        "rank": 33,
+        "winYears": 48,
+        "land": 589,
+        "cities": 205,
+        "production": 1929,
+        "attacks": 118,
+        "battleWins": 69,
+        "expected": 73.75281812700544,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 37,
+        "cityDestroyed": 0,
+        "winRate": 0.625,
+        "pointsRate": 0.625,
+        "meanRank": 1.375,
+        "meanWinYears": 3.2,
+        "elo": 1523.3613098549001
+      },
+      {
+        "name": "Evolved-4-40",
+        "games": 24,
+        "wins": 15,
+        "draws": 0,
+        "rank": 33,
+        "winYears": 47,
+        "land": 601,
+        "cities": 206,
+        "production": 1914,
+        "attacks": 120,
+        "battleWins": 79,
+        "expected": 76.55097601468242,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 30,
+        "cityDestroyed": 0,
+        "winRate": 0.625,
+        "pointsRate": 0.625,
+        "meanRank": 1.375,
+        "meanWinYears": 3.1333333333333333,
+        "elo": 1525.4944830045424
+      },
+      {
+        "name": "Evolved-4-47",
+        "games": 24,
+        "wins": 15,
+        "draws": 0,
+        "rank": 33,
+        "winYears": 45,
+        "land": 600,
+        "cities": 204,
+        "production": 1889,
+        "attacks": 110,
+        "battleWins": 70,
+        "expected": 68.09557909354821,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 23,
+        "cityDestroyed": 0,
+        "winRate": 0.625,
+        "pointsRate": 0.625,
+        "meanRank": 1.375,
+        "meanWinYears": 3,
+        "elo": 1527.9194662388973
+      },
+      {
+        "name": "Evolved-4-52",
+        "games": 24,
+        "wins": 15,
+        "draws": 0,
+        "rank": 33,
+        "winYears": 49,
+        "land": 592,
+        "cities": 208,
+        "production": 1949,
+        "attacks": 120,
+        "battleWins": 72,
+        "expected": 76.96670852722306,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 34,
+        "cityDestroyed": 0,
+        "winRate": 0.625,
+        "pointsRate": 0.625,
+        "meanRank": 1.375,
+        "meanWinYears": 3.2666666666666666,
+        "elo": 1527.3391462450081
+      },
+      {
+        "name": "Evolved-4-58",
+        "games": 24,
+        "wins": 15,
+        "draws": 0,
+        "rank": 33,
+        "winYears": 47,
+        "land": 608,
+        "cities": 211,
+        "production": 1949,
+        "attacks": 120,
+        "battleWins": 81,
+        "expected": 77.26206407283806,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 26,
+        "cityDestroyed": 0,
+        "winRate": 0.625,
+        "pointsRate": 0.625,
+        "meanRank": 1.375,
+        "meanWinYears": 3.1333333333333333,
+        "elo": 1520.1620265397526
+      },
+      {
+        "name": "Evolved-4-62",
+        "games": 24,
+        "wins": 15,
+        "draws": 0,
+        "rank": 33,
+        "winYears": 49,
+        "land": 611,
+        "cities": 219,
+        "production": 2039,
+        "attacks": 130,
+        "battleWins": 92,
+        "expected": 87.47366062001447,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 22,
+        "cityDestroyed": 0,
+        "winRate": 0.625,
+        "pointsRate": 0.625,
+        "meanRank": 1.375,
+        "meanWinYears": 3.2666666666666666,
+        "elo": 1526.5797695618971
+      },
+      {
+        "name": "Evolved-4-91",
+        "games": 24,
+        "wins": 15,
+        "draws": 0,
+        "rank": 33,
+        "winYears": 46,
+        "land": 601,
+        "cities": 202,
+        "production": 1904,
+        "attacks": 121,
+        "battleWins": 76,
+        "expected": 79.01211009492744,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 41,
+        "cityDestroyed": 0,
+        "winRate": 0.625,
+        "pointsRate": 0.625,
+        "meanRank": 1.375,
+        "meanWinYears": 3.066666666666667,
+        "elo": 1511.068208710325
+      },
+      {
+        "name": "Evolved-4-2",
+        "games": 24,
+        "wins": 14,
+        "draws": 0,
+        "rank": 34,
+        "winYears": 47,
+        "land": 595,
+        "cities": 218,
+        "production": 2044,
+        "attacks": 123,
+        "battleWins": 77,
+        "expected": 79.27337144952236,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 31,
+        "cityDestroyed": 0,
+        "winRate": 0.5833333333333334,
+        "pointsRate": 0.5833333333333334,
+        "meanRank": 1.4166666666666667,
+        "meanWinYears": 3.357142857142857,
+        "elo": 1507.2070792915981
+      },
+      {
+        "name": "Evolved-4-11",
+        "games": 24,
+        "wins": 14,
+        "draws": 0,
+        "rank": 34,
+        "winYears": 48,
+        "land": 598,
+        "cities": 209,
+        "production": 2114,
+        "attacks": 123,
+        "battleWins": 80,
+        "expected": 85.18227702000526,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 27,
+        "cityDestroyed": 0,
+        "winRate": 0.5833333333333334,
+        "pointsRate": 0.5833333333333334,
+        "meanRank": 1.4166666666666667,
+        "meanWinYears": 3.4285714285714284,
+        "elo": 1516.45627643415
+      },
+      {
+        "name": "Evolved-4-21",
+        "games": 24,
+        "wins": 14,
+        "draws": 0,
+        "rank": 34,
+        "winYears": 46,
+        "land": 611,
+        "cities": 145,
+        "production": 1981,
+        "attacks": 121,
+        "battleWins": 82,
+        "expected": 81.75487981760816,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 35,
+        "cityDestroyed": 0,
+        "winRate": 0.5833333333333334,
+        "pointsRate": 0.5833333333333334,
+        "meanRank": 1.4166666666666667,
+        "meanWinYears": 3.2857142857142856,
+        "elo": 1502.080612194898
+      },
+      {
+        "name": "Evolved-4-26",
+        "games": 24,
+        "wins": 14,
+        "draws": 0,
+        "rank": 34,
+        "winYears": 43,
+        "land": 584,
+        "cities": 195,
+        "production": 1878,
+        "attacks": 110,
+        "battleWins": 65,
+        "expected": 68.78863094679657,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 27,
+        "cityDestroyed": 0,
+        "winRate": 0.5833333333333334,
+        "pointsRate": 0.5833333333333334,
+        "meanRank": 1.4166666666666667,
+        "meanWinYears": 3.0714285714285716,
+        "elo": 1511.5487753856455
+      },
+      {
+        "name": "Evolved-4-28",
+        "games": 24,
+        "wins": 14,
+        "draws": 0,
+        "rank": 34,
+        "winYears": 44,
+        "land": 592,
+        "cities": 212,
+        "production": 2013,
+        "attacks": 117,
+        "battleWins": 69,
+        "expected": 73.09208045006102,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 34,
+        "cityDestroyed": 0,
+        "winRate": 0.5833333333333334,
+        "pointsRate": 0.5833333333333334,
+        "meanRank": 1.4166666666666667,
+        "meanWinYears": 3.142857142857143,
+        "elo": 1504.7817833282586
+      },
+      {
+        "name": "Evolved-4-36",
+        "games": 24,
+        "wins": 14,
+        "draws": 0,
+        "rank": 34,
+        "winYears": 43,
+        "land": 602,
+        "cities": 207,
+        "production": 1913,
+        "attacks": 111,
+        "battleWins": 66,
+        "expected": 69.65835727366216,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 29,
+        "cityDestroyed": 0,
+        "winRate": 0.5833333333333334,
+        "pointsRate": 0.5833333333333334,
+        "meanRank": 1.4166666666666667,
+        "meanWinYears": 3.0714285714285716,
+        "elo": 1508.2887693618356
+      },
+      {
+        "name": "Evolved-4-59",
+        "games": 24,
+        "wins": 14,
+        "draws": 0,
+        "rank": 34,
+        "winYears": 42,
+        "land": 599,
+        "cities": 213,
+        "production": 1863,
+        "attacks": 125,
+        "battleWins": 90,
+        "expected": 78.98717605923487,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 30,
+        "cityDestroyed": 0,
+        "winRate": 0.5833333333333334,
+        "pointsRate": 0.5833333333333334,
+        "meanRank": 1.4166666666666667,
+        "meanWinYears": 3,
+        "elo": 1509.3812085956552
+      },
+      {
+        "name": "Evolved-4-65",
+        "games": 24,
+        "wins": 14,
+        "draws": 0,
+        "rank": 34,
+        "winYears": 45,
+        "land": 594,
+        "cities": 215,
+        "production": 1974,
+        "attacks": 113,
+        "battleWins": 70,
+        "expected": 70.25516313452778,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 26,
+        "cityDestroyed": 0,
+        "winRate": 0.5833333333333334,
+        "pointsRate": 0.5833333333333334,
+        "meanRank": 1.4166666666666667,
+        "meanWinYears": 3.2142857142857144,
+        "elo": 1510.9220621844343
+      },
+      {
+        "name": "Evolved-4-69",
+        "games": 24,
+        "wins": 14,
+        "draws": 0,
+        "rank": 34,
+        "winYears": 45,
+        "land": 588,
+        "cities": 189,
+        "production": 1947,
+        "attacks": 113,
+        "battleWins": 69,
+        "expected": 70.67742475262162,
+        "sieges": 5,
+        "siegeWins": 4,
+        "catapultsBuilt": 3,
+        "catapultsLost": 1,
+        "unitsLost": 25,
+        "cityDestroyed": 2,
+        "winRate": 0.5833333333333334,
+        "pointsRate": 0.5833333333333334,
+        "meanRank": 1.4166666666666667,
+        "meanWinYears": 3.2142857142857144,
+        "elo": 1512.7951862081459
+      },
+      {
+        "name": "Evolved-4-76",
+        "games": 24,
+        "wins": 14,
+        "draws": 0,
+        "rank": 34,
+        "winYears": 44,
+        "land": 595,
+        "cities": 194,
+        "production": 1938,
+        "attacks": 118,
+        "battleWins": 73,
+        "expected": 74.90902736791485,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 31,
+        "cityDestroyed": 0,
+        "winRate": 0.5833333333333334,
+        "pointsRate": 0.5833333333333334,
+        "meanRank": 1.4166666666666667,
+        "meanWinYears": 3.142857142857143,
+        "elo": 1504.1392290821104
+      },
+      {
+        "name": "Evolved-4-79",
+        "games": 24,
+        "wins": 14,
+        "draws": 0,
+        "rank": 34,
+        "winYears": 47,
+        "land": 578,
+        "cities": 210,
+        "production": 2019,
+        "attacks": 113,
+        "battleWins": 59,
+        "expected": 70.12138879277794,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 33,
+        "cityDestroyed": 0,
+        "winRate": 0.5833333333333334,
+        "pointsRate": 0.5833333333333334,
+        "meanRank": 1.4166666666666667,
+        "meanWinYears": 3.357142857142857,
+        "elo": 1516.8563069632144
+      },
+      {
+        "name": "Evolved-4-99",
+        "games": 24,
+        "wins": 14,
+        "draws": 0,
+        "rank": 34,
+        "winYears": 44,
+        "land": 593,
+        "cities": 204,
+        "production": 1936,
+        "attacks": 112,
+        "battleWins": 64,
+        "expected": 69.96916238758176,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 39,
+        "cityDestroyed": 0,
+        "winRate": 0.5833333333333334,
+        "pointsRate": 0.5833333333333334,
+        "meanRank": 1.4166666666666667,
+        "meanWinYears": 3.142857142857143,
+        "elo": 1507.2631473698023
+      },
+      {
+        "name": "Evolved-4-8",
+        "games": 24,
+        "wins": 13,
+        "draws": 0,
+        "rank": 35,
+        "winYears": 40,
+        "land": 585,
+        "cities": 195,
+        "production": 1917,
+        "attacks": 109,
+        "battleWins": 63,
+        "expected": 68.3251585027497,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 34,
+        "cityDestroyed": 0,
+        "winRate": 0.5416666666666666,
+        "pointsRate": 0.5416666666666666,
+        "meanRank": 1.4583333333333333,
+        "meanWinYears": 3.076923076923077,
+        "elo": 1499.2364051113595
+      },
+      {
+        "name": "Evolved-4-9",
+        "games": 24,
+        "wins": 13,
+        "draws": 0,
+        "rank": 35,
+        "winYears": 41,
+        "land": 595,
+        "cities": 204,
+        "production": 1975,
+        "attacks": 118,
+        "battleWins": 71,
+        "expected": 75.2778127958923,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 33,
+        "cityDestroyed": 0,
+        "winRate": 0.5416666666666666,
+        "pointsRate": 0.5416666666666666,
+        "meanRank": 1.4583333333333333,
+        "meanWinYears": 3.1538461538461537,
+        "elo": 1490.3209317000671
+      },
+      {
+        "name": "Evolved-4-12",
+        "games": 24,
+        "wins": 13,
+        "draws": 0,
+        "rank": 35,
+        "winYears": 40,
+        "land": 600,
+        "cities": 199,
+        "production": 1931,
+        "attacks": 116,
+        "battleWins": 68,
+        "expected": 75.36777856272742,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 36,
+        "cityDestroyed": 0,
+        "winRate": 0.5416666666666666,
+        "pointsRate": 0.5416666666666666,
+        "meanRank": 1.4583333333333333,
+        "meanWinYears": 3.076923076923077,
+        "elo": 1484.4489292217195
+      },
+      {
+        "name": "Evolved-4-20",
+        "games": 24,
+        "wins": 13,
+        "draws": 0,
+        "rank": 35,
+        "winYears": 40,
+        "land": 585,
+        "cities": 201,
+        "production": 1919,
+        "attacks": 109,
+        "battleWins": 60,
+        "expected": 68.5028263582561,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 27,
+        "cityDestroyed": 0,
+        "winRate": 0.5416666666666666,
+        "pointsRate": 0.5416666666666666,
+        "meanRank": 1.4583333333333333,
+        "meanWinYears": 3.076923076923077,
+        "elo": 1495.1300689789778
+      },
+      {
+        "name": "Evolved-4-25",
+        "games": 24,
+        "wins": 13,
+        "draws": 0,
+        "rank": 35,
+        "winYears": 40,
+        "land": 593,
+        "cities": 199,
+        "production": 1936,
+        "attacks": 114,
+        "battleWins": 70,
+        "expected": 74.47982434291578,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 31,
+        "cityDestroyed": 0,
+        "winRate": 0.5416666666666666,
+        "pointsRate": 0.5416666666666666,
+        "meanRank": 1.4583333333333333,
+        "meanWinYears": 3.076923076923077,
+        "elo": 1490.9768794614606
+      },
+      {
+        "name": "Evolved-4-31",
+        "games": 24,
+        "wins": 13,
+        "draws": 0,
+        "rank": 35,
+        "winYears": 39,
+        "land": 595,
+        "cities": 202,
+        "production": 1910,
+        "attacks": 110,
+        "battleWins": 72,
+        "expected": 71.11846436400381,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 30,
+        "cityDestroyed": 0,
+        "winRate": 0.5416666666666666,
+        "pointsRate": 0.5416666666666666,
+        "meanRank": 1.4583333333333333,
+        "meanWinYears": 3,
+        "elo": 1495.5639632347516
+      },
+      {
+        "name": "Evolved-4-35",
+        "games": 24,
+        "wins": 13,
+        "draws": 0,
+        "rank": 35,
+        "winYears": 41,
+        "land": 591,
+        "cities": 202,
+        "production": 1960,
+        "attacks": 108,
+        "battleWins": 67,
+        "expected": 67.36802236020587,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 24,
+        "cityDestroyed": 0,
+        "winRate": 0.5416666666666666,
+        "pointsRate": 0.5416666666666666,
+        "meanRank": 1.4583333333333333,
+        "meanWinYears": 3.1538461538461537,
+        "elo": 1499.3249334897291
+      },
+      {
+        "name": "Evolved-4-39",
+        "games": 24,
+        "wins": 13,
+        "draws": 0,
+        "rank": 35,
+        "winYears": 41,
+        "land": 583,
+        "cities": 193,
+        "production": 1912,
+        "attacks": 109,
+        "battleWins": 64,
+        "expected": 67.8007050210375,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 37,
+        "cityDestroyed": 0,
+        "winRate": 0.5416666666666666,
+        "pointsRate": 0.5416666666666666,
+        "meanRank": 1.4583333333333333,
+        "meanWinYears": 3.1538461538461537,
+        "elo": 1494.3316988443562
+      },
+      {
+        "name": "Evolved-4-46",
+        "games": 24,
+        "wins": 13,
+        "draws": 0,
+        "rank": 35,
+        "winYears": 43,
+        "land": 617,
+        "cities": 168,
+        "production": 2091,
+        "attacks": 128,
+        "battleWins": 93,
+        "expected": 89.50507775234793,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 36,
+        "cityDestroyed": 0,
+        "winRate": 0.5416666666666666,
+        "pointsRate": 0.5416666666666666,
+        "meanRank": 1.4583333333333333,
+        "meanWinYears": 3.3076923076923075,
+        "elo": 1498.3841731352143
+      },
+      {
+        "name": "Evolved-4-49",
+        "games": 24,
+        "wins": 13,
+        "draws": 0,
+        "rank": 35,
+        "winYears": 40,
+        "land": 586,
+        "cities": 189,
+        "production": 1887,
+        "attacks": 111,
+        "battleWins": 68,
+        "expected": 68.89118430514311,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 30,
+        "cityDestroyed": 0,
+        "winRate": 0.5416666666666666,
+        "pointsRate": 0.5416666666666666,
+        "meanRank": 1.4583333333333333,
+        "meanWinYears": 3.076923076923077,
+        "elo": 1501.4853364280098
+      },
+      {
+        "name": "Evolved-4-51",
+        "games": 24,
+        "wins": 13,
+        "draws": 0,
+        "rank": 35,
+        "winYears": 39,
+        "land": 586,
+        "cities": 190,
+        "production": 1872,
+        "attacks": 111,
+        "battleWins": 68,
+        "expected": 71.10536608644195,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 40,
+        "cityDestroyed": 0,
+        "winRate": 0.5416666666666666,
+        "pointsRate": 0.5416666666666666,
+        "meanRank": 1.4583333333333333,
+        "meanWinYears": 3,
+        "elo": 1499.334898024296
+      },
+      {
+        "name": "Evolved-4-56",
+        "games": 24,
+        "wins": 13,
+        "draws": 0,
+        "rank": 35,
+        "winYears": 42,
+        "land": 586,
+        "cities": 192,
+        "production": 1929,
+        "attacks": 118,
+        "battleWins": 70,
+        "expected": 74.6249276146385,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 31,
+        "cityDestroyed": 0,
+        "winRate": 0.5416666666666666,
+        "pointsRate": 0.5416666666666666,
+        "meanRank": 1.4583333333333333,
+        "meanWinYears": 3.230769230769231,
+        "elo": 1504.186998474721
+      },
+      {
+        "name": "Evolved-4-60",
+        "games": 24,
+        "wins": 13,
+        "draws": 0,
+        "rank": 35,
+        "winYears": 42,
+        "land": 615,
+        "cities": 176,
+        "production": 2059,
+        "attacks": 128,
+        "battleWins": 93,
+        "expected": 89.53768992172397,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 30,
+        "cityDestroyed": 0,
+        "winRate": 0.5416666666666666,
+        "pointsRate": 0.5416666666666666,
+        "meanRank": 1.4583333333333333,
+        "meanWinYears": 3.230769230769231,
+        "elo": 1492.5879246572038
+      },
+      {
+        "name": "Evolved-4-63",
+        "games": 24,
+        "wins": 13,
+        "draws": 0,
+        "rank": 35,
+        "winYears": 42,
+        "land": 578,
+        "cities": 197,
+        "production": 1908,
+        "attacks": 112,
+        "battleWins": 63,
+        "expected": 69.14594490003697,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 36,
+        "cityDestroyed": 0,
+        "winRate": 0.5416666666666666,
+        "pointsRate": 0.5416666666666666,
+        "meanRank": 1.4583333333333333,
+        "meanWinYears": 3.230769230769231,
+        "elo": 1498.766651694391
+      },
+      {
+        "name": "Evolved-4-68",
+        "games": 24,
+        "wins": 13,
+        "draws": 0,
+        "rank": 35,
+        "winYears": 41,
+        "land": 593,
+        "cities": 200,
+        "production": 1948,
+        "attacks": 117,
+        "battleWins": 73,
+        "expected": 74.56969155211014,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 28,
+        "cityDestroyed": 0,
+        "winRate": 0.5416666666666666,
+        "pointsRate": 0.5416666666666666,
+        "meanRank": 1.4583333333333333,
+        "meanWinYears": 3.1538461538461537,
+        "elo": 1491.2727058637633
+      },
+      {
+        "name": "Evolved-4-80",
+        "games": 24,
+        "wins": 13,
+        "draws": 0,
+        "rank": 35,
+        "winYears": 39,
+        "land": 588,
+        "cities": 189,
+        "production": 1850,
+        "attacks": 108,
+        "battleWins": 65,
+        "expected": 67.2224127137053,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 32,
+        "cityDestroyed": 0,
+        "winRate": 0.5416666666666666,
+        "pointsRate": 0.5416666666666666,
+        "meanRank": 1.4583333333333333,
+        "meanWinYears": 3,
+        "elo": 1501.6856288640345
+      },
+      {
+        "name": "Evolved-4-81",
+        "games": 24,
+        "wins": 13,
+        "draws": 0,
+        "rank": 35,
+        "winYears": 39,
+        "land": 588,
+        "cities": 197,
+        "production": 1902,
+        "attacks": 112,
+        "battleWins": 67,
+        "expected": 71.50806174445796,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 41,
+        "cityDestroyed": 0,
+        "winRate": 0.5416666666666666,
+        "pointsRate": 0.5416666666666666,
+        "meanRank": 1.4583333333333333,
+        "meanWinYears": 3,
+        "elo": 1498.5594472953633
+      },
+      {
+        "name": "Evolved-4-82",
+        "games": 24,
+        "wins": 13,
+        "draws": 0,
+        "rank": 35,
+        "winYears": 43,
+        "land": 616,
+        "cities": 186,
+        "production": 2064,
+        "attacks": 130,
+        "battleWins": 95,
+        "expected": 90.91408888845757,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 35,
+        "cityDestroyed": 0,
+        "winRate": 0.5416666666666666,
+        "pointsRate": 0.5416666666666666,
+        "meanRank": 1.4583333333333333,
+        "meanWinYears": 3.3076923076923075,
+        "elo": 1492.095889739528
+      },
+      {
+        "name": "Evolved-4-89",
+        "games": 24,
+        "wins": 13,
+        "draws": 0,
+        "rank": 35,
+        "winYears": 39,
+        "land": 596,
+        "cities": 195,
+        "production": 1860,
+        "attacks": 108,
+        "battleWins": 68,
+        "expected": 67.66752359697406,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 24,
+        "cityDestroyed": 0,
+        "winRate": 0.5416666666666666,
+        "pointsRate": 0.5416666666666666,
+        "meanRank": 1.4583333333333333,
+        "meanWinYears": 3,
+        "elo": 1503.305090130637
+      },
+      {
+        "name": "Evolved-4-92",
+        "games": 24,
+        "wins": 13,
+        "draws": 0,
+        "rank": 35,
+        "winYears": 42,
+        "land": 579,
+        "cities": 212,
+        "production": 1986,
+        "attacks": 117,
+        "battleWins": 63,
+        "expected": 73.04430937943019,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 35,
+        "cityDestroyed": 0,
+        "winRate": 0.5416666666666666,
+        "pointsRate": 0.5416666666666666,
+        "meanRank": 1.4583333333333333,
+        "meanWinYears": 3.230769230769231,
+        "elo": 1501.6359337910837
+      },
+      {
+        "name": "Evolved-4-94",
+        "games": 24,
+        "wins": 13,
+        "draws": 0,
+        "rank": 35,
+        "winYears": 40,
+        "land": 584,
+        "cities": 197,
+        "production": 1918,
+        "attacks": 109,
+        "battleWins": 65,
+        "expected": 67.2907213056981,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 28,
+        "cityDestroyed": 0,
+        "winRate": 0.5416666666666666,
+        "pointsRate": 0.5416666666666666,
+        "meanRank": 1.4583333333333333,
+        "meanWinYears": 3.076923076923077,
+        "elo": 1501.7097353767122
+      },
+      {
+        "name": "Evolved-4-97",
+        "games": 24,
+        "wins": 13,
+        "draws": 0,
+        "rank": 35,
+        "winYears": 41,
+        "land": 605,
+        "cities": 206,
+        "production": 2046,
+        "attacks": 118,
+        "battleWins": 83,
+        "expected": 79.76925283537128,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 12,
+        "cityDestroyed": 0,
+        "winRate": 0.5416666666666666,
+        "pointsRate": 0.5416666666666666,
+        "meanRank": 1.4583333333333333,
+        "meanWinYears": 3.1538461538461537,
+        "elo": 1505.4695268186142
+      },
+      {
+        "name": "Evolved-4-1",
+        "games": 24,
+        "wins": 12,
+        "draws": 0,
+        "rank": 36,
+        "winYears": 37,
+        "land": 591,
+        "cities": 198,
+        "production": 1918,
+        "attacks": 110,
+        "battleWins": 64,
+        "expected": 68.84981256243944,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 29,
+        "cityDestroyed": 0,
+        "winRate": 0.5,
+        "pointsRate": 0.5,
+        "meanRank": 1.5,
+        "meanWinYears": 3.0833333333333335,
+        "elo": 1489.16639163803
+      },
+      {
+        "name": "Evolved-4-17",
+        "games": 24,
+        "wins": 12,
+        "draws": 0,
+        "rank": 36,
+        "winYears": 36,
+        "land": 600,
+        "cities": 180,
+        "production": 1911,
+        "attacks": 118,
+        "battleWins": 80,
+        "expected": 77.08216272891197,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 29,
+        "cityDestroyed": 0,
+        "winRate": 0.5,
+        "pointsRate": 0.5,
+        "meanRank": 1.5,
+        "meanWinYears": 3,
+        "elo": 1479.493694145152
+      },
+      {
+        "name": "Evolved-4-22",
+        "games": 24,
+        "wins": 12,
+        "draws": 0,
+        "rank": 36,
+        "winYears": 37,
+        "land": 596,
+        "cities": 198,
+        "production": 1955,
+        "attacks": 114,
+        "battleWins": 67,
+        "expected": 74.6456321650934,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 39,
+        "cityDestroyed": 0,
+        "winRate": 0.5,
+        "pointsRate": 0.5,
+        "meanRank": 1.5,
+        "meanWinYears": 3.0833333333333335,
+        "elo": 1473.0531255267083
+      },
+      {
+        "name": "Evolved-4-29",
+        "games": 24,
+        "wins": 12,
+        "draws": 0,
+        "rank": 36,
+        "winYears": 38,
+        "land": 587,
+        "cities": 189,
+        "production": 1984,
+        "attacks": 118,
+        "battleWins": 76,
+        "expected": 75.30077255795263,
+        "sieges": 5,
+        "siegeWins": 4,
+        "catapultsBuilt": 3,
+        "catapultsLost": 1,
+        "unitsLost": 30,
+        "cityDestroyed": 2,
+        "winRate": 0.5,
+        "pointsRate": 0.5,
+        "meanRank": 1.5,
+        "meanWinYears": 3.1666666666666665,
+        "elo": 1487.2055079229997
+      },
+      {
+        "name": "Evolved-4-30",
+        "games": 24,
+        "wins": 12,
+        "draws": 0,
+        "rank": 36,
+        "winYears": 41,
+        "land": 607,
+        "cities": 188,
+        "production": 2066,
+        "attacks": 129,
+        "battleWins": 90,
+        "expected": 88.56167048503164,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 42,
+        "cityDestroyed": 0,
+        "winRate": 0.5,
+        "pointsRate": 0.5,
+        "meanRank": 1.5,
+        "meanWinYears": 3.4166666666666665,
+        "elo": 1485.6740460013555
+      },
+      {
+        "name": "Evolved-4-38",
+        "games": 24,
+        "wins": 12,
+        "draws": 0,
+        "rank": 36,
+        "winYears": 40,
+        "land": 573,
+        "cities": 203,
+        "production": 1984,
+        "attacks": 110,
+        "battleWins": 56,
+        "expected": 68.11077383229086,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 34,
+        "cityDestroyed": 0,
+        "winRate": 0.5,
+        "pointsRate": 0.5,
+        "meanRank": 1.5,
+        "meanWinYears": 3.3333333333333335,
+        "elo": 1480.704320652478
+      },
+      {
+        "name": "Evolved-4-42",
+        "games": 24,
+        "wins": 12,
+        "draws": 0,
+        "rank": 36,
+        "winYears": 39,
+        "land": 596,
+        "cities": 183,
+        "production": 2003,
+        "attacks": 118,
+        "battleWins": 76,
+        "expected": 83.24678299363421,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 24,
+        "cityDestroyed": 0,
+        "winRate": 0.5,
+        "pointsRate": 0.5,
+        "meanRank": 1.5,
+        "meanWinYears": 3.25,
+        "elo": 1490.7634268072156
+      },
+      {
+        "name": "Evolved-4-54",
+        "games": 24,
+        "wins": 12,
+        "draws": 0,
+        "rank": 36,
+        "winYears": 37,
+        "land": 586,
+        "cities": 192,
+        "production": 1855,
+        "attacks": 108,
+        "battleWins": 62,
+        "expected": 67.00886183390054,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 24,
+        "cityDestroyed": 0,
+        "winRate": 0.5,
+        "pointsRate": 0.5,
+        "meanRank": 1.5,
+        "meanWinYears": 3.0833333333333335,
+        "elo": 1492.4685183667857
+      },
+      {
+        "name": "Evolved-4-61",
+        "games": 24,
+        "wins": 12,
+        "draws": 0,
+        "rank": 36,
+        "winYears": 40,
+        "land": 592,
+        "cities": 170,
+        "production": 1989,
+        "attacks": 117,
+        "battleWins": 76,
+        "expected": 80.02016720871245,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 29,
+        "cityDestroyed": 0,
+        "winRate": 0.5,
+        "pointsRate": 0.5,
+        "meanRank": 1.5,
+        "meanWinYears": 3.3333333333333335,
+        "elo": 1478.589157304186
+      },
+      {
+        "name": "Evolved-4-64",
+        "games": 24,
+        "wins": 12,
+        "draws": 0,
+        "rank": 36,
+        "winYears": 37,
+        "land": 608,
+        "cities": 197,
+        "production": 1959,
+        "attacks": 117,
+        "battleWins": 78,
+        "expected": 80.75914182081061,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 28,
+        "cityDestroyed": 0,
+        "winRate": 0.5,
+        "pointsRate": 0.5,
+        "meanRank": 1.5,
+        "meanWinYears": 3.0833333333333335,
+        "elo": 1476.3496290141827
+      },
+      {
+        "name": "Evolved-4-72",
+        "games": 24,
+        "wins": 12,
+        "draws": 0,
+        "rank": 36,
+        "winYears": 37,
+        "land": 584,
+        "cities": 199,
+        "production": 1923,
+        "attacks": 109,
+        "battleWins": 62,
+        "expected": 68.66448691543422,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 28,
+        "cityDestroyed": 0,
+        "winRate": 0.5,
+        "pointsRate": 0.5,
+        "meanRank": 1.5,
+        "meanWinYears": 3.0833333333333335,
+        "elo": 1484.9961213954878
+      },
+      {
+        "name": "Evolved-4-74",
+        "games": 24,
+        "wins": 12,
+        "draws": 0,
+        "rank": 36,
+        "winYears": 38,
+        "land": 581,
+        "cities": 191,
+        "production": 1916,
+        "attacks": 110,
+        "battleWins": 65,
+        "expected": 69.42564840765642,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 28,
+        "cityDestroyed": 0,
+        "winRate": 0.5,
+        "pointsRate": 0.5,
+        "meanRank": 1.5,
+        "meanWinYears": 3.1666666666666665,
+        "elo": 1480.8736552135972
+      },
+      {
+        "name": "Evolved-4-77",
+        "games": 24,
+        "wins": 12,
+        "draws": 0,
+        "rank": 36,
+        "winYears": 39,
+        "land": 579,
+        "cities": 199,
+        "production": 1994,
+        "attacks": 114,
+        "battleWins": 69,
+        "expected": 70.45428699193,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 29,
+        "cityDestroyed": 0,
+        "winRate": 0.5,
+        "pointsRate": 0.5,
+        "meanRank": 1.5,
+        "meanWinYears": 3.25,
+        "elo": 1485.9816835204547
+      },
+      {
+        "name": "Evolved-4-84",
+        "games": 24,
+        "wins": 12,
+        "draws": 0,
+        "rank": 36,
+        "winYears": 38,
+        "land": 583,
+        "cities": 191,
+        "production": 1901,
+        "attacks": 109,
+        "battleWins": 63,
+        "expected": 67.58243165167045,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 39,
+        "cityDestroyed": 0,
+        "winRate": 0.5,
+        "pointsRate": 0.5,
+        "meanRank": 1.5,
+        "meanWinYears": 3.1666666666666665,
+        "elo": 1485.155059396082
+      },
+      {
+        "name": "Evolved-4-85",
+        "games": 24,
+        "wins": 12,
+        "draws": 0,
+        "rank": 36,
+        "winYears": 36,
+        "land": 579,
+        "cities": 186,
+        "production": 1848,
+        "attacks": 108,
+        "battleWins": 65,
+        "expected": 67.1150324606594,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 23,
+        "cityDestroyed": 0,
+        "winRate": 0.5,
+        "pointsRate": 0.5,
+        "meanRank": 1.5,
+        "meanWinYears": 3,
+        "elo": 1484.2292350622458
+      },
+      {
+        "name": "Evolved-4-87",
+        "games": 24,
+        "wins": 12,
+        "draws": 0,
+        "rank": 36,
+        "winYears": 36,
+        "land": 592,
+        "cities": 195,
+        "production": 1889,
+        "attacks": 108,
+        "battleWins": 64,
+        "expected": 67.91946262857557,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 28,
+        "cityDestroyed": 0,
+        "winRate": 0.5,
+        "pointsRate": 0.5,
+        "meanRank": 1.5,
+        "meanWinYears": 3,
+        "elo": 1485.6841157359659
+      },
+      {
+        "name": "Baseline",
+        "games": 800,
+        "wins": 389,
+        "draws": 0,
+        "rank": 1211,
+        "winYears": 1170,
+        "land": 20465,
+        "cities": 5900,
+        "production": 68104,
+        "attacks": 4158,
+        "battleWins": 2884,
+        "expected": 2781.7601732254484,
+        "sieges": 2,
+        "siegeWins": 2,
+        "catapultsBuilt": 1,
+        "catapultsLost": 0,
+        "unitsLost": 409,
+        "cityDestroyed": 5,
+        "winRate": 0.48625,
+        "pointsRate": 0.48625,
+        "meanRank": 1.51375,
+        "meanWinYears": 3.007712082262211,
+        "elo": 1539.0102876834198
+      },
+      {
+        "name": "City Builder",
+        "games": 800,
+        "wins": 383,
+        "draws": 0,
+        "rank": 1217,
+        "winYears": 1177,
+        "land": 20033,
+        "cities": 6398,
+        "production": 64009,
+        "attacks": 3885,
+        "battleWins": 2506,
+        "expected": 2536.274615355343,
+        "sieges": 1,
+        "siegeWins": 1,
+        "catapultsBuilt": 1,
+        "catapultsLost": 0,
+        "unitsLost": 983,
+        "cityDestroyed": 2,
+        "winRate": 0.47875,
+        "pointsRate": 0.47875,
+        "meanRank": 1.52125,
+        "meanWinYears": 3.073107049608355,
+        "elo": 1442.8704911794753
+      },
+      {
+        "name": "Evolved-4-3",
+        "games": 24,
+        "wins": 11,
+        "draws": 0,
+        "rank": 37,
+        "winYears": 37,
+        "land": 584,
+        "cities": 174,
+        "production": 2017,
+        "attacks": 118,
+        "battleWins": 77,
+        "expected": 81.5333915580595,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 35,
+        "cityDestroyed": 0,
+        "winRate": 0.4583333333333333,
+        "pointsRate": 0.4583333333333333,
+        "meanRank": 1.5416666666666667,
+        "meanWinYears": 3.3636363636363638,
+        "elo": 1486.6616134389383
+      },
+      {
+        "name": "Evolved-4-4",
+        "games": 24,
+        "wins": 11,
+        "draws": 0,
+        "rank": 37,
+        "winYears": 36,
+        "land": 592,
+        "cities": 175,
+        "production": 2004,
+        "attacks": 121,
+        "battleWins": 77,
+        "expected": 82.64941423169432,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 43,
+        "cityDestroyed": 0,
+        "winRate": 0.4583333333333333,
+        "pointsRate": 0.4583333333333333,
+        "meanRank": 1.5416666666666667,
+        "meanWinYears": 3.272727272727273,
+        "elo": 1482.23206322347
+      },
+      {
+        "name": "Evolved-4-14",
+        "games": 24,
+        "wins": 11,
+        "draws": 0,
+        "rank": 37,
+        "winYears": 33,
+        "land": 582,
+        "cities": 200,
+        "production": 1878,
+        "attacks": 107,
+        "battleWins": 61,
+        "expected": 65.7088278685987,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 32,
+        "cityDestroyed": 0,
+        "winRate": 0.4583333333333333,
+        "pointsRate": 0.4583333333333333,
+        "meanRank": 1.5416666666666667,
+        "meanWinYears": 3,
+        "elo": 1472.1803740932392
+      },
+      {
+        "name": "Evolved-4-34",
+        "games": 24,
+        "wins": 11,
+        "draws": 0,
+        "rank": 37,
+        "winYears": 34,
+        "land": 581,
+        "cities": 193,
+        "production": 1920,
+        "attacks": 108,
+        "battleWins": 63,
+        "expected": 67.14627515587269,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 29,
+        "cityDestroyed": 0,
+        "winRate": 0.4583333333333333,
+        "pointsRate": 0.4583333333333333,
+        "meanRank": 1.5416666666666667,
+        "meanWinYears": 3.090909090909091,
+        "elo": 1473.5380139040612
+      },
+      {
+        "name": "Evolved-4-44",
+        "games": 24,
+        "wins": 11,
+        "draws": 0,
+        "rank": 37,
+        "winYears": 33,
+        "land": 589,
+        "cities": 193,
+        "production": 1891,
+        "attacks": 107,
+        "battleWins": 63,
+        "expected": 67.4321374537504,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 31,
+        "cityDestroyed": 0,
+        "winRate": 0.4583333333333333,
+        "pointsRate": 0.4583333333333333,
+        "meanRank": 1.5416666666666667,
+        "meanWinYears": 3,
+        "elo": 1475.8403541814507
+      },
+      {
+        "name": "Evolved-4-45",
+        "games": 24,
+        "wins": 11,
+        "draws": 0,
+        "rank": 37,
+        "winYears": 34,
+        "land": 577,
+        "cities": 185,
+        "production": 1856,
+        "attacks": 107,
+        "battleWins": 60,
+        "expected": 67.55511309072018,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 32,
+        "cityDestroyed": 0,
+        "winRate": 0.4583333333333333,
+        "pointsRate": 0.4583333333333333,
+        "meanRank": 1.5416666666666667,
+        "meanWinYears": 3.090909090909091,
+        "elo": 1483.5780499904367
+      },
+      {
+        "name": "Evolved-4-57",
+        "games": 24,
+        "wins": 11,
+        "draws": 0,
+        "rank": 37,
+        "winYears": 33,
+        "land": 584,
+        "cities": 192,
+        "production": 1878,
+        "attacks": 107,
+        "battleWins": 62,
+        "expected": 66.70585401496696,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 31,
+        "cityDestroyed": 0,
+        "winRate": 0.4583333333333333,
+        "pointsRate": 0.4583333333333333,
+        "meanRank": 1.5416666666666667,
+        "meanWinYears": 3,
+        "elo": 1470.630621434325
+      },
+      {
+        "name": "Evolved-4-66",
+        "games": 24,
+        "wins": 11,
+        "draws": 0,
+        "rank": 37,
+        "winYears": 36,
+        "land": 571,
+        "cities": 196,
+        "production": 1943,
+        "attacks": 110,
+        "battleWins": 60,
+        "expected": 68.26213539253854,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 32,
+        "cityDestroyed": 0,
+        "winRate": 0.4583333333333333,
+        "pointsRate": 0.4583333333333333,
+        "meanRank": 1.5416666666666667,
+        "meanWinYears": 3.272727272727273,
+        "elo": 1476.9481225084105
+      },
+      {
+        "name": "Evolved-4-67",
+        "games": 24,
+        "wins": 11,
+        "draws": 0,
+        "rank": 37,
+        "winYears": 34,
+        "land": 589,
+        "cities": 196,
+        "production": 1914,
+        "attacks": 108,
+        "battleWins": 61,
+        "expected": 68.23168552555416,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 30,
+        "cityDestroyed": 0,
+        "winRate": 0.4583333333333333,
+        "pointsRate": 0.4583333333333333,
+        "meanRank": 1.5416666666666667,
+        "meanWinYears": 3.090909090909091,
+        "elo": 1470.1505038229016
+      },
+      {
+        "name": "Evolved-4-96",
+        "games": 24,
+        "wins": 11,
+        "draws": 0,
+        "rank": 37,
+        "winYears": 35,
+        "land": 584,
+        "cities": 183,
+        "production": 1901,
+        "attacks": 114,
+        "battleWins": 66,
+        "expected": 73.80100221453364,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 34,
+        "cityDestroyed": 0,
+        "winRate": 0.4583333333333333,
+        "pointsRate": 0.4583333333333333,
+        "meanRank": 1.5416666666666667,
+        "meanWinYears": 3.1818181818181817,
+        "elo": 1468.8185482337972
+      },
+      {
+        "name": "Evolved-4-98",
+        "games": 24,
+        "wins": 11,
+        "draws": 0,
+        "rank": 37,
+        "winYears": 37,
+        "land": 589,
+        "cities": 211,
+        "production": 2014,
+        "attacks": 117,
+        "battleWins": 71,
+        "expected": 77.22566958568272,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 29,
+        "cityDestroyed": 0,
+        "winRate": 0.4583333333333333,
+        "pointsRate": 0.4583333333333333,
+        "meanRank": 1.5416666666666667,
+        "meanWinYears": 3.3636363636363638,
+        "elo": 1469.5600892018167
+      },
+      {
+        "name": "Economic",
+        "games": 800,
+        "wins": 305,
+        "draws": 0,
+        "rank": 1295,
+        "winYears": 962,
+        "land": 20141,
+        "cities": 5518,
+        "production": 65039,
+        "attacks": 3871,
+        "battleWins": 2524,
+        "expected": 2710.69680214781,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 630,
+        "cityDestroyed": 0,
+        "winRate": 0.38125,
+        "pointsRate": 0.38125,
+        "meanRank": 1.61875,
+        "meanWinYears": 3.1540983606557376,
+        "elo": 1428.4841927319042
+      },
+      {
+        "name": "Evolved-4-7",
+        "games": 24,
+        "wins": 9,
+        "draws": 0,
+        "rank": 39,
+        "winYears": 28,
+        "land": 583,
+        "cities": 195,
+        "production": 1943,
+        "attacks": 113,
+        "battleWins": 69,
+        "expected": 69.80144261914899,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 31,
+        "cityDestroyed": 0,
+        "winRate": 0.375,
+        "pointsRate": 0.375,
+        "meanRank": 1.625,
+        "meanWinYears": 3.111111111111111,
+        "elo": 1445.1937173261583
+      },
+      {
+        "name": "Evolved-4-33",
+        "games": 24,
+        "wins": 9,
+        "draws": 0,
+        "rank": 39,
+        "winYears": 30,
+        "land": 606,
+        "cities": 167,
+        "production": 2008,
+        "attacks": 121,
+        "battleWins": 81,
+        "expected": 85.35028539881358,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 46,
+        "cityDestroyed": 0,
+        "winRate": 0.375,
+        "pointsRate": 0.375,
+        "meanRank": 1.625,
+        "meanWinYears": 3.3333333333333335,
+        "elo": 1441.819852355958
+      },
+      {
+        "name": "Evolved-4-50",
+        "games": 24,
+        "wins": 9,
+        "draws": 0,
+        "rank": 39,
+        "winYears": 32,
+        "land": 583,
+        "cities": 171,
+        "production": 1998,
+        "attacks": 118,
+        "battleWins": 72,
+        "expected": 79.49582068825927,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 46,
+        "cityDestroyed": 0,
+        "winRate": 0.375,
+        "pointsRate": 0.375,
+        "meanRank": 1.625,
+        "meanWinYears": 3.5555555555555554,
+        "elo": 1457.2090486204504
+      },
+      {
+        "name": "Evolved-4-75",
+        "games": 24,
+        "wins": 9,
+        "draws": 0,
+        "rank": 39,
+        "winYears": 29,
+        "land": 586,
+        "cities": 163,
+        "production": 2040,
+        "attacks": 120,
+        "battleWins": 75,
+        "expected": 83.31910250884688,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 25,
+        "cityDestroyed": 0,
+        "winRate": 0.375,
+        "pointsRate": 0.375,
+        "meanRank": 1.625,
+        "meanWinYears": 3.2222222222222223,
+        "elo": 1446.1374529834814
+      },
+      {
+        "name": "Evolved-4-0",
+        "games": 24,
+        "wins": 8,
+        "draws": 0,
+        "rank": 40,
+        "winYears": 25,
+        "land": 595,
+        "cities": 137,
+        "production": 1910,
+        "attacks": 114,
+        "battleWins": 71,
+        "expected": 78.29169124038891,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 35,
+        "cityDestroyed": 0,
+        "winRate": 0.3333333333333333,
+        "pointsRate": 0.3333333333333333,
+        "meanRank": 1.6666666666666667,
+        "meanWinYears": 3.125,
+        "elo": 1434.561933110393
+      },
+      {
+        "name": "Evolved-4-16",
+        "games": 24,
+        "wins": 8,
+        "draws": 0,
+        "rank": 40,
+        "winYears": 27,
+        "land": 577,
+        "cities": 157,
+        "production": 1971,
+        "attacks": 113,
+        "battleWins": 62,
+        "expected": 71.52983734554908,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 34,
+        "cityDestroyed": 0,
+        "winRate": 0.3333333333333333,
+        "pointsRate": 0.3333333333333333,
+        "meanRank": 1.6666666666666667,
+        "meanWinYears": 3.375,
+        "elo": 1438.103234669414
+      },
+      {
+        "name": "Evolved-4-41",
+        "games": 24,
+        "wins": 8,
+        "draws": 0,
+        "rank": 40,
+        "winYears": 25,
+        "land": 584,
+        "cities": 186,
+        "production": 1959,
+        "attacks": 111,
+        "battleWins": 61,
+        "expected": 68.49701002703493,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 26,
+        "cityDestroyed": 0,
+        "winRate": 0.3333333333333333,
+        "pointsRate": 0.3333333333333333,
+        "meanRank": 1.6666666666666667,
+        "meanWinYears": 3.125,
+        "elo": 1437.476944342782
+      },
+      {
+        "name": "Evolved-4-43",
+        "games": 24,
+        "wins": 8,
+        "draws": 0,
+        "rank": 40,
+        "winYears": 25,
+        "land": 570,
+        "cities": 183,
+        "production": 1882,
+        "attacks": 105,
+        "battleWins": 57,
+        "expected": 67.15725708643969,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 35,
+        "cityDestroyed": 0,
+        "winRate": 0.3333333333333333,
+        "pointsRate": 0.3333333333333333,
+        "meanRank": 1.6666666666666667,
+        "meanWinYears": 3.125,
+        "elo": 1442.3463859511148
+      },
+      {
+        "name": "Evolved-4-88",
+        "games": 24,
+        "wins": 8,
+        "draws": 0,
+        "rank": 40,
+        "winYears": 25,
+        "land": 584,
+        "cities": 153,
+        "production": 1940,
+        "attacks": 116,
+        "battleWins": 69,
+        "expected": 79.10047089270742,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 39,
+        "cityDestroyed": 0,
+        "winRate": 0.3333333333333333,
+        "pointsRate": 0.3333333333333333,
+        "meanRank": 1.6666666666666667,
+        "meanWinYears": 3.125,
+        "elo": 1433.025374414821
+      },
+      {
+        "name": "Evolved-4-78",
+        "games": 24,
+        "wins": 7,
+        "draws": 0,
+        "rank": 41,
+        "winYears": 23,
+        "land": 580,
+        "cities": 167,
+        "production": 1970,
+        "attacks": 113,
+        "battleWins": 66,
+        "expected": 76.12446952678647,
+        "sieges": 0,
+        "siegeWins": 0,
+        "catapultsBuilt": 0,
+        "catapultsLost": 0,
+        "unitsLost": 33,
+        "cityDestroyed": 0,
+        "winRate": 0.2916666666666667,
+        "pointsRate": 0.2916666666666667,
+        "meanRank": 1.7083333333333333,
+        "meanWinYears": 3.2857142857142856,
+        "elo": 1419.2410455306403
+      }
+    ],
+    "matrix": {
+      "Evolved-4-0": {
+        "Baseline": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        }
+      },
+      "Baseline": {
+        "Evolved-4-0": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "Evolved-4-1": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-2": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-3": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-4": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-5": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-6": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-7": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "Evolved-4-8": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-9": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-10": {
+          "games": 8,
+          "wins": 1,
+          "draws": 0
+        },
+        "Evolved-4-11": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-12": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-13": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-14": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "Evolved-4-15": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-16": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-17": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-18": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-19": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-20": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-21": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-22": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-23": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-24": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-25": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-26": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-27": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-28": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-29": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-30": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-31": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-32": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-33": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "Evolved-4-34": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-35": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-36": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-37": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-38": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-39": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-40": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-41": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-42": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-43": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "Evolved-4-44": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "Evolved-4-45": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-46": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-47": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-48": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-49": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-50": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-51": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-52": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-53": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-54": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-55": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-56": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-57": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "Evolved-4-58": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-59": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-60": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-61": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-62": {
+          "games": 8,
+          "wins": 1,
+          "draws": 0
+        },
+        "Evolved-4-63": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-64": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-65": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-66": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-67": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "Evolved-4-68": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-69": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-70": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-71": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-72": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-73": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-74": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-75": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-76": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-77": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-78": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-79": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-80": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-81": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-82": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-83": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-84": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-85": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-86": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-87": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-88": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "Evolved-4-89": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-90": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-91": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-92": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-93": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-94": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-95": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-96": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-97": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-98": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-99": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        }
+      },
+      "City Builder": {
+        "Evolved-4-0": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "Evolved-4-1": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-2": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-3": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-4": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-5": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-6": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-7": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-8": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-9": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-10": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-11": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-12": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-13": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-14": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-15": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-16": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "Evolved-4-17": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-18": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-19": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-20": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-21": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-22": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-23": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-24": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-25": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-26": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-27": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-28": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-29": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-30": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-31": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-32": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-33": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-34": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-35": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-36": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-37": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-38": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-39": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-40": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-41": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-42": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "Evolved-4-43": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "Evolved-4-44": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-45": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-46": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-47": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-48": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-49": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-50": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-51": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-52": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-53": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-54": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-55": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-56": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-57": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-58": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-59": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-60": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-61": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-62": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-63": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-64": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-65": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-66": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-67": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-68": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-69": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-70": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-71": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-72": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-73": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-74": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-75": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "Evolved-4-76": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-77": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-78": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "Evolved-4-79": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-80": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-81": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-82": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-83": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-84": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-85": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-86": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-87": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-88": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-89": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-90": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-91": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-92": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-93": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-94": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-95": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-96": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-97": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-98": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-99": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        }
+      },
+      "Economic": {
+        "Evolved-4-0": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-1": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-2": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-3": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-4": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-5": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-6": {
+          "games": 8,
+          "wins": 1,
+          "draws": 0
+        },
+        "Evolved-4-7": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-8": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-9": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-10": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-11": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-12": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-13": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-14": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-15": {
+          "games": 8,
+          "wins": 1,
+          "draws": 0
+        },
+        "Evolved-4-16": {
+          "games": 8,
+          "wins": 7,
+          "draws": 0
+        },
+        "Evolved-4-17": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-18": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-19": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-20": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-21": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-22": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-23": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-24": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-25": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-26": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-27": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-28": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-29": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-30": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-31": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-32": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-33": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-34": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-35": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-36": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-37": {
+          "games": 8,
+          "wins": 1,
+          "draws": 0
+        },
+        "Evolved-4-38": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-39": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-40": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-41": {
+          "games": 8,
+          "wins": 7,
+          "draws": 0
+        },
+        "Evolved-4-42": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-43": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-44": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-45": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-46": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-47": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-48": {
+          "games": 8,
+          "wins": 1,
+          "draws": 0
+        },
+        "Evolved-4-49": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-50": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-51": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-52": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-53": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-54": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-55": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-56": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-57": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-58": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-59": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-60": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-61": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-62": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-63": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-64": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-65": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-66": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-67": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-68": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-69": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-70": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-71": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-72": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-73": {
+          "games": 8,
+          "wins": 1,
+          "draws": 0
+        },
+        "Evolved-4-74": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-75": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-76": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-77": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-78": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "Evolved-4-79": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-80": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-81": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-82": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-83": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-84": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-85": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-86": {
+          "games": 8,
+          "wins": 1,
+          "draws": 0
+        },
+        "Evolved-4-87": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-88": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-89": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-90": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-91": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-92": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-93": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Evolved-4-94": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-95": {
+          "games": 8,
+          "wins": 1,
+          "draws": 0
+        },
+        "Evolved-4-96": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Evolved-4-97": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Evolved-4-98": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Evolved-4-99": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        }
+      },
+      "Evolved-4-1": {
+        "Baseline": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-2": {
+        "Baseline": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-3": {
+        "Baseline": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        }
+      },
+      "Evolved-4-4": {
+        "Baseline": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        }
+      },
+      "Evolved-4-5": {
+        "Baseline": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        }
+      },
+      "Evolved-4-6": {
+        "Baseline": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 7,
+          "draws": 0
+        }
+      },
+      "Evolved-4-7": {
+        "Baseline": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        }
+      },
+      "Evolved-4-8": {
+        "Baseline": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        }
+      },
+      "Evolved-4-9": {
+        "Baseline": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-10": {
+        "Baseline": {
+          "games": 8,
+          "wins": 7,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        }
+      },
+      "Evolved-4-11": {
+        "Baseline": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        }
+      },
+      "Evolved-4-12": {
+        "Baseline": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-13": {
+        "Baseline": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        }
+      },
+      "Evolved-4-14": {
+        "Baseline": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-15": {
+        "Baseline": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 7,
+          "draws": 0
+        }
+      },
+      "Evolved-4-16": {
+        "Baseline": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 1,
+          "draws": 0
+        }
+      },
+      "Evolved-4-17": {
+        "Baseline": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        }
+      },
+      "Evolved-4-18": {
+        "Baseline": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        }
+      },
+      "Evolved-4-19": {
+        "Baseline": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-20": {
+        "Baseline": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        }
+      },
+      "Evolved-4-21": {
+        "Baseline": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        }
+      },
+      "Evolved-4-22": {
+        "Baseline": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        }
+      },
+      "Evolved-4-23": {
+        "Baseline": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        }
+      },
+      "Evolved-4-24": {
+        "Baseline": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-25": {
+        "Baseline": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-26": {
+        "Baseline": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        }
+      },
+      "Evolved-4-27": {
+        "Baseline": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        }
+      },
+      "Evolved-4-28": {
+        "Baseline": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-29": {
+        "Baseline": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-30": {
+        "Baseline": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        }
+      },
+      "Evolved-4-31": {
+        "Baseline": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-32": {
+        "Baseline": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-33": {
+        "Baseline": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        }
+      },
+      "Evolved-4-34": {
+        "Baseline": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-35": {
+        "Baseline": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-36": {
+        "Baseline": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        }
+      },
+      "Evolved-4-37": {
+        "Baseline": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 7,
+          "draws": 0
+        }
+      },
+      "Evolved-4-38": {
+        "Baseline": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        }
+      },
+      "Evolved-4-39": {
+        "Baseline": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-40": {
+        "Baseline": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-41": {
+        "Baseline": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 1,
+          "draws": 0
+        }
+      },
+      "Evolved-4-42": {
+        "Baseline": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        }
+      },
+      "Evolved-4-43": {
+        "Baseline": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        }
+      },
+      "Evolved-4-44": {
+        "Baseline": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-45": {
+        "Baseline": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-46": {
+        "Baseline": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-47": {
+        "Baseline": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        }
+      },
+      "Evolved-4-48": {
+        "Baseline": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 7,
+          "draws": 0
+        }
+      },
+      "Evolved-4-49": {
+        "Baseline": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        }
+      },
+      "Evolved-4-50": {
+        "Baseline": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        }
+      },
+      "Evolved-4-51": {
+        "Baseline": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-52": {
+        "Baseline": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-53": {
+        "Baseline": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        }
+      },
+      "Evolved-4-54": {
+        "Baseline": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-55": {
+        "Baseline": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        }
+      },
+      "Evolved-4-56": {
+        "Baseline": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-57": {
+        "Baseline": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-58": {
+        "Baseline": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        }
+      },
+      "Evolved-4-59": {
+        "Baseline": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        }
+      },
+      "Evolved-4-60": {
+        "Baseline": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-61": {
+        "Baseline": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        }
+      },
+      "Evolved-4-62": {
+        "Baseline": {
+          "games": 8,
+          "wins": 7,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-63": {
+        "Baseline": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        }
+      },
+      "Evolved-4-64": {
+        "Baseline": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-65": {
+        "Baseline": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-66": {
+        "Baseline": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-67": {
+        "Baseline": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-68": {
+        "Baseline": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-69": {
+        "Baseline": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        }
+      },
+      "Evolved-4-70": {
+        "Baseline": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        }
+      },
+      "Evolved-4-71": {
+        "Baseline": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        }
+      },
+      "Evolved-4-72": {
+        "Baseline": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-73": {
+        "Baseline": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 7,
+          "draws": 0
+        }
+      },
+      "Evolved-4-74": {
+        "Baseline": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-75": {
+        "Baseline": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        }
+      },
+      "Evolved-4-76": {
+        "Baseline": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-77": {
+        "Baseline": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        }
+      },
+      "Evolved-4-78": {
+        "Baseline": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        }
+      },
+      "Evolved-4-79": {
+        "Baseline": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        }
+      },
+      "Evolved-4-80": {
+        "Baseline": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        }
+      },
+      "Evolved-4-81": {
+        "Baseline": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-82": {
+        "Baseline": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        }
+      },
+      "Evolved-4-83": {
+        "Baseline": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        }
+      },
+      "Evolved-4-84": {
+        "Baseline": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        }
+      },
+      "Evolved-4-85": {
+        "Baseline": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-86": {
+        "Baseline": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 7,
+          "draws": 0
+        }
+      },
+      "Evolved-4-87": {
+        "Baseline": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-88": {
+        "Baseline": {
+          "games": 8,
+          "wins": 2,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        }
+      },
+      "Evolved-4-89": {
+        "Baseline": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        }
+      },
+      "Evolved-4-90": {
+        "Baseline": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-91": {
+        "Baseline": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-92": {
+        "Baseline": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        }
+      },
+      "Evolved-4-93": {
+        "Baseline": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        }
+      },
+      "Evolved-4-94": {
+        "Baseline": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-95": {
+        "Baseline": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 7,
+          "draws": 0
+        }
+      },
+      "Evolved-4-96": {
+        "Baseline": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        }
+      },
+      "Evolved-4-97": {
+        "Baseline": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 5,
+          "draws": 0
+        }
+      },
+      "Evolved-4-98": {
+        "Baseline": {
+          "games": 8,
+          "wins": 3,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        }
+      },
+      "Evolved-4-99": {
+        "Baseline": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "City Builder": {
+          "games": 8,
+          "wins": 4,
+          "draws": 0
+        },
+        "Economic": {
+          "games": 8,
+          "wins": 6,
+          "draws": 0
+        }
+      }
+    }
+  },
+  "selected": [
+    {
+      "name": "Evolved-4-6",
+      "weights": {
+        "economy": 2.3045,
+        "land": 3.7739,
+        "defense": 0.7037,
+        "risk": 1.9127,
+        "city": 4.1361,
+        "siege": 0.5791,
+        "naval": 0.4183,
+        "stock": 0.4222,
+        "disrupt": 0.6188,
+        "threat": 0.6888,
+        "advance": 1.6746,
+        "save": 1.4777,
+        "pass": 0.6337
+      }
+    },
+    {
+      "name": "Evolved-4-73",
+      "weights": {
+        "economy": 0.6727,
+        "land": 0.6368,
+        "defense": 0.1823,
+        "risk": 1.0823,
+        "city": 2.5082,
+        "siege": 0.5351,
+        "naval": 0.7592,
+        "stock": 1.1848,
+        "disrupt": 0.5883,
+        "threat": 0.3377,
+        "advance": 0.641,
+        "save": 1.806,
+        "pass": 0.5112
+      }
+    },
+    {
+      "name": "Evolved-4-86",
+      "weights": {
+        "economy": 1.213,
+        "land": 3.1214,
+        "defense": 0.5372,
+        "risk": 1.5176,
+        "city": 5,
+        "siege": 0.58,
+        "naval": 0.8408,
+        "stock": 1.4367,
+        "disrupt": 0.2876,
+        "threat": 1.2298,
+        "advance": 0.8033,
+        "save": 2.4315,
+        "pass": 0.8727
+      }
+    },
+    {
+      "name": "Evolved-4-10",
+      "weights": {
+        "economy": 0.8415,
+        "land": 5,
+        "defense": 0.3782,
+        "risk": 0.3333,
+        "city": 5,
+        "siege": 3.1552,
+        "naval": 0.3076,
+        "stock": 2.4751,
+        "disrupt": 1.1948,
+        "threat": 1.9711,
+        "advance": 0.4109,
+        "save": 1.3653,
+        "pass": 1.4794
+      }
+    },
+    {
+      "name": "Evolved-4-18",
+      "weights": {
+        "economy": 0.4488,
+        "land": 0.644,
+        "defense": 1.2506,
+        "risk": 0.4268,
+        "city": 4.8977,
+        "siege": 2.0163,
+        "naval": 0.2715,
+        "stock": 1.0841,
+        "disrupt": 1.009,
+        "threat": 0.6001,
+        "advance": 0.8999,
+        "save": 1.3507,
+        "pass": 0.8689
+      }
+    },
+    {
+      "name": "Evolved-4-70",
+      "weights": {
+        "economy": 0.7685,
+        "land": 2.8026,
+        "defense": 1.1091,
+        "risk": 0.4217,
+        "city": 5,
+        "siege": 0.4315,
+        "naval": 0.8412,
+        "stock": 2.3552,
+        "disrupt": 0.931,
+        "threat": 0.4292,
+        "advance": 1.555,
+        "save": 0.3828,
+        "pass": 1.7049
+      }
+    },
+    {
+      "name": "Evolved-4-48",
+      "weights": {
+        "economy": 0.5984,
+        "land": 0.8559,
+        "defense": 1.1073,
+        "risk": 0.6978,
+        "city": 4.7559,
+        "siege": 4.1427,
+        "naval": 0.8013,
+        "stock": 1.4842,
+        "disrupt": 1.8944,
+        "threat": 2.6879,
+        "advance": 0.5866,
+        "save": 2.8735,
+        "pass": 0.2551
+      }
+    },
+    {
+      "name": "Evolved-4-53",
+      "weights": {
+        "economy": 5,
+        "land": 4.4844,
+        "defense": 1.2756,
+        "risk": 1.2038,
+        "city": 5,
+        "siege": 2.5135,
+        "naval": 0.6791,
+        "stock": 1.9966,
+        "disrupt": 1.746,
+        "threat": 0.6375,
+        "advance": 0.5361,
+        "save": 1.8843,
+        "pass": 1.0633
+      }
+    },
+    {
+      "name": "Evolved-4-90",
+      "weights": {
+        "economy": 0.5261,
+        "land": 3.05,
+        "defense": 0.2549,
+        "risk": 0.349,
+        "city": 3.4422,
+        "siege": 0.2641,
+        "naval": 0.9558,
+        "stock": 1.7724,
+        "disrupt": 1.0979,
+        "threat": 1.151,
+        "advance": 0.8423,
+        "save": 0.6447,
+        "pass": 0.4763
+      }
+    },
+    {
+      "name": "Evolved-4-93",
+      "weights": {
+        "economy": 0.4237,
+        "land": 2.5633,
+        "defense": 1.3276,
+        "risk": 0.3499,
+        "city": 5,
+        "siege": 4.4133,
+        "naval": 1.4163,
+        "stock": 1.8557,
+        "disrupt": 1.808,
+        "threat": 0.8599,
+        "advance": 0.4911,
+        "save": 2.7804,
+        "pass": 0.7582
+      }
+    },
+    {
+      "name": "Evolved-4-95",
+      "weights": {
+        "economy": 1.0999,
+        "land": 1.2401,
+        "defense": 0.5188,
+        "risk": 2.0465,
+        "city": 4.6993,
+        "siege": 0.5012,
+        "naval": 0.3014,
+        "stock": 0.8708,
+        "disrupt": 3.3367,
+        "threat": 1.0446,
+        "advance": 0.8954,
+        "save": 2.414,
+        "pass": 0.4098
+      }
+    },
+    {
+      "name": "Evolved-4-13",
+      "weights": {
+        "economy": 1.115,
+        "land": 0.5546,
+        "defense": 0.2253,
+        "risk": 1.9474,
+        "city": 2.7318,
+        "siege": 5,
+        "naval": 1.2829,
+        "stock": 1.6267,
+        "disrupt": 3.0126,
+        "threat": 1.7168,
+        "advance": 0.3434,
+        "save": 2.4891,
+        "pass": 0.3705
+      }
+    },
+    {
+      "name": "Evolved-4-15",
+      "weights": {
+        "economy": 1.0585,
+        "land": 5,
+        "defense": 0.2691,
+        "risk": 2.4174,
+        "city": 5,
+        "siege": 2.0701,
+        "naval": 0.3614,
+        "stock": 0.3825,
+        "disrupt": 1.4421,
+        "threat": 1.2678,
+        "advance": 2.3474,
+        "save": 0.5176,
+        "pass": 0.9193
+      }
+    },
+    {
+      "name": "Evolved-4-27",
+      "weights": {
+        "economy": 1.1294,
+        "land": 2.2569,
+        "defense": 1.015,
+        "risk": 1.8841,
+        "city": 4.2535,
+        "siege": 1.6761,
+        "naval": 0.2029,
+        "stock": 1.2329,
+        "disrupt": 0.8825,
+        "threat": 1.0159,
+        "advance": 0.8719,
+        "save": 0.2404,
+        "pass": 1.7382
+      }
+    },
+    {
+      "name": "Evolved-4-37",
+      "weights": {
+        "economy": 0.8089,
+        "land": 1.0509,
+        "defense": 0.6375,
+        "risk": 1.3523,
+        "city": 4.2447,
+        "siege": 0.7263,
+        "naval": 0.4318,
+        "stock": 0.456,
+        "disrupt": 2.0361,
+        "threat": 1.9638,
+        "advance": 1.1482,
+        "save": 1.3128,
+        "pass": 0.3372
+      }
+    },
+    {
+      "name": "Evolved-4-55",
+      "weights": {
+        "economy": 1.827,
+        "land": 4.0021,
+        "defense": 0.292,
+        "risk": 0.214,
+        "city": 5,
+        "siege": 0.9129,
+        "naval": 0.3744,
+        "stock": 1.1061,
+        "disrupt": 0.3836,
+        "threat": 0.9036,
+        "advance": 1.2068,
+        "save": 2.8871,
+        "pass": 0.8998
+      }
+    },
+    {
+      "name": "Evolved-4-71",
+      "weights": {
+        "economy": 0.9415,
+        "land": 2.1874,
+        "defense": 0.638,
+        "risk": 0.3748,
+        "city": 4.269,
+        "siege": 1.3254,
+        "naval": 1.0202,
+        "stock": 3.2902,
+        "disrupt": 0.8324,
+        "threat": 1.2691,
+        "advance": 1.0114,
+        "save": 0.9774,
+        "pass": 0.4907
+      }
+    },
+    {
+      "name": "Evolved-4-83",
+      "weights": {
+        "economy": 1.8732,
+        "land": 2.1781,
+        "defense": 0.9408,
+        "risk": 0.95,
+        "city": 3.7319,
+        "siege": 0.703,
+        "naval": 0.3138,
+        "stock": 0.2511,
+        "disrupt": 1.3958,
+        "threat": 0.6283,
+        "advance": 0.3672,
+        "save": 0.4893,
+        "pass": 0.1785
+      }
+    },
+    {
+      "name": "Evolved-4-5",
+      "weights": {
+        "economy": 3.323,
+        "land": 0.5364,
+        "defense": 0.4301,
+        "risk": 0.4913,
+        "city": 1.8045,
+        "siege": 0.6387,
+        "naval": 0.4876,
+        "stock": 0.8897,
+        "disrupt": 0.421,
+        "threat": 1.6279,
+        "advance": 1.0629,
+        "save": 0.4405,
+        "pass": 1.0024
+      }
+    },
+    {
+      "name": "Evolved-4-19",
+      "weights": {
+        "economy": 0.5668,
+        "land": 2.4942,
+        "defense": 1.3774,
+        "risk": 0.6495,
+        "city": 4.1704,
+        "siege": 0.6061,
+        "naval": 1.2586,
+        "stock": 0.6027,
+        "disrupt": 2.7364,
+        "threat": 0.7336,
+        "advance": 1.2047,
+        "save": 1.3859,
+        "pass": 1.804
+      }
+    }
+  ]
+}
