@@ -39,6 +39,7 @@ function stats(p,income=null,horseCount=null){let v=income||p.resources,keys=gam
 function safe(fn){return ()=>{try{$("boardError").textContent="";fn()}catch(e){$("boardError").textContent=e.message}}}
 function info(){enter("info")}
 function returnSetup(force=false){if(!force&&game&&game.phase!=="victory"&&!window.confirm("End this game? Progress will be lost."))return;game=null;previewMap=null;show("setup")}
+function endGame(){if(!game||["victory","abandoned"].includes(game.phase)){returnSetup(true);return}if(!window.confirm("End this game and view your defeat and statistics?"))return;clearTimeout(aiTimer);clearTimeout(flashTimer);result=null;flash=-1;Conquest.abandon(game);postDismissed=false;resetMenu();render()}
 function regenerate(){makePreview()}
 function redistribute(){if(previewRules.complexity==="beginner")return;LOC.distribute(previewMap,previewMap.settings.abundance,randomSeed());render()}
 function startGame(){resetPostgame();game=Game.create(previewMap,previewRules);resetMenu();render();schedule()}
@@ -92,7 +93,7 @@ function select(id){
  if(!game){selected=id;render();return}
  if(result)return;
  message="";let t=game.territories[id];if(menu==="info"||menu.startsWith("info-")){selected=id;menu="info-territory";render();return}
- if(!human()||["production","interlude","yearend","victory"].includes(game.phase))return;
+ if(!human()||["production","interlude","yearend","victory","abandoned"].includes(game.phase))return;
  if(!t){if(["draft","stockpile"].includes(game.phase)||["attack-target","build-target","ship-source","relocate"].includes(menu)){selected=-1;render()}return}
  if(["draft","stockpile"].includes(game.phase)){if(!Game.legal(game,id)){selected=-1;message=game.phase==="draft"?"CHOOSE UNCLAIMED LAND":"CHOOSE YOUR OWN LAND"}else selected=id}
  else if(menu==="build-target"){if(!buildChoices(kind,id).length){message="CANNOT BUILD HERE";selected=-1}else{selected=id;choice=0;menu="build-pay"}}
@@ -124,7 +125,7 @@ function render(){
  if(result){title=result.title;p=game.players[result.player];rows=result.rows||[];resourceDisplay=result.stats||null}
  else if(!game){rows=[[B("PROCEED",startGame)],[],[previewRules.complexity!=="beginner"?B("REDISTRIBUTE",redistribute):button("REDISTRIBUTE",null,"#505050"),B("NEW MAP",regenerate),B("GAME OPTIONS",returnSetup)]]}
  else if(menu==="info"){
-  title="SCOUTING REPORT";rows=[[B("FORCE COUNT",()=>enter("info-force")),B("STOCKPILES",()=>enter("info-stock"))],[B("TERRITORY INFO",()=>enter("info-territory")),B("GAME RULES",()=>enter("info-rules"))],[B("END GAME",returnSetup),exit]]
+  title="SCOUTING REPORT";rows=[[B("FORCE COUNT",()=>enter("info-force")),B("STOCKPILES",()=>enter("info-stock"))],[B("TERRITORY INFO",()=>enter("info-territory")),B("GAME RULES",()=>enter("info-rules"))],[B("END GAME",endGame),exit]]
  }else if(menu==="info-territory"){
   title="TERRITORY INFO";let t=game.territories[selected];rows=t?[[("T"+(t.id+1)+" "+game.players[t.owner]?.name+" "+(t.resource||"EMPTY")).replace("undefined","UNCLAIMED")],[["city","horse","weapon"].filter(k=>t[k]).join(" ")+" "+(t.boats.length?"BOATS "+t.boats.length:"")],[B("BACK",info),exit]]:[["TAP A TERRITORY"],[],[B("BACK",info),exit]]
  }else if(menu==="info-force"||menu==="info-stock"){
@@ -132,6 +133,7 @@ function render(){
   if(menu==="info-stock"){resourceDisplay={values:stats(q),color:q.color,y:13,scale:1};rows=[[],[q.name+" STOCKPILE "+(q.stockpile===null?"NONE":q.stockpile+1)],[B("NEXT PLAYER",()=>{choice++;render()}),B("BACK",info),exit]]}
   else rows=[[q.name+" LAND "+own.length+" CITY "+own.filter(t=>t.city).length],["HORSE "+own.filter(t=>t.horse).length+" WEAPON "+own.filter(t=>t.weapon).length+" BOAT "+own.reduce((n,t)=>n+t.boats.length,0)],[B("NEXT PLAYER",()=>{choice++;render()}),B("BACK",info),exit]]
  }else if(menu==="info-rules"){title="GAME RULES";rows=game.rules.cities==="all"?[["WIN = ALL TERRITORIES"],["CHANCE = "+game.rules.chance],[B("BACK",info),exit]]:[["YEAR "+game.year+"   WIN = "+game.rules.cities+" CITIES"],["CHANCE = "+game.rules.chance],[B("BACK",info),exit]]}
+ else if(game.phase==="abandoned"){p=game.players[game.abandonedBy];title="CAMPAIGN ENDED";rows=[["DEFEAT - GAME ENDED EARLY"],["YEAR "+game.year],[B("GAME STATS",()=>openPostgame(1)),B("NEW GAME",()=>returnSetup(true)),I]]}
  else if(game.phase==="victory"){let winner=game.players[game.combat.winner];p=winner;rows=[[winner.name+" VICTORIOUS"],["YEAR "+game.year],[B("GAME STATS",()=>openPostgame(1)),B("NEW GAME",()=>returnSetup()),I]]}
  else if(game.phase==="yearend"){rows=[["YEAR "+game.year+" COMPLETE"],[],[B("NEXT YEAR",()=>{Conquest.next(game);advance()}),I]]}
  else if(game.phase==="production"||game.phase==="interlude"){title="PRODUCTION";rows=[[],["PRODUCTION..."],[]]}
@@ -185,7 +187,7 @@ function apply(id){let p=game.activePlayer,stock=game.phase==="stockpile";Game.m
 function doShip(a){let p=game.activePlayer;Conquest.ship(game,a);if(a.kind==="pass")advance();else showResult("SHIPMENT",p,[[],[a.kind==="horse"?"HORSE"+(a.weapon!=null?" + WEAPON":"")+(a.catapult!=null?" + CATAPULT":"")+" MOVED":shipDescription(a)+" MOVED"],[]],650,a.to)}
 function doAttack(a){let p=game.activePlayer;Conquest.attack(game,a.id,a.horse,a.weapon,a.boat??null,a.sea??null,a.catapult??null);let last=game.combat.last;showResult("CONQUEST",p,[[button("ATT = "+a.attack,null,game.players[p].color),button("DEF = "+a.defense,null,game.players[last.defender].color)],[last.win?"ATTACK SUCCEEDS":"ATTACK FAILS"],last.destroyed?.length?["SIEGE HIT "+last.destroyed.length+" TERRITORIES"]:[]],1000,a.id)}
 function harvest(){let p=game.activePlayer;Economy.harvest(game);let r=game.economy.lastHarvest;showResult("PRODUCTION",p,[],1250,-1,{values:stats(game.players[p],r.income,r.horses.length),color:game.players[p].color,y:18,scale:2})}
-function schedule(){clearTimeout(aiTimer);if(screen!=="board"||!game||result||postState||game.phase==="victory")return;
+function schedule(){clearTimeout(aiTimer);if(screen!=="board"||!game||result||postState||["victory","abandoned"].includes(game.phase))return;
  if(game.phase==="yearend"){if(!game.players.some(p=>p.human&&game.territories.some(t=>t.owner===p.id)))aiTimer=setTimeout(()=>{if(screen==="board"&&game?.phase==="yearend"&&!postState){Conquest.next(game);advance()}},moveDelay(1000));return}
  if(game.phase==="production"){aiTimer=setTimeout(()=>{try{harvest()}catch(e){$("boardError").textContent=e.message}},moveDelay(350));return}
  if(game.phase==="interlude"){aiTimer=setTimeout(()=>{try{Conquest.beginShipment(game);advance()}catch(e){$("boardError").textContent=e.message}},moveDelay(250));return}
@@ -204,7 +206,7 @@ function closePostgame(){clearTimeout(postTimer);postTimer=null;postState=null;$
 function openPostgame(page=0,eliminated=[]){clearTimeout(aiTimer);clearTimeout(postTimer);PixelPanel.cancel();postState={page,frame:page===0?0:6,eliminated};postReport=Postgame.summarize(game);draw();drawPostgame();animatePostgame()}
 function checkPostgame(){
  if(postState){drawPostgame();return true}
- if(game.phase==="victory"&&!postDismissed){openPostgame();return true}
+ if(["victory","abandoned"].includes(game.phase)&&!postDismissed){openPostgame();return true}
  if(["conquest","yearend","development","production","shipment","interlude"].includes(game.phase)&&game.phase!=="victory"){
   let out=game.players.filter(p=>p.human&&!seenEliminated.has(p.id)&&!game.territories.some(t=>t.owner===p.id)).map(p=>p.id);
   if(out.length){out.forEach(i=>seenEliminated.add(i));openPostgame(0,out);return true}
@@ -228,7 +230,7 @@ function drawPostgame(){
  if(!postState)return;
  $("postgame").hidden=false;let pc=$("postCanvas"),ph=$("postHits"),actions=Postgame.render(pc.getContext("2d"),game,postState,canvas,postReport);
  ph.replaceChildren();for(let a of actions){let b=document.createElement("button");b.type="button";b.className="pixel-hit";b.setAttribute("aria-label",a.label);b.title=a.label;b.style.left=100*a.x/304+"%";b.style.top=100*a.y/220+"%";b.style.width=100*a.w/304+"%";b.style.height=100*a.h/220+"%";TapAction.bind(b,()=>postAction(a.action));ph.append(b)}
- $("postStatus").textContent=postState.eliminated.length?"Eliminated. Watch game or new game.":postState.page===0?game.players[game.combat.winner].name+" victorious. Tap to continue.":"Game statistics page "+postState.page+" of "+Postgame.LAST_PAGE;
+ $("postStatus").textContent=postState.eliminated.length?"Eliminated. Watch game or new game.":postState.page===0?(game.phase==="abandoned"?"Defeat. Game ended early. Tap to continue.":game.players[game.combat.winner].name+" victorious. Tap to continue."):"Game statistics page "+postState.page+" of "+Postgame.LAST_PAGE;
 }
 TapAction.bind($("postCanvas"),()=>postAction("next"));
 
