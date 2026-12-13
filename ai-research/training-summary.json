@@ -1,0 +1,8802 @@
+{
+  "config": {
+    "count": 50,
+    "water": "small",
+    "islands": "none",
+    "boundary": false,
+    "shape": "irregular",
+    "abundance": "high",
+    "complexity": "expert",
+    "chance": "high",
+    "cities": 6,
+    "startingTerritories": "random",
+    "maxYears": 40
+  },
+  "games": 13200,
+  "finished": 13200,
+  "mapCount": 100,
+  "leaderboard": [
+    {
+      "name": "City Builder",
+      "games": 2200,
+      "wins": 1702,
+      "draws": 0,
+      "rank": 2698,
+      "winYears": 5360,
+      "land": 54350,
+      "cities": 17883,
+      "production": 173097,
+      "attacks": 11367,
+      "battleWins": 7161,
+      "expected": 7257.972623237762,
+      "sieges": 0,
+      "siegeWins": 0,
+      "catapultsBuilt": 0,
+      "catapultsLost": 0,
+      "unitsLost": 2653,
+      "cityDestroyed": 0,
+      "winRate": 0.7736363636363637,
+      "ci95": [
+        0.7463636363636363,
+        0.7981818181818182
+      ],
+      "elo": 1744,
+      "meanRank": 1.2263636363636363,
+      "meanWinYears": 3.1492361927144534,
+      "vsBaseline": {
+        "games": 200,
+        "wins": 129,
+        "draws": 0
+      }
+    },
+    {
+      "name": "Economic",
+      "games": 2200,
+      "wins": 1545,
+      "draws": 0,
+      "rank": 2855,
+      "winYears": 4978,
+      "land": 55407,
+      "cities": 16411,
+      "production": 180002,
+      "attacks": 12039,
+      "battleWins": 8338,
+      "expected": 8249.38640757448,
+      "sieges": 2,
+      "siegeWins": 1,
+      "catapultsBuilt": 2,
+      "catapultsLost": 0,
+      "unitsLost": 1266,
+      "cityDestroyed": 2,
+      "winRate": 0.7022727272727273,
+      "ci95": [
+        0.6804545454545454,
+        0.725
+      ],
+      "elo": 1682,
+      "meanRank": 1.2977272727272726,
+      "meanWinYears": 3.2220064724919095,
+      "vsBaseline": {
+        "games": 200,
+        "wins": 107,
+        "draws": 0
+      }
+    },
+    {
+      "name": "Strategic",
+      "games": 2200,
+      "wins": 1388,
+      "draws": 0,
+      "rank": 3012,
+      "winYears": 4536,
+      "land": 55603,
+      "cities": 14951,
+      "production": 178891,
+      "attacks": 12183,
+      "battleWins": 8452,
+      "expected": 8474.896410697695,
+      "sieges": 11,
+      "siegeWins": 8,
+      "catapultsBuilt": 5,
+      "catapultsLost": 0,
+      "unitsLost": 1657,
+      "cityDestroyed": 11,
+      "winRate": 0.6309090909090909,
+      "ci95": [
+        0.6095454545454545,
+        0.6527272727272727
+      ],
+      "elo": 1625,
+      "meanRank": 1.3690909090909091,
+      "meanWinYears": 3.2680115273775217,
+      "vsBaseline": {
+        "games": 200,
+        "wins": 96,
+        "draws": 0
+      }
+    },
+    {
+      "name": "Baseline",
+      "games": 2200,
+      "wins": 1337,
+      "draws": 0,
+      "rank": 3063,
+      "winYears": 4349,
+      "land": 55300,
+      "cities": 14864,
+      "production": 189934,
+      "attacks": 12473,
+      "battleWins": 8486,
+      "expected": 8450.242470915053,
+      "sieges": 484,
+      "siegeWins": 358,
+      "catapultsBuilt": 188,
+      "catapultsLost": 84,
+      "unitsLost": 808,
+      "cityDestroyed": 253,
+      "winRate": 0.6077272727272728,
+      "ci95": [
+        0.5736363636363636,
+        0.6422727272727272
+      ],
+      "elo": 1608,
+      "meanRank": 1.3922727272727273,
+      "meanWinYears": 3.2528047868362004,
+      "vsBaseline": null
+    },
+    {
+      "name": "Disruptor",
+      "games": 2200,
+      "wins": 1334,
+      "draws": 0,
+      "rank": 3066,
+      "winYears": 4349,
+      "land": 55743,
+      "cities": 14265,
+      "production": 182008,
+      "attacks": 12173,
+      "battleWins": 8465,
+      "expected": 8369.810571160731,
+      "sieges": 85,
+      "siegeWins": 73,
+      "catapultsBuilt": 35,
+      "catapultsLost": 4,
+      "unitsLost": 1038,
+      "cityDestroyed": 68,
+      "winRate": 0.6063636363636363,
+      "ci95": [
+        0.585,
+        0.6295454545454545
+      ],
+      "elo": 1607,
+      "meanRank": 1.3936363636363636,
+      "meanWinYears": 3.260119940029985,
+      "vsBaseline": {
+        "games": 200,
+        "wins": 91,
+        "draws": 0
+      }
+    },
+    {
+      "name": "Aggressive",
+      "games": 2200,
+      "wins": 1245,
+      "draws": 0,
+      "rank": 3155,
+      "winYears": 4271,
+      "land": 55975,
+      "cities": 13731,
+      "production": 188655,
+      "attacks": 12758,
+      "battleWins": 9008,
+      "expected": 8908.483468665996,
+      "sieges": 60,
+      "siegeWins": 41,
+      "catapultsBuilt": 28,
+      "catapultsLost": 4,
+      "unitsLost": 2637,
+      "cityDestroyed": 40,
+      "winRate": 0.5659090909090909,
+      "ci95": [
+        0.5436363636363636,
+        0.5890909090909091
+      ],
+      "elo": 1576,
+      "meanRank": 1.434090909090909,
+      "meanWinYears": 3.4305220883534138,
+      "vsBaseline": {
+        "games": 200,
+        "wins": 96,
+        "draws": 0
+      }
+    },
+    {
+      "name": "Naval",
+      "games": 2200,
+      "wins": 1042,
+      "draws": 0,
+      "rank": 3358,
+      "winYears": 3734,
+      "land": 56053,
+      "cities": 12878,
+      "production": 192308,
+      "attacks": 13093,
+      "battleWins": 9182,
+      "expected": 9120.002468992903,
+      "sieges": 56,
+      "siegeWins": 46,
+      "catapultsBuilt": 24,
+      "catapultsLost": 7,
+      "unitsLost": 1125,
+      "cityDestroyed": 33,
+      "winRate": 0.47363636363636363,
+      "ci95": [
+        0.44681818181818184,
+        0.5004545454545455
+      ],
+      "elo": 1507,
+      "meanRank": 1.5263636363636364,
+      "meanWinYears": 3.5834932821497123,
+      "vsBaseline": {
+        "games": 200,
+        "wins": 78,
+        "draws": 0
+      }
+    },
+    {
+      "name": "Siege Master",
+      "games": 2200,
+      "wins": 970,
+      "draws": 0,
+      "rank": 3430,
+      "winYears": 3462,
+      "land": 55721,
+      "cities": 12407,
+      "production": 192890,
+      "attacks": 12944,
+      "battleWins": 8958,
+      "expected": 8977.86946480354,
+      "sieges": 75,
+      "siegeWins": 48,
+      "catapultsBuilt": 38,
+      "catapultsLost": 10,
+      "unitsLost": 833,
+      "cityDestroyed": 60,
+      "winRate": 0.4409090909090909,
+      "ci95": [
+        0.4168181818181818,
+        0.4640909090909091
+      ],
+      "elo": 1482,
+      "meanRank": 1.559090909090909,
+      "meanWinYears": 3.569072164948454,
+      "vsBaseline": {
+        "games": 200,
+        "wins": 72,
+        "draws": 0
+      }
+    },
+    {
+      "name": "Expansionist",
+      "games": 2200,
+      "wins": 931,
+      "draws": 0,
+      "rank": 3469,
+      "winYears": 3526,
+      "land": 56297,
+      "cities": 12459,
+      "production": 197879,
+      "attacks": 13450,
+      "battleWins": 9564,
+      "expected": 9613.652197466377,
+      "sieges": 45,
+      "siegeWins": 33,
+      "catapultsBuilt": 23,
+      "catapultsLost": 4,
+      "unitsLost": 1887,
+      "cityDestroyed": 18,
+      "winRate": 0.42318181818181816,
+      "ci95": [
+        0.4022727272727273,
+        0.4445454545454545
+      ],
+      "elo": 1468,
+      "meanRank": 1.576818181818182,
+      "meanWinYears": 3.787325456498389,
+      "vsBaseline": {
+        "games": 200,
+        "wins": 66,
+        "draws": 0
+      }
+    },
+    {
+      "name": "Conservative",
+      "games": 2200,
+      "wins": 913,
+      "draws": 0,
+      "rank": 3487,
+      "winYears": 3138,
+      "land": 53686,
+      "cities": 12818,
+      "production": 182447,
+      "attacks": 9592,
+      "battleWins": 6987,
+      "expected": 7038.608163754227,
+      "sieges": 17,
+      "siegeWins": 15,
+      "catapultsBuilt": 10,
+      "catapultsLost": 1,
+      "unitsLost": 218,
+      "cityDestroyed": 10,
+      "winRate": 0.415,
+      "ci95": [
+        0.3859090909090909,
+        0.4440909090909091
+      ],
+      "elo": 1462,
+      "meanRank": 1.585,
+      "meanWinYears": 3.4370208105147864,
+      "vsBaseline": {
+        "games": 200,
+        "wins": 63,
+        "draws": 0
+      }
+    },
+    {
+      "name": "Defensive",
+      "games": 2200,
+      "wins": 754,
+      "draws": 0,
+      "rank": 3646,
+      "winYears": 3108,
+      "land": 56730,
+      "cities": 11409,
+      "production": 194685,
+      "attacks": 13915,
+      "battleWins": 9960,
+      "expected": 9877.441029432832,
+      "sieges": 11,
+      "siegeWins": 7,
+      "catapultsBuilt": 8,
+      "catapultsLost": 0,
+      "unitsLost": 689,
+      "cityDestroyed": 10,
+      "winRate": 0.3427272727272727,
+      "ci95": [
+        0.315,
+        0.37272727272727274
+      ],
+      "elo": 1402,
+      "meanRank": 1.6572727272727272,
+      "meanWinYears": 4.122015915119364,
+      "vsBaseline": {
+        "games": 200,
+        "wins": 58,
+        "draws": 0
+      }
+    },
+    {
+      "name": "Random",
+      "games": 2200,
+      "wins": 39,
+      "draws": 0,
+      "rank": 4361,
+      "winYears": 215,
+      "land": 49135,
+      "cities": 3874,
+      "production": 130449,
+      "attacks": 7560,
+      "battleWins": 3366,
+      "expected": 3474.5188732457773,
+      "sieges": 0,
+      "siegeWins": 0,
+      "catapultsBuilt": 0,
+      "catapultsLost": 0,
+      "unitsLost": 3498,
+      "cityDestroyed": 0,
+      "winRate": 0.017727272727272727,
+      "ci95": [
+        0.011363636363636364,
+        0.024545454545454544
+      ],
+      "elo": 837,
+      "meanRank": 1.9822727272727272,
+      "meanWinYears": 5.512820512820513,
+      "vsBaseline": {
+        "games": 200,
+        "wins": 7,
+        "draws": 0
+      }
+    }
+  ],
+  "matrix": {
+    "Baseline": {
+      "Random": {
+        "games": 200,
+        "wins": 193,
+        "draws": 0
+      },
+      "Economic": {
+        "games": 200,
+        "wins": 93,
+        "draws": 0
+      },
+      "Expansionist": {
+        "games": 200,
+        "wins": 134,
+        "draws": 0
+      },
+      "Defensive": {
+        "games": 200,
+        "wins": 142,
+        "draws": 0
+      },
+      "Aggressive": {
+        "games": 200,
+        "wins": 104,
+        "draws": 0
+      },
+      "Conservative": {
+        "games": 200,
+        "wins": 137,
+        "draws": 0
+      },
+      "Siege Master": {
+        "games": 200,
+        "wins": 128,
+        "draws": 0
+      },
+      "Naval": {
+        "games": 200,
+        "wins": 122,
+        "draws": 0
+      },
+      "City Builder": {
+        "games": 200,
+        "wins": 71,
+        "draws": 0
+      },
+      "Disruptor": {
+        "games": 200,
+        "wins": 109,
+        "draws": 0
+      },
+      "Strategic": {
+        "games": 200,
+        "wins": 104,
+        "draws": 0
+      }
+    },
+    "Random": {
+      "Baseline": {
+        "games": 200,
+        "wins": 7,
+        "draws": 0
+      },
+      "Economic": {
+        "games": 200,
+        "wins": 1,
+        "draws": 0
+      },
+      "Expansionist": {
+        "games": 200,
+        "wins": 7,
+        "draws": 0
+      },
+      "Defensive": {
+        "games": 200,
+        "wins": 8,
+        "draws": 0
+      },
+      "Aggressive": {
+        "games": 200,
+        "wins": 1,
+        "draws": 0
+      },
+      "Conservative": {
+        "games": 200,
+        "wins": 3,
+        "draws": 0
+      },
+      "Siege Master": {
+        "games": 200,
+        "wins": 8,
+        "draws": 0
+      },
+      "Naval": {
+        "games": 200,
+        "wins": 3,
+        "draws": 0
+      },
+      "City Builder": {
+        "games": 200,
+        "wins": 0,
+        "draws": 0
+      },
+      "Disruptor": {
+        "games": 200,
+        "wins": 1,
+        "draws": 0
+      },
+      "Strategic": {
+        "games": 200,
+        "wins": 0,
+        "draws": 0
+      }
+    },
+    "Economic": {
+      "Baseline": {
+        "games": 200,
+        "wins": 107,
+        "draws": 0
+      },
+      "Random": {
+        "games": 200,
+        "wins": 199,
+        "draws": 0
+      },
+      "Expansionist": {
+        "games": 200,
+        "wins": 160,
+        "draws": 0
+      },
+      "Defensive": {
+        "games": 200,
+        "wins": 176,
+        "draws": 0
+      },
+      "Aggressive": {
+        "games": 200,
+        "wins": 132,
+        "draws": 0
+      },
+      "Conservative": {
+        "games": 200,
+        "wins": 156,
+        "draws": 0
+      },
+      "Siege Master": {
+        "games": 200,
+        "wins": 156,
+        "draws": 0
+      },
+      "Naval": {
+        "games": 200,
+        "wins": 146,
+        "draws": 0
+      },
+      "City Builder": {
+        "games": 200,
+        "wins": 78,
+        "draws": 0
+      },
+      "Disruptor": {
+        "games": 200,
+        "wins": 123,
+        "draws": 0
+      },
+      "Strategic": {
+        "games": 200,
+        "wins": 112,
+        "draws": 0
+      }
+    },
+    "Expansionist": {
+      "Baseline": {
+        "games": 200,
+        "wins": 66,
+        "draws": 0
+      },
+      "Random": {
+        "games": 200,
+        "wins": 193,
+        "draws": 0
+      },
+      "Economic": {
+        "games": 200,
+        "wins": 40,
+        "draws": 0
+      },
+      "Defensive": {
+        "games": 200,
+        "wins": 121,
+        "draws": 0
+      },
+      "Aggressive": {
+        "games": 200,
+        "wins": 69,
+        "draws": 0
+      },
+      "Conservative": {
+        "games": 200,
+        "wins": 98,
+        "draws": 0
+      },
+      "Siege Master": {
+        "games": 200,
+        "wins": 110,
+        "draws": 0
+      },
+      "Naval": {
+        "games": 200,
+        "wins": 83,
+        "draws": 0
+      },
+      "City Builder": {
+        "games": 200,
+        "wins": 32,
+        "draws": 0
+      },
+      "Disruptor": {
+        "games": 200,
+        "wins": 62,
+        "draws": 0
+      },
+      "Strategic": {
+        "games": 200,
+        "wins": 57,
+        "draws": 0
+      }
+    },
+    "Defensive": {
+      "Baseline": {
+        "games": 200,
+        "wins": 58,
+        "draws": 0
+      },
+      "Random": {
+        "games": 200,
+        "wins": 192,
+        "draws": 0
+      },
+      "Economic": {
+        "games": 200,
+        "wins": 24,
+        "draws": 0
+      },
+      "Expansionist": {
+        "games": 200,
+        "wins": 79,
+        "draws": 0
+      },
+      "Aggressive": {
+        "games": 200,
+        "wins": 54,
+        "draws": 0
+      },
+      "Conservative": {
+        "games": 200,
+        "wins": 83,
+        "draws": 0
+      },
+      "Siege Master": {
+        "games": 200,
+        "wins": 78,
+        "draws": 0
+      },
+      "Naval": {
+        "games": 200,
+        "wins": 78,
+        "draws": 0
+      },
+      "City Builder": {
+        "games": 200,
+        "wins": 18,
+        "draws": 0
+      },
+      "Disruptor": {
+        "games": 200,
+        "wins": 48,
+        "draws": 0
+      },
+      "Strategic": {
+        "games": 200,
+        "wins": 42,
+        "draws": 0
+      }
+    },
+    "Aggressive": {
+      "Baseline": {
+        "games": 200,
+        "wins": 96,
+        "draws": 0
+      },
+      "Random": {
+        "games": 200,
+        "wins": 199,
+        "draws": 0
+      },
+      "Economic": {
+        "games": 200,
+        "wins": 68,
+        "draws": 0
+      },
+      "Expansionist": {
+        "games": 200,
+        "wins": 131,
+        "draws": 0
+      },
+      "Defensive": {
+        "games": 200,
+        "wins": 146,
+        "draws": 0
+      },
+      "Conservative": {
+        "games": 200,
+        "wins": 128,
+        "draws": 0
+      },
+      "Siege Master": {
+        "games": 200,
+        "wins": 128,
+        "draws": 0
+      },
+      "Naval": {
+        "games": 200,
+        "wins": 115,
+        "draws": 0
+      },
+      "City Builder": {
+        "games": 200,
+        "wins": 56,
+        "draws": 0
+      },
+      "Disruptor": {
+        "games": 200,
+        "wins": 94,
+        "draws": 0
+      },
+      "Strategic": {
+        "games": 200,
+        "wins": 84,
+        "draws": 0
+      }
+    },
+    "Conservative": {
+      "Baseline": {
+        "games": 200,
+        "wins": 63,
+        "draws": 0
+      },
+      "Random": {
+        "games": 200,
+        "wins": 197,
+        "draws": 0
+      },
+      "Economic": {
+        "games": 200,
+        "wins": 44,
+        "draws": 0
+      },
+      "Expansionist": {
+        "games": 200,
+        "wins": 102,
+        "draws": 0
+      },
+      "Defensive": {
+        "games": 200,
+        "wins": 117,
+        "draws": 0
+      },
+      "Aggressive": {
+        "games": 200,
+        "wins": 72,
+        "draws": 0
+      },
+      "Siege Master": {
+        "games": 200,
+        "wins": 84,
+        "draws": 0
+      },
+      "Naval": {
+        "games": 200,
+        "wins": 84,
+        "draws": 0
+      },
+      "City Builder": {
+        "games": 200,
+        "wins": 30,
+        "draws": 0
+      },
+      "Disruptor": {
+        "games": 200,
+        "wins": 64,
+        "draws": 0
+      },
+      "Strategic": {
+        "games": 200,
+        "wins": 56,
+        "draws": 0
+      }
+    },
+    "Siege Master": {
+      "Baseline": {
+        "games": 200,
+        "wins": 72,
+        "draws": 0
+      },
+      "Random": {
+        "games": 200,
+        "wins": 192,
+        "draws": 0
+      },
+      "Economic": {
+        "games": 200,
+        "wins": 44,
+        "draws": 0
+      },
+      "Expansionist": {
+        "games": 200,
+        "wins": 90,
+        "draws": 0
+      },
+      "Defensive": {
+        "games": 200,
+        "wins": 122,
+        "draws": 0
+      },
+      "Aggressive": {
+        "games": 200,
+        "wins": 72,
+        "draws": 0
+      },
+      "Conservative": {
+        "games": 200,
+        "wins": 116,
+        "draws": 0
+      },
+      "Naval": {
+        "games": 200,
+        "wins": 91,
+        "draws": 0
+      },
+      "City Builder": {
+        "games": 200,
+        "wins": 38,
+        "draws": 0
+      },
+      "Disruptor": {
+        "games": 200,
+        "wins": 66,
+        "draws": 0
+      },
+      "Strategic": {
+        "games": 200,
+        "wins": 67,
+        "draws": 0
+      }
+    },
+    "Naval": {
+      "Baseline": {
+        "games": 200,
+        "wins": 78,
+        "draws": 0
+      },
+      "Random": {
+        "games": 200,
+        "wins": 197,
+        "draws": 0
+      },
+      "Economic": {
+        "games": 200,
+        "wins": 54,
+        "draws": 0
+      },
+      "Expansionist": {
+        "games": 200,
+        "wins": 117,
+        "draws": 0
+      },
+      "Defensive": {
+        "games": 200,
+        "wins": 122,
+        "draws": 0
+      },
+      "Aggressive": {
+        "games": 200,
+        "wins": 85,
+        "draws": 0
+      },
+      "Conservative": {
+        "games": 200,
+        "wins": 116,
+        "draws": 0
+      },
+      "Siege Master": {
+        "games": 200,
+        "wins": 109,
+        "draws": 0
+      },
+      "City Builder": {
+        "games": 200,
+        "wins": 38,
+        "draws": 0
+      },
+      "Disruptor": {
+        "games": 200,
+        "wins": 69,
+        "draws": 0
+      },
+      "Strategic": {
+        "games": 200,
+        "wins": 57,
+        "draws": 0
+      }
+    },
+    "City Builder": {
+      "Baseline": {
+        "games": 200,
+        "wins": 129,
+        "draws": 0
+      },
+      "Random": {
+        "games": 200,
+        "wins": 200,
+        "draws": 0
+      },
+      "Economic": {
+        "games": 200,
+        "wins": 122,
+        "draws": 0
+      },
+      "Expansionist": {
+        "games": 200,
+        "wins": 168,
+        "draws": 0
+      },
+      "Defensive": {
+        "games": 200,
+        "wins": 182,
+        "draws": 0
+      },
+      "Aggressive": {
+        "games": 200,
+        "wins": 144,
+        "draws": 0
+      },
+      "Conservative": {
+        "games": 200,
+        "wins": 170,
+        "draws": 0
+      },
+      "Siege Master": {
+        "games": 200,
+        "wins": 162,
+        "draws": 0
+      },
+      "Naval": {
+        "games": 200,
+        "wins": 162,
+        "draws": 0
+      },
+      "Disruptor": {
+        "games": 200,
+        "wins": 133,
+        "draws": 0
+      },
+      "Strategic": {
+        "games": 200,
+        "wins": 130,
+        "draws": 0
+      }
+    },
+    "Disruptor": {
+      "Baseline": {
+        "games": 200,
+        "wins": 91,
+        "draws": 0
+      },
+      "Random": {
+        "games": 200,
+        "wins": 199,
+        "draws": 0
+      },
+      "Economic": {
+        "games": 200,
+        "wins": 77,
+        "draws": 0
+      },
+      "Expansionist": {
+        "games": 200,
+        "wins": 138,
+        "draws": 0
+      },
+      "Defensive": {
+        "games": 200,
+        "wins": 152,
+        "draws": 0
+      },
+      "Aggressive": {
+        "games": 200,
+        "wins": 106,
+        "draws": 0
+      },
+      "Conservative": {
+        "games": 200,
+        "wins": 136,
+        "draws": 0
+      },
+      "Siege Master": {
+        "games": 200,
+        "wins": 134,
+        "draws": 0
+      },
+      "Naval": {
+        "games": 200,
+        "wins": 131,
+        "draws": 0
+      },
+      "City Builder": {
+        "games": 200,
+        "wins": 67,
+        "draws": 0
+      },
+      "Strategic": {
+        "games": 200,
+        "wins": 103,
+        "draws": 0
+      }
+    },
+    "Strategic": {
+      "Baseline": {
+        "games": 200,
+        "wins": 96,
+        "draws": 0
+      },
+      "Random": {
+        "games": 200,
+        "wins": 200,
+        "draws": 0
+      },
+      "Economic": {
+        "games": 200,
+        "wins": 88,
+        "draws": 0
+      },
+      "Expansionist": {
+        "games": 200,
+        "wins": 143,
+        "draws": 0
+      },
+      "Defensive": {
+        "games": 200,
+        "wins": 158,
+        "draws": 0
+      },
+      "Aggressive": {
+        "games": 200,
+        "wins": 116,
+        "draws": 0
+      },
+      "Conservative": {
+        "games": 200,
+        "wins": 144,
+        "draws": 0
+      },
+      "Siege Master": {
+        "games": 200,
+        "wins": 133,
+        "draws": 0
+      },
+      "Naval": {
+        "games": 200,
+        "wins": 143,
+        "draws": 0
+      },
+      "City Builder": {
+        "games": 200,
+        "wins": 70,
+        "draws": 0
+      },
+      "Disruptor": {
+        "games": 200,
+        "wins": 97,
+        "draws": 0
+      }
+    }
+  },
+  "mapScores": [
+    {
+      "seed": "train-map-0",
+      "scores": [
+        [
+          "Economic",
+          18,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          15,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          14,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          13,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          13,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          12,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          11,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          11,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          9,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          8,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          8,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-1",
+      "scores": [
+        [
+          "City Builder",
+          21,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          18,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          17,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          13,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          12,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          12,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          11,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          9,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          7,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          7,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          5,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-2",
+      "scores": [
+        [
+          "Aggressive",
+          18,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          14,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          13,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          13,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          13,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          13,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          13,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          12,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          8,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          8,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          7,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-3",
+      "scores": [
+        [
+          "City Builder",
+          21,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          19,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          13,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          13,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          12,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          12,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          11,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          11,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          9,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          6,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          5,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-4",
+      "scores": [
+        [
+          "Economic",
+          17,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          16,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          15,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          14,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          13,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          12,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          12,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          10,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          9,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          7,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          6,
+          22,
+          0
+        ],
+        [
+          "Random",
+          1,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-5",
+      "scores": [
+        [
+          "Conservative",
+          18,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          17,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          14,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          14,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          12,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          12,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          11,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          11,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          9,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          8,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          6,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-6",
+      "scores": [
+        [
+          "City Builder",
+          18,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          17,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          16,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          16,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          14,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          10,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          10,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          9,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          8,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          7,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          7,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-7",
+      "scores": [
+        [
+          "Disruptor",
+          19,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          18,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          15,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          15,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          14,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          12,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          9,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          9,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          9,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          8,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          3,
+          22,
+          0
+        ],
+        [
+          "Random",
+          1,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-8",
+      "scores": [
+        [
+          "Baseline",
+          19,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          19,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          16,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          14,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          13,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          13,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          12,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          9,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          7,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          6,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          4,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-9",
+      "scores": [
+        [
+          "City Builder",
+          20,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          19,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          17,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          13,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          12,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          12,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          10,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          9,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          8,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          7,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          5,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-10",
+      "scores": [
+        [
+          "Defensive",
+          19,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          16,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          15,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          14,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          14,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          12,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          11,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          10,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          10,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          8,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          3,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-11",
+      "scores": [
+        [
+          "City Builder",
+          19,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          17,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          16,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          14,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          13,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          13,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          9,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          8,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          8,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          7,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          7,
+          22,
+          0
+        ],
+        [
+          "Random",
+          1,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-12",
+      "scores": [
+        [
+          "City Builder",
+          18,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          16,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          16,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          15,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          14,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          13,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          10,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          8,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          8,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          8,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          6,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-13",
+      "scores": [
+        [
+          "City Builder",
+          19,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          17,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          17,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          15,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          14,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          13,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          10,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          10,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          8,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          5,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          4,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-14",
+      "scores": [
+        [
+          "Baseline",
+          18,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          18,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          17,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          14,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          11,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          10,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          10,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          9,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          9,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          8,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          8,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-15",
+      "scores": [
+        [
+          "City Builder",
+          20,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          15,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          15,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          14,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          14,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          14,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          13,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          11,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          8,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          5,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          3,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-16",
+      "scores": [
+        [
+          "Baseline",
+          20,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          20,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          17,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          17,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          11,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          9,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          8,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          8,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          8,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          7,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          7,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-17",
+      "scores": [
+        [
+          "City Builder",
+          20,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          17,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          16,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          14,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          12,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          11,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          11,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          10,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          10,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          8,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          3,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-18",
+      "scores": [
+        [
+          "City Builder",
+          20,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          17,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          17,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          17,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          13,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          11,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          9,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          8,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          8,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          8,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          4,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-19",
+      "scores": [
+        [
+          "Disruptor",
+          19,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          16,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          14,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          13,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          12,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          12,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          11,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          10,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          9,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          9,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          7,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-20",
+      "scores": [
+        [
+          "Baseline",
+          15,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          15,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          15,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          15,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          14,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          13,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          11,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          10,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          10,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          8,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          5,
+          22,
+          0
+        ],
+        [
+          "Random",
+          1,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-21",
+      "scores": [
+        [
+          "Economic",
+          17,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          17,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          16,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          15,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          14,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          12,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          12,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          10,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          8,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          6,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          4,
+          22,
+          0
+        ],
+        [
+          "Random",
+          1,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-22",
+      "scores": [
+        [
+          "Strategic",
+          17,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          16,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          15,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          15,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          13,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          12,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          11,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          11,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          11,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          5,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          4,
+          22,
+          0
+        ],
+        [
+          "Random",
+          2,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-23",
+      "scores": [
+        [
+          "City Builder",
+          18,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          16,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          16,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          15,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          15,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          13,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          12,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          11,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          8,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          4,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          4,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-24",
+      "scores": [
+        [
+          "Economic",
+          18,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          18,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          14,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          13,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          12,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          12,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          11,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          11,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          9,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          8,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          5,
+          22,
+          0
+        ],
+        [
+          "Random",
+          1,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-25",
+      "scores": [
+        [
+          "City Builder",
+          20,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          16,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          16,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          16,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          15,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          12,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          8,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          8,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          7,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          7,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          7,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-26",
+      "scores": [
+        [
+          "Economic",
+          18,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          16,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          16,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          13,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          11,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          10,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          10,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          9,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          9,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          9,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          8,
+          22,
+          0
+        ],
+        [
+          "Random",
+          3,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-27",
+      "scores": [
+        [
+          "City Builder",
+          22,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          19,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          14,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          12,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          12,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          11,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          11,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          9,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          9,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          8,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          5,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-28",
+      "scores": [
+        [
+          "City Builder",
+          21,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          16,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          16,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          14,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          13,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          12,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          10,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          9,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          9,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          8,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          4,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-29",
+      "scores": [
+        [
+          "City Builder",
+          21,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          17,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          15,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          15,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          14,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          14,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          11,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          8,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          6,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          6,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          5,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-30",
+      "scores": [
+        [
+          "Economic",
+          21,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          19,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          18,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          15,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          13,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          11,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          9,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          7,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          7,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          6,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          4,
+          22,
+          0
+        ],
+        [
+          "Random",
+          2,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-31",
+      "scores": [
+        [
+          "City Builder",
+          19,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          18,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          17,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          17,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          13,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          11,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          9,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          8,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          8,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          6,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          6,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-32",
+      "scores": [
+        [
+          "Economic",
+          18,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          14,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          14,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          12,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          12,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          12,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          11,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          10,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          10,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          10,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          9,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-33",
+      "scores": [
+        [
+          "Strategic",
+          18,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          17,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          17,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          16,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          13,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          12,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          11,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          10,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          6,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          5,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          4,
+          22,
+          0
+        ],
+        [
+          "Random",
+          3,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-34",
+      "scores": [
+        [
+          "City Builder",
+          22,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          15,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          15,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          15,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          14,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          12,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          11,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          9,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          8,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          8,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          3,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-35",
+      "scores": [
+        [
+          "Economic",
+          18,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          17,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          17,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          16,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          15,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          12,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          10,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          9,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          8,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          6,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          4,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-36",
+      "scores": [
+        [
+          "Aggressive",
+          20,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          14,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          14,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          12,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          12,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          11,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          11,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          10,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          9,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          9,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          7,
+          22,
+          0
+        ],
+        [
+          "Random",
+          3,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-37",
+      "scores": [
+        [
+          "Strategic",
+          17,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          16,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          14,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          14,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          14,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          12,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          11,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          10,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          10,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          8,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          5,
+          22,
+          0
+        ],
+        [
+          "Random",
+          1,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-38",
+      "scores": [
+        [
+          "City Builder",
+          18,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          16,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          15,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          15,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          14,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          13,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          12,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          12,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          9,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          4,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          4,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-39",
+      "scores": [
+        [
+          "Strategic",
+          18,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          17,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          16,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          13,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          13,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          11,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          11,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          10,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          9,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          7,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          7,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-40",
+      "scores": [
+        [
+          "City Builder",
+          15,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          14,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          14,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          14,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          13,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          13,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          12,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          12,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          11,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          8,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          6,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-41",
+      "scores": [
+        [
+          "City Builder",
+          19,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          18,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          17,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          14,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          13,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          10,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          9,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          9,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          8,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          8,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          7,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-42",
+      "scores": [
+        [
+          "Economic",
+          19,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          18,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          17,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          17,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          12,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          12,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          9,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          8,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          7,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          6,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          5,
+          22,
+          0
+        ],
+        [
+          "Random",
+          2,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-43",
+      "scores": [
+        [
+          "City Builder",
+          22,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          16,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          15,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          13,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          12,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          12,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          12,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          11,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          8,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          6,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          5,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-44",
+      "scores": [
+        [
+          "Baseline",
+          18,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          18,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          16,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          15,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          13,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          12,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          12,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          11,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          8,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          7,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          2,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-45",
+      "scores": [
+        [
+          "City Builder",
+          19,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          17,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          14,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          14,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          13,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          12,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          11,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          11,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          9,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          7,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          5,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-46",
+      "scores": [
+        [
+          "City Builder",
+          21,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          19,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          14,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          13,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          13,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          13,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          12,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          9,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          9,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          7,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          2,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-47",
+      "scores": [
+        [
+          "Strategic",
+          16,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          14,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          13,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          12,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          12,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          12,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          12,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          11,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          11,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          9,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          8,
+          22,
+          0
+        ],
+        [
+          "Random",
+          2,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-48",
+      "scores": [
+        [
+          "City Builder",
+          19,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          15,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          13,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          12,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          12,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          12,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          11,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          11,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          10,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          9,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          8,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-49",
+      "scores": [
+        [
+          "City Builder",
+          20,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          17,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          17,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          15,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          13,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          11,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          11,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          9,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          8,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          6,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          5,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-50",
+      "scores": [
+        [
+          "Economic",
+          16,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          16,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          14,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          14,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          14,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          14,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          12,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          9,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          8,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          8,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          7,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-51",
+      "scores": [
+        [
+          "Baseline",
+          18,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          17,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          16,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          15,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          15,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          13,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          10,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          9,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          8,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          8,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          3,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-52",
+      "scores": [
+        [
+          "Aggressive",
+          17,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          17,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          16,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          13,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          12,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          11,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          11,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          11,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          10,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          9,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          5,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-53",
+      "scores": [
+        [
+          "City Builder",
+          20,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          16,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          16,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          14,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          14,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          12,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          11,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          9,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          8,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          6,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          6,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-54",
+      "scores": [
+        [
+          "City Builder",
+          18,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          14,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          13,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          12,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          12,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          12,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          12,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          11,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          11,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          9,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          8,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-55",
+      "scores": [
+        [
+          "City Builder",
+          20,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          16,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          16,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          16,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          14,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          13,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          11,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          9,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          7,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          5,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          5,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-56",
+      "scores": [
+        [
+          "Strategic",
+          15,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          14,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          14,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          13,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          13,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          13,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          12,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          12,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          11,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          8,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          7,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-57",
+      "scores": [
+        [
+          "City Builder",
+          21,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          19,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          16,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          12,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          12,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          11,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          10,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          10,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          9,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          7,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          4,
+          22,
+          0
+        ],
+        [
+          "Random",
+          1,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-58",
+      "scores": [
+        [
+          "Economic",
+          19,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          17,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          16,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          15,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          14,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          12,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          12,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          10,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          8,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          5,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          4,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-59",
+      "scores": [
+        [
+          "Economic",
+          19,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          15,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          14,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          13,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          13,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          12,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          11,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          10,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          10,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          8,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          6,
+          22,
+          0
+        ],
+        [
+          "Random",
+          1,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-60",
+      "scores": [
+        [
+          "City Builder",
+          16,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          14,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          14,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          13,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          13,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          13,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          13,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          12,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          11,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          10,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          3,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-61",
+      "scores": [
+        [
+          "Disruptor",
+          15,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          14,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          14,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          13,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          13,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          13,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          12,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          11,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          11,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          9,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          7,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-62",
+      "scores": [
+        [
+          "Strategic",
+          17,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          15,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          14,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          14,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          14,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          12,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          12,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          12,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          9,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          8,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          5,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-63",
+      "scores": [
+        [
+          "Economic",
+          16,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          16,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          16,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          14,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          13,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          13,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          12,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          10,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          9,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          7,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          6,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-64",
+      "scores": [
+        [
+          "City Builder",
+          18,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          17,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          14,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          14,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          12,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          11,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          10,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          10,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          9,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          9,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          8,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-65",
+      "scores": [
+        [
+          "Strategic",
+          20,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          17,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          15,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          14,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          12,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          11,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          11,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          9,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          8,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          7,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          5,
+          22,
+          0
+        ],
+        [
+          "Random",
+          3,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-66",
+      "scores": [
+        [
+          "City Builder",
+          18,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          17,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          15,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          15,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          13,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          12,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          11,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          10,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          8,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          7,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          5,
+          22,
+          0
+        ],
+        [
+          "Random",
+          1,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-67",
+      "scores": [
+        [
+          "Baseline",
+          16,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          16,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          15,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          14,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          14,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          12,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          12,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          12,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          9,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          7,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          4,
+          22,
+          0
+        ],
+        [
+          "Random",
+          1,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-68",
+      "scores": [
+        [
+          "City Builder",
+          20,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          17,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          15,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          15,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          13,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          11,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          10,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          9,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          9,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          7,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          6,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-69",
+      "scores": [
+        [
+          "City Builder",
+          20,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          17,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          14,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          12,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          12,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          11,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          11,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          11,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          10,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          9,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          5,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-70",
+      "scores": [
+        [
+          "Economic",
+          19,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          17,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          16,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          14,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          14,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          11,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          11,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          10,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          8,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          6,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          5,
+          22,
+          0
+        ],
+        [
+          "Random",
+          1,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-71",
+      "scores": [
+        [
+          "City Builder",
+          17,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          16,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          16,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          15,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          12,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          12,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          12,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          9,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          8,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          7,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          6,
+          22,
+          0
+        ],
+        [
+          "Random",
+          2,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-72",
+      "scores": [
+        [
+          "City Builder",
+          20,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          18,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          16,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          13,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          13,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          13,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          10,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          9,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          8,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          8,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          3,
+          22,
+          0
+        ],
+        [
+          "Random",
+          1,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-73",
+      "scores": [
+        [
+          "City Builder",
+          17,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          17,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          16,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          16,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          15,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          15,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          10,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          7,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          7,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          6,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          6,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-74",
+      "scores": [
+        [
+          "Baseline",
+          20,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          19,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          15,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          12,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          12,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          11,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          11,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          11,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          8,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          8,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          5,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-75",
+      "scores": [
+        [
+          "Strategic",
+          19,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          18,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          17,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          15,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          11,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          10,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          10,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          10,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          9,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          8,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          5,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-76",
+      "scores": [
+        [
+          "Expansionist",
+          17,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          17,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          14,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          14,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          14,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          13,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          13,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          12,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          8,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          5,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          5,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-77",
+      "scores": [
+        [
+          "Baseline",
+          17,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          16,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          14,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          13,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          13,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          12,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          11,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          11,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          11,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          10,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          3,
+          22,
+          0
+        ],
+        [
+          "Random",
+          1,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-78",
+      "scores": [
+        [
+          "City Builder",
+          22,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          15,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          14,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          14,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          12,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          12,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          11,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          9,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          9,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          7,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          7,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-79",
+      "scores": [
+        [
+          "Economic",
+          18,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          18,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          17,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          16,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          11,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          11,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          11,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          10,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          8,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          7,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          5,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-80",
+      "scores": [
+        [
+          "Disruptor",
+          20,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          16,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          16,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          15,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          13,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          10,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          10,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          9,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          9,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          7,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          7,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-81",
+      "scores": [
+        [
+          "Strategic",
+          15,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          14,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          14,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          13,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          13,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          12,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          12,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          11,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          11,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          9,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          8,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-82",
+      "scores": [
+        [
+          "City Builder",
+          16,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          15,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          15,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          14,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          13,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          13,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          12,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          12,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          11,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          9,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          2,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-83",
+      "scores": [
+        [
+          "City Builder",
+          20,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          17,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          16,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          14,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          13,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          12,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          10,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          9,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          8,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          8,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          4,
+          22,
+          0
+        ],
+        [
+          "Random",
+          1,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-84",
+      "scores": [
+        [
+          "City Builder",
+          19,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          15,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          14,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          13,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          13,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          13,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          11,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          9,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          9,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          9,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          7,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-85",
+      "scores": [
+        [
+          "City Builder",
+          19,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          18,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          17,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          16,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          13,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          11,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          9,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          9,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          8,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          7,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          5,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-86",
+      "scores": [
+        [
+          "City Builder",
+          18,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          17,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          17,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          13,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          12,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          12,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          11,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          10,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          9,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          6,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          6,
+          22,
+          0
+        ],
+        [
+          "Random",
+          1,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-87",
+      "scores": [
+        [
+          "Conservative",
+          15,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          14,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          14,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          13,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          13,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          13,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          12,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          10,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          10,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          10,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          8,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-88",
+      "scores": [
+        [
+          "Baseline",
+          21,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          20,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          14,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          13,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          13,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          12,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          11,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          8,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          8,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          6,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          6,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-89",
+      "scores": [
+        [
+          "Disruptor",
+          19,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          17,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          14,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          14,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          12,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          12,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          12,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          10,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          7,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          7,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          7,
+          22,
+          0
+        ],
+        [
+          "Random",
+          1,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-90",
+      "scores": [
+        [
+          "Strategic",
+          18,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          17,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          17,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          14,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          13,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          11,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          11,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          10,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          9,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          7,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          5,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-91",
+      "scores": [
+        [
+          "Economic",
+          16,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          16,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          15,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          14,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          13,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          12,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          10,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          10,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          10,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          9,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          7,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-92",
+      "scores": [
+        [
+          "Baseline",
+          16,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          15,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          15,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          13,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          13,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          12,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          12,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          11,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          10,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          8,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          7,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-93",
+      "scores": [
+        [
+          "City Builder",
+          21,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          17,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          14,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          13,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          13,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          11,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          10,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          10,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          8,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          8,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          7,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-94",
+      "scores": [
+        [
+          "Economic",
+          16,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          16,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          15,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          15,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          14,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          14,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          14,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          11,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          9,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          5,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          3,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-95",
+      "scores": [
+        [
+          "Disruptor",
+          16,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          15,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          14,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          14,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          14,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          13,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          11,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          11,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          9,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          9,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          6,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-96",
+      "scores": [
+        [
+          "City Builder",
+          16,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          15,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          14,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          13,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          13,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          13,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          11,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          11,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          10,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          10,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          6,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-97",
+      "scores": [
+        [
+          "Baseline",
+          15,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          14,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          14,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          13,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          13,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          13,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          12,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          12,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          10,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          8,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          8,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-98",
+      "scores": [
+        [
+          "Naval",
+          16,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          15,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          15,
+          22,
+          0
+        ],
+        [
+          "City Builder",
+          15,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          15,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          13,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          13,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          10,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          9,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          7,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          4,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": "train-map-99",
+      "scores": [
+        [
+          "City Builder",
+          18,
+          22,
+          0
+        ],
+        [
+          "Aggressive",
+          17,
+          22,
+          0
+        ],
+        [
+          "Economic",
+          14,
+          22,
+          0
+        ],
+        [
+          "Naval",
+          14,
+          22,
+          0
+        ],
+        [
+          "Baseline",
+          13,
+          22,
+          0
+        ],
+        [
+          "Strategic",
+          13,
+          22,
+          0
+        ],
+        [
+          "Disruptor",
+          12,
+          22,
+          0
+        ],
+        [
+          "Siege Master",
+          10,
+          22,
+          0
+        ],
+        [
+          "Expansionist",
+          8,
+          22,
+          0
+        ],
+        [
+          "Conservative",
+          7,
+          22,
+          0
+        ],
+        [
+          "Defensive",
+          6,
+          22,
+          0
+        ],
+        [
+          "Random",
+          0,
+          22,
+          0
+        ]
+      ]
+    }
+  ],
+  "ciMethod": "2000 map-block bootstrap replicates; nominal 95% percentile intervals",
+  "eloMethod": "Batch logistic rating fit to aggregate pairwise results (relative, unregularized)"
+}
