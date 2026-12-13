@@ -47,3 +47,5 @@ The postgame report uses event-derived military and economic totals and year-end
 The final postgame chart compares actual human attack and defense win rates by rounded pre-battle probability, excluding computer-only battles. Defense uses the complement of the attacker probability. Ten bins are used; chances rounding to zero are included in 1/10, and empty bins have no bars. Counts above each bar are role-specific; human-vs-human battles contribute once to each role. Run node calibration-tests.js for regression checks.
 
 End Game in the scouting report confirms voluntary defeat, freezes the current campaign, saves its final (possibly partial-year) snapshot, and opens the normal defeat and statistics sequence. No opponent is declared a winner on voluntary termination.
+
+Horse reinforcements offer optional weapon and catapult cargo from the horse's source in sequence. A horse-carried nonadjacent catapult adds 20 attack points; adjacent support is counted once regardless of movement. Human construction defaults to an affordable materials recipe, with gold selectable when affordable.

@@ -44,7 +44,7 @@ function regenerate(){makePreview()}
 function redistribute(){if(previewRules.complexity==="beginner")return;LOC.distribute(previewMap,previewMap.settings.abundance,randomSeed());render()}
 function startGame(){resetPostgame();game=Game.create(previewMap,previewRules);resetMenu();render();schedule()}
 function actionBack(){enter("main")}
-function buildChoices(item,id=null){let ts=id===null?game.territories:[game.territories[id]].filter(Boolean),out=[];for(let t of ts)for(let payment of ["gold","materials"])for(let sea of item==="boat"?t.seas:[null])if(Economy.legalBuild(game,t.id,item,payment,sea))out.push({id:t.id,item,payment,sea});return out}
+function buildChoices(item,id=null){let ts=id===null?game.territories:[game.territories[id]].filter(Boolean),out=[];for(let t of ts)for(let payment of ["materials","gold"])for(let sea of item==="boat"?t.seas:[null])if(Economy.legalBuild(game,t.id,item,payment,sea))out.push({id:t.id,item,payment,sea});return out}
 function attackPlans(id){return Conquest.plans(game,id)}
 function availableTargets(){return game.territories.some(t=>attackPlans(t.id).length>0)}
 function shipChoices(type=kind,from=source,to=null){return Conquest.shipments(game).filter(a=>a.kind===type&&(from<0||a.from===from)&&(to===null||a.to===to)&&(type!=="horse"||from!==source||shipCargo===null||(shipCargo?a.weapon===source:a.weapon===null))&&(type!=="horse"||from!==source||shipCatCargo===null||(shipCatCargo?a.catapult===source:a.catapult==null))&&(type!=="boat"||from!==source||Object.entries(boatShipCargo).every(([k,v])=>Boolean(a[k])===v)))}
@@ -75,9 +75,30 @@ function answerBoatCargo(key,yes){
  let pair=boatCargoChoices(plan,key);if(pair)plan=yes?pair.yes:pair.no;message="";nextBoatCargo(cargoKeys.indexOf(key));render()
 }
 // Both choices must be legal engine plans for the same horse, boat and sea.
-function horseWeaponChoices(plans,chosen,previous){let matching=plans.filter(a=>a.horse===chosen.horse&&(a.boat??null)===(chosen.boat??null)&&(a.sea??null)===(chosen.sea??null)&&(a.catapult??null)===(chosen.catapult??null));let yes=matching.find(a=>a.weapon===chosen.horse),no=matching.find(a=>a.weapon!==chosen.horse&&a.weapon===previous.weapon)||matching.find(a=>a.weapon===null);return yes&&no?{yes,no}:null}
+function horseCargoChoices(a,key){
+ if(!a||a.horse==null)return null;
+ let matching=attackPlans(a.id).filter(p=>p.horse===a.horse&&(p.boat??null)===(a.boat??null)&&(p.sea??null)===(a.sea??null)&&["weapon","catapult"].every(k=>k===key||(p[k]??null)===(a[k]??null)));
+ let yes=matching.find(p=>p[key]===a.horse),no=matching.find(p=>(p[key]??null)!==a.horse&&(p[key]??null)===(a[key]??null))||matching.find(p=>p[key]==null);
+ return yes&&no?{yes,no}:null
+}
+function nextHorseCargo(after=-1){
+ let keys=["weapon","catapult"],key=keys.slice(after+1).find(k=>horseCargoChoices(plan,k));
+ menu=key?"horse-"+key:"forces"
+}
+function beginHorseCargo(chosen,previous){
+ // Retain independent prior reinforcements where legal. Start with cargo
+ // from this horse's territory declined until the player answers.
+ let candidates=attackPlans(chosen.id).filter(a=>a.horse===chosen.horse&&(a.boat??null)===(chosen.boat??null)&&(a.sea??null)===(chosen.sea??null)&&a.weapon!==chosen.horse&&a.catapult!==chosen.horse);
+ let keep=k=>(previous[k]??null)===chosen.horse?null:previous[k]??null;
+ plan=candidates.find(a=>(a.weapon??null)===keep("weapon")&&(a.catapult??null)===keep("catapult"))||candidates.find(a=>a.weapon==null&&a.catapult==null)||chosen;
+ nextHorseCargo()
+}
+function answerHorseCargo(key,yes){
+ let pair=horseCargoChoices(plan,key);if(pair)plan=yes?pair.yes:pair.no;
+ message="";nextHorseCargo(["weapon","catapult"].indexOf(key));render()
+}
 function reinforcementKinds(){return plan?.attack===0?["boat"]:["horse","weapon","boat","catapult"]}
-function reinforcementChoices(id,k){return attackPlans(selected).filter(a=>k==="catapult"?(a.catapult??null)===(plan.catapult===id?null:id)&&(a.boat??null)===(plan.boat??null)&&(a.sea??null)===(plan.sea??null):a[k]===id)}
+function reinforcementChoices(id,k){return attackPlans(selected).filter(a=>k==="catapult"?(a.catapult??null)===(plan.catapult===id?null:id)&&(a.boat??null)===(plan.boat??null)&&(a.sea??null)===(plan.sea??null)&&a.horse===plan.horse:a[k]===id)}
 function reinforcementKindsAt(id){return reinforcementKinds().filter(k=>reinforcementChoices(id,k).length)}
 function bringFrom(id,k){
  let ps=reinforcementChoices(id,k);
@@ -85,7 +106,7 @@ function bringFrom(id,k){
  let chosen=ps.find(a=>["horse","weapon","boat","catapult","sea"].every(key=>key===k||(k==="boat"&&key==="sea")||(a[key]??null)===(plan[key]??null)))||ps[0];
  choice=0;source=-1;kind=k;message="";
  if(k==="boat")beginBoatCargo(chosen);
- else if(k==="horse"&&game.territories[id]?.weapon){let pair=horseWeaponChoices(ps,chosen,plan);if(pair){plan=pair.no;menu="horse-weapon"}else{plan=chosen;menu="forces"}}
+ else if(k==="horse")beginHorseCargo(chosen,plan)
  else{plan=chosen;menu="forces"}
 }
 function select(id){
@@ -165,10 +186,9 @@ function render(){
    let pair=boatCargoChoices(plan,key);
    rows=pair?[["BRING THE "+key.toUpperCase()+" TOO?"],["FROM TERRITORY "+(plan.boat+1)],[B("YES",()=>answerBoatCargo(key,true)),B("NO",()=>answerBoatCargo(key,false))]]:[["NO LEGAL CARGO COMBINATION"],[],[B("BACK",()=>setPlan(plan)),exit]];
   }
-  else if(menu==="horse-weapon"){
-   title="CONQUEST - FORCES";
-   let pair=horseWeaponChoices(attackPlans(selected),plan,plan);
-   rows=pair?[["BRING THE WEAPON TOO?"],["FROM TERRITORY "+(plan.horse+1)],[B("YES",()=>setPlan(pair.yes)),B("NO",()=>setPlan(pair.no))]]:[["NO LEGAL WEAPON COMBINATION"],[],[B("BACK",()=>setPlan(plan)),exit]];
+  else if(menu==="horse-weapon"||menu==="horse-catapult"){
+   title="CONQUEST - FORCES";let key=menu.slice(6),pair=horseCargoChoices(plan,key);
+   rows=pair?[["BRING THE "+key.toUpperCase()+" TOO?"],["FROM TERRITORY "+(plan.horse+1)],[B("YES",()=>answerHorseCargo(key,true)),B("NO",()=>answerHorseCargo(key,false))]]:[["NO LEGAL CARGO COMBINATION"],[],[B("BACK",()=>setPlan(plan)),exit]];
   }
   else if(menu==="reinforce-source"){rows=[prompt("SELECT "+kind.toUpperCase()+" ON MAP"),[],[B("BACK",()=>{menu="reinforce";render()}),exit]]}
   else rows=relocationRows(false,exit,B,prompt);
