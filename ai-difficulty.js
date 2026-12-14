@@ -2,7 +2,8 @@
 "use strict";
 const T=require("./ai-tournament.js"),AI=require("./ai-strategies.js"),LOC=require("./generator.js");
 const champion={economy:1.5486,land:1.2295,defense:.8017,risk:.7736,city:2.8024,siege:.5536,naval:.7441,stock:.8287,disrupt:1.5917,threat:.9754,advance:1.2055,save:.8932,pass:.6662};
-const rates=[.95,.8,.65,.5,.35,.23,.12,.05,0];
+const rates=[.95,.85,.75,.65,.53,.40,.28,.15,0];
+const initialRates=[.95,.8,.65,.5,.35,.23,.12,.05,0];
 const cfg={...T.defaultConfig,maxYears:40};
 const find=n=>{const p=AI.profiles.find(p=>p.name===n);if(!p)throw Error("Unknown policy "+n);return p};
 function levels(rs=rates,weights=champion){if(rs.length!==9||rs.some((r,i)=>!Number.isFinite(r)||r<0||r>1||(i&&r>rs[i-1])))throw Error("Invalid rates");return rs.map((randomRate,i)=>({...AI.profile("Level "+(i+1),weights),randomRate}))}
@@ -38,14 +39,14 @@ function analyze(batches){
  const stats=gs=>({games:gs.length,wins:0,draws:gs.filter(g=>g.winner===null).length});
  const score=(gs,n)=>{let s=stats(gs);s.wins=gs.filter(g=>g.winner===n).length;s.winRate=s.games?s.wins/s.games:null;return s};
  const common=games.filter(g=>g.kind!=="adjacent");
- const leaderboard=levels(batches[0].rates).map(p=>({...score(common.filter(g=>g.seats.includes(p.name)),p.name),name:p.name,randomRate:p.randomRate,byOpponent:Object.fromEntries(benchmarks.map(b=>[b.name,score(common.filter(g=>g.seats.includes(p.name)&&g.seats.includes(b.name)),p.name)]))}));
+ const leaderboard=levels(batches[0].rates).map(p=>({...score(common.filter(g=>g.seats.includes(p.name)),p.name),name:p.name,randomRate:p.randomRate,byOpponent:batches[0].mode==="duel"?Object.fromEntries(benchmarks.map(b=>[b.name,score(common.filter(g=>g.seats.includes(p.name)&&g.seats.includes(b.name)),p.name)])):null}));
  const adjacent=leaderboard.slice(1).map((p,i)=>{let lower=leaderboard[i].name,gs=games.filter(g=>g.kind==="adjacent"&&g.seats.includes(p.name)&&g.seats.includes(lower));return {higher:p.name,lower,...score(gs,p.name),lowerWins:gs.filter(g=>g.winner===lower).length}});
  const bySeed=seeds.map(seed=>leaderboard.map(p=>{let gs=common.filter(g=>g.seed===seed&&g.seats.includes(p.name));return gs.filter(g=>g.winner===p.name).length/gs.length}));
  const rng=LOC.rng(batches[0].prefix+"-bootstrap"),samples=leaderboard.map(()=>[]),diffs=leaderboard.slice(1).map(()=>[]);
  for(let i=0;i<2000;i++){let v=leaderboard.map(()=>0);for(let j=0;j<seeds.length;j++){let row=bySeed[Math.floor(rng()*seeds.length)];row.forEach((x,k)=>v[k]+=x/seeds.length)}v.forEach((x,k)=>{samples[k].push(x);if(k)diffs[k-1].push(x-v[k-1])})}
  const ci=a=>{a.sort((x,y)=>x-y);return [a[49],a[1949]]};
  leaderboard.forEach((p,i)=>{p.ci95=ci(samples[i]);if(i)p.deltaVsPreviousCI95=ci(diffs[i-1])});
- return {maps:seeds.length,games:games.length,finished:games.filter(g=>g.winner!==null).length,leaderboard,adjacent,monotonic:leaderboard.every((p,i)=>!i||p.winRate>=leaderboard[i-1].winRate),adjacentMajority:adjacent.every(p=>p.games&&p.wins>p.lowerWins)}
+ return {maps:seeds.length,games:games.length,finished:games.filter(g=>g.winner!==null).length,leaderboard,adjacent,monotonic:leaderboard.every((p,i)=>!i||p.winRate>=leaderboard[i-1].winRate),adjacentMajority:batches[0].mode==="duel"?adjacent.every(p=>p.games&&p.wins>p.lowerWins):null}
 }
-module.exports={champion,rates,levels,configurations,run,analyze};
-if(require.main===module){let stage=process.argv[2]||"pilot",count=Number(process.argv[3]||({pilot:2,calibration:12,holdout:30,multiplayer:30,stress:12}[stage]));if(!Number.isInteger(count)||count<1)throw Error("Invalid map count");let config=configurations[process.argv[4]||"default"];if(!config)throw Error("Invalid configuration");let b=run({prefix:"difficulty-"+stage+"-"+(process.argv[4]||"default"),maps:count,config,mode:["multiplayer","stress"].includes(stage)?"multiplayer":"duel"});console.log(JSON.stringify({batch:b,summary:analyze([b])},null,2))}
+module.exports={champion,rates,initialRates,levels,configurations,run,analyze};
+if(require.main===module){let stage=process.argv[2]||"pilot",count=Number(process.argv[3]||({pilot:2,calibration:12,holdout:30,multiplayer:30,stress:12}[stage]));if(!Number.isInteger(count)||count<1)throw Error("Invalid map count");let config=configurations[process.argv[4]||"default"];if(!config)throw Error("Invalid configuration");let b=run({prefix:"difficulty-"+stage+"-"+(process.argv[4]||"default"),maps:count,rs:stage==="calibration"?initialRates:rates,config,mode:["multiplayer","stress"].includes(stage)?"multiplayer":"duel"});console.log(JSON.stringify({batch:b,summary:analyze([b])},null,2))}
