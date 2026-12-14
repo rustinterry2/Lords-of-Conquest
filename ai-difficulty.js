@@ -12,7 +12,7 @@ const multiplayerBenchmarks=["Baseline","City Builder","Aggressive"].map(find);
 const configurations={
  default:cfg,
  short:{...cfg,cities:3,startingTerritories:"selected"},
- naval:{...cfg,water:"large",islands:"many"},
+ naval:{...cfg,water:"large",islands:"lots"},
  conquest:{...cfg,cities:"all"},
  low:{...cfg,chance:"low"}
 };
@@ -49,4 +49,4 @@ function analyze(batches){
  return {maps:seeds.length,games:games.length,finished:games.filter(g=>g.winner!==null).length,leaderboard,adjacent,monotonic:leaderboard.every((p,i)=>!i||p.winRate>=leaderboard[i-1].winRate),adjacentMajority:batches[0].mode==="duel"?adjacent.every(p=>p.games&&p.wins>p.lowerWins):null}
 }
 module.exports={champion,rates,initialRates,levels,configurations,run,analyze};
-if(require.main===module){let stage=process.argv[2]||"pilot",count=Number(process.argv[3]||({pilot:2,calibration:12,holdout:30,multiplayer:30,stress:12}[stage]));if(!Number.isInteger(count)||count<1)throw Error("Invalid map count");let config=configurations[process.argv[4]||"default"];if(!config)throw Error("Invalid configuration");let b=run({prefix:"difficulty-"+stage+"-"+(process.argv[4]||"default"),maps:count,rs:stage==="calibration"?initialRates:rates,config,mode:["multiplayer","stress"].includes(stage)?"multiplayer":"duel"});console.log(JSON.stringify({batch:b,summary:analyze([b])},null,2))}
+if(require.main===module){let stage=process.argv[2]||"pilot",count=Number(process.argv[3]||({pilot:2,calibration:12,holdout:30,multiplayer:30,stress:12}[stage]));if(!Number.isInteger(count)||count<1)throw Error("Invalid map count");let config=configurations[process.argv[4]||"default"];if(!config)throw Error("Invalid configuration");let b=run({prefix:stage==="holdout"?"difficulty-holdout-revised":stage==="multiplayer"?"difficulty-four-revised":"difficulty-"+stage+"-"+(process.argv[4]||"default"),maps:count,rs:stage==="calibration"?initialRates:rates,config,mode:["multiplayer","stress"].includes(stage)?"multiplayer":"duel"});console.log(JSON.stringify({batch:b,summary:analyze([b])},null,2))}
