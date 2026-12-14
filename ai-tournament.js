@@ -7,8 +7,8 @@ const LOC=require("./generator.js"),Game=require("./game.js"),E=require("./econo
 const defaultConfig={count:50,water:"small",islands:"none",boundary:false,shape:"irregular",abundance:"high",complexity:"expert",chance:"high",cities:6,startingTerritories:"random",maxYears:30};
 function mapFor(seed,cfg){return LOC.generate({...cfg,seed})}
 function simulate(seats,map,cfg=defaultConfig){
- let g=Game.create(map,{humans:seats.length,computers:0,complexity:cfg.complexity,chance:cfg.chance,cities:cfg.cities,startingTerritories:cfg.startingTerritories,difficulty:5});
- let decisions=0;
+ let g=Game.create(map,{humans:cfg.humanSetup?1:seats.length,computers:cfg.humanSetup?seats.length-1:0,complexity:cfg.complexity,chance:cfg.chance,cities:cfg.cities,startingTerritories:cfg.startingTerritories,difficulty:cfg.humanSetup?cfg.difficulty:5});
+ let decisions=0;const setup=cfg.diagnostics?{order:g.order.slice(),quotas:g.quotas.slice(),firstAttackPlayer:g.firstAttackPlayer}:null;
  while(g.phase==="draft"||g.phase==="stockpile"){Game.move(g,AI.choose(g,seats[g.activePlayer]));decisions++}E.init(g);
  for(let y=1;y<=cfg.maxYears&&g.phase!=="victory";y++){
   let guard=0;
@@ -25,7 +25,7 @@ function simulate(seats,map,cfg=defaultConfig){
  const compare=(a,b)=>cfg.cities==="all"?b.land-a.land||b.cities-a.cities:b.cities-a.cities||b.land-a.land;
  let order=metrics.slice().sort((a,b)=>Number(b.seat===winner)-Number(a.seat===winner)||compare(a,b));
  for(let m of metrics){let first=order.findIndex(x=>x.seat===m.seat);if(m.seat!==winner){while(first>0&&order[first-1].seat!==winner&&compare(order[first-1],m)===0)first--}let tied=order.filter(x=>x.seat!==winner&&m.seat!==winner&&compare(x,m)===0).length;m.rank=first+1+Math.max(0,tied-1)/2}
- return {seed:map.settings.seed,seats:seats.map(s=>s.name),winner:winner===null?null:seats[winner].name,year:g.year,decisions,metrics}
+ return {seed:map.settings.seed,seats:seats.map(s=>s.name),winner:winner===null?null:seats[winner].name,year:g.year,decisions,metrics,...(cfg.diagnostics?{setup,lastTenYears:g.economy.events.filter(e=>e.type==="attack"&&e.year>g.year-10).reduce((v,e)=>{v.attacks++;v.captures+=Number(e.win);return v},{attacks:0,captures:0}),survivors:metrics.filter(m=>m.land>0).length}: {})}
 }
 function roundRobin(policies,seeds,cfg=defaultConfig){let games=[];for(let seed of seeds){let map=mapFor(seed,cfg);for(let i=0;i<policies.length;i++)for(let j=i+1;j<policies.length;j++)for(let seats of [[policies[i],policies[j]],[policies[j],policies[i]]])games.push(simulate(seats,map,cfg))}return games}
 function versus(policies,opponents,seeds,cfg=defaultConfig){let games=[];for(let seed of seeds){let map=mapFor(seed,cfg);for(let a of policies)for(let b of opponents)if(a.name!==b.name)for(let seats of [[a,b],[b,a]])games.push(simulate(seats,map,cfg))}return games}
