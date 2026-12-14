@@ -32,10 +32,10 @@ function context(g){
 }
 function choose(g,policy){
  if(policy.baseline){if(g.phase==="draft"||g.phase==="stockpile")return Game.choose(g);if(g.phase==="development")return E.choose(g);if(g.phase==="shipment")return C.chooseShipment(g);return C.choose(g)}
- const w=policy.weights||base,x=context(g),{p,ts,own,r,stock,front,friend,counts,supply,dist,coastal,risk,siege}=x;
+ const x=context(g),w=policy.adapt?policy.adapt(g,x):policy.weights||base,{p,ts,own,r,stock,front,friend,counts,supply,dist,coastal,risk,siege}=x;
  const rng=LOC.rng(g.map.settings.seed+"|research|"+g.year+"|"+p+"|"+g.history.length+"|"+(g.economy?.events.length||0)+"|"+g.phase);
  let candidates=[];
- const add=(a,s)=>{if(!Number.isFinite(s))throw Error("Invalid score");candidates.push({a,s})};
+ const add=(a,s)=>{if(policy.adjustScore)s=policy.adjustScore(g,x,w,a,s);if(!Number.isFinite(s))throw Error("Invalid score");candidates.push({a,s})};
  if(g.phase==="draft"||g.phase==="stockpile"){
   for(let t of ts)if(Game.legal(g,t.id)){
    let ns=t.neighbors.map(i=>ts[i]),en=sum(ns,u=>Number(u.owner>=0&&u.owner!==p)),free=sum(ns,u=>Number(u.owner<0)),f=friend(t),value=t.resource?({gold:1,pasture:.95,iron:.75,coal:.75,timber:.8}[t.resource]||0):0;
