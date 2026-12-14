@@ -48,6 +48,11 @@ function adjustment(kind,g,x,w,a,score){
  return score;
 }
 function policy(kind){if(!variants.includes(kind))throw Error("Unknown variant");return {name:kind,adapt:(g,x)=>weights(kind,g,x),adjustScore:(g,x,w,a,score)=>adjustment(kind,g,x,w,a,score)}}
+// Evidence-gated recommendation: retain the champion for city objectives.
+function recommended(name="Adaptive champion",randomRate=0){
+ if(!Number.isFinite(randomRate)||randomRate<0||randomRate>1)throw Error("Invalid randomRate");
+ return {name,randomRate,adapt:(g,x)=>g.rules.cities==="all"?weights("Measured",g,x):D.champion,adjustScore:(g,x,w,a,score)=>g.rules.cities==="all"?adjustment("Measured",g,x,w,a,score):score};
+}
 function run({scenario="default",stage="train",start=0,maps=4,candidates=variants,mode="duel"}={}){
  const cfg=configs[scenario];if(!cfg)throw Error("Unknown scenario");
  const ps=candidates.map(policy),opponents=[champion,find(scenario==="conquest"?"Aggressive":scenario==="naval"?"Naval":scenario==="low"?"Expansionist":"City Builder")],games=[];
@@ -69,5 +74,5 @@ function analyze(batches){
  const per=seeds.map(s=>stats(gs.filter(g=>g.seed===s),n).winRate),rng=LOC.rng("adaptive-ci-"+b.stage+"-"+b.scenario),z=[];for(let i=0;i<2000;i++){let v=0;for(let j=0;j<per.length;j++)v+=per[Math.floor(rng()*per.length)];z.push(v/per.length)}z.sort((x,y)=>x-y);a.ci95=[z[49],z[1949]];return a});
  return {scenario:b.scenario,stage:b.stage,mode:b.mode,maps:seeds.length,games:games.length,finished:games.filter(g=>g.winner!==null).length,rows}
 }
-module.exports={variants,configs,champion,signals,weights,policy,run,analyze};
+module.exports={variants,configs,champion,signals,weights,policy,recommended,run,analyze};
 if(require.main===module){const scenario=process.argv[2]||"default",stage=process.argv[3]||"train",maps=Number(process.argv[4]||4),candidates=process.argv[5]?process.argv[5].split(","):variants,mode=process.argv[6]||"duel";const b=run({scenario,stage,maps,candidates,mode});console.log(JSON.stringify({batch:b,summary:analyze([b])},null,2))}
