@@ -1,8 +1,7 @@
 /* Research only. Node: node ai-difficulty.js [pilot|calibration|holdout|multiplayer|stress] */
 "use strict";
 const T=require("./ai-tournament.js"),AI=require("./ai-strategies.js"),LOC=require("./generator.js");
-const champion={economy:1.5486,land:1.2295,defense:.8017,risk:.7736,city:2.8024,siege:.5536,naval:.7441,stock:.8287,disrupt:1.5917,threat:.9754,advance:1.2055,save:.8932,pass:.6662};
-const rates=[.95,.85,.75,.65,.53,.40,.28,.15,0];
+const {champion,rates}=require("./ai-player.js");
 const initialRates=[.95,.8,.65,.5,.35,.23,.12,.05,0];
 const cfg={...T.defaultConfig,maxYears:40};
 const find=n=>{const p=AI.profiles.find(p=>p.name===n);if(!p)throw Error("Unknown policy "+n);return p};

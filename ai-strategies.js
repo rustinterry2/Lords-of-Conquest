@@ -1,6 +1,6 @@
 /* Research-only AI policies. No changes to the live game or battle RNG. */
 "use strict";
-const LOC=require("./generator.js"),Game=require("./game.js"),E=require("./economy.js"),C=require("./conquest.js");
+const ResearchAI=(function(LOC,Game,E,C){
 const base={economy:1,land:1,defense:1,risk:1,city:1,siege:1,naval:1,stock:1,disrupt:1,threat:1,advance:1,save:1,pass:1};
 const profile=(name,w={})=>({name,weights:{...base,...w}});
 const profiles=[{name:"Baseline",baseline:true},{name:"Random",random:true},
@@ -94,4 +94,6 @@ function choose(g,policy){
  let best=candidates[0];for(let a of candidates)if(a.s>best.s)best=a;return best.a
 }
 function mutate(parent,name,rng,other=parent){let weights={};for(let k of Object.keys(base)){let a=parent.weights?.[k]??1,b=other.weights?.[k]??1;weights[k]=+cap((rng()<.5?a:b)*Math.exp((rng()-.5)*1.1),.15,5).toFixed(4)}return profile(name,weights)}
-module.exports={profiles,profile,choose,mutate,base};
+return {profiles,profile,choose,mutate,base};
+})(typeof LOC!=="undefined"?LOC:require("./generator.js"),typeof Game!=="undefined"?Game:require("./game.js"),typeof Economy!=="undefined"?Economy:require("./economy.js"),typeof Conquest!=="undefined"?Conquest:require("./conquest.js"));
+if(typeof module!=="undefined")module.exports=ResearchAI;

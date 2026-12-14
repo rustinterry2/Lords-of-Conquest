@@ -18,7 +18,7 @@ function bitmapLabel(el,label,color){
  PixelPanel.text(c.getContext("2d"),value,0,0,color);
  el.append(c);
 }
-function syncOptions(){for(let [id,label] of SETUP_FIELDS){let btn=$(id);bitmapLabel(btn.querySelector("span"),label,"#b9b9b9");bitmapLabel(btn.querySelector("strong"),optionText(setupState[id]),"#d4e57d");btn.setAttribute("aria-label",label+" "+optionText(setupState[id])+". Tap to cycle.")}bitmapLabel($("setupTitle"),"Lords of Conquest","#bfce72");bitmapLabel($("setupFooter"),"Original-inspired recreation • V0.5","#787878");bitmapLabel($("preview"),"Select map","#000000");let duel=setupState.humans===1&&setupState.computers===1;$("difficulty").title=duel?(setupState.startingTerritories==="random"?"Difficulty controls turn order; random starting territories are balanced.":"Computer difficulty and draft handicap"):"Difficulty affects one-human, one-computer games only"}
+function syncOptions(){for(let [id,label] of SETUP_FIELDS){let btn=$(id);bitmapLabel(btn.querySelector("span"),label,"#b9b9b9");bitmapLabel(btn.querySelector("strong"),optionText(setupState[id]),"#d4e57d");btn.setAttribute("aria-label",label+" "+optionText(setupState[id])+". Tap to cycle.")}bitmapLabel($("setupTitle"),"Lords of Conquest","#bfce72");bitmapLabel($("setupFooter"),"Original-inspired recreation • V0.5","#787878");bitmapLabel($("preview"),"Select map","#000000");let duel=setupState.humans===1&&setupState.computers===1;$("difficulty").title=duel?(setupState.startingTerritories==="random"?"AI decision strength and turn order; random starting territories are balanced.":"AI decision strength, turn order and draft handicap"):"AI decision strength for every computer player"}
 function options(){let {humans,computers,complexity,difficulty,chance,cities,startingTerritories,speed}=setupState;return Game.rules({humans,computers,complexity,difficulty,chance,cities,startingTerritories,speed,sound:false})}
 function randomSeed(){return Array.from(crypto.getRandomValues(new Uint32Array(2)),n=>n.toString(36)).join("-")}
 function mapOptions(){let {count,water,islands,boundary,shape,abundance}=setupState;return {count,water,islands,boundary,shape,abundance,seed:randomSeed()}}
@@ -236,10 +236,10 @@ function schedule(){clearTimeout(aiTimer);if(screen!=="board"||!game||result||po
  if(game.phase==="interlude"){aiTimer=setTimeout(()=>{try{Conquest.beginShipment(game);advance()}catch(e){$("boardError").textContent=e.message}},moveDelay(250));return}
  if(human())return;
  aiTimer=setTimeout(()=>{if(screen!=="board"||!game||human())return;try{
-  if(game.phase==="shipment")doShip(Conquest.chooseShipment(game));
-  else if(game.phase==="conquest"){let a=Conquest.choose(game);if(a.type==="attack"){selected=a.id;result={title:"CONQUEST - FORCES",player:game.activePlayer,rows:[[button("ATT = "+a.attack,null,active().color),button("DEF = "+a.defense,null,game.players[game.territories[a.id].owner].color)],["PLANNING ATTACK"],[]]};render();aiTimer=setTimeout(()=>{result=null;if(screen==="board"&&game)doAttack(a)},moveDelay(700))}else if(a.type==="relocate"){Conquest.relocate(game,a.id);advance()}else{Conquest.pass(game);advance()}}
-  else if(game.phase==="development"){let a=Economy.choose(game);if(a){let p=game.activePlayer;Economy.build(game,a.id,a.item,a.payment,a.sea);showResult("DEVELOPMENT",p,[[],[a.item.toUpperCase()+" BUILT"],[]],500,a.id)}else{Economy.end(game);advance()}}
-  else apply(Game.choose(game))
+  if(game.phase==="shipment")doShip(AIPlayer.choose(game));
+  else if(game.phase==="conquest"){let a=AIPlayer.choose(game);if(a.type==="attack"){selected=a.id;result={title:"CONQUEST - FORCES",player:game.activePlayer,rows:[[button("ATT = "+a.attack,null,active().color),button("DEF = "+a.defense,null,game.players[game.territories[a.id].owner].color)],["PLANNING ATTACK"],[]]};render();aiTimer=setTimeout(()=>{result=null;if(screen==="board"&&game)doAttack(a)},moveDelay(700))}else if(a.type==="relocate"){Conquest.relocate(game,a.id);advance()}else{Conquest.pass(game);advance()}}
+  else if(game.phase==="development"){let a=AIPlayer.choose(game);if(a){let p=game.activePlayer;Economy.build(game,a.id,a.item,a.payment,a.sea);showResult("DEVELOPMENT",p,[[],[a.item.toUpperCase()+" BUILT"],[]],500,a.id)}else{Economy.end(game);advance()}}
+  else apply(AIPlayer.choose(game))
  }catch(e){$("boardError").textContent=e.message}},moveDelay(450))
 }
 
