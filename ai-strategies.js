@@ -87,7 +87,10 @@ function choose(g,policy){
   }
  }else throw Error("Unexpected phase "+g.phase);
  if(!candidates.length)throw Error("No legal candidates");
- if(policy.random)return candidates[Math.floor(rng()*candidates.length)].a;
+ // Research difficulty: independently seeded decision mistakes, never altered battle odds.
+ if(policy.randomRate!==undefined&&(!Number.isFinite(policy.randomRate)||policy.randomRate<0||policy.randomRate>1))throw Error("Invalid randomRate");
+ const mistake=policy.randomRate>0&&LOC.rng(g.map.settings.seed+"|difficulty|"+g.year+"|"+p+"|"+g.history.length+"|"+(g.economy?.events.length||0)+"|"+g.phase)()<policy.randomRate;
+ if(policy.random||mistake)return candidates[Math.floor(rng()*candidates.length)].a;
  let best=candidates[0];for(let a of candidates)if(a.s>best.s)best=a;return best.a
 }
 function mutate(parent,name,rng,other=parent){let weights={};for(let k of Object.keys(base)){let a=parent.weights?.[k]??1,b=other.weights?.[k]??1;weights[k]=+cap((rng()<.5?a:b)*Math.exp((rng()-.5)*1.1),.15,5).toFixed(4)}return profile(name,weights)}
