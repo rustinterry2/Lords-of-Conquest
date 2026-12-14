@@ -49,3 +49,7 @@ The final postgame chart compares actual human attack and defense win rates by r
 End Game in the scouting report confirms voluntary defeat, freezes the current campaign, saves its final (possibly partial-year) snapshot, and opens the normal defeat and statistics sequence. No opponent is declared a winner on voluntary termination.
 
 Horse reinforcements offer optional weapon and catapult cargo from the horse's source in sequence. A horse-carried nonadjacent catapult adds 20 attack points; adjacent support is counted once regardless of movement. Human construction defaults to an affordable materials recipe, with gold selectable when affordable.
+
+### Adaptive computer intelligence
+
+The nine difficulty settings now control the computer's decision strength in every player configuration. The AI chooses a city-focused strategy for city victories and an expansion-focused strategy for total conquest; the existing one-human/one-computer setup handicaps remain in effect. Battle odds and game rules are unchanged. See [recalibration and verification](ai-research/RECALIBRATION.md) and run `node ai-player-tests.js` for compatibility checks.
