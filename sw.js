@@ -1,8 +1,8 @@
 /* Release-pinned offline shell; bump CACHE whenever game files change. */
 const PREFIX='loc-map-';
-const CACHE=PREFIX+'v10-calibration-labels2';
+const CACHE=PREFIX+'v11-log-controls2';
 const ROOT=self.registration.scope;
-const PATHS=['index.html','maps.html','generator.js','game.js','economy.js','conquest.js','ai-strategies.js','ai-player.js','ui.js','ui.js?v=campaign-log1','map-render.js','map-icons.js','tap-action.js','pixel-panel.js','postgame.js','postgame.js?v=calibration-labels2','campaign-log.js','manifest.webmanifest','icon.svg','apple-touch-icon-gold.png','icon-gold-192.png','icon-gold-512.png','title-art.webp','pwa.js'];
+const PATHS=['index.html','maps.html','generator.js','game.js','economy.js','conquest.js','ai-strategies.js','ai-player.js','ui.js','ui.js?v=log-controls2','map-render.js','map-icons.js','tap-action.js','pixel-panel.js','postgame.js','postgame.js?v=calibration-labels2','campaign-log.js','manifest.webmanifest','icon.svg','apple-touch-icon-gold.png','icon-gold-192.png','icon-gold-512.png','title-art.webp','pwa.js'];
 const URLS=PATHS.map(path=>new URL(path,ROOT).href);
 const REQUIRED=new Set(URLS);
 const HOME=new URL('index.html',ROOT).href;

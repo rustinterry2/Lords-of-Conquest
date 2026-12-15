@@ -61,7 +61,12 @@ function hideLog(){
 }
 function closeLog(){
  if(!logOpen)return;
- const focus=logFocus;hideLog();if(focus?.isConnected)focus.focus({preventScroll:true});schedule()
+ const label=logFocus?.getAttribute("aria-label")||"LOG";
+ hideLog();
+ // openLog cancels the pixel-panel generation; recreate its hit targets before resuming.
+ render();
+ const focus=Array.from(hits.children).find(b=>b.getAttribute("aria-label")===label)||Array.from(hits.children).find(b=>b.getAttribute("aria-label")==="LOG");
+ focus?.focus({preventScroll:true});schedule()
 }
 function returnSetup(force=false){if(!force&&game&&game.phase!=="victory"&&!window.confirm("End this game? Progress will be lost."))return;game=null;previewMap=null;show("setup")}
 function endGame(){if(!game||["victory","abandoned"].includes(game.phase)){returnSetup(true);return}if(!window.confirm("End this game and view your defeat and statistics?"))return;clearTimeout(aiTimer);clearTimeout(flashTimer);result=null;flash=-1;Conquest.abandon(game);postDismissed=false;resetMenu();render()}
