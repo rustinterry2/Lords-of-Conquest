@@ -66,29 +66,31 @@ const Postgame=(()=>{
    players.forEach((p,i)=>txt(p.name,8+(288/players.length)*(i+.5),181,p.color,1,true,288/players.length-2));footer();return actions
   }
   if(page===7){
-   header("HUMAN BATTLE CALIBRATION","ACTUAL RESULTS VS STATED ODDS");
-   const {bins,missing}=report.calibration,attackColor="#7FD3DE",defendColor="#E6E78A",x0=29,x1=299,base=145,top=56,group=(x1-x0)/10;
+   header("BATTLE CALIBRATION","ACTUAL RESULTS VS STATED ODDS");
+   const {bins,missing}=report.calibration,attackColor="#7FD3DE",defendColor="#E6E78A",x0=42,x1=299,base=139,top=56,group=(x1-x0)/10;
    // Tiny fixed-width numerals keep the two battle counts distinct.
    const digits=["111/101/101/101/111","010/110/010/010/111","111/001/111/100/111","111/001/111/001/111","101/101/111/001/001","111/100/111/001/111","111/100/111/101/111","111/001/010/010/010","111/101/111/101/111","111/101/111/001/111"];
    function countLabel(n,x,y){let s=String(n),start=Math.round(x-(s.length*4-1)/2);for(let j=0;j<s.length;j++)digits[Number(s[j])].split("/").forEach((row,dy)=>{for(let dx=0;dx<3;dx++)if(row[dx]==="1")rect(start+j*4+dx,y+dy,1,1,white)})}
-   for(let n=0;n<=100;n+=25){let y=Math.round(base-(base-top)*n/100);line(x0,y,x1-x0,"#333");txt(n+"%",14,y-3,gray,1,true,28)}
+   for(let n=0;n<=100;n+=25){let y=Math.round(base-(base-top)*n/100);line(x0,y,x1-x0,"#333");txt(n+"%",25,y-3,gray,1,true,28)}
+   ctx.save();ctx.translate(3,(base+top)/2);ctx.rotate(-Math.PI/2);txt("Actual Results",0,0,gray);ctx.restore();
    let labels=[];
    bins.forEach((b,i)=>{let x=x0+i*group,center=x+group/2;
     for(let [j,k,color] of [[0,"attack",attackColor],[1,"defend",defendColor]]){
-     let a=b[k],bx=x+2+j*12;if(!a.count)continue;
+     let a=b[k],bx=Math.round(x+2+j*11);if(!a.count)continue;
      let height=Math.round((base-top)*a.wins/a.count);
-     rect(bx,base-Math.max(1,height),10,Math.max(1,height),color);
-     labels.push({n:a.count,x:bx+5,y:base-Math.max(1,height)-7-(a.count>=1000&&j===0?6:0)})
+     rect(bx,base-Math.max(1,height),9,Math.max(1,height),color);
+     labels.push({n:a.count,x:bx+4.5,y:base-Math.max(1,height)-7-(a.count>=1000&&j===0?6:0)})
     }
-    txt((i+1)+"/10",center,151,gray,1,true,30)
+    txt(i+1,center,145,gray,1,true,24)
    });
    // Dashed nominal-probability diagonal, clipped to the chart area.
    for(let x=Math.round(x0+group/2);x<=x1-group/2;x++){let t=(x-(x0+group/2))/(9*group),y=Math.round(base-(base-top)*(.1+.9*t));if((x-x0)%6<3)rect(x,y,1,1,yellow)}
    for(let a of labels)countLabel(a.n,a.x,a.y);
+   txt("Chances of human player winning out of 10",(x0+x1)/2,155,gray,1,true,x1-x0);
    rect(21,166,7,7,attackColor);txt("ATTACK",32,166,white,1,false);
    rect(91,166,7,7,defendColor);txt("DEFEND",102,166,white,1,false);
    rect(163,169,4,1,yellow);rect(169,169,4,1,yellow);txt("EXPECTED",177,166,gray,1,false);
-   txt("COUNTS ABOVE BARS - 0% IN 1/10",152,178,gray);
+   txt("COUNTS ABOVE BARS - 0% ODDS IN BIN 1",152,178,gray);
    if(missing)txt(missing+" MISSING ODDS OMITTED",152,186,gray);
    else if(!bins.some(b=>b.attack.count||b.defend.count))txt("NO HUMAN BATTLES",152,186,gray);
    footer();return actions
