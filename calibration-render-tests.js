@@ -14,7 +14,7 @@ function run(){
   for(let i=1;i<=10;i++){assert(text.some(t=>t.str===String(i)&&t.y===145));assert(!find(i+"/10"))}
   let x=find("Chances of human player winning out of 10");assert(x&&x.y===155);assert(x.str.length*6-1<=x.max);
   let y=find("Actual Results");assert(y&&y.angle===-Math.PI/2&&y.offset[0]===3);assert.equal(stack.length,0);
-  assert(find("COUNTS ABOVE BARS - 0% ODDS IN BIN 1"));assert.equal(calibration.bins[0].defend.count,1);assert.equal(calibration.bins[0].defend.wins,0);assert.equal(calibration.bins[0].attack.count,1);
+  assert(find("COUNTS ABOVE BARS"));assert(!text.some(t=>/0% ODDS IN BIN 1|0% IN 1\/10/.test(t.str)));assert.equal(calibration.bins[0].defend.count,1);assert.equal(calibration.bins[0].defend.wins,0);assert.equal(calibration.bins[0].attack.count,1);
   assert.deepEqual(actions.map(a=>a.action),["back","next"]);
   return {labels:text.length,ticks:10,rotation:rotation[0],passed:true};
  }finally{if(old===undefined)delete globalThis.PixelPanel;else globalThis.PixelPanel=old}

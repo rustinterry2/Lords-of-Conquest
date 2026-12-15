@@ -90,7 +90,7 @@ const Postgame=(()=>{
    rect(21,166,7,7,attackColor);txt("ATTACK",32,166,white,1,false);
    rect(91,166,7,7,defendColor);txt("DEFEND",102,166,white,1,false);
    rect(163,169,4,1,yellow);rect(169,169,4,1,yellow);txt("EXPECTED",177,166,gray,1,false);
-   txt("COUNTS ABOVE BARS - 0% ODDS IN BIN 1",152,178,gray);
+   txt("COUNTS ABOVE BARS",152,178,gray);
    if(missing)txt(missing+" MISSING ODDS OMITTED",152,186,gray);
    else if(!bins.some(b=>b.attack.count||b.defend.count))txt("NO HUMAN BATTLES",152,186,gray);
    footer();return actions
