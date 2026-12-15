@@ -4,7 +4,7 @@ const Economy = (function economy(Game,LOC){
  const recipes={catapult:{materials:{gold:10,iron:10,coal:10,timber:10}},weapon:{gold:{gold:2},materials:{iron:1,coal:1}},city:{gold:{gold:4},materials:{gold:1,iron:1,coal:1,timber:1}},boat:{gold:{gold:3},materials:{timber:3}}};
  function init(g){if(!g.economy)g.economy={events:[],lastHarvest:null};return g}
  function snapshot(g,year=g.year){init(g);let a=g.economy.snapshots||(g.economy.snapshots=[]),values=g.players.map((p,i)=>{let own=g.territories.filter(t=>t.owner===i);return {land:own.length,cities:own.filter(t=>t.city).length,military:own.reduce((n,t)=>n+Number(!!t.horse)+Number(!!t.weapon)+Number(!!t.catapult)+(t.boats?.length||0),0)}});let s={year,values};if(a.at(-1)?.year===year)a[a.length-1]=s;else a.push(s);return s}
- function log(g,e){g.economy.events.push(e);return g}
+ function log(g,e){g.economy.events.push({year:g.year,player:g.activePlayer,...e});return g}
  function yearlyOrder(g){let n=g.order.length,offset=(g.year-1)%n;return g.order.slice(offset).concat(g.order.slice(0,offset)).filter(p=>g.territories.some(t=>t.owner===p))}
  function advance(g,next){let o=yearlyOrder(g),i=o.indexOf(g.activePlayer);if(i<o.length-1)g.activePlayer=o[i+1];else{g.phase=next;g.activePlayer=o[0]}}
  function multiplier(g,t){return t.city||t.neighbors.some(id=>g.territories[id].owner===t.owner&&g.territories[id].city)?2:1}
@@ -12,7 +12,7 @@ const Economy = (function economy(Game,LOC){
  for(let t of owned){if(types.includes(t.resource)){let n=multiplier(g,t);income[t.resource]+=n;sources.push(t.id)}}
  // One new horse per pasture per year, occupying its own site first, then nearest reachable vacancy.
  for(let t of owned.filter(t=>t.resource==="pasture")){let seen=new Set([t.id]),front=[t.id],chosen=-1;while(front.length){let free=front.filter(id=>!g.territories[id].horse);if(free.length){chosen=free[Math.floor(r()*free.length)];break}let next=[];for(let id of front)for(let n of g.territories[id].neighbors)if(!seen.has(n)&&g.territories[n].owner===p){seen.add(n);next.push(n)}front=next}if(chosen>=0){g.territories[chosen].horse=true;horses.push(chosen);sources.push(t.id)}}
- for(let k of types)g.players[p].resources[k]+=income[k];g.economy.lastHarvest={player:p,year:g.year,income,horses,sources};log(g,{type:"harvest",player:p,year:g.year,income:{...income},horses:horses.length});advance(g,"interlude");return g}
+ for(let k of types)g.players[p].resources[k]+=income[k];g.economy.lastHarvest={player:p,year:g.year,income,horses,sources};log(g,{type:"harvest",player:p,year:g.year,income:{...income},horses:horses.length,horseSites:horses.slice()});advance(g,"interlude");return g}
  function cost(g,item,payment){if(!Object.hasOwn(recipes,item)||!["gold","materials"].includes(payment))return null;if(item==="catapult"&&g.rules.complexity!=="expert")return null;if(item==="boat"&&!["advanced","expert"].includes(g.rules.complexity))return null;if(payment==="materials"&&g.rules.complexity==="beginner")return null;return recipes[item][payment]||null}
  function affordable(g,item,payment){let c=cost(g,item,payment);return !!c&&Object.entries(c).every(([k,v])=>g.players[g.activePlayer].resources[k]>=v)}
  function legalBuild(g,id,item,payment,sea=null){let t=g.territories[id];if(g.phase!=="development"||!Number.isInteger(id)||!t||t.owner!==g.activePlayer||!affordable(g,item,payment))return false;if(item==="boat")return Number.isInteger(sea)&&t.seas.includes(sea)&&t.boats.length===0;return !t[item]}

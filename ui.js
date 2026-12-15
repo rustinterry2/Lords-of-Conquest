@@ -1,8 +1,9 @@
 "use strict";
 const $=id=>document.getElementById(id),canvas=$("map"),ctx=canvas.getContext("2d"),W=LOC.W,H=LOC.H,S=4;
 const colors=ClassicMap.colors;
+let logOpen=false,logFocus=null;
 let screen="splash",game=null,previewMap=null,previewRules=null,selected=-1,flash=-1,aiTimer=null,flashTimer=null,menu="main",menuKey="",message="",kind=null,source=-1,choice=0,plan=null,result=null,shipCargo=null,shipCatCargo=null,boatShipCargo={},postState=null,postReport=null,postTimer=null,postDismissed=false,seenEliminated=new Set();
-function show(name){resetPostgame();PixelPanel.cancel();clearTimeout(aiTimer);clearTimeout(flashTimer);aiTimer=null;flash=-1;screen=name;resetMenu();menuKey="";result=null;document.body.classList.toggle("splash-mode",name==="splash");document.body.classList.toggle("board-mode",name==="board");document.body.classList.toggle("setup-mode",name==="setup");const splash=$("splash");if(splash&&name!=="splash"){splash.hidden=true;splash.style.setProperty("display","none","important");splash.remove()}for(let id of ["splash","setup","board"]){let el=$(id);if(el)el.hidden=id!==name}$("globalError").textContent="";if(name==="setup")syncOptions();window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0}
+function show(name){hideLog();resetPostgame();PixelPanel.cancel();clearTimeout(aiTimer);clearTimeout(flashTimer);aiTimer=null;flash=-1;screen=name;resetMenu();menuKey="";result=null;document.body.classList.toggle("splash-mode",name==="splash");document.body.classList.toggle("board-mode",name==="board");document.body.classList.toggle("setup-mode",name==="setup");const splash=$("splash");if(splash&&name!=="splash"){splash.hidden=true;splash.style.setProperty("display","none","important");splash.remove()}for(let id of ["splash","setup","board"]){let el=$(id);if(el)el.hidden=id!==name}$("globalError").textContent="";if(name==="setup")syncOptions();window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0}
 const SETUP_FIELDS=[["humans","Human Players",1,[1,2,3,4]],["computers","Computer Players",3,[0,1,2,3]],["complexity","Complexity","expert",["beginner","intermediate","advanced","expert"]],["difficulty","Difficulty",5,[1,2,3,4,5,6,7,8,9]],["chance","Chance","high",["low","medium","high"]],["cities","Cities to Win",6,[3,4,5,6,"all"]],["count","Territories",50,[20,30,40,50]],["startingTerritories","Starting Territories","random",["random","selected"]],["water","Water Area","small",["small","medium","large"]],["islands","Islands","none",["none","some","lots"]],["boundary","Water Boundary",false,[true,false]],["shape","Territory Shapes","irregular",["regular","irregular"]],["abundance","Resources","high",["low","medium","high"]],["speed","Game Speed","medium",["slow","medium","fast","very fast"]]];
 const setupState=Object.fromEntries(SETUP_FIELDS.map(([id,label,def])=>[id,def]));
 function optionText(x){return typeof x==="boolean"?(x?"Yes":"No"):typeof x==="string"?x[0].toUpperCase()+x.slice(1):String(x)}
@@ -38,6 +39,30 @@ function phaseTitle(){if(!game)return "MAP SELECTION";if(game.phase==="draft")re
 function stats(p,income=null,horseCount=null){let v=income||p.resources,keys=game.rules.complexity==="beginner"?["gold"]:["iron","coal","timber","gold"];return keys.map(k=>[k,v[k]]).concat([["horse",horseCount??game.territories.filter(t=>t.owner===p.id&&t.horse).length]])}
 function safe(fn){return ()=>{try{$("boardError").textContent="";fn()}catch(e){$("boardError").textContent=e.message}}}
 function info(){enter("info")}
+function openLog(){
+ if(!game||logOpen||result||postState)return;
+ const entries=CampaignLog.entries(game),list=$("logEntries"),frag=document.createDocumentFragment();
+ let year=null;
+ for(let entry of entries){
+  if(entry.year!==year){year=entry.year;let h=document.createElement("h3");h.textContent=year===0?"Campaign setup":"Year "+year;frag.append(h)}
+  const el=document.createElement("div");el.className="log-entry "+entry.type;el.textContent=entry.text;
+  if(Number.isInteger(entry.player)&&game.players[entry.player])el.style.setProperty("--player-color",game.players[entry.player].color);
+  frag.append(el)
+ }
+ list.replaceChildren(frag);$("logCount").textContent=entries.length+" entries";
+ clearTimeout(aiTimer);aiTimer=null;PixelPanel.cancel();logFocus=document.activeElement;logOpen=true;
+ $("map").inert=true;$("controlHits").inert=true;$("campaignLog").hidden=false;
+ $("logClose").focus({preventScroll:true});list.scrollTop=list.scrollHeight
+}
+function hideLog(){
+ if(!logOpen)return;
+ logOpen=false;$("campaignLog").hidden=true;$("map").inert=false;$("controlHits").inert=false;
+ logFocus=null
+}
+function closeLog(){
+ if(!logOpen)return;
+ const focus=logFocus;hideLog();if(focus?.isConnected)focus.focus({preventScroll:true});schedule()
+}
 function returnSetup(force=false){if(!force&&game&&game.phase!=="victory"&&!window.confirm("End this game? Progress will be lost."))return;game=null;previewMap=null;show("setup")}
 function endGame(){if(!game||["victory","abandoned"].includes(game.phase)){returnSetup(true);return}if(!window.confirm("End this game and view your defeat and statistics?"))return;clearTimeout(aiTimer);clearTimeout(flashTimer);result=null;flash=-1;Conquest.abandon(game);postDismissed=false;resetMenu();render()}
 function regenerate(){makePreview()}
@@ -127,7 +152,7 @@ function bringFrom(id,k){
  else{plan=chosen;menu="forces"}
 }
 function select(id){
- if(PixelPanel.busy()||postState)return;
+ if(PixelPanel.busy()||postState||logOpen)return;
  if(!game){selected=id;render();return}
  if(result)return;
  message="";let t=game.territories[id];if(menu==="info"||menu.startsWith("info-")){selected=id;menu="info-territory";render();return}
@@ -165,17 +190,17 @@ function render(){
  if(result){title=result.title;p=game.players[result.player];rows=result.rows||[];resourceDisplay=result.stats||null}
  else if(!game){rows=[[B("PROCEED",startGame)],[],[previewRules.complexity!=="beginner"?B("REDISTRIBUTE",redistribute):button("REDISTRIBUTE",null,"#505050"),B("NEW MAP",regenerate),B("GAME OPTIONS",returnSetup)]]}
  else if(menu==="info"){
-  title="SCOUTING REPORT";rows=[[B("FORCE COUNT",()=>enter("info-force")),B("STOCKPILES",()=>enter("info-stock"))],[B("TERRITORY INFO",()=>enter("info-territory")),B("GAME RULES",()=>enter("info-rules"))],[B("END GAME",endGame),exit]]
+  title="SCOUTING REPORT";rows=[[B("FORCE COUNT",()=>enter("info-force")),B("STOCKPILES",()=>enter("info-stock"))],[B("TERRITORY INFO",()=>enter("info-territory")),B("LOG",openLog)],[B("END GAME",endGame),exit]]
  }else if(menu==="info-territory"){
   title="TERRITORY INFO";let t=game.territories[selected];rows=t?[[("T"+(t.id+1)+" "+game.players[t.owner]?.name+" "+(t.resource||"EMPTY")).replace("undefined","UNCLAIMED")],[["city","horse","weapon"].filter(k=>t[k]).join(" ")+" "+(t.boats.length?"BOATS "+t.boats.length:"")],[B("BACK",info),exit]]:[["TAP A TERRITORY"],[],[B("BACK",info),exit]]
  }else if(menu==="info-force"||menu==="info-stock"){
   let q=game.players[choice%game.players.length];title=menu==="info-stock"?"STOCKPILES":"FORCE COUNT";let own=game.territories.filter(t=>t.owner===q.id);
   if(menu==="info-stock"){resourceDisplay={values:stats(q),color:q.color,y:13,scale:1};rows=[[],[q.name+" STOCKPILE "+(q.stockpile===null?"NONE":q.stockpile+1)],[B("NEXT PLAYER",()=>{choice++;render()}),B("BACK",info),exit]]}
   else rows=[[q.name+" LAND "+own.length+" CITY "+own.filter(t=>t.city).length],["HORSE "+own.filter(t=>t.horse).length+" WEAPON "+own.filter(t=>t.weapon).length+" BOAT "+own.reduce((n,t)=>n+t.boats.length,0)],[B("NEXT PLAYER",()=>{choice++;render()}),B("BACK",info),exit]]
- }else if(menu==="info-rules"){title="GAME RULES";rows=game.rules.cities==="all"?[["WIN = ALL TERRITORIES"],["CHANCE = "+game.rules.chance],[B("BACK",info),exit]]:[["YEAR "+game.year+"   WIN = "+game.rules.cities+" CITIES"],["CHANCE = "+game.rules.chance],[B("BACK",info),exit]]}
+ }
  else if(game.phase==="abandoned"){p=game.players[game.abandonedBy];title="CAMPAIGN ENDED";rows=[["DEFEAT - GAME ENDED EARLY"],["YEAR "+game.year],[B("GAME STATS",()=>openPostgame(1)),B("NEW GAME",()=>returnSetup(true)),I]]}
  else if(game.phase==="victory"){let winner=game.players[game.combat.winner];p=winner;rows=[[winner.name+" VICTORIOUS"],["YEAR "+game.year],[B("GAME STATS",()=>openPostgame(1)),B("NEW GAME",()=>returnSetup()),I]]}
- else if(game.phase==="yearend"){rows=[["YEAR "+game.year+" COMPLETE"],[],[B("NEXT YEAR",()=>{Conquest.next(game);advance()}),I]]}
+ else if(game.phase==="yearend"){rows=[["YEAR "+game.year+" COMPLETE"],[],[B("END YEAR",()=>{Conquest.next(game);advance()}),B("LOG",openLog),I]]}
  else if(game.phase==="production"||game.phase==="interlude"){title="PRODUCTION";rows=[[],["PRODUCTION..."],[]]}
  else if(!human()){rows=[[],[p.name+" THINKING..."],[]]}
  else if(["draft","stockpile"].includes(game.phase)){
@@ -230,7 +255,7 @@ function apply(id){let p=game.activePlayer,stock=game.phase==="stockpile";Game.m
 function doShip(a){let p=game.activePlayer;Conquest.ship(game,a);if(a.kind==="pass")advance();else showResult("SHIPMENT",p,[[],[a.kind==="horse"?"HORSE"+(a.weapon!=null?" + WEAPON":"")+(a.catapult!=null?" + CATAPULT":"")+" MOVED":shipDescription(a)+" MOVED"],[]],650,a.to)}
 function doAttack(a){let p=game.activePlayer;Conquest.attack(game,a.id,a.horse,a.weapon,a.boat??null,a.sea??null,a.catapult??null);let last=game.combat.last;showResult("CONQUEST",p,[[button("ATT = "+a.attack,null,game.players[p].color),button("DEF = "+a.defense,null,game.players[last.defender].color)],[last.win?"ATTACK SUCCEEDS":"ATTACK FAILS"],last.destroyed?.length?["SIEGE HIT "+last.destroyed.length+" TERRITORIES"]:[]],1000,a.id)}
 function harvest(){let p=game.activePlayer;Economy.harvest(game);let r=game.economy.lastHarvest;showResult("PRODUCTION",p,[],1250,-1,{values:stats(game.players[p],r.income,r.horses.length),color:game.players[p].color,y:18,scale:2})}
-function schedule(){clearTimeout(aiTimer);if(screen!=="board"||!game||result||postState||["victory","abandoned"].includes(game.phase))return;
+function schedule(){clearTimeout(aiTimer);if(screen!=="board"||!game||result||postState||logOpen||["victory","abandoned"].includes(game.phase))return;
  if(game.phase==="yearend"){if(!game.players.some(p=>p.human&&game.territories.some(t=>t.owner===p.id)))aiTimer=setTimeout(()=>{if(screen==="board"&&game?.phase==="yearend"&&!postState){Conquest.next(game);advance()}},moveDelay(1000));return}
  if(game.phase==="production"){aiTimer=setTimeout(()=>{try{harvest()}catch(e){$("boardError").textContent=e.message}},moveDelay(350));return}
  if(game.phase==="interlude"){aiTimer=setTimeout(()=>{try{Conquest.beginShipment(game);advance()}catch(e){$("boardError").textContent=e.message}},moveDelay(250));return}
@@ -276,6 +301,9 @@ function drawPostgame(){
  $("postStatus").textContent=postState.eliminated.length?"Eliminated. Watch game or new game.":postState.page===0?(game.phase==="abandoned"?"Defeat. Game ended early. Tap to continue.":game.players[game.combat.winner].name+" victorious. Tap to continue."):"Game statistics page "+postState.page+" of "+Postgame.LAST_PAGE;
 }
 TapAction.bind($("postCanvas"),()=>postAction("next"));
+TapAction.bind($("logClose"),closeLog);
+$("logLatest").addEventListener("click",()=>{$("logEntries").scrollTop=$("logEntries").scrollHeight});
+document.addEventListener("keydown",e=>{if(logOpen&&e.key==="Escape"){e.preventDefault();closeLog()}});
 
 for(let [id] of SETUP_FIELDS)TapAction.bind($(id),()=>cycleOption(id));
 TapAction.bind($("preview"),makePreview);
