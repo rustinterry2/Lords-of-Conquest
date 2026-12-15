@@ -217,7 +217,7 @@ function render(){
   else rows=relocationRows(false,exit,B,prompt);
  }
  // Fixed strip, never reflow the map when phase or menu changes.
- PixelPanel.render(panelCtx,hits,title,game?.players||[],p,rows,resourceDisplay,moveDelay(PixelPanel.FLASH_MS));
+ PixelPanel.render(panelCtx,hits,title,PixelPanel.turnRoster(game,Economy,Conquest),p,rows,resourceDisplay,moveDelay(PixelPanel.FLASH_MS));
  $("controlStatus").textContent=title+" "+rows.flat().map(c=>typeof c==="string"?c:c.label).join(" ");
  draw()
 }

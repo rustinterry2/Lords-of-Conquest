@@ -13,6 +13,19 @@ const PixelPanel=(()=>{
   for(let k=0;k<str.length;k++){let rows=(glyphs[str[k]]||glyphs["?"]).split("/");for(let j=0;j<7;j++)for(let i=0;i<5;i++)if(rows[j][i]==="1")ctx.fillRect(ox+(k*6+i)*scale,y+j*scale,scale,scale)}
  }
  function rect(ctx,x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h)}
+ // Display the full phase order, not a rotation starting at the current player.
+ function turnRoster(game,economy,conquest){
+  if(!game)return [];
+  const phase=game.phase;
+  if(phase==="draft"||phase==="stockpile")return game.order.map(id=>game.players[id]);
+  let ids;
+  if(phase==="conquest")ids=game.combat?.order||conquest.order(game);
+  else if(phase==="shipment")ids=game.shipment?.order||economy.yearlyOrder(game);
+  else if(phase==="yearend")ids=economy.yearlyOrder({...game,year:game.year+1});
+  else if(["victory","abandoned"].includes(phase))ids=game.combat?.order||economy.yearlyOrder(game);
+  else ids=economy.yearlyOrder(game);
+  return ids.filter(id=>game.territories.some(t=>t.owner===id)).map(id=>game.players[id]);
+ }
  function base(ctx,title,players=[],active=null){
   ctx.imageSmoothingEnabled=false;rect(ctx,0,0,W,H,"#000");rect(ctx,2,5,300,2,blue);rect(ctx,2,5,2,37,blue);rect(ctx,2,41,300,2,blue);rect(ctx,300,5,2,38,blue);
   let titleWidth=Math.min(296,title.length*6+8);rect(ctx,Math.floor((W-titleWidth)/2),0,titleWidth,9,"#000");text(ctx,title,W/2,0,"#aaa",1,true,288);
@@ -57,6 +70,6 @@ const PixelPanel=(()=>{
    });
   });
  }
- return {render,text,resources,base,W,H,cancel,busy,FLASH_MS};
+ return {render,text,resources,base,turnRoster,W,H,cancel,busy,FLASH_MS};
 })();
 if(typeof module!=="undefined")module.exports=PixelPanel;

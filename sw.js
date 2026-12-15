@@ -1,8 +1,8 @@
 /* Release-pinned offline shell; bump CACHE whenever game files change. */
 const PREFIX='loc-map-';
-const CACHE=PREFIX+'v6-adaptive-ai1';
+const CACHE=PREFIX+'v7-turn-order1';
 const ROOT=self.registration.scope;
-const PATHS=['index.html','maps.html','generator.js','game.js','economy.js','conquest.js','ai-strategies.js','ai-player.js','ui.js','ui.js?v=adaptive-ai1','map-render.js','map-icons.js','tap-action.js','pixel-panel.js','postgame.js','manifest.webmanifest','icon.svg','apple-touch-icon-gold.png','icon-gold-192.png','icon-gold-512.png','title-art.webp','pwa.js'];
+const PATHS=['index.html','maps.html','generator.js','game.js','economy.js','conquest.js','ai-strategies.js','ai-player.js','ui.js','ui.js?v=turn-order1','map-render.js','map-icons.js','tap-action.js','pixel-panel.js','postgame.js','manifest.webmanifest','icon.svg','apple-touch-icon-gold.png','icon-gold-192.png','icon-gold-512.png','title-art.webp','pwa.js'];
 const URLS=PATHS.map(path=>new URL(path,ROOT).href);
 const REQUIRED=new Set(URLS);
 const HOME=new URL('index.html',ROOT).href;
