@@ -289,7 +289,7 @@ function checkPostgame(){
 function animatePostgame(){if(!postState||postState.frame>=6)return;postTimer=setTimeout(()=>{if(!postState)return;postState.frame++;drawPostgame();animatePostgame()},220)}
 function postAction(action){
  if(!postState)return;
- if(Postgame.selectFilter(postState,action)){drawPostgame();return}
+ if(Postgame.selectFilter(postState,action,game.players)){drawPostgame();return}
  if(action==="next"&&postState.page===0&&postState.frame<6){clearTimeout(postTimer);postTimer=null;postState.frame=6;drawPostgame();return}
  if(action==="new"){closePostgame();returnSetup(true);return}
  if(action==="watch"){closePostgame();advance();return}

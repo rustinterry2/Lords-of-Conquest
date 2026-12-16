@@ -4,9 +4,11 @@ const Postgame=(()=>{
  const metricKeys=["land","military","economic"],LAST_PAGE=8;
  const filters={4:[["TERRITORIES","land"],["CITIES","cities"]],5:[["ALL","military"],["CATAPULTS","catapults"],["WEAPONS","weapons"],["HORSES","horses"],["BOATS","boats"]],6:[["ALL","economic"],["GOLD","gold"],["IRON","iron"],["COAL","coal"],["TIMBER","timber"]]};
  function filterKey(page,key){return filters[page]?.some(f=>f[1]===key)?key:metricKeys[page-4]}
- function selectFilter(state,action){
+ function calibrationFilters(players){return [["ALL","all"],...players.map((p,i)=>[String(p.name||["Blue","Red","Yellow","Green"][i]).toUpperCase(),"player:"+i])]}
+ function selectFilter(state,action,players=[]){
   const key=action.startsWith("filter:")?action.slice(7):null;
-  if(!key||!filters[state.page]?.some(f=>f[1]===key))return false;
+  const options=state.page===7?calibrationFilters(players):filters[state.page];
+  if(!key||!options?.some(f=>f[1]===key))return false;
   (state.filters||(state.filters={}))[state.page]=key;return true
  }
  function chartHistory(g){
@@ -16,16 +18,17 @@ const Postgame=(()=>{
   }
   return hist
  }
- // Use the exact engine probability before the roll. Bucket the human's
- // own chance; a defending human wins precisely when the attacker loses.
- function calibration(g){
+ // Use the exact engine probability before the roll, from the selected
+ // player's perspective. A defending player wins when the attacker loses.
+ // All pools both roles for every battle, including computer-controlled players.
+ function calibration(g,playerId=null){
   let bins=Array.from({length:10},(_,i)=>({chance:(i+1)/10,attack:{count:0,wins:0},defend:{count:0,wins:0}}));
   let missing=0;
   for(let e of g.economy?.events||[]){
    if(e.type!=="attack")continue;
    let roles=[["attack",e.player,e.prob,e.win],["defend",e.defender,1-e.prob,!e.win]];
    for(let [role,id,prob,win] of roles){
-    if(!g.players[id]?.human)continue;
+    if(!g.players[id]||(playerId!==null&&id!==playerId))continue;
     if(!Number.isFinite(e.prob)||e.prob<0||e.prob>1||typeof e.win!=="boolean"){missing++;continue}
     let bucket=bins[Math.min(10,Math.max(1,Math.round(prob*10+1e-9)))-1][role];
     bucket.count++;bucket.wins+=Number(win)
@@ -41,7 +44,7 @@ const Postgame=(()=>{
    else if(e.type==="attack"){a.attacks++;a[e.win?"wins":"losses"]++;a.sieges+=Number(!!e.catapults?.length);a.citiesDestroyed+=e.cityDestroyed||0;a.catapultsLost+=e.attackerCatapultsLost||0;let d=totals[e.defender];if(d){d.landLost+=Number(e.win);d.catapultsLost+=e.defenderCatapultsLost||0}}
   }
   let final=g.players.map(p=>{let own=g.territories.filter(t=>t.owner===p.id);return {land:own.length,cities:own.filter(t=>t.city).length,military:own.reduce((s,t)=>s+Number(!!t.horse)+Number(!!t.weapon)+Number(!!t.catapult)+t.boats.length,0)}});
-  return {totals,final,history:chartHistory(g),calibration:calibration(g)}
+  return {totals,final,history:chartHistory(g),calibration:calibration(g),calibrationByPlayer:g.players.map((_,i)=>calibration(g,i))}
  }
  function render(ctx,g,state,map,report){
   let {page=0,frame=6,eliminated=[]}=state,players=g.players,abandoned=g.phase==="abandoned",winner=abandoned?null:players[g.combat?.winner],humanWin=winner?.human,elimination=eliminated.length>0;
@@ -102,8 +105,16 @@ const Postgame=(()=>{
    players.forEach((p,i)=>txt(p.name,8+(288/players.length)*(i+.5),181,p.color,1,true,288/players.length-2));footer();return actions
   }
   if(page===7){
-   header("BATTLE CALIBRATION","ACTUAL RESULTS VS STATED ODDS");
-   const {bins,missing}=report.calibration,attackColor="#7FD3DE",defendColor="#E6E78A",x0=42,x1=299,base=139,top=56,group=(x1-x0)/10;
+   const options=calibrationFilters(players),requested=state.filters?.[7],selected=options.some(f=>f[1]===requested)?requested:"all";
+   txt("BATTLE CALIBRATION",152,9,yellow,2,true);line(6,42,292);
+   const widths=options.map(([label])=>label.length*6+8),total=widths.reduce((s,n)=>s+n,0);
+   let x=(W-total)/2;
+   options.forEach(([label,key],i)=>{
+    const w=widths[i];txt(label,x+w/2,29,key===selected?white:gray,1,true,w-2);
+    actions.push({label,action:"filter:"+key,x,y:23,w,h:19,selected:key===selected});x+=w
+   });
+   const id=selected==="all"?null:Number(selected.slice(7));
+   const {bins,missing}=id===null?report.calibration:(report.calibrationByPlayer?.[id]||calibration(g,id)),attackColor="#7FD3DE",defendColor="#E6E78A",x0=42,x1=299,base=139,top=56,group=(x1-x0)/10;
    // Tiny fixed-width numerals keep the two battle counts distinct.
    const digits=["111/101/101/101/111","010/110/010/010/111","111/001/111/100/111","111/001/111/001/111","101/101/111/001/001","111/100/111/001/111","111/100/111/101/111","111/001/010/010/010","111/101/111/101/111","111/101/111/001/111"];
    function countLabel(n,x,y){let s=String(n),start=Math.round(x-(s.length*4-1)/2);for(let j=0;j<s.length;j++)digits[Number(s[j])].split("/").forEach((row,dy)=>{for(let dx=0;dx<3;dx++)if(row[dx]==="1")rect(start+j*4+dx,y+dy,1,1,white)})}
@@ -122,13 +133,13 @@ const Postgame=(()=>{
    // Dashed nominal-probability diagonal, clipped to the chart area.
    for(let x=Math.round(x0+group/2);x<=x1-group/2;x++){let t=(x-(x0+group/2))/(9*group),y=Math.round(base-(base-top)*(.1+.9*t));if((x-x0)%6<3)rect(x,y,1,1,yellow)}
    for(let a of labels)countLabel(a.n,a.x,a.y);
-   txt("Chances of human player winning out of 10",(x0+x1)/2,155,gray,1,true,x1-x0);
+   txt("Chances of player winning out of 10",(x0+x1)/2,155,gray,1,true,x1-x0);
    rect(21,166,7,7,attackColor);txt("ATTACK",32,166,white,1,false);
    rect(91,166,7,7,defendColor);txt("DEFEND",102,166,white,1,false);
    rect(163,169,4,1,yellow);rect(169,169,4,1,yellow);txt("EXPECTED",177,166,gray,1,false);
    txt("COUNTS ABOVE BARS",152,178,gray);
    if(missing)txt(missing+" MISSING ODDS OMITTED",152,186,gray);
-   else if(!bins.some(b=>b.attack.count||b.defend.count))txt("NO HUMAN BATTLES",152,186,gray);
+   else if(!bins.some(b=>b.attack.count||b.defend.count))txt("NO BATTLES",152,186,gray);
    footer();return actions
   }
   header(abandoned?"CAMPAIGN ENDED":"CAMPAIGN COMPLETE","YEAR "+g.year);let subject=abandoned?players[g.abandonedBy]:winner;txt(abandoned?"DEFEAT":winner.name.toUpperCase()+" WINS",152,66,abandoned?"#DE8B87":winner.color,2);txt(report.final[subject.id].land+" / "+g.territories.length+" TERRITORIES",152,99,white);txt(report.final[subject.id].cities+" CITIES",152,114,white);button("VIEW FINAL MAP",6,143,292,"map");button("NEW GAME",6,169,292,"new");line(6,194,292);button("BACK",6,196,90,"back");return actions
