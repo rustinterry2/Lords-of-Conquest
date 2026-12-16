@@ -13,7 +13,7 @@
 <label>Preview players <select id="players"><option>2</option><option>3</option><option>4</option></select></label>
 <label>Seed <input id="seed" type="text" maxlength="80" autocomplete="off" spellcheck="false"></label>
 </fieldset><div class="actions"><a href="./" style="grid-column:1/-1;color:#67b6bd;text-align:center">Game start</a><button class="primary" id="generate">Generate map</button><button id="regen">New random map</button><button id="resources">Redistribute</button><button id="save">Save map</button><button id="load">Load map</button><button id="localSave">Store locally</button><button id="localLoad">Restore local</button></div><input id="file" type="file" accept=".json,application/json" class="hidden"></aside></div><footer>Original-inspired map generator &bull; No game rules yet</footer></main>
-<script src="generator.js?v=resource-adjacency1"></script><script src="map-render.js"></script><script src="map-icons.js"></script>
+<script src="generator.js?v=resource-balance2"></script><script src="map-render.js"></script><script src="map-icons.js"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id), canvas=$("map"),ctx=canvas.getContext("2d"),W=LOC.W,H=LOC.H,S=4;

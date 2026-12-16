@@ -5,7 +5,7 @@ const Game = (function gameEngine(LOC){
  const allowed=["gold","pasture","iron","coal","timber"];
  function rules(o){let r={humans:1,computers:1,complexity:"beginner",startingTerritories:"selected",difficulty:5,chance:"medium",cities:3,speed:"medium",sound:false,...o};if(!Number.isInteger(r.humans)||r.humans<1||!Number.isInteger(r.computers)||r.computers<0||r.humans+r.computers<2||r.humans+r.computers>4||!["beginner","intermediate","advanced","expert"].includes(r.complexity)||!Number.isInteger(r.difficulty)||r.difficulty<1||r.difficulty>9||!["low","medium","high"].includes(r.chance)||![3,4,5,6,"all"].includes(r.cities)||!["random","selected"].includes(r.startingTerritories)||!["slow","medium","fast","very fast"].includes(r.speed)||typeof r.sound!=="boolean")throw Error("Invalid game options");return r}
  function prepare(input,r){let m=LOC.validate(input);if(r.complexity==="beginner"){
-  if(m.resourceLayout===LOC.RESOURCE_LAYOUT){
+  if(m.resourceLayout===LOC.RESOURCE_LAYOUT||m.resourceLayout==="nonadjacent-v1"){
    // The preview may already be a beginner allocation. Keep it exactly
    // as displayed, including on save replay.
    if(m.territories.some(t=>t.resource&&t.resource!=="gold"&&t.resource!=="pasture"))LOC.assignResources(m,m.settings.abundance,m.settings.seed+"|beginner|"+(m.resourceSeed||""),["gold","pasture"]);

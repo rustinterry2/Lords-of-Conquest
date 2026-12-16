@@ -71,7 +71,7 @@ const LOC = (function engine(){
   return {version:1,width:W,height:H,settings:{...settings},grid,territories:ts,waterBodies:sea};
  }
  // Resource adjacency is the existing shared-land-border graph; barren land is not a resource.
- const RESOURCE_LAYOUT="nonadjacent-v1",resourceTypes=["gold","pasture","iron","coal","timber"];
+ const LEGACY_RESOURCE_LAYOUT="nonadjacent-v1",RESOURCE_LAYOUT="balanced-nonadjacent-v2",resourceTypes=["gold","pasture","iron","coal","timber"];
  function shuffle(list,r){for(let i=list.length-1;i>0;i--){let j=r()*(i+1)|0;[list[i],list[j]]=[list[j],list[i]]}return list}
  function assignResources(map,abundance,seed,palette=resourceTypes){
   if(!["low","medium","high"].includes(abundance))throw Error("Invalid resource abundance");
@@ -79,27 +79,50 @@ const LOC = (function engine(){
   const ts=map.territories,n=ts.length,target=Math.round(n*{low:.4,medium:.6,high:.8}[abundance]),r=rng(seed),ids=ts.map(t=>t.id),k=palette.length;
   let colors;
   if(k===5){
-   // Pick resource-bearing territories randomly, then color that induced graph.
-   const chosen=shuffle(ids.slice(),r).slice(0,target),active=new Set(chosen),neighbors=ts.map(t=>t.neighbors.filter(i=>active.has(i)));
-   colors=Array(n).fill(-1);let used=Array(k).fill(0),priority=ids.map(()=>r()),calls=0;
-   function color(left){
-    if(!left)return true;
-    if(++calls>100000)return false;
-    let best=-1,saturation=-1,degree=-1,blocked;
-    for(let i of chosen)if(colors[i]<0){
-     let b=new Set(neighbors[i].map(j=>colors[j]).filter(v=>v>=0)),d=neighbors[i].length;
-     if(b.size>saturation||(b.size===saturation&&(d>degree||(d===degree&&priority[i]>priority[best])))){best=i;saturation=b.size;degree=d;blocked=b}
+   // Exact equitable quotas; extra sites are assigned to a seeded random subset of resource types.
+   const quota=Array(k).fill(Math.floor(target/k));
+   for(let v of shuffle(Array.from({length:k},(_,i)=>i),r).slice(0,target%k))quota[v]++;
+   let solved=false;
+   // Retry resource-bearing sites rather than relaxing the quotas or border rule.
+   for(let attempt=0;attempt<32&&!solved;attempt++){
+    const chosen=shuffle(ids.slice(),r).slice(0,target),active=new Set(chosen),neighbors=ts.map(t=>t.neighbors.filter(i=>active.has(i)));
+    colors=Array(n).fill(-1);
+    const remaining=quota.slice(),priority=ids.map(()=>r());
+    let calls=0;
+    function color(left){
+     if(!left)return true;
+     if(++calls>20000)return false;
+     let best=-1,bestOptions=null,saturation=-1,degree=-1;
+     const capacity=Array(k).fill(0);
+     for(let i of chosen)if(colors[i]<0){
+      let blocked=new Set(neighbors[i].map(j=>colors[j]).filter(v=>v>=0)),d=neighbors[i].length;
+      let options=Array.from({length:k},(_,v)=>v).filter(v=>remaining[v]>0&&!blocked.has(v));
+      if(!options.length)return false;
+      for(let v of options)capacity[v]++;
+      if(best<0||options.length<bestOptions.length||(options.length===bestOptions.length&&(blocked.size>saturation||(blocked.size===saturation&&(d>degree||(d===degree&&priority[i]>priority[best])))))){
+       best=i;bestOptions=options;saturation=blocked.size;degree=d;
+      }
+     }
+     if(remaining.some((q,v)=>q>capacity[v]))return false;
+     // Favor scarce capacity, then larger remaining quota. Randomize tied colors.
+     const options=shuffle(bestOptions,r).sort((a,b)=>(capacity[a]-remaining[a])-(capacity[b]-remaining[b])||remaining[b]-remaining[a]);
+     for(let v of options){
+      colors[best]=v;remaining[v]--;
+      if(color(left-1))return true;
+      remaining[v]++;colors[best]=-1;
+      if(calls>20000)break
+     }
+     return false
     }
-    let options=shuffle(Array.from({length:k},(_,i)=>i).filter(i=>!blocked.has(i)),r).sort((a,b)=>Number(used[a]>0)-Number(used[b]>0));
-    for(let v of options){colors[best]=v;used[v]++;if(color(left-1))return true;used[v]--;colors[best]=-1}
-    return false
+    solved=color(target);
    }
-   if(!color(target))throw Error("Could not assign nonadjacent resources; try another map.");
+   if(!solved)throw Error("Could not assign balanced nonadjacent resources; try another map.");
   }else{
    // Two resources cannot necessarily fill the same number of sites as five.
    // Search deterministic randomized bipartite subsets; keep the best and
    // cap at the requested abundance. Never leave a conflicting edge.
    let best=null,bestCount=-1;
+   const caps=Array(2).fill(Math.floor(target/2));caps[r()*2|0]+=target%2;
    for(let attempt=0;attempt<64&&bestCount<target;attempt++){
     let a=Array(n).fill(-1),order=shuffle(ids.slice(),r),count=0;
     if(attempt%3===1)order.sort((i,j)=>ts[i].neighbors.length-ts[j].neighbors.length);
@@ -118,19 +141,34 @@ const LOC = (function engine(){
      }
      count=a.filter(v=>v>=0).length;
     }
-    for(let i of order)if(a[i]<0&&count<target){
-     let blocked=new Set(ts[i].neighbors.map(j=>a[j])),options=[0,1].filter(v=>!blocked.has(v));
-     if(options.length){a[i]=options[r()*options.length|0];count++}
+    // Trim each color to its quota, then fill legal sites up to those quotas.
+    let counts=[0,0];
+    for(let v of [0,1]){
+     let sites=shuffle(ids.filter(i=>a[i]===v),r);
+     for(let i of sites.slice(caps[v]))a[i]=-1;
+     counts[v]=Math.min(sites.length,caps[v]);
     }
-    if(count>target){for(let i of shuffle(ids.filter(i=>a[i]>=0),r).slice(0,count-target))a[i]=-1;count=target}
+    for(let i of order)if(a[i]<0){
+     let blocked=new Set(ts[i].neighbors.map(j=>a[j])),options=shuffle([0,1].filter(v=>counts[v]<caps[v]&&!blocked.has(v)),r).sort((v,w)=>counts[v]-counts[w]);
+     if(options.length){a[i]=options[0];counts[options[0]]++}
+    }
+    // When full coverage isn't feasible, drop excess majority sites to keep
+    // the gold/pasture totals within one. Retain the best balanced candidate.
+    for(let v of [0,1]){
+     let excess=Math.max(0,counts[v]-counts[1-v]-1);
+     for(let i of shuffle(ids.filter(i=>a[i]===v),r).slice(0,excess))a[i]=-1;
+     counts[v]-=excess
+    }
+    count=counts[0]+counts[1];
     if(count>bestCount){best=a;bestCount=count}
    }
    colors=best;
-   // If the chosen sites have just one color, flipping one site is safe.
-   if(colors.filter(v=>v>=0).length>=2){let used=new Set(colors.filter(v=>v>=0));if(used.size===1){let i=colors.findIndex(v=>v>=0);colors[i]=1-colors[i]}}
+   // Both colors have balanced quotas, even at reduced coverage.
   }
   // Commit only a validated allocation; do not mutate geography or existing ownership.
   for(let t of ts)if(colors[t.id]>=0&&t.neighbors.some(j=>colors[j]===colors[t.id]))throw Error("Resource adjacency conflict");
+  const counts=palette.map((_,v)=>colors.filter(c=>c===v).length),assigned=counts.reduce((s,n)=>s+n,0);
+  if(Math.max(...counts)-Math.min(...counts)>1||assigned>target||(k===5&&assigned!==target))throw Error("Resource balance conflict");
   ts.forEach(t=>t.resource=colors[t.id]<0?null:palette[colors[t.id]]);
   map.settings.abundance=abundance;map.resourceSeed=seed;map.resourceLayout=RESOURCE_LAYOUT;return map
  }
@@ -142,7 +180,15 @@ const LOC = (function engine(){
   if(map.settings.boundary&&map.grid.some((v,p)=>v>=0&&(p%W===0||p%W===W-1||(p/W|0)===0||(p/W|0)===H-1)))throw Error("Invalid water boundary");
   if(map.territories){for(let t of d.territories){let r=map.territories[t.id]?.resource;if(r!=null&&!["gold","pasture","iron","coal","timber"].includes(r))throw Error("Invalid resource");t.resource=r??null}}
   d.resourceSeed=map.resourceSeed;
-  if(map.resourceLayout===RESOURCE_LAYOUT){d.resourceLayout=RESOURCE_LAYOUT;if(d.territories.some(t=>t.resource&&t.neighbors.some(i=>d.territories[i].resource===t.resource)))throw Error("Resource adjacency conflict")}
+  if([LEGACY_RESOURCE_LAYOUT,RESOURCE_LAYOUT].includes(map.resourceLayout)){
+   d.resourceLayout=map.resourceLayout;
+   if(d.territories.some(t=>t.resource&&t.neighbors.some(i=>d.territories[i].resource===t.resource)))throw Error("Resource adjacency conflict");
+   if(d.resourceLayout===RESOURCE_LAYOUT){
+    const palette=d.territories.some(t=>t.resource&&t.resource!=="gold"&&t.resource!=="pasture")?resourceTypes:["gold","pasture"];
+    const counts=palette.map(k=>d.territories.filter(t=>t.resource===k).length),assigned=counts.reduce((s,n)=>s+n,0),target=Math.round(d.territories.length*{low:.4,medium:.6,high:.8}[d.settings.abundance]);
+    if(!Number.isFinite(target)||Math.max(...counts)-Math.min(...counts)>1||assigned>target||(palette.length===5&&assigned!==target)||Math.min(...counts)<1)throw Error("Resource balance conflict");
+   }
+  }
   return d;
  }
  return {W,H,generate,validate,distribute,assignResources,rng,RESOURCE_LAYOUT};

@@ -8,6 +8,9 @@ function run(){
   const ts=m.territories,used=ts.filter(t=>t.resource);
   check(used.every(t=>palette.includes(t.resource)),"Invalid palette");
   check(new Set(used.map(t=>t.resource)).size===palette.length,"Resource diversity");
+  const counts=palette.map(k=>used.filter(t=>t.resource===k).length);
+  check(Math.max(...counts)-Math.min(...counts)<=1,"Resource totals differ by more than one: "+counts);
+  if(ts.length===50&&m.settings.abundance==="low"&&palette.length===5)check(counts.every(n=>n===4),"50-low must contain exactly four of each");
   for(let t of used)for(let j of t.neighbors)check(ts[j].resource!==t.resource,"Shared resource on border "+t.id+"/"+j);
   check(exact?used.length===target:used.length<=target,"Resource abundance");
   check(m.resourceLayout===LOC.RESOURCE_LAYOUT,"Missing layout marker");
@@ -40,6 +43,14 @@ function run(){
  check(g.map.territories[t.id].resource==="gold"&&g.map.territories[t.neighbors[0]].resource==="gold","Legacy resources changed");
  check(equal(g,Game.restore(JSON.parse(JSON.stringify(g)))),"Legacy replay mismatch");
  let invalid=JSON.parse(JSON.stringify(legacy));invalid.resourceLayout=LOC.RESOURCE_LAYOUT;let rejected=false;try{LOC.validate(invalid)}catch(e){rejected=/adjacency/.test(String(e))}check(rejected,"Invalid new layout accepted");
+ // Preserve v1 layouts that predate the balancing rule, including beginner saves.
+ for(const complexity of ["expert","beginner"]){
+  let m=Game.prepare(LOC.generate({seed:"v1-"+complexity,count:50,abundance:"low"}),{complexity});
+  m.resourceLayout="nonadjacent-v1";
+  let g=Game.create(m,{complexity,startingTerritories:"random"});
+  check(equal(g.map,m),"V1 map changed on game creation");
+  check(equal(g,Game.restore(JSON.parse(JSON.stringify(g)))),"V1 replay changed");
+ }
  return {maps,checks,beginnerShort,shortByAbundance,minRatio,totalRequested,totalAssigned}
 }
 module.exports={run};if(require.main===module)console.log(run());
