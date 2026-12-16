@@ -70,15 +70,81 @@ const LOC = (function engine(){
   ts.forEach((t,id)=>{let a=cells[id];t.size=a.length;t.neighbors=[...ns[id]].sort((a,b)=>a-b);t.seas=[...ss[id]].sort((a,b)=>a-b);let cx=a.reduce((n,p)=>n+p%W,0)/a.length,cy=a.reduce((n,p)=>n+(p/W|0),0)/a.length;let best=-Infinity;for(let p of a){let interior=0;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){let x=p%W+dx,y=(p/W|0)+dy;if(x>=0&&x<W&&y>=0&&y<H&&grid[y*W+x]===id)interior++}let score=interior*4-((p%W-cx)**2+((p/W|0)-cy)**2)*.3;if(score>best){best=score;t.anchor=p}}});
   return {version:1,width:W,height:H,settings:{...settings},grid,territories:ts,waterBodies:sea};
  }
- function distribute(map,abundance,seed){let r=rng(seed),types=["gold","pasture","iron","coal","timber"],list=map.territories.slice();for(let i=list.length-1;i>0;i--){let j=r()*(i+1)|0;[list[i],list[j]]=[list[j],list[i]]}let n=Math.round(list.length*{low:.4,medium:.6,high:.8}[abundance]);list.forEach((t,i)=>t.resource=i<n?types[i<5?i:r()*5|0]:null);map.settings.abundance=abundance;map.resourceSeed=seed;return map}
+ // Resource adjacency is the existing shared-land-border graph; barren land is not a resource.
+ const RESOURCE_LAYOUT="nonadjacent-v1",resourceTypes=["gold","pasture","iron","coal","timber"];
+ function shuffle(list,r){for(let i=list.length-1;i>0;i--){let j=r()*(i+1)|0;[list[i],list[j]]=[list[j],list[i]]}return list}
+ function assignResources(map,abundance,seed,palette=resourceTypes){
+  if(!["low","medium","high"].includes(abundance))throw Error("Invalid resource abundance");
+  if(!Array.isArray(palette)||![2,5].includes(palette.length)||new Set(palette).size!==palette.length||palette.some(k=>!resourceTypes.includes(k)))throw Error("Invalid resource palette");
+  const ts=map.territories,n=ts.length,target=Math.round(n*{low:.4,medium:.6,high:.8}[abundance]),r=rng(seed),ids=ts.map(t=>t.id),k=palette.length;
+  let colors;
+  if(k===5){
+   // Pick resource-bearing territories randomly, then color that induced graph.
+   const chosen=shuffle(ids.slice(),r).slice(0,target),active=new Set(chosen),neighbors=ts.map(t=>t.neighbors.filter(i=>active.has(i)));
+   colors=Array(n).fill(-1);let used=Array(k).fill(0),priority=ids.map(()=>r()),calls=0;
+   function color(left){
+    if(!left)return true;
+    if(++calls>100000)return false;
+    let best=-1,saturation=-1,degree=-1,blocked;
+    for(let i of chosen)if(colors[i]<0){
+     let b=new Set(neighbors[i].map(j=>colors[j]).filter(v=>v>=0)),d=neighbors[i].length;
+     if(b.size>saturation||(b.size===saturation&&(d>degree||(d===degree&&priority[i]>priority[best])))){best=i;saturation=b.size;degree=d;blocked=b}
+    }
+    let options=shuffle(Array.from({length:k},(_,i)=>i).filter(i=>!blocked.has(i)),r).sort((a,b)=>Number(used[a]>0)-Number(used[b]>0));
+    for(let v of options){colors[best]=v;used[v]++;if(color(left-1))return true;used[v]--;colors[best]=-1}
+    return false
+   }
+   if(!color(target))throw Error("Could not assign nonadjacent resources; try another map.");
+  }else{
+   // Two resources cannot necessarily fill the same number of sites as five.
+   // Search deterministic randomized bipartite subsets; keep the best and
+   // cap at the requested abundance. Never leave a conflicting edge.
+   let best=null,bestCount=-1;
+   for(let attempt=0;attempt<64&&bestCount<target;attempt++){
+    let a=Array(n).fill(-1),order=shuffle(ids.slice(),r),count=0;
+    if(attempt%3===1)order.sort((i,j)=>ts[i].neighbors.length-ts[j].neighbors.length);
+    if(attempt%3===2){
+     // Start with a randomized locally improved cut, then remove vertices
+     // incident to same-color borders until every remaining edge is proper.
+     a=ids.map(()=>r()<.5?0:1);
+     for(let pass=0;pass<5;pass++)for(let i of shuffle(ids.slice(),r)){
+      let same=ts[i].neighbors.filter(j=>a[j]===a[i]).length;
+      if(same>ts[i].neighbors.length-same)a[i]=1-a[i]
+     }
+     while(true){
+      let worst=-1,max=0;
+      for(let i of order)if(a[i]>=0){let bad=ts[i].neighbors.filter(j=>a[j]===a[i]).length;if(bad>max){worst=i;max=bad}}
+      if(worst<0)break;a[worst]=-1
+     }
+     count=a.filter(v=>v>=0).length;
+    }
+    for(let i of order)if(a[i]<0&&count<target){
+     let blocked=new Set(ts[i].neighbors.map(j=>a[j])),options=[0,1].filter(v=>!blocked.has(v));
+     if(options.length){a[i]=options[r()*options.length|0];count++}
+    }
+    if(count>target){for(let i of shuffle(ids.filter(i=>a[i]>=0),r).slice(0,count-target))a[i]=-1;count=target}
+    if(count>bestCount){best=a;bestCount=count}
+   }
+   colors=best;
+   // If the chosen sites have just one color, flipping one site is safe.
+   if(colors.filter(v=>v>=0).length>=2){let used=new Set(colors.filter(v=>v>=0));if(used.size===1){let i=colors.findIndex(v=>v>=0);colors[i]=1-colors[i]}}
+  }
+  // Commit only a validated allocation; do not mutate geography or existing ownership.
+  for(let t of ts)if(colors[t.id]>=0&&t.neighbors.some(j=>colors[j]===colors[t.id]))throw Error("Resource adjacency conflict");
+  ts.forEach(t=>t.resource=colors[t.id]<0?null:palette[colors[t.id]]);
+  map.settings.abundance=abundance;map.resourceSeed=seed;map.resourceLayout=RESOURCE_LAYOUT;return map
+ }
+ function distribute(map,abundance,seed){return assignResources(map,abundance,seed,resourceTypes)}
  function validate(map){
   if(!map||map.version!==1||map.width!==W||map.height!==H||!map.settings||!Number.isInteger(map.settings.count)||map.settings.count<20||map.settings.count>50||!Array.isArray(map.grid)||map.grid.length!==N||map.grid.some(v=>!Number.isInteger(v)||v< -1||v>=map.settings.count))throw Error("Invalid map data");
   let d=describe(map.grid,map.settings);
   for(let t of d.territories){if(t.size<9)throw Error("Territory too small");let seen=new Set([t.anchor]),q=[t.anchor];for(let i=0;i<q.length;i++)for(let v of adj[q[i]])if(map.grid[v]===t.id&&!seen.has(v)){seen.add(v);q.push(v)}if(seen.size!==t.size)throw Error("Disconnected territory")}
   if(map.settings.boundary&&map.grid.some((v,p)=>v>=0&&(p%W===0||p%W===W-1||(p/W|0)===0||(p/W|0)===H-1)))throw Error("Invalid water boundary");
   if(map.territories){for(let t of d.territories){let r=map.territories[t.id]?.resource;if(r!=null&&!["gold","pasture","iron","coal","timber"].includes(r))throw Error("Invalid resource");t.resource=r??null}}
-  d.resourceSeed=map.resourceSeed;return d;
+  d.resourceSeed=map.resourceSeed;
+  if(map.resourceLayout===RESOURCE_LAYOUT){d.resourceLayout=RESOURCE_LAYOUT;if(d.territories.some(t=>t.resource&&t.neighbors.some(i=>d.territories[i].resource===t.resource)))throw Error("Resource adjacency conflict")}
+  return d;
  }
- return {W,H,generate,validate,distribute,rng};
+ return {W,H,generate,validate,distribute,assignResources,rng,RESOURCE_LAYOUT};
 })();
 if(typeof module !== 'undefined') module.exports=LOC;
