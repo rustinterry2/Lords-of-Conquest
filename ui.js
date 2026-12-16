@@ -276,7 +276,7 @@ function schedule(){clearTimeout(aiTimer);if(screen!=="board"||!game||result||po
 // Postgame overlay is a fixed pixel stage; statistics never change the final map.
 function resetPostgame(){clearTimeout(postTimer);postTimer=null;postState=null;postReport=null;postDismissed=false;seenEliminated=new Set();$("postgame").hidden=true;$("postHits").replaceChildren()}
 function closePostgame(){clearTimeout(postTimer);postTimer=null;postState=null;$("postgame").hidden=true;$("postHits").replaceChildren()}
-function openPostgame(page=0,eliminated=[]){clearTimeout(aiTimer);clearTimeout(postTimer);PixelPanel.cancel();postState={page,frame:page===0?0:6,eliminated};postReport=Postgame.summarize(game);draw();drawPostgame();animatePostgame()}
+function openPostgame(page=0,eliminated=[]){clearTimeout(aiTimer);clearTimeout(postTimer);PixelPanel.cancel();postState={page,frame:page===0?0:6,eliminated,filters:{}};postReport=Postgame.summarize(game);draw();drawPostgame();animatePostgame()}
 function checkPostgame(){
  if(postState){drawPostgame();return true}
  if(["victory","abandoned"].includes(game.phase)&&!postDismissed){openPostgame();return true}
@@ -289,6 +289,7 @@ function checkPostgame(){
 function animatePostgame(){if(!postState||postState.frame>=6)return;postTimer=setTimeout(()=>{if(!postState)return;postState.frame++;drawPostgame();animatePostgame()},220)}
 function postAction(action){
  if(!postState)return;
+ if(Postgame.selectFilter(postState,action)){drawPostgame();return}
  if(action==="next"&&postState.page===0&&postState.frame<6){clearTimeout(postTimer);postTimer=null;postState.frame=6;drawPostgame();return}
  if(action==="new"){closePostgame();returnSetup(true);return}
  if(action==="watch"){closePostgame();advance();return}
@@ -302,7 +303,7 @@ function postAction(action){
 function drawPostgame(){
  if(!postState)return;
  $("postgame").hidden=false;let pc=$("postCanvas"),ph=$("postHits"),actions=Postgame.render(pc.getContext("2d"),game,postState,canvas,postReport);
- ph.replaceChildren();for(let a of actions){let b=document.createElement("button");b.type="button";b.className="pixel-hit";b.setAttribute("aria-label",a.label);b.title=a.label;b.style.left=100*a.x/304+"%";b.style.top=100*a.y/220+"%";b.style.width=100*a.w/304+"%";b.style.height=100*a.h/220+"%";TapAction.bind(b,()=>postAction(a.action));ph.append(b)}
+ ph.replaceChildren();for(let a of actions){let b=document.createElement("button");b.type="button";b.className="pixel-hit";b.setAttribute("aria-label",a.label);b.title=a.label;if(typeof a.selected==="boolean")b.setAttribute("aria-pressed",String(a.selected));b.style.left=100*a.x/304+"%";b.style.top=100*a.y/220+"%";b.style.width=100*a.w/304+"%";b.style.height=100*a.h/220+"%";TapAction.bind(b,()=>postAction(a.action));ph.append(b)}
  $("postStatus").textContent=postState.eliminated.length?"Eliminated. Watch game or new game.":postState.page===0?(game.phase==="abandoned"?"Defeat. Game ended early. Tap to continue.":game.players[game.combat.winner].name+" victorious. Tap to continue."):"Game statistics page "+postState.page+" of "+Postgame.LAST_PAGE;
 }
 TapAction.bind($("postCanvas"),()=>postAction("next"));

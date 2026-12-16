@@ -1,7 +1,21 @@
 /* Pixel-art postgame report: event-derived totals, annual snapshots and accessible navigation. */
 const Postgame=(()=>{
  const W=304,H=220,gray="#aaa",yellow="#d4e57d",white="#fff",blue="#334bb0",black="#000";
- const metricKeys=["land","cities","military"],LAST_PAGE=8;
+ const metricKeys=["land","cities","military","economic"],LAST_PAGE=9;
+ const filters={6:[["ALL","military"],["CATAPULTS","catapults"],["WEAPONS","weapons"],["HORSES","horses"],["BOATS","boats"]],7:[["ALL","economic"],["GOLD","gold"],["IRON","iron"],["COAL","coal"],["TIMBER","timber"]]};
+ function filterKey(page,key){return filters[page]?.some(f=>f[1]===key)?key:metricKeys[page-4]}
+ function selectFilter(state,action){
+  const key=action.startsWith("filter:")?action.slice(7):null;
+  if(!key||!filters[state.page]?.some(f=>f[1]===key))return false;
+  (state.filters||(state.filters={}))[state.page]=key;return true
+ }
+ function chartHistory(g){
+  let hist=g.economy?.snapshots||[];
+  if(hist.some(s=>s.values.some(v=>v.catapults===undefined||v.economic===undefined))){
+   try{const C=typeof Conquest!=="undefined"?Conquest:require("./conquest.js");hist=C.restore(g).economy.snapshots||hist}catch(e){/* Legacy aggregate data remains available; missing series are not invented. */}
+  }
+  return hist
+ }
  // Use the exact engine probability before the roll. Bucket the human's
  // own chance; a defending human wins precisely when the attacker loses.
  function calibration(g){
@@ -27,7 +41,7 @@ const Postgame=(()=>{
    else if(e.type==="attack"){a.attacks++;a[e.win?"wins":"losses"]++;a.sieges+=Number(!!e.catapults?.length);a.citiesDestroyed+=e.cityDestroyed||0;a.catapultsLost+=e.attackerCatapultsLost||0;let d=totals[e.defender];if(d){d.landLost+=Number(e.win);d.catapultsLost+=e.defenderCatapultsLost||0}}
   }
   let final=g.players.map(p=>{let own=g.territories.filter(t=>t.owner===p.id);return {land:own.length,cities:own.filter(t=>t.city).length,military:own.reduce((s,t)=>s+Number(!!t.horse)+Number(!!t.weapon)+Number(!!t.catapult)+t.boats.length,0)}});
-  return {totals,final,history:g.economy?.snapshots||[],calibration:calibration(g)}
+  return {totals,final,history:chartHistory(g),calibration:calibration(g)}
  }
  function render(ctx,g,state,map,report){
   let {page=0,frame=6,eliminated=[]}=state,players=g.players,abandoned=g.phase==="abandoned",winner=abandoned?null:players[g.combat?.winner],humanWin=winner?.human,elimination=eliminated.length>0;
@@ -59,13 +73,35 @@ const Postgame=(()=>{
    let left=120,col=(298-left)/players.length;players.forEach((p,i)=>txt(p.name,left+col*(i+.5),48,p.color,1,true,col-2));
    data.forEach(([label,k],i)=>{let y=61+i*14;txt(label,9,y,gray,1,false,109);players.forEach((p,j)=>{let a=report.totals[p.id],v=k==="rate"?(a.attacks?Math.round(100*a.wins/a.attacks)+"%":"-"):a[k];txt(v,left+col*(j+.5),y,p.color,1,true,col-2)});line(9,y+10,286,"#292929")});footer();return actions
   }
-  if(page>=4&&page<=6){let key=metricKeys[page-4],hist=report.history;header(["TERRITORIES","CITIES","MILITARY UNITS"][page-4],abandoned?"YEAR-END + FINAL POSITION":"YEAR-END HISTORY");let x0=30,x1=293,y0=53,y1=159,max=Math.max(1,...hist.flatMap(s=>s.values.map(v=>v[key]||0))),step=Math.max(1,Math.ceil(max/4));max=step*4;
-   for(let i=0;i<=4;i++){let y=Math.round(y1-i*(y1-y0)/4);line(x0,y,x1-x0,"#333");txt(i*step,25,y-3,gray,1,true,28)}
+  if(page>=4&&page<=7){
+   let key=filterKey(page,state.filters?.[page]),hist=report.history,options=filters[page];
+   let title=["TERRITORIES","CITIES","MILITARY UNITS","ECONOMIC UNITS"][page-4];
+   if(options){
+    txt(title,152,9,yellow,2,true);line(6,42,292);
+    const widths=options.map(([label])=>label.length*6+8),total=widths.reduce((s,n)=>s+n,0);
+    let x=(W-total)/2;
+    options.forEach(([label,value],i)=>{
+     let w=widths[i];txt(label,x+w/2,29,value===key?white:gray,1,true,w-2);
+     actions.push({label,action:"filter:"+value,x,y:23,w,h:19,selected:value===key});x+=w;
+    });
+   }else header(title,abandoned?"YEAR-END + FINAL POSITION":"YEAR-END HISTORY");
+   const observed=hist.flatMap(s=>s.values.map(v=>v[key]).filter(Number.isFinite));
+   let step=Math.max(1,Math.ceil(Math.max(1,...observed)/4)),max=step*4;
+   let x0=Math.max(30,String(max).length*6+6),x1=293,y0=53,y1=159;
+   for(let i=0;i<=4;i++){let y=Math.round(y1-i*(y1-y0)/4);line(x0,y,x1-x0,"#333");txt(i*step,x0-3-(String(i*step).length*6-1)/2,y-3,gray,1,true,x0-2)}
    let last=Math.max(1,...hist.map(s=>s.year));for(let i=0;i<=4;i++){let yr=Math.round(i*last/4);if(i>0&&yr===Math.round((i-1)*last/4))continue;txt(yr,Math.round(x0+(x1-x0)*yr/last),165,gray)}
-   for(let p of players){ctx.strokeStyle=p.color;ctx.lineWidth=1.5;ctx.beginPath();hist.forEach((s,i)=>{let x=x0+(x1-x0)*s.year/last,y=y1-(y1-y0)*(s.values[p.id]?.[key]||0)/max;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();if(hist.length===1){let s=hist[0];rect(x0,y1-(y1-y0)*s.values[p.id][key]/max,2,2,p.color)}}
+   for(let p of players){
+    ctx.strokeStyle=p.color;ctx.lineWidth=1.5;ctx.beginPath();let started=false,points=[];
+    hist.forEach(s=>{
+     let v=s.values[p.id]?.[key];if(!Number.isFinite(v)){started=false;return}
+     let x=x0+(x1-x0)*s.year/last,y=y1-(y1-y0)*v/max;
+     started?ctx.lineTo(x,y):ctx.moveTo(x,y);started=true;points.push([x,y])
+    });ctx.stroke();if(points.length===1)rect(points[0][0],points[0][1],2,2,p.color)
+   }
+   if(!observed.length)txt("NO HISTORY AVAILABLE",152,100,gray);
    players.forEach((p,i)=>txt(p.name,8+(288/players.length)*(i+.5),181,p.color,1,true,288/players.length-2));footer();return actions
   }
-  if(page===7){
+  if(page===8){
    header("BATTLE CALIBRATION","ACTUAL RESULTS VS STATED ODDS");
    const {bins,missing}=report.calibration,attackColor="#7FD3DE",defendColor="#E6E78A",x0=42,x1=299,base=139,top=56,group=(x1-x0)/10;
    // Tiny fixed-width numerals keep the two battle counts distinct.
@@ -97,6 +133,6 @@ const Postgame=(()=>{
   }
   header(abandoned?"CAMPAIGN ENDED":"CAMPAIGN COMPLETE","YEAR "+g.year);let subject=abandoned?players[g.abandonedBy]:winner;txt(abandoned?"DEFEAT":winner.name.toUpperCase()+" WINS",152,66,abandoned?"#DE8B87":winner.color,2);txt(report.final[subject.id].land+" / "+g.territories.length+" TERRITORIES",152,99,white);txt(report.final[subject.id].cities+" CITIES",152,114,white);button("VIEW FINAL MAP",6,143,292,"map");button("NEW GAME",6,169,292,"new");line(6,194,292);button("BACK",6,196,90,"back");return actions
  }
- return {summarize,render,calibration,LAST_PAGE}
+ return {summarize,render,calibration,LAST_PAGE,selectFilter}
 })();
 if(typeof module!=="undefined")module.exports=Postgame;

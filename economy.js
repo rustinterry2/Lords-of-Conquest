@@ -3,7 +3,9 @@ const Economy = (function economy(Game,LOC){
  const types=["gold","iron","coal","timber"],zero=()=>Object.fromEntries(types.map(k=>[k,0]));
  const recipes={catapult:{materials:{gold:10,iron:10,coal:10,timber:10}},weapon:{gold:{gold:2},materials:{iron:1,coal:1}},city:{gold:{gold:4},materials:{gold:1,iron:1,coal:1,timber:1}},boat:{gold:{gold:3},materials:{timber:3}}};
  function init(g){if(!g.economy)g.economy={events:[],lastHarvest:null};return g}
- function snapshot(g,year=g.year){init(g);let a=g.economy.snapshots||(g.economy.snapshots=[]),values=g.players.map((p,i)=>{let own=g.territories.filter(t=>t.owner===i);return {land:own.length,cities:own.filter(t=>t.city).length,military:own.reduce((n,t)=>n+Number(!!t.horse)+Number(!!t.weapon)+Number(!!t.catapult)+(t.boats?.length||0),0)}});let s={year,values};if(a.at(-1)?.year===year)a[a.length-1]=s;else a.push(s);return s}
+ function snapshot(g,year=g.year){init(g);let a=g.economy.snapshots||(g.economy.snapshots=[]),values=g.players.map((p,i)=>{let own=g.territories.filter(t=>t.owner===i);let catapults=own.filter(t=>t.catapult).length,weapons=own.filter(t=>t.weapon).length,horses=own.filter(t=>t.horse).length,boats=own.reduce((n,t)=>n+(t.boats?.length||0),0);
+  let gold=p.resources.gold||0,iron=p.resources.iron||0,coal=p.resources.coal||0,timber=p.resources.timber||0;
+  return {land:own.length,cities:own.filter(t=>t.city).length,military:catapults+weapons+horses+boats,catapults,weapons,horses,boats,economic:gold+iron+coal+timber,gold,iron,coal,timber}});let s={year,values};if(a.at(-1)?.year===year)a[a.length-1]=s;else a.push(s);return s}
  function log(g,e){g.economy.events.push({year:g.year,player:g.activePlayer,...e});return g}
  function yearlyOrder(g){let n=g.order.length,offset=(g.year-1)%n;return g.order.slice(offset).concat(g.order.slice(0,offset)).filter(p=>g.territories.some(t=>t.owner===p))}
  function advance(g,next){let o=yearlyOrder(g),i=o.indexOf(g.activePlayer);if(i<o.length-1)g.activePlayer=o[i+1];else{g.phase=next;g.activePlayer=o[0]}}
