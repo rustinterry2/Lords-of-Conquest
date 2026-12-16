@@ -1,8 +1,8 @@
 /* Pixel-art postgame report: event-derived totals, annual snapshots and accessible navigation. */
 const Postgame=(()=>{
  const W=304,H=220,gray="#aaa",yellow="#d4e57d",white="#fff",blue="#334bb0",black="#000";
- const metricKeys=["land","cities","military","economic"],LAST_PAGE=9;
- const filters={6:[["ALL","military"],["CATAPULTS","catapults"],["WEAPONS","weapons"],["HORSES","horses"],["BOATS","boats"]],7:[["ALL","economic"],["GOLD","gold"],["IRON","iron"],["COAL","coal"],["TIMBER","timber"]]};
+ const metricKeys=["land","military","economic"],LAST_PAGE=8;
+ const filters={4:[["TERRITORIES","land"],["CITIES","cities"]],5:[["ALL","military"],["CATAPULTS","catapults"],["WEAPONS","weapons"],["HORSES","horses"],["BOATS","boats"]],6:[["ALL","economic"],["GOLD","gold"],["IRON","iron"],["COAL","coal"],["TIMBER","timber"]]};
  function filterKey(page,key){return filters[page]?.some(f=>f[1]===key)?key:metricKeys[page-4]}
  function selectFilter(state,action){
   const key=action.startsWith("filter:")?action.slice(7):null;
@@ -73,9 +73,9 @@ const Postgame=(()=>{
    let left=120,col=(298-left)/players.length;players.forEach((p,i)=>txt(p.name,left+col*(i+.5),48,p.color,1,true,col-2));
    data.forEach(([label,k],i)=>{let y=61+i*14;txt(label,9,y,gray,1,false,109);players.forEach((p,j)=>{let a=report.totals[p.id],v=k==="rate"?(a.attacks?Math.round(100*a.wins/a.attacks)+"%":"-"):a[k];txt(v,left+col*(j+.5),y,p.color,1,true,col-2)});line(9,y+10,286,"#292929")});footer();return actions
   }
-  if(page>=4&&page<=7){
+  if(page>=4&&page<=6){
    let key=filterKey(page,state.filters?.[page]),hist=report.history,options=filters[page];
-   let title=["TERRITORIES","CITIES","MILITARY UNITS","ECONOMIC UNITS"][page-4];
+   let title=["TERRITORIES & CITIES","MILITARY UNITS","ECONOMIC UNITS"][page-4];
    if(options){
     txt(title,152,9,yellow,2,true);line(6,42,292);
     const widths=options.map(([label])=>label.length*6+8),total=widths.reduce((s,n)=>s+n,0);
@@ -101,7 +101,7 @@ const Postgame=(()=>{
    if(!observed.length)txt("NO HISTORY AVAILABLE",152,100,gray);
    players.forEach((p,i)=>txt(p.name,8+(288/players.length)*(i+.5),181,p.color,1,true,288/players.length-2));footer();return actions
   }
-  if(page===8){
+  if(page===7){
    header("BATTLE CALIBRATION","ACTUAL RESULTS VS STATED ODDS");
    const {bins,missing}=report.calibration,attackColor="#7FD3DE",defendColor="#E6E78A",x0=42,x1=299,base=139,top=56,group=(x1-x0)/10;
    // Tiny fixed-width numerals keep the two battle counts distinct.

@@ -19,18 +19,18 @@ function run(){
  const legacy=JSON.parse(JSON.stringify(game));for(let s of legacy.economy.snapshots)for(let v of s.values)for(let k of ["catapults","weapons","horses","boats","economic","gold","iron","coal","timber"])delete v[k];
  check(equal(PG.summarize(legacy).history,game.economy.snapshots),"legacy reconstruction");
  const synthetic={players:[{id:0,name:"Blue",color:"#7FD3DE"},{id:1,name:"Red",color:"#DE8B87"}],phase:"abandoned",abandonedBy:0};
- const history=[{year:0,values:[{military:0,catapults:0,weapons:0,horses:0,boats:0,economic:0,gold:0,iron:0,coal:0,timber:0},{military:0,catapults:0,weapons:0,horses:0,boats:0,economic:0,gold:0,iron:0,coal:0,timber:0}]},{year:1,values:[{military:10,catapults:1,weapons:2,horses:3,boats:4,economic:100,gold:10,iron:20,coal:30,timber:40},{military:4,catapults:1,weapons:1,horses:1,boats:1,economic:10,gold:1,iron:2,coal:3,timber:4}]}];
+ const history=[{year:0,values:[{land:10,cities:0,military:0,catapults:0,weapons:0,horses:0,boats:0,economic:0,gold:0,iron:0,coal:0,timber:0},{land:10,cities:0,military:0,catapults:0,weapons:0,horses:0,boats:0,economic:0,gold:0,iron:0,coal:0,timber:0}]},{year:1,values:[{land:13,cities:3,military:10,catapults:1,weapons:2,horses:3,boats:4,economic:100,gold:10,iron:20,coal:30,timber:40},{land:7,cities:1,military:4,catapults:1,weapons:1,horses:1,boats:1,economic:10,gold:1,iron:2,coal:3,timber:4}]}];
  let texts=[],lines=[],old=globalThis.PixelPanel;
  globalThis.PixelPanel={text(ctx,str,x,y,color,scale,center,max){texts.push({str:String(str),x,y,color,scale,max})}};
  try{
   const ctx={fillRect(){},beginPath(){},moveTo(){},lineTo(x,y){lines.push({color:this.strokeStyle,x,y})},stroke(){}};
-  let state={page:6,filters:{}};
-  for(let [page,keys,labels] of [[6,["military","catapults","weapons","horses","boats"],["ALL","CATAPULTS","WEAPONS","HORSES","BOATS"]],[7,["economic","gold","iron","coal","timber"],["ALL","GOLD","IRON","COAL","TIMBER"]]]){
+  let state={page:4,filters:{}};
+  for(let [page,keys,labels] of [[4,["land","cities"],["TERRITORIES","CITIES"]],[5,["military","catapults","weapons","horses","boats"],["ALL","CATAPULTS","WEAPONS","HORSES","BOATS"]],[6,["economic","gold","iron","coal","timber"],["ALL","GOLD","IRON","COAL","TIMBER"]]]){
    state.page=page;
    for(let i=0;i<keys.length;i++){
     if(i)check(PG.selectFilter(state,"filter:"+keys[i]),"select filter");
     texts=[];lines=[];let actions=PG.render(ctx,synthetic,state,null,{history});
-    check(texts.some(t=>t.str===(page===6?"MILITARY UNITS":"ECONOMIC UNITS")),"title");
+    check(texts.some(t=>t.str===(page===4?"TERRITORIES & CITIES":page===5?"MILITARY UNITS":"ECONOMIC UNITS")),"title");
     for(let j=0;j<labels.length;j++){let t=texts.find(t=>t.str===labels[j]);check(t&&t.color===(i===j?"#fff":"#aaa"),"selected label color");check(actions.some(a=>a.action==="filter:"+keys[j]&&a.selected===(i===j)),"hit target selection")}
     check(actions.filter(a=>a.action.startsWith("filter:")).every(a=>a.x>=0&&a.x+a.w<=304),"hit target bounds");
     check(actions.some(a=>a.action==="next")&&actions.some(a=>a.action==="back"),"navigation");
@@ -39,7 +39,16 @@ function run(){
    }
    check(!PG.selectFilter(state,"filter:invalid"),"invalid filter rejected");
   }
-  check(state.filters[6]==="boats"&&state.filters[7]==="timber","independent selections");check(PG.LAST_PAGE===9,"10 pages");
+  check(state.filters[4]==="cities"&&state.filters[5]==="boats"&&state.filters[6]==="timber","independent selections");check(PG.LAST_PAGE===8,"9 pages");
+  state.page=4;check(PG.selectFilter(state,"filter:land"),"switch back to territories");texts=[];lines=[];
+  PG.render(ctx,synthetic,state,null,{history});
+  check(texts.some(t=>t.str==="TERRITORIES"&&t.color==="#fff"),"territories selected again");
+  check(texts.some(t=>t.str==="CITIES"&&t.color==="#aaa"),"cities deselected");
+  check(texts.some(t=>t.str==="5/9"&&t.y===203),"combined page count");
+  check(!PG.selectFilter(state,"filter:gold"),"reject other page filter");
+  state.page=8;texts=[];
+  const end=PG.render(ctx,{...synthetic,year:1,territories:Array(20)},state,null,{final:[{land:13,cities:3},{land:7,cities:1}]});
+  check(end.some(a=>a.action==="map")&&end.some(a=>a.action==="new"),"final page navigation");
  }finally{if(old===undefined)delete globalThis.PixelPanel;else globalThis.PixelPanel=old}
  return {checks,years}
 }

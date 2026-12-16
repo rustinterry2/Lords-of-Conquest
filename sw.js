@@ -1,8 +1,8 @@
 /* Release-pinned offline shell; bump CACHE whenever game files change. */
 const PREFIX='loc-map-';
-const CACHE=PREFIX+'v14-unit-history1';
+const CACHE=PREFIX+'v15-combined-history1';
 const ROOT=self.registration.scope;
-const PATHS=['index.html','maps.html','generator.js','generator.js?v=resource-balance2','game.js','game.js?v=resource-balance2','economy.js','economy.js?v=unit-history1','conquest.js','ai-strategies.js','ai-player.js','ui.js','ui.js?v=unit-history1','map-render.js','map-icons.js','tap-action.js','pixel-panel.js','postgame.js','postgame.js?v=unit-history1','campaign-log.js','manifest.webmanifest','icon.svg','apple-touch-icon-gold.png','icon-gold-192.png','icon-gold-512.png','title-art.webp','pwa.js'];
+const PATHS=['index.html','maps.html','generator.js','generator.js?v=resource-balance2','game.js','game.js?v=resource-balance2','economy.js','economy.js?v=unit-history1','conquest.js','ai-strategies.js','ai-player.js','ui.js','ui.js?v=unit-history1','map-render.js','map-icons.js','tap-action.js','pixel-panel.js','postgame.js','postgame.js?v=combined-history1','campaign-log.js','manifest.webmanifest','icon.svg','apple-touch-icon-gold.png','icon-gold-192.png','icon-gold-512.png','title-art.webp','pwa.js'];
 const URLS=PATHS.map(path=>new URL(path,ROOT).href);
 const REQUIRED=new Set(URLS);
 const HOME=new URL('index.html',ROOT).href;
