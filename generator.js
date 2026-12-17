@@ -5,6 +5,81 @@ const LOC = (function engine(){
  const adj=Array.from({length:N},(_,i)=>{let x=i%W,y=i/W|0;return [x?i-1:-1,x<W-1?i+1:-1,y?i-W:-1,y<H-1?i+W:-1].filter(v=>v>=0)});
  const dist=(a,b)=>((a%W-b%W)*.85)**2+((a/W|0)-(b/W|0))**2;
  class Heap{constructor(){this.a=[]}push(e){let a=this.a,i=a.length;a.push(e);while(i){let p=(i-1)>>1;if(a[p][0]<=e[0])break;a[i]=a[p];i=p}a[i]=e}pop(){let a=this.a,r=a[0],e=a.pop();if(a.length){let i=0;while(2*i+1<a.length){let j=2*i+1;if(j+1<a.length&&a[j+1][0]<a[j][0])j++;if(a[j][0]>=e[0])break;a[i]=a[j];i=j}a[i]=e}return r}get length(){return this.a.length}}
+ // Partition the existing land mask into equally weighted normal territories
+ // and a small number of giants. All sizes are measured in land cells.
+ function irregularGrid(groups,count,seed){
+  const large=count<40?2:3,small=count-large,total=groups.reduce((s,a)=>s+a.length,0),normal=total/(small+3.5*large),r=rng(seed+"|territory-sizes");
+  const giant=Math.round(3.5*normal),minBig=Math.ceil(3.2*normal),maxBig=Math.floor(3.8*normal);
+  // Allocate normal and oversized territory counts to islands jointly. A giant
+  // cannot span water. Minimize deviation from the typical normal size.
+  let states=new Map([["0,0",{cost:0,plans:[]}]]);
+  for(let cells of groups){
+   let next=new Map(),area=cells.length;
+   for(let [key,prev] of states){
+    let [usedS,usedB]=key.split(",").map(Number);
+    for(let b=0;b<=large-usedB;b++)for(let a=0;a<=small-usedS;a++){
+     if(!a&&!b)continue;
+     let big=b?(a?giant:area/b):0,rest=area-b*big,avg=a?rest/a:0;
+     if(b&&(big<minBig||big>maxBig))continue;
+     if(a&&(avg<9||avg>normal*1.8))continue;
+     // A small island may need a smaller normal territory; never drop it.
+     let cost=prev.cost+a*(avg/normal-1)**2+b*(big/normal-3.5)**2+.025*r();
+     let k=(usedS+a)+","+(usedB+b),old=next.get(k);
+     if(!old||cost<old.cost)next.set(k,{cost,plans:[...prev.plans,{a,b}]})
+    }
+   }
+   states=next;if(!states.size)return null;
+  }
+  let solution=states.get(small+","+large);if(!solution)return null;
+  const grid=new Int16Array(N).fill(-1);let id=0;
+  function sizes(total,n){return Array.from({length:n},(_,i)=>Math.floor(total/n)+Number(i<total%n))}
+  // A connected cut at the requested area, using a randomized geometric
+  // projection. Recursively bisect; retry alternative angles when an inlet
+  // would disconnect a territory. All cells remain on the same island.
+  function divide(cells,targets){
+   let budget=800;
+   const mark=new Uint8Array(N),seen=new Uint16Array(N);let stamp=0;
+   function connected(a,flag){
+    if(!a.length)return false;
+    stamp++;let q=[a[0]];seen[a[0]]=stamp;
+    for(let i=0;i<q.length;i++)for(let v of adj[q[i]])if(mark[v]===flag&&seen[v]!==stamp){seen[v]=stamp;q.push(v)}
+    return q.length===a.length
+   }
+   function cut(c,ts){
+    if(ts.length===1)return c.length===ts[0]?[c]:null;
+    if(--budget<0)return null;
+    let half=c.length/2,acc=0,split=1,best=Infinity;
+    for(let i=1;i<ts.length;i++){acc+=ts[i-1];let d=Math.abs(acc-half);if(d<best){best=d;split=i}}
+    let left=ts.slice(0,split),right=ts.slice(split),n=left.reduce((a,b)=>a+b,0);
+    let xs=c.map(p=>p%W),ys=c.map(p=>p/W|0),w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys)-Math.min(...ys);
+    let base=(w>=h?0:Math.PI/2)+(r()-.5)*.5+(r()<.5?0:Math.PI);
+    for(let j=0;j<24&&budget>0;j++){
+     let angle=base+(j===0?0:(j%2?1:-1)*Math.ceil(j/2)*Math.PI/12),dx=Math.cos(angle),dy=Math.sin(angle);
+     let sorted=c.slice().sort((a,b)=>(a%W-b%W)*dx+((a/W|0)-(b/W|0))*dy||a-b);
+     let a=sorted.slice(0,n),b=sorted.slice(n);
+     // Clear marks of siblings/previous recursive attempts before testing.
+     mark.fill(0);for(let p of a)mark[p]=1;for(let p of b)mark[p]=2;
+     if(!connected(a,1)||!connected(b,2))continue;
+     let A=cut(a,left);if(!A)continue;let B=cut(b,right);if(B)return A.concat(B)
+    }
+    return null
+   }
+   return cut(cells,targets)
+  }
+  for(let z=0;z<groups.length;z++){
+   let cells=groups[z],{a,b}=solution.plans[z],targets=a?[...sizes(cells.length-b*giant,a),...Array(b).fill(giant)]:sizes(cells.length,b);
+   let parts=null;
+   for(let attempt=0;attempt<8&&!parts;attempt++)parts=divide(cells,shuffle(targets.slice(),r));
+   if(!parts)return null;
+   for(let part of parts){for(let p of part)grid[p]=id;id++}
+  }
+  if(id!==count)return null;
+  const counts=Array(count).fill(0);for(let p of grid)if(p>=0)counts[p]++;
+  counts.sort((a,b)=>b-a);
+  const typical=counts.slice(large).reduce((s,n)=>s+n,0)/small;
+  if(counts.slice(0,large).some(n=>n<3*typical||n>4*typical)||counts[large]>=2*typical)return null;
+  return grid
+ }
  function generate(opts){
   const s={count:32,water:"medium",islands:"some",boundary:true,shape:"irregular",abundance:"medium",seed:"1",...opts};
   if(!Number.isInteger(s.count)||s.count<20||s.count>50||!["small","medium","large"].includes(s.water)||!["none","some","lots"].includes(s.islands)||!["regular","irregular"].includes(s.shape)||!["low","medium","high"].includes(s.abundance)||typeof s.boundary!=="boolean")throw Error("Invalid settings");
@@ -47,15 +122,19 @@ const LOC = (function engine(){
    if(groups.length!==k)continue;
    let total=groups.reduce((a,b)=>a+b.length,0);if(total<s.count*12)continue;
    let quotas=groups.map(()=>1);for(let n=k;n<s.count;n++){let best=-1,score=-1;for(let j=0;j<k;j++){let v=groups[j].length/(quotas[j]+1);if(v>score&&groups[j].length>=(quotas[j]+1)*12){best=j;score=v}}if(best<0)break;quotas[best]++}if(quotas.reduce((a,b)=>a+b,0)!==s.count)continue;
-   let grid=new Int16Array(N).fill(-1),tid=0;
+   let grid,tid=0;
+   if(s.shape==="irregular"){grid=irregularGrid(groups,s.count,s.seed+"|"+attempt);if(!grid)continue}
+   else{
+   grid=new Int16Array(N).fill(-1);
    for(let z=0;z<k;z++){
     let cells=groups[z],seeds=[cells[rand()*cells.length|0]],dmin=new Float64Array(N).fill(Infinity);
     while(seeds.length<quotas[z]){let last=seeds[seeds.length-1],best=-1,score=-1;for(let p of cells){dmin[p]=Math.min(dmin[p],dist(p,last));let v=dmin[p]*(.85+rand()*.3);if(v>score){best=p;score=v}}seeds.push(best)}
     let heap=new Heap();
     for(let p of seeds){grid[p]=tid;heap.push([0,p,tid++])}
-    while(heap.length){let [d,p,id]=heap.pop();for(let q of adj[p])if(land[q]===z&&grid[q]===-1){heap.push([d+(s.shape==="regular"?.9+rand()*.2:.35+rand()*1.8),q,id]);grid[q]=-2} // reserve on first arrival, finalized below
+    while(heap.length){let [d,p,id]=heap.pop();for(let q of adj[p])if(land[q]===z&&grid[q]===-1){heap.push([d+.9+rand()*.2,q,id]);grid[q]=-2} // reserve on first arrival, finalized below
       if(grid[p]===-2)grid[p]=id;
     }
+   }
    }
    let map=describe(Array.from(grid),s);
    if(map.territories.length!==s.count||map.territories.some(t=>t.size<9)||map.grid.some((v,p)=>v<0&&land[p]>=0))continue;
