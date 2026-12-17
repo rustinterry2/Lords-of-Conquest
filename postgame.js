@@ -4,10 +4,10 @@ const Postgame=(()=>{
  const metricKeys=["land","military","economic"],LAST_PAGE=8;
  const filters={4:[["TERRITORIES","land"],["CITIES","cities"]],5:[["ALL","military"],["CATAPULTS","catapults"],["WEAPONS","weapons"],["HORSES","horses"],["BOATS","boats"]],6:[["ALL","economic"],["GOLD","gold"],["IRON","iron"],["COAL","coal"],["TIMBER","timber"]]};
  function filterKey(page,key){return filters[page]?.some(f=>f[1]===key)?key:metricKeys[page-4]}
- function calibrationFilters(players){return [["ALL","all"],...players.map((p,i)=>[String(p.name||["Blue","Red","Yellow","Green"][i]).toUpperCase(),"player:"+i])]}
+ function calibrationFilters(players){return [["ALL","all"],...players.map((p,i)=>[String(p.name||["Blue","Red","Yellow","Green","Purple","Orange","White","Brown"][i]).toUpperCase(),"player:"+i])]}
  function selectFilter(state,action,players=[]){
   const key=action.startsWith("filter:")?action.slice(7):null;
-  const options=state.page===7?calibrationFilters(players):filters[state.page];
+  const options=state.page===7?calibrationFilters(players):([2,3].includes(state.page)&&players.length>4?[["PLAYERS 1-4","group:0"],["PLAYERS 5-"+players.length,"group:1"]]:filters[state.page]);
   if(!key||!options?.some(f=>f[1]===key))return false;
   (state.filters||(state.filters={}))[state.page]=key;return true
  }
@@ -69,12 +69,15 @@ const Postgame=(()=>{
    else{txt("TAP TO VIEW GAME STATS",152,189,white);button("CONTINUE",6,196,292,"next")}
    return actions
   }
-  if(page===1){header("FINAL STANDINGS","YEAR "+g.year+(abandoned?" - ENDED EARLY":""));let xs=[12,117,174,250];["PLAYER","LAND","CITIES","STATUS"].forEach((k,i)=>txt(k,xs[i],52,gray,1,i!==0));let sorted=players.slice().sort((a,b)=>Number(b.id===winner?.id)-Number(a.id===winner?.id)||report.final[b.id].land-report.final[a.id].land||report.final[b.id].cities-report.final[a.id].cities);sorted.forEach((p,i)=>{let y=72+i*28,v=report.final[p.id];txt(p.name,12,y,p.color,1,false);txt(v.land,117,y,p.color);txt(v.cities,174,y,p.color);txt(abandoned&&p.id===g.abandonedBy?"QUIT":p.id===winner?.id?"WINNER":v.land?"ACTIVE":"OUT",250,y,p.color);line(10,y+14,284,"#333")});footer();return actions}
+  if(page===1){header("FINAL STANDINGS","YEAR "+g.year+(abandoned?" - ENDED EARLY":""));let xs=[12,117,174,250];["PLAYER","LAND","CITIES","STATUS"].forEach((k,i)=>txt(k,xs[i],52,gray,1,i!==0));let sorted=players.slice().sort((a,b)=>Number(b.id===winner?.id)-Number(a.id===winner?.id)||report.final[b.id].land-report.final[a.id].land||report.final[b.id].cities-report.final[a.id].cities);sorted.forEach((p,i)=>{let compact=players.length>4,y=compact?65+i*15:72+i*28,v=report.final[p.id];txt(p.name,12,y,p.color,1,false);txt(v.land,117,y,p.color);txt(v.cities,174,y,p.color);txt(abandoned&&p.id===g.abandonedBy?"QUIT":p.id===winner?.id?"WINNER":v.land?"ACTIVE":"OUT",250,y,p.color);line(10,y+(compact?10:14),284,"#333")});footer();return actions}
   if(page===2||page===3){
-   let mil=page===2;header(mil?"MILITARY RECORD":"ECONOMIC RECORD","CAMPAIGN TOTALS - YEAR "+g.year);
+   let mil=page===2,grouped=players.length>4,group=grouped&&state.filters?.[page]==="group:1"?1:0,visible=grouped?players.slice(group*4,group*4+4):players;
+   if(grouped){txt(mil?"MILITARY RECORD":"ECONOMIC RECORD",152,9,yellow,2,true);line(6,42,292);
+    [["PLAYERS 1-4","group:0"],["PLAYERS 5-"+players.length,"group:1"]].forEach(([label,key],i)=>{let x=32+i*120;txt(label,x+60,29,i===group?white:gray);actions.push({label,action:"filter:"+key,x,y:23,w:120,h:19,selected:i===group})})
+   }else header(mil?"MILITARY RECORD":"ECONOMIC RECORD","CAMPAIGN TOTALS - YEAR "+g.year);
    let data=mil?[["ATTACKS","attacks"],["VICTORIES","wins"],["DEFEATS","losses"],["WIN RATE","rate"],["TERRITORIES LOST","landLost"],["SIEGE ATTACKS","sieges"],["CITIES DESTROYED","citiesDestroyed"],["CATAPULTS LOST","catapultsLost"]]:[["GOLD PRODUCED","gold"],["IRON PRODUCED","iron"],["COAL PRODUCED","coal"],["TIMBER PRODUCED","timber"],["CITIES BUILT","city"],["WEAPONS BUILT","weapon"],["BOATS BUILT","boat"],["CATAPULTS BUILT","catapult"],["HORSES PRODUCED","horses"]];
-   let left=120,col=(298-left)/players.length;players.forEach((p,i)=>txt(p.name,left+col*(i+.5),48,p.color,1,true,col-2));
-   data.forEach(([label,k],i)=>{let y=61+i*14;txt(label,9,y,gray,1,false,109);players.forEach((p,j)=>{let a=report.totals[p.id],v=k==="rate"?(a.attacks?Math.round(100*a.wins/a.attacks)+"%":"-"):a[k];txt(v,left+col*(j+.5),y,p.color,1,true,col-2)});line(9,y+10,286,"#292929")});footer();return actions
+   let left=120,col=(298-left)/visible.length;visible.forEach((p,i)=>txt(p.name,left+col*(i+.5),48,p.color,1,true,col-2));
+   data.forEach(([label,k],i)=>{let y=61+i*14;txt(label,9,y,gray,1,false,109);visible.forEach((p,j)=>{let a=report.totals[p.id],v=k==="rate"?(a.attacks?Math.round(100*a.wins/a.attacks)+"%":"-"):a[k];txt(v,left+col*(j+.5),y,p.color,1,true,col-2)});line(9,y+10,286,"#292929")});footer();return actions
   }
   if(page>=4&&page<=6){
    let key=filterKey(page,state.filters?.[page]),hist=report.history,options=filters[page];
@@ -102,16 +105,22 @@ const Postgame=(()=>{
     });ctx.stroke();if(points.length===1)rect(points[0][0],points[0][1],2,2,p.color)
    }
    if(!observed.length)txt("NO HISTORY AVAILABLE",152,100,gray);
-   players.forEach((p,i)=>txt(p.name,8+(288/players.length)*(i+.5),181,p.color,1,true,288/players.length-2));footer();return actions
+   if(players.length<=4)players.forEach((p,i)=>txt(p.name,8+(288/players.length)*(i+.5),181,p.color,1,true,288/players.length-2));
+   else for(let i=0;i<players.length;i++){let row=Math.floor(i/4),n=Math.min(4,players.length-row*4),col=i%4,p=players[i];txt(p.name,8+288/n*(col+.5),175+row*10,p.color,1,true,288/n-2)}
+   footer();return actions
   }
   if(page===7){
    const options=calibrationFilters(players),requested=state.filters?.[7],selected=options.some(f=>f[1]===requested)?requested:"all";
-   txt("BATTLE CALIBRATION",152,9,yellow,2,true);line(6,42,292);
-   const widths=options.map(([label])=>label.length*6+8),total=widths.reduce((s,n)=>s+n,0);
-   let x=(W-total)/2;
-   options.forEach(([label,key],i)=>{
-    const w=widths[i];txt(label,x+w/2,29,key===selected?white:gray,1,true,w-2);
-    actions.push({label,action:"filter:"+key,x,y:23,w,h:19,selected:key===selected});x+=w
+   const twoRows=players.length>4;
+   txt("BATTLE CALIBRATION",152,twoRows?4:9,yellow,2,true);line(6,twoRows?46:42,292);
+   const rows=twoRows?[options.slice(0,5),options.slice(5)]:[options];
+   rows.forEach((row,j)=>{
+    const widths=row.map(([label])=>label.length*6+8),total=widths.reduce((s,n)=>s+n,0);
+    let x=(W-total)/2,y=twoRows?21+j*12:29;
+    row.forEach(([label,key],i)=>{
+     const w=widths[i];txt(label,x+w/2,y,key===selected?white:gray,1,true,w-2);
+     actions.push({label,action:"filter:"+key,x,y:twoRows?y-2:23,w,h:twoRows?12:19,selected:key===selected});x+=w
+    })
    });
    const id=selected==="all"?null:Number(selected.slice(7));
    const {bins,missing}=id===null?report.calibration:(report.calibrationByPlayer?.[id]||calibration(g,id)),attackColor="#7FD3DE",defendColor="#E6E78A",x0=42,x1=299,base=139,top=56,group=(x1-x0)/10;

@@ -1,6 +1,6 @@
 /* Classic C64-style raster map rendering, independent of game rules. */
 const ClassicMap = (() => {
-  const colors = ["#7FD3DE","#DE8B87","#E6E78A","#94E089"];
+  const colors = ["#7FD3DE","#DE8B87","#E6E78A","#94E089","#B478CE","#D28A48","#EEEEEE","#8C583A"];
   function background(ctx,grid,w,h,s){
     ctx.imageSmoothingEnabled=false;
     ctx.fillStyle="#000000";

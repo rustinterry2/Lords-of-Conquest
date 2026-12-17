@@ -29,7 +29,10 @@ const PixelPanel=(()=>{
  function base(ctx,title,players=[],active=null){
   ctx.imageSmoothingEnabled=false;rect(ctx,0,0,W,H,"#000");rect(ctx,2,5,300,2,blue);rect(ctx,2,5,2,37,blue);rect(ctx,2,41,300,2,blue);rect(ctx,300,5,2,38,blue);
   let titleWidth=Math.min(296,title.length*6+8);rect(ctx,Math.floor((W-titleWidth)/2),0,titleWidth,9,"#000");text(ctx,title,W/2,0,"#aaa",1,true,288);
-  if(players.length){rect(ctx,0,2,37,39,"#000");players.forEach((p,i)=>{let y=5+i*9;rect(ctx,5,y,8,7,p.color);rect(ctx,2,y+2,14,3,p.color);rect(ctx,4,y+1,10,5,p.color)});
+  if(players.length){rect(ctx,0,2,37,39,"#000");players.forEach((p,i)=>{
+    if(players.length<=4){let y=5+i*9;rect(ctx,5,y,8,7,p.color);rect(ctx,2,y+2,14,3,p.color);rect(ctx,4,y+1,10,5,p.color)}
+    else{let y=4+Math.floor(i*36/players.length),h=Math.floor((i+1)*36/players.length)-Math.floor(i*36/players.length)-1;rect(ctx,5,y,8,h,p.color);if(h>=3)rect(ctx,2,y+1,14,h-2,p.color)}
+   });
    if(active){let c=active.color;rect(ctx,23,5,8,32,c);rect(ctx,20,8,14,26,c);rect(ctx,18,11,18,20,c);rect(ctx,20,9,14,24,c);
     // Tall stepped active-player badge, separate from the roster.
     text(ctx,active.human?"H":"C",27,16,"#000",2,true,16)}
