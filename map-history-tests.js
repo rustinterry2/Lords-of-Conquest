@@ -88,13 +88,46 @@ function uiTest(g,observed,legacy=false){
  openMap();assertYear(g.year,true);
  control("NEW GAME");assert.equal(evalUI("reviewIndex"),-1);assert.equal(evalUI("reviewFrames.length"),0);assert.equal(evalUI("game"),null);
 }
+function testExit(g){
+ const assertSetup=h=>{
+  assert.equal(h.evalUI("screen"),"setup");assert.equal(h.evalUI("game"),null);
+  assert.equal(h.evalUI("postState"),null);assert.equal(h.evalUI("reviewFrames.length"),0);
+  assert.equal(h.elements.get("endgameExit").hidden,true);assert.equal(h.elements.get("board").hidden,true);
+  assert.equal(h.elements.get("setup").hidden,false);assert.equal(h.timers.size,0)
+ };
+ function open(){
+  const h=makeHarness();
+  assert.equal(h.elements.get("endgameExit").hidden,true);
+  assert.match(h.html,/id="endgameExit"[^>]+aria-label="Exit to Game Options"[^>]+hidden>X<\/button>/);
+  h.evalUI(`game=${JSON.stringify(g)};show("board");render()`);
+  return h
+ }
+ // Click the same top-right X from every stats page, including the animated
+ // victory/defeat opening and the last page, without advancing a page.
+ for(let page=0;page<=8;page++){
+  let h=open();h.evalUI(`while(postState.page<${page})postAction("next")`);
+  assert.equal(h.evalUI("postState.page"),page);assert.equal(h.elements.get("endgameExit").hidden,false);
+  h.click("endgameExit");assertSetup(h)
+ }
+ // View Final Map and its historical years use the same exit affordance.
+ let h=open();h.evalUI('while(postState.page<Postgame.LAST_PAGE)postAction("next");postAction("map")');
+ assert.equal(h.elements.get("endgameExit").hidden,false);h.click("endgameExit");assertSetup(h);
+ h=open();h.evalUI('while(postState.page<Postgame.LAST_PAGE)postAction("next");postAction("map")');
+ h.control("FIRST YEAR");assert.equal(h.elements.get("endgameExit").hidden,false);
+ h.control("INFO");h.control("LOG");assert.equal(h.elements.get("endgameExit").hidden,true);
+ h.click("logClose");assert.equal(h.elements.get("endgameExit").hidden,false);h.click("endgameExit");assertSetup(h);
+ // The elimination sequence is also an endgame screen for that player.
+ h=makeHarness();h.evalUI(`game=${JSON.stringify(g)};game.phase="development";game.activePlayer=1;game.territories.forEach(t=>{if(t.owner===0)t.owner=1});show("board");render()`);
+ assert.equal(h.evalUI("postState.eliminated.includes(0)"),true);
+ assert.equal(h.elements.get("endgameExit").hidden,false);h.click("endgameExit");assertSetup(h)
+}
 function run(){
- for(const victory of [false,true]){const {g,observed}=campaign(victory);uiTest(g,observed);uiTest(g,observed,true)}
+ for(const victory of [false,true]){const {g,observed}=campaign(victory);uiTest(g,observed);uiTest(g,observed,true);testExit(g)}
  // A first-year quit has only one (final) map with both directions disabled.
- const {evalUI,control,elements}=makeHarness();evalUI('show("setup")');elements.get("preview").onclick({detail:0});control("PROCEED");control("INFO");control("END GAME");elements.get("confirmEndGame").onclick({detail:0});evalUI('while(postState.page<Postgame.LAST_PAGE)postAction("next");postAction("map")');
+ const {evalUI,control,elements}=makeHarness();evalUI('show("setup")');elements.get("preview").onclick({detail:0});control("PROCEED");assert.equal(elements.get("endgameExit").hidden,true);control("INFO");control("END GAME");assert.equal(elements.get("endgameExit").hidden,true);elements.get("confirmEndGame").onclick({detail:0});evalUI('while(postState.page<Postgame.LAST_PAGE)postAction("next");postAction("map")');
  assert.equal(evalUI("reviewFrames.length"),1);
  assert(!elements.get("controlHits").children.some(b=>["FIRST YEAR","PREVIOUS YEAR","NEXT YEAR","LAST YEAR"].includes(b.getAttribute("aria-label"))));
  const Panel=require("./pixel-panel.js"),pixels=[];Panel.text({fillRect:(x,y)=>pixels.push([x,y])},"|",0,0);assert.deepEqual(pixels,Array.from({length:7},(_,i)=>[2,i]));
- return "PASS: four navigation symbols and hit targets, first/last jumps, year-by-year navigation, exact snapshots, historical info, immutable final stats, and first-year exit"
+ return "PASS: four navigation symbols and hit targets, first/last jumps, year-by-year navigation, exact snapshots, historical info, immutable final stats, first-year exit, and X returning to Game Options from all endgame pages and map years"
 }
 module.exports={run};if(require.main===module)console.log(run());

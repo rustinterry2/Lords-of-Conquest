@@ -53,12 +53,12 @@ function openLog(){
  }
  list.replaceChildren(frag);$("logCount").textContent=entries.length+" entries";
  clearTimeout(aiTimer);aiTimer=null;PixelPanel.cancel();logFocus=document.activeElement;logOpen=true;
- $("map").inert=true;$("controlHits").inert=true;$("campaignLog").hidden=false;
+ $("map").inert=true;$("controlHits").inert=true;$("campaignLog").hidden=false;syncEndgameExit();
  $("logClose").focus({preventScroll:true});list.scrollTop=list.scrollHeight
 }
 function hideLog(){
  if(!logOpen)return;
- logOpen=false;$("campaignLog").hidden=true;$("map").inert=false;$("controlHits").inert=false;
+ logOpen=false;$("campaignLog").hidden=true;$("map").inert=false;$("controlHits").inert=false;syncEndgameExit();
  logFocus=null
 }
 function closeLog(){
@@ -207,7 +207,7 @@ function select(id){
  render()
 }
 function render(){
- let m=game?.map||previewMap;if(!m)return;
+ let m=game?.map||previewMap;if(!m)return;syncEndgameExit();
  let key=game?game.phase+":"+game.activePlayer+":"+game.year:"preview";
  if(menuKey!==key){resetMenu();menuKey=key}
  if(!result&&game&&checkPostgame())return;
@@ -325,9 +325,13 @@ function reviewMap(i){
  if(!Number.isInteger(i)||i<0||i>=reviewFrames.length)return;
  reviewIndex=i;resetMenu();render()
 }
+// One exit button spans the entire endgame flow, even while viewing map history.
+function syncEndgameExit(){
+ $("endgameExit").hidden=!(screen==="board"&&game&&!logOpen&&!endGameOpen&&(postState||(postDismissed&&["victory","abandoned"].includes(game.phase))))
+}
 // Postgame overlay is a fixed pixel stage; statistics never change the final map.
-function resetPostgame(){resetMapReview();clearTimeout(postTimer);postTimer=null;postState=null;postReport=null;postDismissed=false;seenEliminated=new Set();$("postgame").hidden=true;$("postHits").replaceChildren()}
-function closePostgame(){clearTimeout(postTimer);postTimer=null;postState=null;$("postgame").hidden=true;$("postHits").replaceChildren()}
+function resetPostgame(){resetMapReview();$("endgameExit").hidden=true;clearTimeout(postTimer);postTimer=null;postState=null;postReport=null;postDismissed=false;seenEliminated=new Set();$("postgame").hidden=true;$("postHits").replaceChildren()}
+function closePostgame(){clearTimeout(postTimer);postTimer=null;postState=null;$("postgame").hidden=true;$("postHits").replaceChildren();syncEndgameExit()}
 function openPostgame(page=0,eliminated=[]){resetMapReview();clearTimeout(aiTimer);clearTimeout(postTimer);PixelPanel.cancel();postState={page,frame:page===0?0:6,eliminated,filters:{}};postReport=Postgame.summarize(game);draw();drawPostgame();animatePostgame()}
 function checkPostgame(){
  if(postState){drawPostgame();return true}
@@ -354,11 +358,13 @@ function postAction(action){
 }
 function drawPostgame(){
  if(!postState)return;
- $("postgame").hidden=false;let pc=$("postCanvas"),ph=$("postHits"),actions=Postgame.render(pc.getContext("2d"),game,postState,canvas,postReport);
+ $("postgame").hidden=false;syncEndgameExit();let pc=$("postCanvas"),ph=$("postHits"),actions=Postgame.render(pc.getContext("2d"),game,postState,canvas,postReport);
  ph.replaceChildren();for(let a of actions){let b=document.createElement("button");b.type="button";b.className="pixel-hit";b.setAttribute("aria-label",a.label);b.title=a.label;if(typeof a.selected==="boolean")b.setAttribute("aria-pressed",String(a.selected));b.style.left=100*a.x/304+"%";b.style.top=100*a.y/220+"%";b.style.width=100*a.w/304+"%";b.style.height=100*a.h/220+"%";TapAction.bind(b,()=>postAction(a.action));ph.append(b)}
  $("postStatus").textContent=postState.eliminated.length?"Eliminated. Watch game or new game.":postState.page===0?(game.phase==="abandoned"?"Defeat. Game ended early. Tap to continue.":game.players[game.combat.winner].name+" victorious. Tap to continue."):"Game statistics page "+postState.page+" of "+Postgame.LAST_PAGE;
 }
 TapAction.bind($("postCanvas"),()=>postAction("next"));
+bitmapLabel($("endgameExit"),"X","#fff");
+TapAction.bind($("endgameExit"),safe(()=>{if(!$("endgameExit").hidden)returnSetup(true)}));
 TapAction.bind($("logClose"),closeLog);
 $("logLatest").addEventListener("click",()=>{$("logEntries").scrollTop=$("logEntries").scrollHeight});
 for(let [id,label,color] of [["endGameTitle","END THIS GAME?","#bfce72"],["endGameLine1","THIS COUNTS AS A DEFEAT.","#fff"],["endGameLine2","VIEW YOUR FINAL STATISTICS.","#fff"],["cancelEndGame","CANCEL","#fff"],["confirmEndGame","END GAME","#fff"]])bitmapLabel($(id),label,color);
