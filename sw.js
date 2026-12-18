@@ -1,8 +1,8 @@
 /* Release-pinned offline shell; bump CACHE whenever game files change. */
 const PREFIX='loc-map-';
-const CACHE=PREFIX+'v20-scouting-buttons1';
+const CACHE=PREFIX+'v21-separated-giants-dialog1';
 const ROOT=self.registration.scope;
-const PATHS=['index.html','maps.html','generator.js','generator.js?v=territory-sizes1','game.js','game.js?v=eight-players1','economy.js','economy.js?v=unit-history1','conquest.js','ai-strategies.js','ai-player.js','ui.js','ui.js?v=scouting-buttons1','map-render.js','map-render.js?v=eight-players1','map-icons.js','tap-action.js','pixel-panel.js','pixel-panel.js?v=eight-players1','postgame.js','postgame.js?v=eight-players1','campaign-log.js','manifest.webmanifest','icon.svg','apple-touch-icon-gold.png','icon-gold-192.png','icon-gold-512.png','title-art.webp','pwa.js'];
+const PATHS=['index.html','maps.html','generator.js','generator.js?v=separated-giants1','game.js','game.js?v=eight-players1','economy.js','economy.js?v=unit-history1','conquest.js','ai-strategies.js','ai-player.js','ui.js','ui.js?v=endgame-dialog1','map-render.js','map-render.js?v=eight-players1','map-icons.js','tap-action.js','pixel-panel.js','pixel-panel.js?v=eight-players1','postgame.js','postgame.js?v=eight-players1','campaign-log.js','manifest.webmanifest','icon.svg','apple-touch-icon-gold.png','icon-gold-192.png','icon-gold-512.png','title-art.webp','pwa.js'];
 const URLS=PATHS.map(path=>new URL(path,ROOT).href);
 const REQUIRED=new Set(URLS);
 const HOME=new URL('index.html',ROOT).href;

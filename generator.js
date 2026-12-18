@@ -19,6 +19,8 @@ const LOC = (function engine(){
     let [usedS,usedB]=key.split(",").map(Number);
     for(let b=0;b<=large-usedB;b++)for(let a=0;a<=small-usedS;a++){
      if(!a&&!b)continue;
+     // Multiple giants on one island need normal territory between them.
+     if(!a&&b>1)continue;
      let big=b?(a?giant:area/b):0,rest=area-b*big,avg=a?rest/a:0;
      if(b&&(big<minBig||big>maxBig))continue;
      if(a&&(avg<9||avg>normal*1.8))continue;
@@ -69,15 +71,26 @@ const LOC = (function engine(){
   for(let z=0;z<groups.length;z++){
    let cells=groups[z],{a,b}=solution.plans[z],targets=a?[...sizes(cells.length-b*giant,a),...Array(b).fill(giant)]:sizes(cells.length,b);
    let parts=null;
-   for(let attempt=0;attempt<8&&!parts;attempt++)parts=divide(cells,shuffle(targets.slice(),r));
+   // Retry partitions on this coastline instead of accepting touching giants.
+   for(let attempt=0;attempt<(b>1?24:8)&&!parts;attempt++){
+    let candidate=divide(cells,shuffle(targets.slice(),r));if(!candidate)continue;
+    if(b>1){
+     const big=candidate.slice().sort((a,b)=>b.length-a.length).slice(0,b),owners=new Uint8Array(N);
+     big.forEach((part,i)=>{for(let p of part)owners[p]=i+1});
+     if(big.some((part,i)=>part.some(p=>adj[p].some(q=>owners[q]&&owners[q]!==i+1))))continue;
+    }
+    parts=candidate
+   }
    if(!parts)return null;
    for(let part of parts){for(let p of part)grid[p]=id;id++}
   }
   if(id!==count)return null;
-  const counts=Array(count).fill(0);for(let p of grid)if(p>=0)counts[p]++;
-  counts.sort((a,b)=>b-a);
+  const areas=Array(count).fill(0);for(let p of grid)if(p>=0)areas[p]++;
+  const ids=Array.from({length:count},(_,i)=>i).sort((a,b)=>areas[b]-areas[a]),counts=ids.map(i=>areas[i]);
   const typical=counts.slice(large).reduce((s,n)=>s+n,0)/small;
   if(counts.slice(0,large).some(n=>n<3*typical||n>4*typical)||counts[large]>=2*typical)return null;
+  const giants=new Set(ids.slice(0,large));
+  if(grid.some((id,p)=>giants.has(id)&&adj[p].some(q=>grid[q]!==id&&giants.has(grid[q]))))return null;
   return grid
  }
  function generate(opts){

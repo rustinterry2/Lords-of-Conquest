@@ -1,9 +1,9 @@
 "use strict";
 const $=id=>document.getElementById(id),canvas=$("map"),ctx=canvas.getContext("2d"),W=LOC.W,H=LOC.H,S=4;
 const colors=ClassicMap.colors;
-let logOpen=false,logFocus=null;
+let logOpen=false,logFocus=null,endGameOpen=false;
 let screen="splash",game=null,previewMap=null,previewRules=null,selected=-1,flash=-1,aiTimer=null,flashTimer=null,menu="main",menuKey="",message="",kind=null,source=-1,choice=0,plan=null,result=null,shipCargo=null,shipCatCargo=null,boatShipCargo={},postState=null,postReport=null,postTimer=null,postDismissed=false,seenEliminated=new Set();
-function show(name){hideLog();resetPostgame();PixelPanel.cancel();clearTimeout(aiTimer);clearTimeout(flashTimer);aiTimer=null;flash=-1;screen=name;resetMenu();menuKey="";result=null;document.body.classList.toggle("splash-mode",name==="splash");document.body.classList.toggle("board-mode",name==="board");document.body.classList.toggle("setup-mode",name==="setup");const splash=$("splash");if(splash&&name!=="splash"){splash.hidden=true;splash.style.setProperty("display","none","important");splash.remove()}for(let id of ["splash","setup","board"]){let el=$(id);if(el)el.hidden=id!==name}$("globalError").textContent="";if(name==="setup")syncOptions();window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0}
+function show(name){hideLog();hideEndGameDialog();resetPostgame();PixelPanel.cancel();clearTimeout(aiTimer);clearTimeout(flashTimer);aiTimer=null;flash=-1;screen=name;resetMenu();menuKey="";result=null;document.body.classList.toggle("splash-mode",name==="splash");document.body.classList.toggle("board-mode",name==="board");document.body.classList.toggle("setup-mode",name==="setup");const splash=$("splash");if(splash&&name!=="splash"){splash.hidden=true;splash.style.setProperty("display","none","important");splash.remove()}for(let id of ["splash","setup","board"]){let el=$(id);if(el)el.hidden=id!==name}$("globalError").textContent="";if(name==="setup")syncOptions();window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0}
 const SETUP_FIELDS=[["humans","Human Players",1,[1,2,3,4,5,6,7,8]],["computers","Computer Players",3,[0,1,2,3,4,5,6,7]],["complexity","Complexity","expert",["beginner","intermediate","advanced","expert"]],["difficulty","Difficulty",5,[1,2,3,4,5,6,7,8,9]],["chance","Chance","high",["low","medium","high"]],["cities","Cities to Win",6,[3,4,5,6,"all"]],["count","Territories",50,[20,30,40,50]],["startingTerritories","Starting Territories","random",["random","selected"]],["water","Water Area","small",["small","medium","large"]],["islands","Islands","none",["none","some","lots"]],["boundary","Water Boundary",false,[true,false]],["shape","Territory Sizes","irregular",["regular","irregular"]],["abundance","Resources","high",["low","medium","high"]],["speed","Game Speed","medium",["slow","medium","fast","very fast"]]];
 const setupState=Object.fromEntries(SETUP_FIELDS.map(([id,label,def])=>[id,def]));
 function optionText(x){return typeof x==="boolean"?(x?"Yes":"No"):typeof x==="string"?x[0].toUpperCase()+x.slice(1):String(x)}
@@ -40,7 +40,7 @@ function stats(p,income=null,horseCount=null){let v=income||p.resources,keys=gam
 function safe(fn){return ()=>{try{$("boardError").textContent="";fn()}catch(e){$("boardError").textContent=e.message}}}
 function info(){enter("info")}
 function openLog(){
- if(!game||logOpen||result||postState)return;
+ if(!game||logOpen||endGameOpen||result||postState)return;
  const entries=CampaignLog.entries(game),list=$("logEntries"),frag=document.createDocumentFragment();
  let year=null;
  for(let entry of entries){
@@ -68,8 +68,28 @@ function closeLog(){
  const focus=Array.from(hits.children).find(b=>b.getAttribute("aria-label")===label)||Array.from(hits.children).find(b=>b.getAttribute("aria-label")==="LOG");
  focus?.focus({preventScroll:true});schedule()
 }
-function returnSetup(force=false){if(!force&&game&&game.phase!=="victory"&&!window.confirm("End this game? Progress will be lost."))return;game=null;previewMap=null;show("setup")}
-function endGame(){if(!game||["victory","abandoned"].includes(game.phase)){returnSetup(true);return}if(!window.confirm("End this game and view your defeat and statistics?"))return;clearTimeout(aiTimer);clearTimeout(flashTimer);result=null;flash=-1;Conquest.abandon(game);postDismissed=false;resetMenu();render()}
+function returnSetup(force=false){if(!force&&game&&!["victory","abandoned"].includes(game.phase)){endGame();return}game=null;previewMap=null;show("setup")}
+function endGame(){
+ if(!game||["victory","abandoned"].includes(game.phase)){returnSetup(true);return}
+ if(endGameOpen||logOpen||result||postState)return;
+ clearTimeout(aiTimer);aiTimer=null;PixelPanel.cancel();endGameOpen=true;
+ $("map").inert=true;hits.inert=true;$("endGameDialog").hidden=false;
+ $("cancelEndGame").focus({preventScroll:true})
+}
+function hideEndGameDialog(){
+ if(!endGameOpen)return;
+ endGameOpen=false;$("endGameDialog").hidden=true;$("map").inert=false;hits.inert=false
+}
+function cancelEndGame(){
+ if(!endGameOpen)return;
+ hideEndGameDialog();render();
+ Array.from(hits.children).find(b=>b.getAttribute("aria-label")==="END GAME")?.focus({preventScroll:true});schedule()
+}
+function confirmEndGame(){
+ if(!endGameOpen||!game)return;
+ hideEndGameDialog();clearTimeout(aiTimer);clearTimeout(flashTimer);result=null;flash=-1;
+ Conquest.abandon(game);postDismissed=false;resetMenu();render()
+}
 function regenerate(){makePreview()}
 function redistribute(){if(previewRules.complexity==="beginner")return;LOC.distribute(previewMap,previewMap.settings.abundance,randomSeed());render()}
 function startGame(){resetPostgame();game=Game.create(previewMap,previewRules);resetMenu();render();schedule()}
@@ -157,7 +177,7 @@ function bringFrom(id,k){
  else{plan=chosen;menu="forces"}
 }
 function select(id){
- if(PixelPanel.busy()||postState||logOpen)return;
+ if(PixelPanel.busy()||postState||logOpen||endGameOpen)return;
  if(!game){selected=id;render();return}
  if(result)return;
  message="";let t=game.territories[id];if(menu==="info"||menu.startsWith("info-")){selected=id;menu="info-territory";render();return}
@@ -260,7 +280,7 @@ function apply(id){let p=game.activePlayer,stock=game.phase==="stockpile";Game.m
 function doShip(a){let p=game.activePlayer;Conquest.ship(game,a);if(a.kind==="pass")advance();else showResult("SHIPMENT",p,[[],[a.kind==="horse"?"HORSE"+(a.weapon!=null?" + WEAPON":"")+(a.catapult!=null?" + CATAPULT":"")+" MOVED":shipDescription(a)+" MOVED"],[]],650,a.to)}
 function doAttack(a){let p=game.activePlayer;Conquest.attack(game,a.id,a.horse,a.weapon,a.boat??null,a.sea??null,a.catapult??null);let last=game.combat.last;showResult("CONQUEST",p,[[button("ATT = "+a.attack,null,game.players[p].color),button("DEF = "+a.defense,null,game.players[last.defender].color)],[last.win?"ATTACK SUCCEEDS":"ATTACK FAILS"],last.destroyed?.length?["SIEGE HIT "+last.destroyed.length+" TERRITORIES"]:[]],1000,a.id)}
 function harvest(){let p=game.activePlayer;Economy.harvest(game);let r=game.economy.lastHarvest;showResult("PRODUCTION",p,[],1250,-1,{values:stats(game.players[p],r.income,r.horses.length),color:game.players[p].color,y:18,scale:2})}
-function schedule(){clearTimeout(aiTimer);if(screen!=="board"||!game||result||postState||logOpen||["victory","abandoned"].includes(game.phase))return;
+function schedule(){clearTimeout(aiTimer);if(screen!=="board"||!game||result||postState||logOpen||endGameOpen||["victory","abandoned"].includes(game.phase))return;
  if(game.phase==="yearend"){if(!game.players.some(p=>p.human&&game.territories.some(t=>t.owner===p.id)))aiTimer=setTimeout(()=>{if(screen==="board"&&game?.phase==="yearend"&&!postState){Conquest.next(game);advance()}},moveDelay(1000));return}
  if(game.phase==="production"){aiTimer=setTimeout(()=>{try{harvest()}catch(e){$("boardError").textContent=e.message}},moveDelay(350));return}
  if(game.phase==="interlude"){aiTimer=setTimeout(()=>{try{Conquest.beginShipment(game);advance()}catch(e){$("boardError").textContent=e.message}},moveDelay(250));return}
@@ -309,7 +329,15 @@ function drawPostgame(){
 TapAction.bind($("postCanvas"),()=>postAction("next"));
 TapAction.bind($("logClose"),closeLog);
 $("logLatest").addEventListener("click",()=>{$("logEntries").scrollTop=$("logEntries").scrollHeight});
-document.addEventListener("keydown",e=>{if(logOpen&&e.key==="Escape"){e.preventDefault();closeLog()}});
+for(let [id,label,color] of [["endGameTitle","END THIS GAME?","#bfce72"],["endGameLine1","THIS COUNTS AS A DEFEAT.","#fff"],["endGameLine2","VIEW YOUR FINAL STATISTICS.","#fff"],["cancelEndGame","CANCEL","#fff"],["confirmEndGame","END GAME","#fff"]])bitmapLabel($(id),label,color);
+TapAction.bind($("cancelEndGame"),cancelEndGame);
+TapAction.bind($("confirmEndGame"),safe(confirmEndGame));
+document.addEventListener("keydown",e=>{
+ if(endGameOpen){
+  if(e.key==="Escape"){e.preventDefault();cancelEndGame()}
+  else if(e.key==="Tab"){e.preventDefault();(document.activeElement===$("cancelEndGame")?$("confirmEndGame"):$("cancelEndGame")).focus({preventScroll:true})}
+ }else if(logOpen&&e.key==="Escape"){e.preventDefault();closeLog()}
+});
 
 for(let [id] of SETUP_FIELDS)TapAction.bind($(id),()=>cycleOption(id));
 TapAction.bind($("preview"),makePreview);
