@@ -218,10 +218,17 @@ function render(){
   title="SCOUTING REPORT";rows=[[B("FORCE COUNT",()=>enter("info-force")),B("STOCKPILES",()=>enter("info-stock"))],[B("TERRITORY INFO",()=>enter("info-territory")),B("LOG",openLog)],[B("END GAME",endGame),exit]]
  }else if(menu==="info-territory"){
   title="TERRITORY INFO";let t=game.territories[selected];rows=t?[[("T"+(t.id+1)+" "+game.players[t.owner]?.name+" "+(t.resource||"EMPTY")).replace("undefined","UNCLAIMED")],[["city","horse","weapon"].filter(k=>t[k]).join(" ")+" "+(t.boats.length?"BOATS "+t.boats.length:"")],[B("BACK",info),exit]]:[["TAP A TERRITORY"],[],[B("BACK",info),exit]]
- }else if(menu==="info-force"||menu==="info-stock"){
-  let q=game.players[choice%game.players.length];title=menu==="info-stock"?"STOCKPILES":"FORCE COUNT";let own=game.territories.filter(t=>t.owner===q.id);
-  if(menu==="info-stock"){resourceDisplay={values:stats(q),color:q.color,y:13,scale:1};rows=[[],[q.name+" STOCKPILE "+(q.stockpile===null?"NONE":q.stockpile+1)],[B("NEXT PLAYER",()=>{choice++;render()}),B("BACK",info),exit]]}
-  else rows=[[q.name+" LAND "+own.length+" CITY "+own.filter(t=>t.city).length],["HORSE "+own.filter(t=>t.horse).length+" WEAPON "+own.filter(t=>t.weapon).length+" BOAT "+own.reduce((n,t)=>n+t.boats.length,0)],[B("NEXT PLAYER",()=>{choice++;render()}),B("BACK",info),exit]]
+ }else if(menu==="info-stock"){
+  title="STOCKPILES";
+  // Players without land during the initial draft have not been eliminated.
+  let eligible=game.phase==="draft"?game.players:game.players.filter(p=>game.territories.some(t=>t.owner===p.id));
+  if(eligible.length){
+   let q=eligible[choice%eligible.length];resourceDisplay={values:stats(q),color:q.color,y:13,scale:1};
+   rows=[[],[q.name+" STOCKPILE "+(q.stockpile===null?"NONE":q.stockpile+1)],[eligible.length>1?B("NEXT PLAYER",()=>{choice++;render()}):"",B("BACK",info),exit]]
+  }else rows=[["NO ACTIVE PLAYERS"],[],[B("BACK",info),exit]]
+ }else if(menu==="info-force"){
+  let q=game.players[choice%game.players.length];title="FORCE COUNT";let own=game.territories.filter(t=>t.owner===q.id);
+  rows=[[q.name+" LAND "+own.length+" CITY "+own.filter(t=>t.city).length],["HORSE "+own.filter(t=>t.horse).length+" WEAPON "+own.filter(t=>t.weapon).length+" BOAT "+own.reduce((n,t)=>n+t.boats.length,0)],[B("NEXT PLAYER",()=>{choice++;render()}),B("BACK",info),exit]]
  }
  else if(game.phase==="abandoned"){p=game.players[game.abandonedBy];title="CAMPAIGN ENDED";rows=[["DEFEAT - GAME ENDED EARLY"],["YEAR "+game.year],[B("GAME STATS",()=>openPostgame(1)),B("NEW GAME",()=>returnSetup(true)),I]]}
  else if(game.phase==="victory"){let winner=game.players[game.combat.winner];p=winner;rows=[[winner.name+" VICTORIOUS"],["YEAR "+game.year],[B("GAME STATS",()=>openPostgame(1)),B("NEW GAME",()=>returnSetup()),I]]}

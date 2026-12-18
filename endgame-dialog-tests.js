@@ -2,7 +2,7 @@
 "use strict";
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
 const read=name=>fs.readFileSync(path.join(__dirname,name),"utf8");
-function run(){
+function makeHarness(){
  const html=read("index.html"),elements=new Map(),listeners={},timers=new Map();let timerId=0,document;
  const noop=()=>{},canvasCtx=new Proxy({},{get:(o,k)=>k in o?o[k]:noop});
  function element(id=""){
@@ -24,7 +24,11 @@ function run(){
  for(let file of ["generator.js","game.js","economy.js","conquest.js","ai-strategies.js","ai-player.js","map-render.js","map-icons.js","tap-action.js","pixel-panel.js","postgame.js","campaign-log.js","ui.js"])vm.runInContext(read(file),context,{filename:file});
  const click=id=>elements.get(id).onclick({detail:0}),flush=()=>{let item=timers.entries().next().value;assert(item);timers.delete(item[0]);item[1]()};
  const control=label=>{let hit=elements.get("controlHits").children.find(b=>b.getAttribute("aria-label")===label);assert(hit,label);hit.onclick({detail:0});flush()};
- const dialog=elements.get("endGameDialog"),key=key=>listeners.keydown({key,preventDefault:noop});
+ return {html,elements,timers,document,evalUI,click,control,key:key=>listeners.keydown({key,preventDefault:noop})};
+}
+function run(){
+ const {html,elements,timers,document,evalUI,click,control,key}=makeHarness();
+ const dialog=elements.get("endGameDialog");
  assert.match(html,/id="endGameDialog" role="alertdialog" aria-modal="true"/);
  assert.match(html,/id="cancelEndGame"[^>]*>Cancel<\/button><button id="confirmEndGame"/);
  assert.doesNotMatch(read("ui.js"),/window\.confirm\(/);
@@ -48,4 +52,4 @@ function run(){
  evalUI('postAction("new")');assert.equal(evalUI("game"),null);assert.equal(evalUI("screen"),"setup");assert.equal(dialog.hidden,true);
  return "PASS: custom dialog open/focus, modal input blocking, cancel/escape, action dispatch, defeat and statistics, and new game";
 }
-module.exports={run};if(require.main===module)console.log(run());
+module.exports={run,makeHarness};if(require.main===module)console.log(run());

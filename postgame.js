@@ -71,7 +71,10 @@ const Postgame=(()=>{
   }
   if(page===1){header("FINAL STANDINGS","YEAR "+g.year+(abandoned?" - ENDED EARLY":""));let xs=[12,117,174,250];["PLAYER","LAND","CITIES","STATUS"].forEach((k,i)=>txt(k,xs[i],52,gray,1,i!==0));let sorted=players.slice().sort((a,b)=>Number(b.id===winner?.id)-Number(a.id===winner?.id)||report.final[b.id].land-report.final[a.id].land||report.final[b.id].cities-report.final[a.id].cities);sorted.forEach((p,i)=>{let compact=players.length>4,y=compact?65+i*15:72+i*28,v=report.final[p.id];txt(p.name,12,y,p.color,1,false);txt(v.land,117,y,p.color);txt(v.cities,174,y,p.color);txt(abandoned&&p.id===g.abandonedBy?"QUIT":p.id===winner?.id?"WINNER":v.land?"ACTIVE":"OUT",250,y,p.color);line(10,y+(compact?10:14),284,"#333")});footer();return actions}
   if(page===2||page===3){
-   let mil=page===2,grouped=players.length>4,group=grouped&&state.filters?.[page]==="group:1"?1:0,visible=grouped?players.slice(group*4,group*4+4):players;
+   let mil=page===2,metric=mil?"attacks":"gold",grouped=players.length>4,group=grouped&&state.filters?.[page]==="group:1"?1:0;
+   // Blue (player 0) is pinned first. Rank every other player before paging.
+   let ranked=players.slice().sort((a,b)=>Number(b.id===0)-Number(a.id===0)||report.totals[b.id][metric]-report.totals[a.id][metric]||a.id-b.id);
+   let visible=grouped?ranked.slice(group*4,group*4+4):ranked;
    if(grouped){txt(mil?"MILITARY RECORD":"ECONOMIC RECORD",152,9,yellow,2,true);line(6,42,292);
     [["PLAYERS 1-4","group:0"],["PLAYERS 5-"+players.length,"group:1"]].forEach(([label,key],i)=>{let x=32+i*120;txt(label,x+60,29,i===group?white:gray);actions.push({label,action:"filter:"+key,x,y:23,w:120,h:19,selected:i===group})})
    }else header(mil?"MILITARY RECORD":"ECONOMIC RECORD","CAMPAIGN TOTALS - YEAR "+g.year);
