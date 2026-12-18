@@ -61,7 +61,7 @@ function uiTest(g,observed,legacy=false){
   assert.equal(rows[0][0],g.phase==="victory"?g.players[g.combat.winner].name+" VICTORIOUS":"DEFEAT - ENDED EARLY");
   assert.equal(rows[0][1],"YEAR "+year+(final?" FINAL":""));
   assert.deepEqual(rows[1],["GAME STATS","NEW GAME","INFO"]);
-  assert.deepEqual(rows[2],["PREV YEAR","FINAL MAP","NEXT YEAR"]);
+  assert.deepEqual(rows[2],["|<","<",">",">|"]);
   assert.equal(evalUI("shownTitle"),final?(g.phase==="victory"?"VICTORY":"CAMPAIGN ENDED"):"YEAR-END MAP");
   assert.equal(evalUI("JSON.stringify(game)"),finalBefore)
  };
@@ -70,9 +70,10 @@ function uiTest(g,observed,legacy=false){
   evalUI('while(postState.page<Postgame.LAST_PAGE)postAction("next")');
   const hit=elements.get("postHits").children.find(b=>b.getAttribute("aria-label")==="VIEW FINAL MAP");assert(hit);hit.onclick({detail:0})
  };
- openMap();assertYear(g.year,true);assert(has("PREV YEAR"));assert(!has("NEXT YEAR"));assert(!has("FINAL MAP"));
- for(let y=g.year-1;y>=1;y--){control("PREV YEAR");assertYear(y)}
- assert(!has("PREV YEAR"));assert(has("NEXT YEAR"));
+ openMap();assertYear(g.year,true);assert(has("FIRST YEAR"));assert(has("PREVIOUS YEAR"));assert(!has("NEXT YEAR"));assert(!has("LAST YEAR"));
+ control("FIRST YEAR");assertYear(1);assert(!has("FIRST YEAR"));assert(!has("PREVIOUS YEAR"));assert(has("LAST YEAR"));control("LAST YEAR");assertYear(g.year,true);
+ for(let y=g.year-1;y>=1;y--){control("PREVIOUS YEAR");assertYear(y)}
+ assert(!has("FIRST YEAR"));assert(!has("PREVIOUS YEAR"));assert(has("NEXT YEAR"));assert(has("LAST YEAR"));
  // Inspect historical information, not final stockpiles/territory ownership.
  control("INFO");control("STOCKPILES");assert.equal(evalUI("shownTitle"),"STOCKPILES - YEAR 1");
  assert.equal(parsed("shownStats").values.find(([k])=>k==="gold")[1],observed.get(1).players[0].resources.gold);
@@ -80,9 +81,9 @@ function uiTest(g,observed,legacy=false){
  assert(parsed("shownRows")[0][0].includes(g.players[observed.get(1).territories[0].owner].name));
  control("EXIT");assertYear(1);
  for(let y=2;y<=g.year;y++){control("NEXT YEAR");assertYear(y,y===g.year)}
- control("PREV YEAR");control("FINAL MAP");assertYear(g.year,true);
+ control("PREVIOUS YEAR");control("LAST YEAR");assertYear(g.year,true);
  // Game Stats always opens final statistics and reopening the map resets to final.
- control("PREV YEAR");control("GAME STATS");assert.equal(evalUI("postState.page"),1);
+ control("PREVIOUS YEAR");control("GAME STATS");assert.equal(evalUI("postState.page"),1);
  assert.deepEqual(parsed("shownMap"),observed.get(g.year));assert.equal(evalUI("JSON.stringify(game)"),finalBefore);
  openMap();assertYear(g.year,true);
  control("NEW GAME");assert.equal(evalUI("reviewIndex"),-1);assert.equal(evalUI("reviewFrames.length"),0);assert.equal(evalUI("game"),null);
@@ -92,7 +93,8 @@ function run(){
  // A first-year quit has only one (final) map with both directions disabled.
  const {evalUI,control,elements}=makeHarness();evalUI('show("setup")');elements.get("preview").onclick({detail:0});control("PROCEED");control("INFO");control("END GAME");elements.get("confirmEndGame").onclick({detail:0});evalUI('while(postState.page<Postgame.LAST_PAGE)postAction("next");postAction("map")');
  assert.equal(evalUI("reviewFrames.length"),1);
- assert(!elements.get("controlHits").children.some(b=>["PREV YEAR","NEXT YEAR","FINAL MAP"].includes(b.getAttribute("aria-label"))));
- return "PASS: multi-year defeat and victory, exact end-of-year snapshots, replay, legacy recovery, bidirectional navigation, historical info, immutable final stats, and first-year exit"
+ assert(!elements.get("controlHits").children.some(b=>["FIRST YEAR","PREVIOUS YEAR","NEXT YEAR","LAST YEAR"].includes(b.getAttribute("aria-label"))));
+ const Panel=require("./pixel-panel.js"),pixels=[];Panel.text({fillRect:(x,y)=>pixels.push([x,y])},"|",0,0);assert.deepEqual(pixels,Array.from({length:7},(_,i)=>[2,i]));
+ return "PASS: four navigation symbols and hit targets, first/last jumps, year-by-year navigation, exact snapshots, historical info, immutable final stats, and first-year exit"
 }
 module.exports={run};if(require.main===module)console.log(run());

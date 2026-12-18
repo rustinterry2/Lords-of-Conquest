@@ -236,10 +236,10 @@ function render(){
   const abandoned=game.phase==="abandoned",final=view===game,yearLabel="YEAR "+view.year+(final?" FINAL":"");
   p=game.players[abandoned?game.abandonedBy:game.combat.winner];
   title=final?(abandoned?"CAMPAIGN ENDED":"VICTORY"):"YEAR-END MAP";
-  const nav=(label,i)=>i>=0&&i<reviewFrames.length&&i!==reviewIndex?B(label,()=>reviewMap(i)):button(label,null,"#505050");
+  const nav=(symbol,label,i)=>({...((i>=0&&i<reviewFrames.length&&i!==reviewIndex)?B(symbol,()=>reviewMap(i)):button(symbol,null,"#505050")),ariaLabel:label});
   rows=[[abandoned?"DEFEAT - ENDED EARLY":p.name+" VICTORIOUS",yearLabel],
    [B("GAME STATS",()=>openPostgame(1)),B("NEW GAME",()=>returnSetup(true)),I],
-   [nav("PREV YEAR",reviewIndex-1),nav("FINAL MAP",reviewFrames.length-1),nav("NEXT YEAR",reviewIndex+1)]]
+   [nav("|<","FIRST YEAR",0),nav("<","PREVIOUS YEAR",reviewIndex-1),nav(">","NEXT YEAR",reviewIndex+1),nav(">|","LAST YEAR",reviewFrames.length-1)]]
  }
  else if(game.phase==="yearend"){rows=[["YEAR "+game.year+" COMPLETE"],[B("LOG",openLog)],[I,B("END YEAR",()=>{Conquest.next(game);advance()})]]}
  else if(game.phase==="production"||game.phase==="interlude"){title="PRODUCTION";rows=[[],["PRODUCTION..."],[]]}
@@ -285,7 +285,7 @@ function render(){
  // Fixed strip, never reflow the map when phase or menu changes.
  if(view!==game&&menu.startsWith("info"))title+=" - YEAR "+view.year;
  PixelPanel.render(panelCtx,hits,title,PixelPanel.turnRoster(view,Economy,Conquest),p,rows,resourceDisplay,moveDelay(PixelPanel.FLASH_MS));
- $("controlStatus").textContent=title+" "+rows.flat().map(c=>typeof c==="string"?c:c.label).join(" ");
+ $("controlStatus").textContent=title+" "+rows.flat().map(c=>typeof c==="string"?c:(c.ariaLabel||c.label)).join(" ");
  draw(view)
 }
 function relocationRows(shipment,exit,B,prompt){return menu==="relocate-confirm"?[["MOVE STOCKPILE HERE?"],[],[B("YES",()=>{if(shipment){let a=Conquest.shipments(game).find(a=>a.kind==="stockpile"&&a.to===selected);if(a)doShip(a)}else{Conquest.relocate(game,selected);advance()}}),B("NO",()=>enter("relocate")),exit]]:[prompt("SELECT NEW STOCKPILE LOCATION"),[],[exit]]}
