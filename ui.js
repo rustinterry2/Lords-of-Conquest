@@ -195,7 +195,7 @@ function render(){
  if(result){title=result.title;p=game.players[result.player];rows=result.rows||[];resourceDisplay=result.stats||null}
  else if(!game){rows=[[B("PROCEED",startGame)],[],[previewRules.complexity!=="beginner"?B("REDISTRIBUTE",redistribute):button("REDISTRIBUTE",null,"#505050"),B("NEW MAP",regenerate),B("GAME OPTIONS",returnSetup)]]}
  else if(menu==="info"){
-  title="SCOUTING REPORT";rows=[[B("FORCE COUNT",()=>enter("info-force")),B("STOCKPILES",()=>enter("info-stock"))],[B("TERRITORY INFO",()=>enter("info-territory")),B("LOG",openLog)],[exit,B("END GAME",endGame)]]
+  title="SCOUTING REPORT";rows=[[B("FORCE COUNT",()=>enter("info-force")),B("STOCKPILES",()=>enter("info-stock"))],[B("TERRITORY INFO",()=>enter("info-territory")),B("LOG",openLog)],[B("END GAME",endGame),exit]]
  }else if(menu==="info-territory"){
   title="TERRITORY INFO";let t=game.territories[selected];rows=t?[[("T"+(t.id+1)+" "+game.players[t.owner]?.name+" "+(t.resource||"EMPTY")).replace("undefined","UNCLAIMED")],[["city","horse","weapon"].filter(k=>t[k]).join(" ")+" "+(t.boats.length?"BOATS "+t.boats.length:"")],[B("BACK",info),exit]]:[["TAP A TERRITORY"],[],[B("BACK",info),exit]]
  }else if(menu==="info-force"||menu==="info-stock"){
