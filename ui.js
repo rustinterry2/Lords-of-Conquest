@@ -2,6 +2,7 @@
 const $=id=>document.getElementById(id),canvas=$("map"),ctx=canvas.getContext("2d"),W=LOC.W,H=LOC.H,S=4;
 const colors=ClassicMap.colors;
 let logOpen=false,logFocus=null,endGameOpen=false;
+let reviewFrames=[],reviewIndex=-1;
 let screen="splash",game=null,previewMap=null,previewRules=null,selected=-1,flash=-1,aiTimer=null,flashTimer=null,menu="main",menuKey="",message="",kind=null,source=-1,choice=0,plan=null,result=null,shipCargo=null,shipCatCargo=null,boatShipCargo={},postState=null,postReport=null,postTimer=null,postDismissed=false,seenEliminated=new Set();
 function show(name){hideLog();hideEndGameDialog();resetPostgame();PixelPanel.cancel();clearTimeout(aiTimer);clearTimeout(flashTimer);aiTimer=null;flash=-1;screen=name;resetMenu();menuKey="";result=null;document.body.classList.toggle("splash-mode",name==="splash");document.body.classList.toggle("board-mode",name==="board");document.body.classList.toggle("setup-mode",name==="setup");const splash=$("splash");if(splash&&name!=="splash"){splash.hidden=true;splash.style.setProperty("display","none","important");splash.remove()}for(let id of ["splash","setup","board"]){let el=$(id);if(el)el.hidden=id!==name}$("globalError").textContent="";if(name==="setup")syncOptions();window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0}
 const SETUP_FIELDS=[["humans","Human Players",1,[1,2,3,4,5,6,7,8]],["computers","Computer Players",3,[0,1,2,3,4,5,6,7]],["complexity","Complexity","expert",["beginner","intermediate","advanced","expert"]],["difficulty","Difficulty",5,[1,2,3,4,5,6,7,8,9]],["chance","Chance","high",["low","medium","high"]],["cities","Cities to Win",6,[3,4,5,6,"all"]],["count","Territories",50,[20,30,40,50]],["startingTerritories","Starting Territories","random",["random","selected"]],["water","Water Area","small",["small","medium","large"]],["islands","Islands","none",["none","some","lots"]],["boundary","Water Boundary",false,[true,false]],["shape","Territory Sizes","irregular",["regular","irregular"]],["abundance","Resources","high",["low","medium","high"]],["speed","Game Speed","medium",["slow","medium","fast","very fast"]]];
@@ -24,9 +25,10 @@ function options(){let {humans,computers,complexity,difficulty,chance,cities,sta
 function randomSeed(){return Array.from(crypto.getRandomValues(new Uint32Array(2)),n=>n.toString(36)).join("-")}
 function mapOptions(){let {count,water,islands,boundary,shape,abundance}=setupState;return {count,water,islands,boundary,shape,abundance,seed:randomSeed()}}
 function makePreview(){try{$("setupError").textContent="";$("boardError").textContent="";previewRules=options();let lastError;for(let i=0;i<4;i++){try{previewMap=Game.prepare(LOC.generate(mapOptions()),previewRules);lastError=null;break}catch(e){lastError=e}}if(lastError)throw lastError;selected=-1;game=null;show("board");render()}catch(e){$("setupError").textContent=e.message;if(screen==="board")$("boardError").textContent=e.message}}
-function draw(){let m=game?.map||previewMap;if(!m)return;let grid=m.grid,ts=game?.territories||m.territories;ClassicMap.background(ctx,grid,W,H,S);for(let p=0;p<grid.length;p++){let id=grid[p];if(id<0)continue;let t=ts[id],x=p%W*S,y=(p/W|0)*S;ctx.fillStyle=id===flash?"#fff":t.owner>=0?colors[t.owner]:"#9f9f9f";ctx.fillRect(x,y,S,S);if(t.city)RetroIcons.hatch(ctx,x,y,S);}
+function mapGame(){return Economy.mapView(game,reviewFrames[reviewIndex])}
+function draw(view=mapGame()){let m=view?.map||previewMap;if(!m)return;let grid=m.grid,ts=view?.territories||m.territories;ClassicMap.background(ctx,grid,W,H,S);for(let p=0;p<grid.length;p++){let id=grid[p];if(id<0)continue;let t=ts[id],x=p%W*S,y=(p/W|0)*S;ctx.fillStyle=id===flash?"#fff":t.owner>=0?colors[t.owner]:"#9f9f9f";ctx.fillRect(x,y,S,S);if(t.city)RetroIcons.hatch(ctx,x,y,S);}
 ClassicMap.borders(ctx,grid,W,H,S,selected);
-RetroIcons.draw(ctx,grid,W,H,S,ts,game?.players||[],t=>game?Economy.multiplier(game,t):1,colors,flash);}
+RetroIcons.draw(ctx,grid,W,H,S,ts,view?.players||[],t=>view?Economy.multiplier(view,t):1,colors,flash);}
 
 // Phase-specific menu state. Engine calls remain the sole authority for legal actions.
 const panelCtx=$("controls").getContext("2d"),hits=$("controlHits");
@@ -36,7 +38,7 @@ function button(label,action,color){return {label,action,color}}
 function active(){return game?.players[game.activePlayer]}
 function human(){return !!active()?.human}
 function phaseTitle(){if(!game)return "MAP SELECTION";if(game.phase==="draft")return "TERRITORY SELECTION";if(game.phase==="stockpile")return "LOCATE STOCKPILE";if(game.phase==="conquest")return "ATTACK #"+(game.combat.used+1)+" - CONQUEST";return game.phase==="yearend"?"YEAR "+game.year+" COMPLETE":game.phase.toUpperCase()}
-function stats(p,income=null,horseCount=null){let v=income||p.resources,keys=game.rules.complexity==="beginner"?["gold"]:["iron","coal","timber","gold"];return keys.map(k=>[k,v[k]]).concat([["horse",horseCount??game.territories.filter(t=>t.owner===p.id&&t.horse).length]])}
+function stats(p,income=null,horseCount=null,view=mapGame()){let v=income||p.resources,keys=game.rules.complexity==="beginner"?["gold"]:["iron","coal","timber","gold"];return keys.map(k=>[k,v[k]]).concat([["horse",horseCount??view.territories.filter(t=>t.owner===p.id&&t.horse).length]])}
 function safe(fn){return ()=>{try{$("boardError").textContent="";fn()}catch(e){$("boardError").textContent=e.message}}}
 function info(){enter("info")}
 function openLog(){
@@ -209,7 +211,7 @@ function render(){
  let key=game?game.phase+":"+game.activePlayer+":"+game.year:"preview";
  if(menuKey!==key){resetMenu();menuKey=key}
  if(!result&&game&&checkPostgame())return;
- let title=phaseTitle(),p=active(),rows=[],resourceDisplay=null;
+ let title=phaseTitle(),p=active(),rows=[],resourceDisplay=null,view=mapGame();
  const B=(label,fn)=>button(label,safe(fn)),exit=B("EXIT",actionBack),I=B("INFO",info);
  const prompt=s=>[message||s];
  if(result){title=result.title;p=game.players[result.player];rows=result.rows||[];resourceDisplay=result.stats||null}
@@ -217,21 +219,28 @@ function render(){
  else if(menu==="info"){
   title="SCOUTING REPORT";rows=[[B("FORCE COUNT",()=>enter("info-force")),B("STOCKPILES",()=>enter("info-stock"))],[B("TERRITORY INFO",()=>enter("info-territory")),B("LOG",openLog)],[B("END GAME",endGame),exit]]
  }else if(menu==="info-territory"){
-  title="TERRITORY INFO";let t=game.territories[selected];rows=t?[[("T"+(t.id+1)+" "+game.players[t.owner]?.name+" "+(t.resource||"EMPTY")).replace("undefined","UNCLAIMED")],[["city","horse","weapon"].filter(k=>t[k]).join(" ")+" "+(t.boats.length?"BOATS "+t.boats.length:"")],[B("BACK",info),exit]]:[["TAP A TERRITORY"],[],[B("BACK",info),exit]]
+  title="TERRITORY INFO";let t=view.territories[selected];rows=t?[[("T"+(t.id+1)+" "+view.players[t.owner]?.name+" "+(t.resource||"EMPTY")).replace("undefined","UNCLAIMED")],[["city","horse","weapon"].filter(k=>t[k]).join(" ")+" "+(t.boats.length?"BOATS "+t.boats.length:"")],[B("BACK",info),exit]]:[["TAP A TERRITORY"],[],[B("BACK",info),exit]]
  }else if(menu==="info-stock"){
   title="STOCKPILES";
   // Players without land during the initial draft have not been eliminated.
-  let eligible=game.phase==="draft"?game.players:game.players.filter(p=>game.territories.some(t=>t.owner===p.id));
+  let eligible=view.phase==="draft"?view.players:view.players.filter(p=>view.territories.some(t=>t.owner===p.id));
   if(eligible.length){
-   let q=eligible[choice%eligible.length];resourceDisplay={values:stats(q),color:q.color,y:13,scale:1};
+   let q=eligible[choice%eligible.length];resourceDisplay={values:stats(q,null,null,view),color:q.color,y:13,scale:1};
    rows=[[],[q.name+" STOCKPILE "+(q.stockpile===null?"NONE":q.stockpile+1)],[eligible.length>1?B("NEXT PLAYER",()=>{choice++;render()}):"",B("BACK",info),exit]]
   }else rows=[["NO ACTIVE PLAYERS"],[],[B("BACK",info),exit]]
  }else if(menu==="info-force"){
-  let q=game.players[choice%game.players.length];title="FORCE COUNT";let own=game.territories.filter(t=>t.owner===q.id);
+  let q=view.players[choice%view.players.length];title="FORCE COUNT";let own=view.territories.filter(t=>t.owner===q.id);
   rows=[[q.name+" LAND "+own.length+" CITY "+own.filter(t=>t.city).length],["HORSE "+own.filter(t=>t.horse).length+" WEAPON "+own.filter(t=>t.weapon).length+" BOAT "+own.reduce((n,t)=>n+t.boats.length,0)],[B("NEXT PLAYER",()=>{choice++;render()}),B("BACK",info),exit]]
  }
- else if(game.phase==="abandoned"){p=game.players[game.abandonedBy];title="CAMPAIGN ENDED";rows=[["DEFEAT - GAME ENDED EARLY"],["YEAR "+game.year],[B("GAME STATS",()=>openPostgame(1)),B("NEW GAME",()=>returnSetup(true)),I]]}
- else if(game.phase==="victory"){let winner=game.players[game.combat.winner];p=winner;rows=[[winner.name+" VICTORIOUS"],["YEAR "+game.year],[B("GAME STATS",()=>openPostgame(1)),B("NEW GAME",()=>returnSetup()),I]]}
+ else if(["victory","abandoned"].includes(game.phase)){
+  const abandoned=game.phase==="abandoned",final=view===game,yearLabel="YEAR "+view.year+(final?" FINAL":"");
+  p=game.players[abandoned?game.abandonedBy:game.combat.winner];
+  title=final?(abandoned?"CAMPAIGN ENDED":"VICTORY"):"YEAR-END MAP";
+  const nav=(label,i)=>i>=0&&i<reviewFrames.length&&i!==reviewIndex?B(label,()=>reviewMap(i)):button(label,null,"#505050");
+  rows=[[abandoned?"DEFEAT - ENDED EARLY":p.name+" VICTORIOUS",yearLabel],
+   [B("GAME STATS",()=>openPostgame(1)),B("NEW GAME",()=>returnSetup(true)),I],
+   [nav("PREV YEAR",reviewIndex-1),nav("FINAL MAP",reviewFrames.length-1),nav("NEXT YEAR",reviewIndex+1)]]
+ }
  else if(game.phase==="yearend"){rows=[["YEAR "+game.year+" COMPLETE"],[B("LOG",openLog)],[I,B("END YEAR",()=>{Conquest.next(game);advance()})]]}
  else if(game.phase==="production"||game.phase==="interlude"){title="PRODUCTION";rows=[[],["PRODUCTION..."],[]]}
  else if(!human()){rows=[[],[p.name+" THINKING..."],[]]}
@@ -274,9 +283,10 @@ function render(){
   else rows=relocationRows(false,exit,B,prompt);
  }
  // Fixed strip, never reflow the map when phase or menu changes.
- PixelPanel.render(panelCtx,hits,title,PixelPanel.turnRoster(game,Economy,Conquest),p,rows,resourceDisplay,moveDelay(PixelPanel.FLASH_MS));
+ if(view!==game&&menu.startsWith("info"))title+=" - YEAR "+view.year;
+ PixelPanel.render(panelCtx,hits,title,PixelPanel.turnRoster(view,Economy,Conquest),p,rows,resourceDisplay,moveDelay(PixelPanel.FLASH_MS));
  $("controlStatus").textContent=title+" "+rows.flat().map(c=>typeof c==="string"?c:c.label).join(" ");
- draw()
+ draw(view)
 }
 function relocationRows(shipment,exit,B,prompt){return menu==="relocate-confirm"?[["MOVE STOCKPILE HERE?"],[],[B("YES",()=>{if(shipment){let a=Conquest.shipments(game).find(a=>a.kind==="stockpile"&&a.to===selected);if(a)doShip(a)}else{Conquest.relocate(game,selected);advance()}}),B("NO",()=>enter("relocate")),exit]]:[prompt("SELECT NEW STOCKPILE LOCATION"),[],[exit]]}
 function advance(){resetMenu();render();schedule()}
@@ -300,10 +310,25 @@ function schedule(){clearTimeout(aiTimer);if(screen!=="board"||!game||result||po
  }catch(e){$("boardError").textContent=e.message}},moveDelay(450))
 }
 
+// Map review uses independent snapshots; never replace the authoritative game.
+function resetMapReview(){reviewFrames=[];reviewIndex=-1}
+function buildMapReview(){
+ let snapshots=game.economy?.snapshots||[];
+ // Older saved histories can be replayed to recover their exact map states.
+ if(new Set(snapshots.filter(s=>s.year>0&&s.year<game.year&&s.mapState).map(s=>s.year)).size<game.year-1){
+  try{snapshots=Conquest.restore(game).economy.snapshots||snapshots}catch(e){/* Omit unavailable historical maps rather than fabricate them. */}
+ }
+ reviewFrames=snapshots.filter(s=>s.year>0&&s.year<game.year&&s.mapState).sort((a,b)=>a.year-b.year).concat([{year:game.year}]);
+ reviewIndex=reviewFrames.length-1
+}
+function reviewMap(i){
+ if(!Number.isInteger(i)||i<0||i>=reviewFrames.length)return;
+ reviewIndex=i;resetMenu();render()
+}
 // Postgame overlay is a fixed pixel stage; statistics never change the final map.
-function resetPostgame(){clearTimeout(postTimer);postTimer=null;postState=null;postReport=null;postDismissed=false;seenEliminated=new Set();$("postgame").hidden=true;$("postHits").replaceChildren()}
+function resetPostgame(){resetMapReview();clearTimeout(postTimer);postTimer=null;postState=null;postReport=null;postDismissed=false;seenEliminated=new Set();$("postgame").hidden=true;$("postHits").replaceChildren()}
 function closePostgame(){clearTimeout(postTimer);postTimer=null;postState=null;$("postgame").hidden=true;$("postHits").replaceChildren()}
-function openPostgame(page=0,eliminated=[]){clearTimeout(aiTimer);clearTimeout(postTimer);PixelPanel.cancel();postState={page,frame:page===0?0:6,eliminated,filters:{}};postReport=Postgame.summarize(game);draw();drawPostgame();animatePostgame()}
+function openPostgame(page=0,eliminated=[]){resetMapReview();clearTimeout(aiTimer);clearTimeout(postTimer);PixelPanel.cancel();postState={page,frame:page===0?0:6,eliminated,filters:{}};postReport=Postgame.summarize(game);draw();drawPostgame();animatePostgame()}
 function checkPostgame(){
  if(postState){drawPostgame();return true}
  if(["victory","abandoned"].includes(game.phase)&&!postDismissed){openPostgame();return true}
@@ -320,7 +345,7 @@ function postAction(action){
  if(action==="next"&&postState.page===0&&postState.frame<6){clearTimeout(postTimer);postTimer=null;postState.frame=6;drawPostgame();return}
  if(action==="new"){closePostgame();returnSetup(true);return}
  if(action==="watch"){closePostgame();advance();return}
- if(action==="map"){postDismissed=true;closePostgame();resetMenu();render();return}
+ if(action==="map"){postDismissed=true;closePostgame();buildMapReview();resetMenu();render();return}
  if(postState.eliminated.length){if(action==="next")postAction("watch");return}
  clearTimeout(postTimer);postTimer=null;
  if(action==="next"){if(postState.page>=Postgame.LAST_PAGE){postAction("map");return}postState.page++}

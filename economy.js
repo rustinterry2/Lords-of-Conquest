@@ -3,9 +3,20 @@ const Economy = (function economy(Game,LOC){
  const types=["gold","iron","coal","timber"],zero=()=>Object.fromEntries(types.map(k=>[k,0]));
  const recipes={catapult:{materials:{gold:10,iron:10,coal:10,timber:10}},weapon:{gold:{gold:2},materials:{iron:1,coal:1}},city:{gold:{gold:4},materials:{gold:1,iron:1,coal:1,timber:1}},boat:{gold:{gold:3},materials:{timber:3}}};
  function init(g){if(!g.economy)g.economy={events:[],lastHarvest:null};return g}
+ // Keep the static geography once on g.map. Copy only the changing map and
+ // player state, including nested boats/resources, at each existing snapshot.
+ function mapState(g){return {
+  territories:g.territories.map(t=>({owner:t.owner,city:!!t.city,horse:!!t.horse,weapon:!!t.weapon,catapult:!!t.catapult,boats:(t.boats||[]).slice()})),
+  players:g.players.map(p=>({stockpile:p.stockpile,resources:{...p.resources}}))
+ }}
+ function mapView(g,snapshot){
+  if(!snapshot?.mapState)return g;
+  const state=snapshot.mapState;
+  return {...g,year:snapshot.year,phase:"yearend",territories:g.territories.map((t,i)=>({...t,...state.territories[i],boats:state.territories[i].boats.slice()})),players:g.players.map((p,i)=>({...p,...state.players[i],resources:{...state.players[i].resources}}))}
+ }
  function snapshot(g,year=g.year){init(g);let a=g.economy.snapshots||(g.economy.snapshots=[]),values=g.players.map((p,i)=>{let own=g.territories.filter(t=>t.owner===i);let catapults=own.filter(t=>t.catapult).length,weapons=own.filter(t=>t.weapon).length,horses=own.filter(t=>t.horse).length,boats=own.reduce((n,t)=>n+(t.boats?.length||0),0);
   let gold=p.resources.gold||0,iron=p.resources.iron||0,coal=p.resources.coal||0,timber=p.resources.timber||0;
-  return {land:own.length,cities:own.filter(t=>t.city).length,military:catapults+weapons+horses+boats,catapults,weapons,horses,boats,economic:gold+iron+coal+timber,gold,iron,coal,timber}});let s={year,values};if(a.at(-1)?.year===year)a[a.length-1]=s;else a.push(s);return s}
+  return {land:own.length,cities:own.filter(t=>t.city).length,military:catapults+weapons+horses+boats,catapults,weapons,horses,boats,economic:gold+iron+coal+timber,gold,iron,coal,timber}});let s={year,values,mapState:mapState(g)};if(a.at(-1)?.year===year)a[a.length-1]=s;else a.push(s);return s}
  function log(g,e){g.economy.events.push({year:g.year,player:g.activePlayer,...e});return g}
  function yearlyOrder(g){let n=g.order.length,offset=(g.year-1)%n;return g.order.slice(offset).concat(g.order.slice(0,offset)).filter(p=>g.territories.some(t=>t.owner===p))}
  function advance(g,next){let o=yearlyOrder(g),i=o.indexOf(g.activePlayer);if(i<o.length-1)g.activePlayer=o[i+1];else{g.phase=next;g.activePlayer=o[0]}}
@@ -27,6 +38,6 @@ const Economy = (function economy(Game,LOC){
  if(g.rules.complexity==="expert"&&affordable(g,"catapult","materials")&&fronts.length){let value=t=>Math.max(...t.neighbors.filter(i=>g.territories[i].owner!==p).map(i=>{let v=g.territories[i];return [v,...v.neighbors.map(j=>g.territories[j]).filter(u=>u.owner===v.owner)].reduce((s,u)=>s+1+8*Number(u.city)+3*Number(u.weapon)+Number(u.horse)+10*Number(u.catapult),0)}));let t=fronts.sort((a,b)=>value(b)-value(a)||a.id-b.id)[0];return {id:t.id,item:"catapult",payment:"materials",sea:null}}
  for(let t of owned){let ns=t.neighbors.map(i=>g.territories[i]),border=ns.filter(x=>x.owner!==p).length,boost=[t,...ns].filter(x=>x.owner===p&&types.includes(x.resource)&&multiplier(g,x)===1).length;for(let item of ["city","weapon","boat"])for(let payment of ["materials","gold"])for(let sea of item==="boat"?t.seas:[null]){if(!legalBuild(g,t.id,item,payment,sea))continue;if(reserve&&Object.entries(cost(g,item,payment)).some(([k,v])=>r[k]-v<10))continue;let v=item==="city"?12+boost*4+border*.8:item==="weapon"?5+border*2.5:2+border;v+=payment==="materials"?1:0;if(v>score){score=v;best={id:t.id,item,payment,sea}}}}return best}
  function restore(raw){let g=Game.restore(raw);init(g);if(!raw.economy)return g;let events=raw.economy.events;if(!Array.isArray(events)||events.length>100000)throw Error("Invalid economy history");for(let e of events){if(e.type==="harvest")harvest(g);else if(e.type==="build")build(g,e.id,e.item,e.payment,e.sea);else if(e.type==="end")end(g);else if(e.type==="next")next(g);else throw Error("Invalid economy event")}return g}
- return {init,snapshot,harvest,cost,affordable,legalBuild,build,end,next,choose,restore,multiplier,yearlyOrder,types};
+ return {init,snapshot,mapView,harvest,cost,affordable,legalBuild,build,end,next,choose,restore,multiplier,yearlyOrder,types};
 })(typeof Game !== 'undefined' ? Game : require('./game.js'),typeof LOC !== 'undefined' ? LOC : require('./generator.js'));
 if(typeof module !== 'undefined') module.exports=Economy;
