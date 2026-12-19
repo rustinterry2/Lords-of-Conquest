@@ -64,11 +64,11 @@ The matched-map difference in win rate is +37.5 percentage points, nominal paire
 
 ## Implementation and verification
 
-The research scorer accepts optional adaptive weights and score adjustment hooks. `ai-adaptive.js` exports four candidates, a reproducible tournament and an evidence-gated `recommended(name,randomRate)` policy. It selects Measured only for total conquest, otherwise exactly the original champion. The randomRate parameter supports future difficulty research; the nine-level ladder has not been recalibrated for this policy.
+The research scorer accepts optional adaptive weights and score adjustment hooks. `ai-research/ai-adaptive.js` exports four candidates, a reproducible tournament and an evidence-gated `recommended(name,randomRate)` policy. It selects Measured only for total conquest, otherwise exactly the original champion. The randomRate parameter supports future difficulty research; the nine-level ladder has not been recalibrated for this policy.
 
 22 additional runtime assertions passed: six objective-switch equivalence tests, six deterministic repeatability tests, six original-policy equivalence tests against the pre-adaptive scorer, schedule and analysis checks, duplicate-match rejection and invalid error-rate rejection. All research games were executed with the retrieved engine source in a JavaScript runtime; no browser or live gameplay regression testing was performed. Smoke games are excluded from the tournament total.
 
-Reproduce from repository root: `node ai-adaptive.js conquest train 4`, `node ai-adaptive.js conquest holdout 12 Measured,Objective-only`, `node ai-adaptive.js conquest four 8 Measured,Objective-only four`, `node ai-adaptive.js conquest confirm 12 Measured four`. Substitute default, short, naval, scarce or low for other scenarios (confirmation was conquest only). The paired confirmation interval is recorded in the confirmation JSON; the general analyzer reports individual nominal map-block intervals. JSON files preserve every match's seed, seat order, outcome, year and end-state land/city counts.
+Reproduce from repository root: `node ai-research/ai-adaptive.js conquest train 4`, `node ai-research/ai-adaptive.js conquest holdout 12 Measured,Objective-only`, `node ai-research/ai-adaptive.js conquest four 8 Measured,Objective-only four`, `node ai-research/ai-adaptive.js conquest confirm 12 Measured four`. Substitute default, short, naval, scarce or low for other scenarios (confirmation was conquest only). The paired confirmation interval is recorded in the confirmation JSON; the general analyzer reports individual nominal map-block intervals. JSON files preserve every match's seed, seat order, outcome, year and end-state land/city counts.
 
 ## Next step
 
