@@ -233,12 +233,12 @@ function render(){
   rows=[[q.name+" LAND "+own.length+" CITY "+own.filter(t=>t.city).length],["HORSE "+own.filter(t=>t.horse).length+" WEAPON "+own.filter(t=>t.weapon).length+" BOAT "+own.reduce((n,t)=>n+t.boats.length,0)],[B("NEXT PLAYER",()=>{choice++;render()}),B("BACK",info),exit]]
  }
  else if(["victory","abandoned"].includes(game.phase)){
-  const abandoned=game.phase==="abandoned",final=view===game,yearLabel="YEAR "+view.year+(final?" FINAL":"");
+  const abandoned=game.phase==="abandoned";
   p=game.players[abandoned?game.abandonedBy:game.combat.winner];
-  title=final?(abandoned?"CAMPAIGN ENDED":"VICTORY"):"YEAR-END MAP";
+  title=(abandoned?"DEFEAT":p.name.toUpperCase()+" VICTORIOUS")+" - YEAR "+view.year;
   const nav=(symbol,label,i)=>({...((i>=0&&i<reviewFrames.length&&i!==reviewIndex)?B(symbol,()=>reviewMap(i)):button(symbol,null,"#505050")),ariaLabel:label});
-  rows=[[abandoned?"DEFEAT - ENDED EARLY":p.name+" VICTORIOUS",yearLabel],
-   [B("GAME STATS",()=>openPostgame(1)),B("NEW GAME",()=>returnSetup(true)),I],
+  rows=[[B("GAME STATS",()=>openPostgame(1)),B("NEW GAME",()=>returnSetup(true)),I],
+   [],
    [nav("|<","FIRST YEAR",0),nav("<","PREVIOUS YEAR",reviewIndex-1),nav(">","NEXT YEAR",reviewIndex+1),nav(">|","LAST YEAR",reviewFrames.length-1)]]
  }
  else if(game.phase==="yearend"){rows=[["YEAR "+game.year+" COMPLETE"],[B("LOG",openLog)],[I,B("END YEAR",()=>{Conquest.next(game);advance()})]]}

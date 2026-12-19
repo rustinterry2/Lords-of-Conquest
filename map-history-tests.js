@@ -58,11 +58,15 @@ function uiTest(g,observed,legacy=false){
  const assertYear=(year,final=false)=>{
   assert.deepEqual(parsed("shownMap"),observed.get(year));
   const rows=parsed("shownRows");
-  assert.equal(rows[0][0],g.phase==="victory"?g.players[g.combat.winner].name+" VICTORIOUS":"DEFEAT - ENDED EARLY");
-  assert.equal(rows[0][1],"YEAR "+year+(final?" FINAL":""));
-  assert.deepEqual(rows[1],["GAME STATS","NEW GAME","INFO"]);
+  assert.deepEqual(rows[0],["GAME STATS","NEW GAME","INFO"]);
+  assert.deepEqual(rows[1],[]);
   assert.deepEqual(rows[2],["|<","<",">",">|"]);
-  assert.equal(evalUI("shownTitle"),final?(g.phase==="victory"?"VICTORY":"CAMPAIGN ENDED"):"YEAR-END MAP");
+  assert.equal(evalUI("shownTitle"),(g.phase==="victory"?g.players[g.combat.winner].name.toUpperCase()+" VICTORIOUS":"DEFEAT")+" - YEAR "+year);
+  const buttons=elements.get("controlHits").children;
+  const y=label=>parseFloat(buttons.find(b=>b.getAttribute("aria-label")===label).style.top);
+  assert.equal(y("GAME STATS"),100*8/44);
+  const arrows=buttons.filter(b=>["FIRST YEAR","PREVIOUS YEAR","NEXT YEAR","LAST YEAR"].includes(b.getAttribute("aria-label")));
+  assert(arrows.every(b=>parseFloat(b.style.top)===100*30/44));
   assert.equal(evalUI("JSON.stringify(game)"),finalBefore)
  };
  const has=label=>elements.get("controlHits").children.some(b=>b.getAttribute("aria-label")===label);
