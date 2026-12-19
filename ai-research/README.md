@@ -93,8 +93,11 @@ City-focused policies are strong under the default objective; the Aggressive pol
 
 ## Reproduce
 
-Run in Node from the repository root. `ai-strategies.js` defines profiles and weight-based decisions; `ai-tournament.js` exports `simulate`, `roundRobin`, `versus`, `summary`, and a general pilot/full runner. `ai-evolution.js` exports `population`, `select`, `generation` for the recorded staged genetic search; `ai-multiplayer.js` exports balanced `blocks` and block-bootstrap intervals. The exact recorded finalists, configurations, seeds, aggregate matchups and most individual game outcomes are in the JSON files in this directory. The generic `node ai-tournament.js full` command is a separate generic run, not an exact reproduction of the staged run; reproduce the recorded phases with the saved inputs and exported functions.
+Run in Node from the repository root. `ai-strategies.js` defines profiles and weight-based decisions; `ai-research/ai-tournament.js` exports `simulate`, `roundRobin`, `versus`, `summary`, and a general pilot/full runner. `ai-research/ai-evolution.js` exports `population`, `select`, `generation` for the recorded staged genetic search; `ai-research/ai-multiplayer.js` exports balanced `blocks` and block-bootstrap intervals. The exact recorded finalists, configurations, seeds, aggregate matchups and most individual game outcomes are in the JSON files in this directory. The generic `node ai-research/ai-tournament.js full` command is a separate generic run, not an exact reproduction of the staged run; reproduce the recorded phases with the saved inputs and exported functions.
 
 ## Next step / deployment decision
 
 Keep the playable game's existing difficulty logic unchanged for now. Evolved-0-28 is the leading candidate for default Expert games, but the results do not establish nine monotonic difficulty tiers or a universal champion. Several top strategies are statistically close and alternate objectives produce rank reversals. Validate difficulty tiers using common benchmark opponents, separate maps, and the actual game configuration; compare levels 5–9 directly and verify lower levels are progressively weaker without cheating. Consider objective-dependent strategy selection, especially for total conquest. No in-game policy integration has been performed in this research stage.
+
+## Historical results
+Earlier training, evolution, holdout, difficulty and adaptive experiment JSON files are preserved in [archive/](archive/README.md). The latest recalibration results remain here. All archived data is unchanged.
