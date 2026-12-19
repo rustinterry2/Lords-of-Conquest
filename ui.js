@@ -26,8 +26,8 @@ function randomSeed(){return Array.from(crypto.getRandomValues(new Uint32Array(2
 function mapOptions(){let {count,water,islands,boundary,shape,abundance}=setupState;return {count,water,islands,boundary,shape,abundance,seed:randomSeed()}}
 function makePreview(){try{$("setupError").textContent="";$("boardError").textContent="";previewRules=options();let lastError;for(let i=0;i<4;i++){try{previewMap=Game.prepare(LOC.generate(mapOptions()),previewRules);lastError=null;break}catch(e){lastError=e}}if(lastError)throw lastError;selected=-1;game=null;show("board");render()}catch(e){$("setupError").textContent=e.message;if(screen==="board")$("boardError").textContent=e.message}}
 function mapGame(){return Economy.mapView(game,reviewFrames[reviewIndex])}
-function draw(view=mapGame()){let m=view?.map||previewMap;if(!m)return;let grid=m.grid,ts=view?.territories||m.territories;ClassicMap.background(ctx,grid,W,H,S);for(let p=0;p<grid.length;p++){let id=grid[p];if(id<0)continue;let t=ts[id],x=p%W*S,y=(p/W|0)*S;ctx.fillStyle=id===flash?"#fff":t.owner>=0?colors[t.owner]:"#9f9f9f";ctx.fillRect(x,y,S,S);if(t.city)RetroIcons.hatch(ctx,x,y,S);}
-ClassicMap.borders(ctx,grid,W,H,S,selected);
+function draw(view=mapGame()){let m=view?.map||previewMap;if(!m)return;let grid=m.grid,ts=view?.territories||m.territories;const landColor=id=>id===flash?"#fff":ts[id].owner>=0?colors[ts[id].owner]:"#9f9f9f";ClassicMap.background(ctx,grid,W,H,S);for(let p=0;p<grid.length;p++){let id=grid[p];if(id<0)continue;let t=ts[id],x=p%W*S,y=(p/W|0)*S;ctx.fillStyle=landColor(id);ctx.fillRect(x,y,S,S);if(t.city)RetroIcons.hatch(ctx,x,y,S);}
+ClassicMap.borders(ctx,grid,W,H,S,selected,landColor);
 RetroIcons.draw(ctx,grid,W,H,S,ts,view?.players||[],t=>view?Economy.multiplier(view,t):1,colors,flash);}
 
 // Phase-specific menu state. Engine calls remain the sole authority for legal actions.

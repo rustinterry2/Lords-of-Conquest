@@ -13,7 +13,7 @@
 <label>Preview players <select id="players"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
 <label>Seed <input id="seed" type="text" maxlength="80" autocomplete="off" spellcheck="false"></label>
 </fieldset><div class="actions"><a href="./" style="grid-column:1/-1;color:#67b6bd;text-align:center">Game start</a><button class="primary" id="generate">Generate map</button><button id="regen">New random map</button><button id="resources">Redistribute</button><button id="save">Save map</button><button id="load">Load map</button><button id="localSave">Store locally</button><button id="localLoad">Restore local</button></div><input id="file" type="file" accept=".json,application/json" class="hidden"></aside></div><footer>Original-inspired map generator &bull; No game rules yet</footer></main>
-<script src="generator.js?v=separated-giants1"></script><script src="map-render.js?v=eight-players1"></script><script src="map-icons.js"></script>
+<script src="generator.js?v=angular-coasts1"></script><script src="map-render.js?v=angular-coasts1"></script><script src="map-icons.js"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id), canvas=$("map"),ctx=canvas.getContext("2d"),W=LOC.W,H=LOC.H,S=4;
@@ -27,9 +27,9 @@ function setControls(s){for(let k of ["count","water","islands","boundary","shap
 function colorize(){colors=[];let order=map.territories.slice().sort((a,b)=>b.neighbors.length-a.neighbors.length||a.id-b.id);for(let t of order){let used=new Set(t.neighbors.map(n=>colors[n]));colors[t.id]=palette.find(c=>!used.has(c))||palette[t.id%palette.length]}let r=LOC.rng(map.settings.seed+"|owners"),a=map.territories.map(t=>t.id);for(let i=a.length-1;i>0;i--){let j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}owners=[];a.forEach((id,i)=>owners[id]=i%Number($("players").value))}
 function install(m){map=m;selected=-1;setControls(m.settings);colorize();draw();info()}
 function generate(fresh){try{$("error").textContent="";if(fresh||!$("seed").value)$("seed").value=randomSeed();let m=LOC.generate(settings());resourceRun=0;install(m)}catch(e){$("error").textContent=e.message}}
-function draw(){if(!map)return;let mode=$("mode").value,g=map.grid;ClassicMap.background(ctx,g,W,H,S);
-for(let p=0;p<g.length;p++){let id=g[p];if(id<0)continue;let x=(p%W)*S,y=(p/W|0)*S;ctx.fillStyle=mode==="neutral"?"#9f9f9f":mode==="owners"?ownerPalette[owners[id]]:colors[id];ctx.fillRect(x,y,S,S)}
-ClassicMap.borders(ctx,g,W,H,S,selected);
+function draw(){if(!map)return;let mode=$("mode").value,g=map.grid;const landColor=id=>mode==="neutral"?"#9f9f9f":mode==="owners"?ownerPalette[owners[id]]:colors[id];ClassicMap.background(ctx,g,W,H,S);
+for(let p=0;p<g.length;p++){let id=g[p];if(id<0)continue;let x=(p%W)*S,y=(p/W|0)*S;ctx.fillStyle=landColor(id);ctx.fillRect(x,y,S,S)}
+ClassicMap.borders(ctx,g,W,H,S,selected,landColor);
 RetroIcons.draw(ctx,g,W,H,S,map.territories);
 let land=g.filter(v=>v>=0).length;$("status").textContent=map.territories.length+" territories | "+Math.round(100*land/g.length)+"% land | "+map.waterBodies+" water area(s) | seed "+map.settings.seed;
 }

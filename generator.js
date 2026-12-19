@@ -103,8 +103,16 @@ const LOC = (function engine(){
    let sites=[valid[Math.floor(rand()*valid.length)]];
    if(k===1&&s.boundary)sites[0]=(H/2|0)*W+(W/2|0);
    while(sites.length<k){let best=-1,score=-1;for(let j=0;j<90;j++){let p=valid[rand()*valid.length|0],d=Math.min(...sites.map(q=>dist(p,q)));if(d>score){best=p;score=d}}sites.push(best)}
+   // Plan the shoreline on a coarser, offset lattice. Each block shares a
+   // priority, encouraging sustained horizontal/vertical runs rather than a
+   // fine staircase. Land still grows one connected cell at a time.
+   const coastRand=rng(s.seed+"|shoreline|"+attempt),step=k>4?3:4;
+   const ox=Math.floor(coastRand()*step),oy=Math.floor(coastRand()*step);
+   const coarseX=Array.from({length:W},(_,x)=>Math.max(0,Math.min(W-1,Math.floor((x+ox)/step)*step-ox+(step-1)/2)));
+   const coarseY=Array.from({length:H},(_,y)=>Math.max(0,Math.min(H-1,Math.floor((y+oy)/step)*step-oy+(step-1)/2)));
+   const coastDist=(p,q)=>((coarseX[p%W]-q%W)*.85)**2+(coarseY[p/W|0]-(q/W|0))**2;
    let zones=new Int16Array(N).fill(-1);
-   for(let p of valid){let z=0,d=Infinity;for(let j=0;j<k;j++){let v=dist(p,sites[j]);if(v<d){d=v;z=j}}zones[p]=z}
+   for(let p of valid){let z=0,d=Infinity;for(let j=0;j<k;j++){let v=coastDist(p,sites[j]);if(v<d){d=v;z=j}}zones[p]=z}
    let allowed=zones.map((z,p)=>z<0?-1:adj[p].some(q=>zones[q]>=0&&zones[q]!==z)?-1:z);
    let land=new Int16Array(N).fill(-1),groups=[];
    for(let z=0;z<k;z++){
@@ -114,17 +122,17 @@ const LOC = (function engine(){
     let heap=new Heap(),seen=new Uint8Array(N),cells=[],phase=rand()*6.28,phase2=rand()*6.28;
     const add=p=>{
      if(allowed[p]!==z||seen[p])return;seen[p]=1;
-     let x=p%W,y=p/W|0,dx=x-root%W,dy=y-(root/W|0);
-     let angle=Math.atan2(dy,dx),r=Math.sqrt(dist(p,root));
-     // Positive directional lobes grow land outward rather than deepening bays.
+     let x=coarseX[p%W],y=coarseY[p/W|0],dx=x-root%W,dy=y-(root/W|0);
+     let angle=Math.atan2(dy,dx),r=Math.hypot(dx*.85,dy);
+     // Directional lobes make headlands and bays; a stronger box component
+     // gives them long flat sides and distinct turns.
      let headland=.30*Math.max(0,Math.cos(2*angle+phase))+.18*Math.max(0,Math.cos(3*angle+phase2));
      let bayPenalty=.08*Math.max(0,-Math.cos(2*angle+phase))+.05*Math.max(0,-Math.cos(3*angle+phase2));
-     // Blend radial distance with a box-shaped distance for longer orthogonal shores.
      let box=Math.max(Math.abs(dx)*.85,Math.abs(dy));
-     let support=adj[p].filter(q=>land[q]===z).length;
-     let noise=.55*Math.sin(x*.18+y*.13+phase)+.35*Math.sin(x*.11-y*.09+phase2)+rand()*.55;
-     let score=(.55*r+.45*box)*(1-headland+bayPenalty)-support*.22+noise;
-     if(!s.boundary){let edge=Math.min(x,W-1-x,y,H-1-y);score+=Math.max(0,6-edge)*.08}
+     let noise=.8*Math.sin(x*.36+y*.27+phase)+.6*Math.sin(x*.23-y*.31+phase2);
+     let score=(.25*r+.75*box)*(1-headland+bayPenalty)+noise;
+     // Stable tiny tie breaker fills equal-priority blocks predictably.
+     score+=p/N*.001;
      heap.push([score,p])
     };
     add(root);
