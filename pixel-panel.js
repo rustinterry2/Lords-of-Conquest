@@ -49,6 +49,13 @@ const PixelPanel=(()=>{
   base(ctx,title,players,active);hit.replaceChildren();
   if(stats)resources(ctx,stats.values,stats.color,stats.y??16,stats.scale??2,stats.boxed??false);
   const mapSelection=title==="MAP SELECTION"&&!players.length,left=mapSelection?5:LEFT,right=mapSelection?299:RIGHT;
+  // With three available rows, spread two occupied rows apart when the
+  // first is unused. A resource display already occupies that space, and
+  // map selection has its own larger first-row treatment.
+  const occupied=row=>row?.some(cell=>String(typeof cell==="string"?cell:cell?.label??"").trim().length>0);
+  if(!stats&&!mapSelection&&rows.length===3&&!occupied(rows[0])&&occupied(rows[1])&&occupied(rows[2])){
+   rows=[rows[1],[],rows[2]];
+  }
   rows.forEach((row,i)=>{if(!row||!row.length)return;let y=9+i*11,width=(right-left)/row.length,large=mapSelection&&i===0,scale=large?2:1,textY=y+(large?3:2),rowHeight=large?22:11;
    row.forEach((cell,j)=>{let x=left+j*width;
     if(typeof cell==="string"){text(ctx,cell,x+width/2,textY,"#fff",scale,true,width-3);return}
