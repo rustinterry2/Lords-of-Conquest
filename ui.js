@@ -497,6 +497,11 @@ function select(id) {
   if (result)return;
   message = "";
   let t = game.territories[id];
+  if (menu === "info-force") {
+    selected = t ? id : -1;
+    render();
+    return
+  }
   if (menu === "info" || menu.startsWith("info-")) {
     selected = id;
     menu = "info-territory";
@@ -629,13 +634,28 @@ function render() {
       }): "", B("BACK", info), exit]]
     } else rows = [["NO ACTIVE PLAYERS"], [], [B("BACK", info), exit]]
   } else if (menu === "info-force") {
-    let q = view.players[choice % view.players.length];
     title = "FORCE COUNT";
-    let own = view.territories.filter(t => t.owner === q.id);
-    rows = [[q.name + " LAND " + own.length + " CITY " + own.filter(t => t.city).length], ["HORSE " + own.filter(t => t.horse).length + " WEAPON " + own.filter(t => t.weapon).length + " BOAT " + own.reduce((n, t) => n + t.boats.length, 0)], [B("NEXT PLAYER", () => {
-      choice++;
-      render()
-    }), B("BACK", info), exit]]
+    const nav = [B("BACK", info), exit];
+    const target = view.territories[selected];
+    const report = Conquest.forceCount(view, selected);
+    if (!target) rows = [["SELECT A TERRITORY"], [], nav];
+    else if (!report) rows = [["UNCLAIMED - NO DEFENDER"], [], nav];
+    else {
+      const defender = view.players[report.defender];
+      const defense = button(defender.name + " DEFENSE = " + report.defense, null, defender.color);
+      // The narrowest seven-player row allows five bitmap characters per
+      // opponent. Preserve full numbers, using compact color labels as needed.
+      const attacks = report.attackers.map(({player, attack}) => {
+        const q = view.players[player];
+        const full = q.name + " = " + attack;
+        const short = q.name.slice(0, 2).toUpperCase();
+        const label = report.attackers.length <= 3 ? full
+          : (short + " " + attack).length <= 5 ? short + " " + attack
+          : (short + attack).length <= 5 ? short + attack : String(attack);
+        return {...button(label, null, q.color), ariaLabel: q.name + " ATTACK = " + attack}
+      });
+      rows = [[defense], attacks.length ? attacks : ["NO ADJACENT ENEMIES"], nav];
+    }
   }
   else if (["victory", "abandoned"].includes(game.phase)) {
     const abandoned = game.phase === "abandoned";

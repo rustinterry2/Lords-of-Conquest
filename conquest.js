@@ -24,10 +24,38 @@ const Conquest = (function conquest(Game, Economy, LOC) {
     if (chance === "medium")return a>d ? 1: a === d ? .5: 0;
     return a / (a + d)
   }
+  // Shared battle-strength primitives. These are also used by the read-only
+  // scouting inspector, independent of turn, chance, or optional cargo.
+  function adjacentOwned(g, id, owner) {
+    return g.territories[id].neighbors.filter(n => g.territories[n].owner === owner)
+  }
+  function landStrength(g, ids) {
+    return ids.reduce((sum, n) => sum + points(g.territories[n]), 0)
+  }
+  function defenseStrength(g, id) {
+    const t = g.territories[id];
+    return points(t) + 2 * t.boats.length + landStrength(g, adjacentOwned(g, id, t.owner))
+  }
+  const siegeStrength = sources => 20 * sources.length;
+  function forceCount(g, id) {
+    const t = g.territories[id];
+    if (!Number.isInteger(id) || !t || t.owner < 0) return null;
+    const opponents = [...new Set(t.neighbors.map(n => g.territories[n].owner)
+      .filter(owner => owner >= 0 && owner !== t.owner))].sort((a, b) => a - b);
+    return {
+      defender: t.owner,
+      defense: defenseStrength(g, id),
+      attackers: opponents.map(player => ({
+        player,
+        attack: landStrength(g, adjacentOwned(g, id, player)) +
+          siegeStrength(catapultSources(g, id, player))
+      }))
+    }
+  }
   function landPlans(g, id) {
     let t = g.territories[id], p = g.activePlayer;
     if (g.phase !== "conquest" || !Number.isInteger(id) || !t || t.owner === p || t.owner<0)return [];
-    let adj = t.neighbors.filter(n => g.territories[n].owner === p);
+    let adj = adjacentOwned(g, id, p);
     if (!adj.length)return [];
     let hs = [null], ws = [null], paths = new Map();
     for (let n of adj) {
@@ -53,8 +81,8 @@ const Conquest = (function conquest(Game, Economy, LOC) {
       let wset = new Set(ws);
       if (h !== null && g.territories[h].weapon)wset.add(h);
       for (let w of wset) {
-        let a = adj.reduce((sum, n) => sum + points(g.territories[n]), 0) + (h !== null && !adj.includes(h) ? 1: 0) + (w !== null && !adj.includes(w) ? 3: 0);
-        let d = points(t) + 2 * t.boats.length + t.neighbors.filter(n => g.territories[n].owner === t.owner).reduce((sum, n) => sum + points(g.territories[n]), 0);
+        let a = landStrength(g, adj) + (h !== null && !adj.includes(h) ? 1: 0) + (w !== null && !adj.includes(w) ? 3: 0);
+        let d = defenseStrength(g, id);
         out.push({id, horse: h, weapon: w, attack: a, defense: d, prob: probability(a, d, g.rules.chance)})
       }
     }
@@ -63,7 +91,7 @@ const Conquest = (function conquest(Game, Economy, LOC) {
   function basePlans(g, id) {
     let out = landPlans(g, id), t = g.territories[id], p = g.activePlayer;
     if (g.phase !== "conquest" || !Number.isInteger(id) || !t || t.owner === p || t.owner<0 || !["advanced", "expert"].includes(g.rules.complexity))return out;
-    let adj = t.neighbors.filter(n => g.territories[n].owner === p), base = adj.reduce((n, i) => n + points(g.territories[i]), 0), d = points(t) + 2 * t.boats.length + t.neighbors.filter(n => g.territories[n].owner === t.owner).reduce((n, i) => n + points(g.territories[i]), 0);
+    let adj = adjacentOwned(g, id, p), base = landStrength(g, adj), d = defenseStrength(g, id);
     for (let u of g.territories.filter(t => t.owner === p))for (let sea of new Set(u.boats)) {
       if (!t.seas.includes(sea))continue;
       for (let h of u.horse ? [null, u.id]: [null])for (let w of u.weapon ? [null, u.id]: [null]) {
@@ -73,8 +101,8 @@ const Conquest = (function conquest(Game, Economy, LOC) {
     }
     return out
   }
-  function catapultSources(g, id) {
-    return g.rules.complexity === "expert" ? (g.territories[id]?.neighbors || []).filter(i => g.territories[i].owner === g.activePlayer && g.territories[i].catapult): []
+  function catapultSources(g, id, player = g.activePlayer) {
+    return g.rules.complexity === "expert" ? (g.territories[id]?.neighbors || []).filter(i => g.territories[i].owner === player && g.territories[i].catapult): []
   }
   function defendingNetwork(g, id) {
     let t = g.territories[id];
@@ -89,7 +117,7 @@ const Conquest = (function conquest(Game, Economy, LOC) {
       return [null, ...eligible].map(catapult => {
         let support = sources.slice();
         if (catapult !== null && !support.includes(catapult))support.push(catapult);
-        let attack = a.attack + 20 * support.length;
+        let attack = a.attack + siegeStrength(support);
         return {...a, catapult, catapults: support, attack, prob: probability(attack, a.defense, g.rules.chance)}
       })
     })
@@ -431,6 +459,7 @@ const Conquest = (function conquest(Game, Economy, LOC) {
   return {
     abandon,
     points,
+    forceCount,
     probability,
     catapultSources,
     defendingNetwork,

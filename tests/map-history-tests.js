@@ -137,6 +137,15 @@ function uiTest(g, observed, legacy = false) {
   assert.equal(evalUI("shownTitle"), "STOCKPILES - YEAR 1");
   assert.equal(parsed("shownStats").values.find(([k]) => k === "gold")[1], observed.get(1).players[0].resources.gold);
   control("BACK");
+  control("FORCE COUNT");
+  assert.equal(evalUI("shownTitle"), "FORCE COUNT - YEAR 1");
+  evalUI("select(0)");
+  const historical = Economy.mapView(g, g.economy.snapshots.find(s => s.year === 1));
+  const strengths = Conquest.forceCount(historical, 0);
+  assert.equal(parsed("shownRows")[0][0], historical.players[strengths.defender].name + " DEFENSE = " + strengths.defense);
+  for (const a of strengths.attackers) assert(elements.get("controlStatus").textContent.includes(historical.players[a.player].name + " ATTACK = " + a.attack));
+  assert.equal(evalUI("JSON.stringify(game)"), finalBefore);
+  control("BACK");
   control("TERRITORY INFO");
   evalUI("select(0)");
   assert.equal(evalUI("shownTitle"), "TERRITORY INFO - YEAR 1");

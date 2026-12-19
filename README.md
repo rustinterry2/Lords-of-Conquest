@@ -68,3 +68,7 @@ Horse reinforcements offer optional weapon and catapult cargo from the horse's s
 ### Adaptive computer intelligence
 
 The nine difficulty settings now control the computer's decision strength in every player configuration. The AI chooses a city-focused strategy for city victories and an expansion-focused strategy for total conquest; the existing one-human/one-computer setup handicaps remain in effect. Battle odds and game rules are unchanged. See [recalibration and verification](ai-research/RECALIBRATION.md) and run `node tests/ai-player-tests.js` for compatibility checks.
+
+### Scouting force count
+
+Select Force Count and tap any territory to see its current defending strength, including adjacent friendly forces and the target boat, and each opposing player's combined adjacent land attack strength. Expert adjacent catapults are included automatically. Optional carried reinforcements and naval attacks are excluded. The inspector is read-only and also uses historical map states during final-map review.

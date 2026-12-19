@@ -62,9 +62,10 @@ function stockpiles() {
   cycle(["Blue", "Yellow", "Purple", "White"]);
   control("BACK");
   control("FORCE COUNT");
-  assert(status().includes("Blue LAND"));
-  control("NEXT PLAYER");
-  assert(status().includes("Red LAND 0"), "Force Count must keep historical eliminated player rows");
+  assert(status().includes("SELECT A TERRITORY"));
+  evalUI("select(0)");
+  assert(status().includes("Blue DEFENSE = "));
+  assert(!status().includes("Red ATTACK"), "Only adjacent opponents should appear in Force Count");
   control("BACK");
   control("STOCKPILES");
   evalUI('game.territories.forEach(t=>t.owner=0);render()');
@@ -81,7 +82,7 @@ function stockpiles() {
   assert(status().includes("NO ACTIVE PLAYERS"));
   control("BACK");
   assert(status().includes("SCOUTING REPORT"));
-  return "draft, active-only wraparound, single survivor, empty list, and unchanged Force Count"
+  return "draft, active-only wraparound, single survivor, empty list, and territory-based Force Count"
 }
 function run() {
   return {recordPages: records(), stockpiles: stockpiles()}
