@@ -22,7 +22,10 @@ const Conquest = (function conquest(Game, Economy, LOC) {
   function probability(a, d, chance) {
     if (a<=0)return 0;
     if (chance === "low")return a>=d ? 1: 0;
-    if (chance === "medium")return a>d ? 1: a === d ? .5: 0;
+    if (chance === "medium") {
+      const attack = a ** 3, defense = d ** 3;
+      return attack / (attack + defense)
+    }
     return a / (a + d)
   }
   // Shared battle-strength primitives. These are also used by the read-only
@@ -162,7 +165,13 @@ const Conquest = (function conquest(Game, Economy, LOC) {
     Economy.snapshot(g)
   }
   function attack(g, id, horse = null, weapon = null, boat = null, sea = null, catapult = null) {
+    return resolveAttack(g, id, horse, weapon, boat, sea, catapult)
+  }
+  function resolveAttack(g, id, horse, weapon, boat, sea, catapult, recordedCertain = false) {
     let a = getPlan(g, id, horse, weapon, boat, sea, catapult);
+    // Older Medium campaigns recorded guaranteed wins for stronger attackers.
+    // Honor those historical rolls on replay, without changing new battles.
+    if (a && recordedCertain && g.rules.chance === "medium" && a.attack > a.defense)a.prob = 1;
     if (!a || a.prob<=0 || g.combat.used>=2)throw Error("Illegal attack");
     let p = g.activePlayer, t = g.territories[id], def = t.owner, hadCatapult = !!t.catapult, stockpileBefore = g.players[def].stockpile, targetBefore = {city: t.city, horse: t.horse, weapon: t.weapon, catapult: t.catapult, boats: t.boats.slice()};
     let rng = LOC.rng(g.map.settings.seed + "|battle|" + g.year + "|" + g.economy.events.length + "|" + p + "|" + id), win = rng()<a.prob, loot = {};
@@ -441,7 +450,7 @@ const Conquest = (function conquest(Game, Economy, LOC) {
       break; case "conquest":
       if (g.phase !== "conquest")begin(g);
       break; case "attack":
-      attack(g, e.id, e.horse, e.weapon, e.boat ?? null, e.sea ?? null, e.catapult ?? null);
+      resolveAttack(g, e.id, e.horse ?? null, e.weapon ?? null, e.boat ?? null, e.sea ?? null, e.catapult ?? null, e.prob === 1);
       break; case "shipment":
       beginShipment(g);
       break; case "ship":

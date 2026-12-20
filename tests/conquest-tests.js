@@ -45,7 +45,7 @@ for (let i = 0; i<108; i++) {
 assert.equal(C.probability(5, 5, "low"), 1);
 assert.equal(C.probability(5, 5, "medium"), .5);
 assert.equal(C.probability(3, 6, "high"), 1 / 3);
-assert.equal(C.probability(3, 6, "medium"), 0);
+assert.equal(C.probability(3, 6, "medium"), 1 / 9);
 assert.equal(C.probability(0, 6, "high"), 0);
 let legacy = Game.create(LOC.generate({seed: "legacy"}), {});
 while (legacy.phase === "draft" || legacy.phase === "stockpile")Game.move(legacy, Game.choose(legacy));
