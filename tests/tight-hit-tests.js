@@ -37,11 +37,11 @@ function development() {
     assert(near(r.right - r.left, label.length * 6 - 1), label + " exact width");
     assert(near(r.bottom - r.top, 7), label + " exact height");
   }
-  assert(near(rectFor(city).top, 11));
+  assert(near(rectFor(city).top, 22));
   assert(near(rectFor(end).top, 33));
   const before = e("JSON.stringify(game)");
   // The old bottom-right cell would claim this point below the right half of CITY.
-  const gaps = [[176, 19], [176, 25], [176, 30.5], [176, 34], [200, 34], [290, 35], [235, 31]];
+  const gaps = [[176, 19], [176, 29], [176, 30.5], [176, 34], [200, 34], [290, 35], [235, 31]];
   for (const [x,y] of gaps) {
     assert(!buttons().some(b => hit(rectFor(b), x, y)), "Whitespace is not a button: " + [x,y]);
     // Simulate a browser choosing the nearest button even outside its rect.
@@ -51,7 +51,7 @@ function development() {
     assert.equal(e("menu"), "main");
     assert.equal(e("PixelPanel.busy()"), false)
   }
-  city.onclick({detail: 1, clientX: 170.5, clientY: 14.5});
+  city.onclick({detail: 1, clientX: 170.5, clientY: 25.5});
   h.flush();
   assert.equal(e("menu"), "build-target");
   assert.equal(e("kind"), "city");

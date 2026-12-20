@@ -81,6 +81,28 @@ const PixelPanel = (() => {
     ctx.fillStyle = color;
     ctx.fillRect(x, y, w, h)
   }
+  // A read-only white label uses reverse video with one logical pixel of
+  // padding. Its background does not create a button or a tap target.
+  function statusText(ctx, str, x, y, color = "#fff", scale = 1, center = false, max = Infinity) {
+    if (!String(str).trim())return;
+    if (["#fff", "#ffffff", "#eee", "#eeeeee", "white"].includes(color.toLowerCase())) {
+      const box = textBounds(str, x, y, scale, center, max);
+      rect(ctx, box.x - 1, box.y - 1, box.w + 2, box.h + 2, "#fff");
+      color = "#000"
+    }
+    text(ctx, str, x, y, color, scale, center, max)
+  }
+  const labelOf = cell => typeof cell === "string" ? cell: cell?.label ?? "";
+  // Let a read-only row borrow unused space from shorter labels, so attack
+  // totals and a full reinforcement summary can share the top row.
+  function rowWidths(row, available, scale) {
+    const equal = available / row.length;
+    const needs = row.map(cell => Math.max(0, (String(labelOf(cell)).length * 6 - 1) * scale) + 3);
+    const total = needs.reduce((sum, n) => sum + n, 0);
+    if (row.every(cell => typeof cell === "string" || !cell?.action) && needs.some(n => n > equal) && total <= available)
+      return needs.map(n => n + (available - total) / row.length);
+    return row.map(() => equal)
+  }
   // Display the full phase order, not a rotation starting at the current player.
   function turnRoster(game, economy, conquest) {
     if (!game)return [];
@@ -145,7 +167,7 @@ const PixelPanel = (() => {
     }
     for (let i = 0; i<n; i++) {
       let [key, value] = values[i], s = String(value), size = 8 * scale, group = (s.length * 6 - 1) * scale + 2 + size, x = Math.round(LEFT + width * (i + .5) - group / 2);
-      text(ctx, s, x, y, color, scale);
+      statusText(ctx, s, x, y, color, scale);
       RetroIcons.sprite(ctx, key, x + (s.length * 6 - 1) * scale + 2, y - 1, size, color)
     }
   }
@@ -176,15 +198,23 @@ const PixelPanel = (() => {
     }
     rows.forEach((row, i) => {
       if (!row || !row.length)return;
-      let y = 9 + i * 11, width = (right - left) / row.length, large = mapSelection && i === 0, scale = large ? 2: 1, textY = y + (large ? 3: 2);
+      let y = 9 + i * 11, large = mapSelection && i === 0, scale = large ? 2: 1, textY = y + (large ? 3: 2);
+      const widths = rowWidths(row, right - left, scale);
+      let nextX = left;
       row.forEach((cell, j) => {
-        let x = left + j * width;
+        const width = widths[j], x = nextX;
+        nextX += width;
         if (typeof cell === "string") {
-          text(ctx, cell, x + width / 2, textY, "#fff", scale, true, width - 3);
+          statusText(ctx, cell, x + width / 2, textY, "#fff", scale, true, width - 3);
+          return
+        }
+        if (!cell.action) {
+          // Player-colored information stays colored; disabled controls
+          // (dark gray) remain dim, not highlighted like read-only text.
+          statusText(ctx, cell.label, x + width / 2, textY, cell.color || "#fff", scale, true, width - 3);
           return
         }
         text(ctx, cell.label, x + width / 2, textY, cell.color || "#fff", scale, true, width - 3);
-        if (!cell.action)return;
         let b = document.createElement("button");
         b.type = "button";
         b.className = "pixel-hit";

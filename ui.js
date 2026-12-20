@@ -677,10 +677,10 @@ function render() {
   }
   else if (game.phase === "production" || game.phase === "interlude") {
     title = "PRODUCTION";
-    rows = [[], ["PRODUCTION..."], []]
+    rows = [["PRODUCTION..."], [], []]
   }
   else if (!human()) {
-    rows = [[], [p.name + " THINKING..."], []]
+    rows = [[p.name + " THINKING..."], [], []]
   }
   else if (["draft", "stockpile"].includes(game.phase)) {
     let ok = Game.legal(game, selected);
@@ -696,12 +696,12 @@ function render() {
     })]: [I, ""]]
   } else if (game.phase === "development") {
     if (menu === "main") {
-      resourceDisplay = {values: stats(p).filter(a => a[0] !== "horse"), color: p.color, y: 21, scale: 1, boxed: true};
-      rows = [["weapon", "city", "boat", "catapult"].filter(k => buildChoices(k).length).map(k => B(k.toUpperCase(), () => {
+      resourceDisplay = {values: stats(p).filter(a => a[0] !== "horse"), color: p.color, y: 10, scale: 1, boxed: true};
+      rows = [[], ["weapon", "city", "boat", "catapult"].filter(k => buildChoices(k).length).map(k => B(k.toUpperCase(), () => {
         resetMenu("build-target");
         kind = k;
         render()
-      })), [], [I, B("END DEV", () => {
+      })), [I, B("END DEV", () => {
         Economy.end(game);
         advance()
       })]]
@@ -720,15 +720,12 @@ function render() {
         render()
       })]: [], [B("BUILD", () => {
         Economy.build(game, a.id, a.item, a.payment, a.sea);
-        showResult("DEVELOPMENT", p.id, [[], [a.item.toUpperCase() + " BUILT"], []], 500, a.id)
+        showResult("DEVELOPMENT", p.id, [[a.item.toUpperCase() + " BUILT"], [], []], 500, a.id)
       }), B("REPLAN", () => {
         menu = "build-target";
         selected = - 1;
         render()
       }), exit]]
-      // With a choice of payment or port, keep the change action and
-      // confirmation controls on opposite rows, with the cost between them.
-      if (a && a.item !== "catapult" && list.length > 1) rows = [rows[1], rows[0], rows[2]];
     }
   } else if (game.phase === "shipment") {
     if (menu === "main") {
@@ -796,7 +793,6 @@ function render() {
         boatShipCargo = {};
         render()
       }), exit]]: [["NO LEGAL SHIPMENT"], [], [exit]]
-      if (a && list.length > 1) rows = [rows[1], rows[0], rows[2]];
     }
     else rows = relocationRows(true, exit, B, prompt);
   } else if (game.phase === "conquest") {
@@ -812,29 +808,29 @@ function render() {
     }
     else if (menu === "forces" && plan) {
       title = "ATTACK #" + (game.combat.used + 1) + " - CONQUEST - FORCES";
-      rows = [[B("BRING FORCES", () => {
+      rows = [[button("ATT = " + plan.attack, null, p.color), button("DEF = " + plan.defense, null, game.players[game.territories[selected].owner].color), message || planLabel(plan)], [B("BRING FORCES", () => {
         menu = "reinforce";
         render()
-      }), message || planLabel(plan)], [button("ATT = " + plan.attack, null, p.color), button("DEF = " + plan.defense, null, game.players[game.territories[selected].owner].color)], [B("REPLAN", () => enter("attack-target")), plan.attack>0 && plan.prob>0 ? B("ATTACK", () => doAttack(plan)): button("ATTACK", null, "#505050"), exit]]
+      })], [B("REPLAN", () => enter("attack-target")), plan.attack>0 && plan.prob>0 ? B("ATTACK", () => doAttack(plan)): button("ATTACK", null, "#505050"), exit]]
     }
     else if (menu === "reinforce") {
       let list = attackPlans(selected);
       let ks = reinforcementKinds().filter(k => list.some(a => a[k] != null));
-      rows = [ks.map(k => B(k.toUpperCase(), () => {
+      rows = [prompt("WHAT DO YOU WANT TO BRING?"), ks.map(k => B(k.toUpperCase(), () => {
         kind = k;
         menu = "reinforce-source";
         render()
-      })), prompt("WHAT DO YOU WANT TO BRING?"), [B("NEXT PLAN", () => setPlan(list[(list.findIndex(a => samePlan(a, plan)) + 1) % list.length])), B("BACK", () => {
+      })), [B("NEXT PLAN", () => setPlan(list[(list.findIndex(a => samePlan(a, plan)) + 1) % list.length])), B("BACK", () => {
         menu = "forces";
         render()
       }), exit]]
     }
     else if (menu === "reinforce-kind-at") {
       let ks = reinforcementKindsAt(source);
-      rows = [ks.map(k => B(k.toUpperCase(), () => {
+      rows = [["BRING FROM TERRITORY " + (source + 1) + "?"], ks.map(k => B(k.toUpperCase(), () => {
         bringFrom(source, k);
         render()
-      })), ["BRING FROM TERRITORY " + (source + 1) + "?"], [B("BACK", () => {
+      })), [B("BACK", () => {
         source = - 1;
         menu = "reinforce";
         render()
@@ -902,12 +898,12 @@ function showResult(title, player, rows, delay, id = - 1, stats = null) {
 function apply(id) {
   let p = game.activePlayer, stock = game.phase === "stockpile";
   Game.move(game, id);
-  showResult(stock ? "LOCATE STOCKPILE": "TERRITORY SELECTION", p, [[], [stock ? "STOCKPILE PLACED": "TERRITORY " + (id + 1) + " SELECTED"], []], 250, id)
+  showResult(stock ? "LOCATE STOCKPILE": "TERRITORY SELECTION", p, [[stock ? "STOCKPILE PLACED": "TERRITORY " + (id + 1) + " SELECTED"], [], []], 250, id)
 }
 function doShip(a) {
   let p = game.activePlayer;
   Conquest.ship(game, a);
-  if (a.kind === "pass")advance(); else showResult("SHIPMENT", p, [[], [a.kind === "horse" ? "HORSE" + (a.weapon != null ? " + WEAPON": "") + (a.catapult != null ? " + CATAPULT": "") + " MOVED": shipDescription(a) + " MOVED"], []], 650, a.to)
+  if (a.kind === "pass")advance(); else showResult("SHIPMENT", p, [[a.kind === "horse" ? "HORSE" + (a.weapon != null ? " + WEAPON": "") + (a.catapult != null ? " + CATAPULT": "") + " MOVED": shipDescription(a) + " MOVED"], [], []], 650, a.to)
 }
 function doAttack(a) {
   let p = game.activePlayer;
@@ -986,7 +982,7 @@ function schedule() {
         if (a) {
           let p = game.activePlayer;
           Economy.build(game, a.id, a.item, a.payment, a.sea);
-          showResult("DEVELOPMENT", p, [[], [a.item.toUpperCase() + " BUILT"], []], 500, a.id)
+          showResult("DEVELOPMENT", p, [[a.item.toUpperCase() + " BUILT"], [], []], 500, a.id)
         } else {
           Economy.end(game);
           advance()

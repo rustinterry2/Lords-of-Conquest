@@ -27,7 +27,26 @@ function run() {
   assert(white.some(p => p.y === 33));
   h.control("MOVE");
   assert.equal(e("selectedMenuAction"), "MOVE");
-  // Preserve a middle-only status, populated top rows and resource displays.
+  // Reverse-video status labels never gain a hit target, even with a margin.
+  e('testMenu([["WHAT DO YOU WANT TO BRING?"],[],[testB("BACK")]])');
+  const prompt = "WHAT DO YOU WANT TO BRING?";
+  const backdrop = JSON.parse(e('JSON.stringify(raster.find(p=>p.c==="#fff"&&p.y===10&&p.h===9))'));
+  assert.equal(backdrop.w,prompt.length*6+1);
+  assert.equal(backdrop.x,Math.round(170.5-(prompt.length*6-1)/2)-1);
+  assert(e('raster.some(p=>p.c==="#000"&&p.y===11&&p.w===1&&p.h===1)'));
+  assert.equal(h.elements.get("controlHits").children.length,1);
+  button(h,"BACK",2);
+  e('testMenu([[{label:"ATT = 12",color:"#7FD3DE"},{label:"DEF = 16",color:"#EEEEEE"},"NO ADDED FORCES"],[testB("BRING FORCES")],[{label:"ATTACK",color:"#505050"},testB("EXIT")]])');
+  const infoRaster=JSON.parse(e('JSON.stringify(raster)'));
+  const infoBoxes=infoRaster.filter(p=>p.c==="#fff"&&p.y===10&&p.h===9);
+  assert.deepEqual(infoBoxes.map(p=>p.w),["DEF = 16".length*6+1,"NO ADDED FORCES".length*6+1]);
+  assert(infoBoxes[0].x+infoBoxes[0].w<=infoBoxes[1].x);
+  assert(infoRaster.some(p=>p.c==="#7FD3DE"&&p.y===11));
+  assert(infoRaster.some(p=>p.c==="#505050"&&p.y===33));
+  assert.equal(h.elements.get("controlHits").children.length,2);
+  button(h,"BRING FORCES",1);
+  button(h,"EXIT",2);
+  // Preserve lone actions, populated top rows and resource displays.
   e('testMenu([[],[testB("THINKING")],[]])');
   button(h, "THINKING", 1);
   e('testMenu([[testB("FIRST")],[testB("SECOND")],[testB("THIRD")]])');
