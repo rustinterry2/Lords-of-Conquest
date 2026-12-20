@@ -39,9 +39,18 @@ function run() {
   e('testMenu([[{label:"ATT = 12",color:"#7FD3DE"},{label:"DEF = 16",color:"#EEEEEE"},"NO ADDED FORCES"],[testB("BRING FORCES")],[{label:"ATTACK",color:"#505050"},testB("EXIT")]])');
   const infoRaster=JSON.parse(e('JSON.stringify(raster)'));
   const infoBoxes=infoRaster.filter(p=>p.c==="#ccc"&&p.y===10&&p.h===9);
-  assert.deepEqual(infoBoxes.map(p=>p.w),["DEF = 16".length*6+1,"NO ADDED FORCES".length*6+1]);
-  assert(infoBoxes[0].x+infoBoxes[0].w<=infoBoxes[1].x);
+  assert.deepEqual(infoBoxes.map(p=>p.w),["NO ADDED FORCES".length*6+1]);
   assert(infoRaster.some(p=>p.c==="#7FD3DE"&&p.y===11));
+  assert(infoRaster.some(p=>p.c==="#EEEEEE"&&p.y===11), "White player's defense remains white on black");
+  // Player-colored text is exempt even if the palette uses pure white.
+  e('testMenu([[{label:"ATT = 7",color:"#fff"},"NO ADDED FORCES"],[],[testB("EXIT")]],null)');
+  assert(e('raster.filter(p=>p.c==="#ccc"&&p.y===10&&p.h===9).length===1'));
+  assert(e('raster.some(p=>p.c==="#fff"&&p.y===11&&p.w===1&&p.h===1)'));
+  e('testMenu([[],[],[testB("EXIT")]],{values:[["gold",2]],color:"#EEEEEE",y:13,scale:1})');
+  assert(e('!raster.some(p=>p.c==="#ccc")'));
+  assert(e('raster.some(p=>p.c==="#EEEEEE"&&p.y===13)'));
+  // Restore the original fixture for the control assertions below.
+  e('testMenu([[{label:"ATT = 12",color:"#7FD3DE"},{label:"DEF = 16",color:"#EEEEEE"},"NO ADDED FORCES"],[testB("BRING FORCES")],[{label:"ATTACK",color:"#505050"},testB("EXIT")]])');
   assert(infoRaster.some(p=>p.c==="#505050"&&p.y===33));
   assert.equal(h.elements.get("controlHits").children.length,2);
   button(h,"BRING FORCES",1);

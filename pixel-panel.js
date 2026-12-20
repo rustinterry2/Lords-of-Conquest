@@ -81,16 +81,13 @@ const PixelPanel = (() => {
     ctx.fillStyle = color;
     ctx.fillRect(x, y, w, h)
   }
-  // A read-only white label uses a light gray background with one logical pixel of
-  // padding. Its background does not create a button or a tap target.
-  function statusText(ctx, str, x, y, color = "#fff", scale = 1, center = false, max = Infinity) {
+  // Ordinary read-only labels use a light gray background with one
+  // logical pixel of padding. Player-colored labels use plain text instead.
+  function statusText(ctx, str, x, y, scale = 1, center = false, max = Infinity) {
     if (!String(str).trim())return;
-    if (["#fff", "#ffffff", "#eee", "#eeeeee", "white"].includes(color.toLowerCase())) {
-      const box = textBounds(str, x, y, scale, center, max);
-      rect(ctx, box.x - 1, box.y - 1, box.w + 2, box.h + 2, "#ccc");
-      color = "#000"
-    }
-    text(ctx, str, x, y, color, scale, center, max)
+    const box = textBounds(str, x, y, scale, center, max);
+    rect(ctx, box.x - 1, box.y - 1, box.w + 2, box.h + 2, "#ccc");
+    text(ctx, str, x, y, "#000", scale, center, max)
   }
   const labelOf = cell => typeof cell === "string" ? cell: cell?.label ?? "";
   // Let a read-only row borrow unused space from shorter labels, so attack
@@ -167,7 +164,7 @@ const PixelPanel = (() => {
     }
     for (let i = 0; i<n; i++) {
       let [key, value] = values[i], s = String(value), size = 8 * scale, group = (s.length * 6 - 1) * scale + 2 + size, x = Math.round(LEFT + width * (i + .5) - group / 2);
-      statusText(ctx, s, x, y, color, scale);
+      text(ctx, s, x, y, color, scale);
       RetroIcons.sprite(ctx, key, x + (s.length * 6 - 1) * scale + 2, y - 1, size, color)
     }
   }
@@ -205,13 +202,14 @@ const PixelPanel = (() => {
         const width = widths[j], x = nextX;
         nextX += width;
         if (typeof cell === "string") {
-          statusText(ctx, cell, x + width / 2, textY, "#fff", scale, true, width - 3);
+          statusText(ctx, cell, x + width / 2, textY, scale, true, width - 3);
           return
         }
         if (!cell.action) {
-          // Player-colored information stays colored; disabled controls
-          // (dark gray) remain dim, not highlighted like read-only text.
-          statusText(ctx, cell.label, x + width / 2, textY, cell.color || "#fff", scale, true, width - 3);
+          // An explicit color is meaningful (including White's player
+          // color and disabled controls). Never invert those labels.
+          if (cell.color)text(ctx, cell.label, x + width / 2, textY, cell.color, scale, true, width - 3);
+          else statusText(ctx, cell.label, x + width / 2, textY, scale, true, width - 3);
           return
         }
         text(ctx, cell.label, x + width / 2, textY, cell.color || "#fff", scale, true, width - 3);
