@@ -81,13 +81,13 @@ const PixelPanel = (() => {
     ctx.fillStyle = color;
     ctx.fillRect(x, y, w, h)
   }
-  // A read-only white label uses reverse video with one logical pixel of
+  // A read-only white label uses a light gray background with one logical pixel of
   // padding. Its background does not create a button or a tap target.
   function statusText(ctx, str, x, y, color = "#fff", scale = 1, center = false, max = Infinity) {
     if (!String(str).trim())return;
     if (["#fff", "#ffffff", "#eee", "#eeeeee", "white"].includes(color.toLowerCase())) {
       const box = textBounds(str, x, y, scale, center, max);
-      rect(ctx, box.x - 1, box.y - 1, box.w + 2, box.h + 2, "#fff");
+      rect(ctx, box.x - 1, box.y - 1, box.w + 2, box.h + 2, "#ccc");
       color = "#000"
     }
     text(ctx, str, x, y, color, scale, center, max)

@@ -27,10 +27,10 @@ function run() {
   assert(white.some(p => p.y === 33));
   h.control("MOVE");
   assert.equal(e("selectedMenuAction"), "MOVE");
-  // Reverse-video status labels never gain a hit target, even with a margin.
+  // Light gray status labels never gain a hit target, even with a margin.
   e('testMenu([["WHAT DO YOU WANT TO BRING?"],[],[testB("BACK")]])');
   const prompt = "WHAT DO YOU WANT TO BRING?";
-  const backdrop = JSON.parse(e('JSON.stringify(raster.find(p=>p.c==="#fff"&&p.y===10&&p.h===9))'));
+  const backdrop = JSON.parse(e('JSON.stringify(raster.find(p=>p.c==="#ccc"&&p.y===10&&p.h===9))'));
   assert.equal(backdrop.w,prompt.length*6+1);
   assert.equal(backdrop.x,Math.round(170.5-(prompt.length*6-1)/2)-1);
   assert(e('raster.some(p=>p.c==="#000"&&p.y===11&&p.w===1&&p.h===1)'));
@@ -38,7 +38,7 @@ function run() {
   button(h,"BACK",2);
   e('testMenu([[{label:"ATT = 12",color:"#7FD3DE"},{label:"DEF = 16",color:"#EEEEEE"},"NO ADDED FORCES"],[testB("BRING FORCES")],[{label:"ATTACK",color:"#505050"},testB("EXIT")]])');
   const infoRaster=JSON.parse(e('JSON.stringify(raster)'));
-  const infoBoxes=infoRaster.filter(p=>p.c==="#fff"&&p.y===10&&p.h===9);
+  const infoBoxes=infoRaster.filter(p=>p.c==="#ccc"&&p.y===10&&p.h===9);
   assert.deepEqual(infoBoxes.map(p=>p.w),["DEF = 16".length*6+1,"NO ADDED FORCES".length*6+1]);
   assert(infoBoxes[0].x+infoBoxes[0].w<=infoBoxes[1].x);
   assert(infoRaster.some(p=>p.c==="#7FD3DE"&&p.y===11));

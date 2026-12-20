@@ -38,8 +38,8 @@ function layout(h,top,bottom,firstY=11) {
 }
 function inverted(h,label,row=0) {
   const raster=JSON.parse(h.evalUI("JSON.stringify(raster)")), y=11+row*11;
-  const box=raster.find(p=>p.c==="#fff"&&p.y===y-1&&p.h===9&&p.w===label.length*6+1);
-  assert(box,"Tight white background for "+label);
+  const box=raster.find(p=>p.c==="#ccc"&&p.y===y-1&&p.h===9&&p.w===label.length*6+1);
+  assert(box,"Tight light gray background for "+label);
   assert(raster.some(p=>p.c==="#000"&&p.y>=y&&p.y<y+7&&p.x>box.x&&p.x<box.x+box.w-1),"Black glyphs for "+label);
   for(const b of h.elements.get("controlHits").children)assert(parseFloat(b.style.top)*44/100>=y+11,"Status is above all actions");
 }
