@@ -49,8 +49,12 @@ function run() {
   function layout(h, end) {
     const a = bounds(h, "INFO"), b = bounds(h, end);
     check(a[1] === b[1] && a[1]>65, "Bottom row " + end);
-    check(Math.abs(a[0] + a[2] - b[0])<1e-6, "Info immediately left of " + end);
-    check(b[0]>50 && b[0] + b[2]>98, "End right aligned " + end);
+    check(a[0] + a[2] < b[0], "Info left of " + end + " with an inactive gap");
+    const middle = r => r[0] + r[2] / 2;
+    check(Math.abs(middle(a) - 100 * 105.25 / 304) <= 100 / 304, "Info centered in left column");
+    check(Math.abs(middle(b) - 100 * 235.75 / 304) <= 100 / 304, "End centered in right column");
+    check(Math.abs(b[2] - 100 * (end.length * 6 - 1) / 304) < 1e-6, "End target matches label width");
+    check(a[3] === 100 * 7 / 44 && b[3] === a[3], "Exact label height");
     return [a, b];
   }
   function openClose(h, mutated = false) {
@@ -81,12 +85,13 @@ function run() {
   check(h.evalUI('game.year===2&&game.phase==="development"'), "End Year works exactly once");
 
   for (const [phase, end, options] of [
-  ["development", "END DEV.", ["WEAPON"]],
+  ["development", "END DEV", ["WEAPON"]],
   ["shipment", "END SHIPMENT", ["MAKE SHIPMENT", "MOVE STOCKPILE"]],
   ["conquest", "END CONQUEST", ["PLAN ATTACK", "MOVE STOCKPILE"]]
   ]) {
     const t = start(phase);
-    check(JSON.stringify(layout(t, end)) === JSON.stringify(anchor), phase + " fixed bottom layout");
+    const current = layout(t, end);
+    check(current[0][1] === anchor[0][1] && current[1][1] === anchor[1][1], phase + " fixed bottom row");
     for (const label of options)check(bounds(t, label)[1]<anchor[0][1], label + " above bottom row");
     t.control("INFO");
     openClose(t);

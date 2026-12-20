@@ -57,14 +57,20 @@ const PixelPanel = (() => {
   glyphs["•"] = "00000/00000/00100/01110/00100/00000/00000";
   glyphs["|"] = "00100/00100/00100/00100/00100/00100/00100";
   const W = 304, H = 44, LEFT = 40, RIGHT = 301, blue = "#334bb0";
-  function text(ctx, str, x, y, color = "#fff", scale = 1, center = false, max = Infinity) {
+  // Use exactly the same layout for drawing text and positioning its hit target.
+  function textBounds(str, x, y, scale = 1, center = false, max = Infinity) {
     str = String(str).toUpperCase();
     let width = (str.length * 6 - 1) * scale;
     if (width>max) {
       str = str.slice(0, Math.max(0, Math.floor((max / scale + 1) / 6) - 1)) + ".";
       width = (str.length * 6 - 1) * scale
     }
-    let ox = Math.round(center ? x - width / 2: x);
+    return {str, x: Math.round(center ? x - width / 2: x), y, w: Math.max(0, width), h: 7 * scale}
+  }
+  function text(ctx, str, x, y, color = "#fff", scale = 1, center = false, max = Infinity) {
+    const layout = textBounds(str, x, y, scale, center, max);
+    str = layout.str;
+    const ox = layout.x;
     ctx.fillStyle = color;
     for (let k = 0; k<str.length; k++) {
       let rows = (glyphs[str[k]] || glyphs["?"]).split("/");
@@ -170,7 +176,7 @@ const PixelPanel = (() => {
     }
     rows.forEach((row, i) => {
       if (!row || !row.length)return;
-      let y = 9 + i * 11, width = (right - left) / row.length, large = mapSelection && i === 0, scale = large ? 2: 1, textY = y + (large ? 3: 2), rowHeight = large ? 22: 11;
+      let y = 9 + i * 11, width = (right - left) / row.length, large = mapSelection && i === 0, scale = large ? 2: 1, textY = y + (large ? 3: 2);
       row.forEach((cell, j) => {
         let x = left + j * width;
         if (typeof cell === "string") {
@@ -184,17 +190,19 @@ const PixelPanel = (() => {
         b.className = "pixel-hit";
         b.setAttribute("aria-label", cell.ariaLabel || cell.label);
         b.title = cell.ariaLabel || cell.label;
-        b.style.left = (100 * x / W) + "%";
-        b.style.top = (100 * (y - 1) / H) + "%";
-        b.style.width = (100 * width / W) + "%";
-        b.style.height = (100 * rowHeight / H) + "%";
+        const center = x + width / 2, max = width - 3;
+        const labelBox = textBounds(cell.label, center, textY, scale, true, max);
+        // Leave all space outside the rendered label inactive, including gaps
+        // between rows. Avoid broad invisible buttons on touchscreens.
+        b.style.left = (100 * labelBox.x / W) + "%";
+        b.style.top = (100 * labelBox.y / H) + "%";
+        b.style.width = (100 * labelBox.w / W) + "%";
+        b.style.height = (100 * labelBox.h / H) + "%";
         TapAction.bind(b, () => {
           if (frame !== generation || busy())return;
-          const center = x + width / 2, max = width - 3;
-          // Match the bitmap text's truncation rule; highlight just the label.
-          const chars = Math.min(String(cell.label).length, Math.max(1, Math.floor((max / scale + 1) / 6)));
-          const labelWidth = (chars * 6 - 1) * scale, ox = Math.max(Math.ceil(x), Math.round(center - labelWidth / 2) - 1);
-          const end = Math.min(Math.floor(x + width), Math.round(center - labelWidth / 2) + labelWidth + 1);
+          // The highlight keeps its one-pixel margin; the hit area is tighter.
+          const ox = Math.max(Math.ceil(x), labelBox.x - 1);
+          const end = Math.min(Math.floor(x + width), labelBox.x + labelBox.w + 1);
           rect(ctx, ox, textY - 1, end - ox, 7 * scale + 2, "#fff");
           text(ctx, cell.label, center, textY, "#000", scale, true, max);
           pending = setTimeout(() => {
@@ -204,11 +212,11 @@ const PixelPanel = (() => {
             text(ctx, cell.label, center, textY, cell.color || "#fff", scale, true, max);
             cell.action();
           }, flashMs);
-        });
+        }, true);
         hit.append(b);
       });
     });
   }
-  return {render, text, resources, base, turnRoster, W, H, cancel, busy, FLASH_MS};
+  return {render, text, textBounds, resources, base, turnRoster, W, H, cancel, busy, FLASH_MS};
 })();
 if (typeof module !== "undefined")module.exports = PixelPanel;

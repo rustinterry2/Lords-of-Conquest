@@ -1,7 +1,7 @@
 /* Node: node tests/menu-spacing-tests.js. */
 "use strict";
 const assert = require("node:assert/strict"), LOC = require("../generator"), Game = require("../game"), E = require("../economy"), C = require("../conquest"), {makeHarness} = require("./endgame-dialog-tests");
-const rowY = [8, 19, 30].map(y => 100 * y / 44);
+const rowY = [11, 22, 33].map(y => 100 * y / 44);
 function button(h, label, row) {
   const b = h.elements.get("controlHits").children.find(b => b.getAttribute("aria-label") === label);
   assert(b, "Missing " + label);
@@ -64,8 +64,9 @@ function run() {
   const co = makeHarness();
   co.evalUI(`game=${JSON.stringify(g)};show("board");render()`);
   const plan = button(co, "PLAN ATTACK", 0), move = button(co, "MOVE STOCKPILE", 0), info = button(co, "INFO", 2), end = button(co, "END CONQUEST", 2);
-  assert.equal(plan.style.left, info.style.left);
-  assert.equal(move.style.left, end.style.left);
+  const center = b => parseFloat(b.style.left) + parseFloat(b.style.width) / 2;
+  assert(Math.abs(center(plan) - center(info)) <= 100 / 304);
+  assert(Math.abs(center(move) - center(end)) <= 100 / 304);
   co.control("PLAN ATTACK");
   assert.equal(co.evalUI("menu"), "attack-target");
   button(co, "EXIT", 2);

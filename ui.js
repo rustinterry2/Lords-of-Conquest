@@ -698,7 +698,7 @@ function render() {
         resetMenu("build-target");
         kind = k;
         render()
-      })), [I, B("END DEV.", () => {
+      })), [I, B("END DEV", () => {
         Economy.end(game);
         advance()
       })]]
@@ -1131,6 +1131,7 @@ function drawPostgame() {
   $("postgame").hidden = false;
   syncEndgameExit();
   let pc = $("postCanvas"), ph = $("postHits"), actions = Postgame.render(pc.getContext("2d"), game, postState, canvas, postReport);
+  pc.setAttribute("aria-label", postState.page === 0 && !postState.eliminated.length ? "Campaign results. Tap to continue." : "Campaign results");
   ph.replaceChildren();
   for (let a of actions) {
     let b = document.createElement("button");
@@ -1143,12 +1144,15 @@ function drawPostgame() {
     b.style.top = 100 * a.y / 220 + "%";
     b.style.width = 100 * a.w / 304 + "%";
     b.style.height = 100 * a.h / 220 + "%";
-    TapAction.bind(b, () => postAction(a.action));
+    TapAction.bind(b, () => postAction(a.action), true);
     ph.append(b)
   }
   $("postStatus").textContent = postState.eliminated.length ? "Eliminated. Watch game or new game.": postState.page === 0 ? (game.phase === "abandoned" ? "Defeat. Game ended early. Tap to continue.": game.players[game.combat.winner].name + " victorious. Tap to continue."): "Game statistics page " + postState.page + " of " + Postgame.LAST_PAGE;
 }
-TapAction.bind($("postCanvas"), () => postAction("next"));
+// Only the opening result announcement explicitly invites a tap anywhere.
+TapAction.bind($("postCanvas"), () => {
+  if (postState?.page === 0 && !postState.eliminated.length)postAction("next")
+});
 bitmapLabel($("endgameExit"), "X", "#fff");
 TapAction.bind($("endgameExit"), safe(() => {
   if (!$("endgameExit").hidden)returnSetup(true)

@@ -118,7 +118,7 @@ function uiTests() {
   }
   const buttons=h.elements.get("controlHits").children;
   assert.deepEqual(buttons.map(b=>b.getAttribute("aria-label")),["BACK","EXIT"]);
-  assert(buttons.every(b=>parseFloat(b.style.top)===100*30/44));
+  assert(buttons.every(b=>parseFloat(b.style.top)===100*33/44));
   e("select("+target.neighbors[0]+")");
   assert.equal(e("menu"),"info-force");
   assert(status().includes("Blue DEFENSE = "));

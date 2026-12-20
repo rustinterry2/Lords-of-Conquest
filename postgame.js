@@ -1,6 +1,7 @@
 /* Pixel-art postgame report: event-derived totals, annual snapshots and accessible navigation. */
 const Postgame = (() => {
   const W = 304, H = 220, gray = "#aaa", yellow = "#d4e57d", white = "#fff", blue = "#334bb0", black = "#000";
+  const textBounds = (typeof module !== "undefined" ? require("./pixel-panel.js") : PixelPanel).textBounds;
   const metricKeys = ["land", "military", "economic"], LAST_PAGE = 8;
   const filters = {
     4: [["TERRITORIES", "land"], ["CITIES", "cities"]],
@@ -114,9 +115,13 @@ const Postgame = (() => {
       ctx.fillStyle = color;
       ctx.fillRect(x, y, w, h)
     }, line = (x, y, w, color = blue) => rect(x, y, w, 1, color);
+    function actionLabel(label, center, y, max, action, color = white, selected) {
+      txt(label, center, y, color, 1, true, max);
+      const {x, w, h} = textBounds(label, center, y, 1, true, max);
+      actions.push({label, x, y, w, h, action, ...(typeof selected === "boolean" ? {selected} : {})})
+    }
     function button(label, x, y, w, action) {
-      txt(label, x + w / 2, y + 7, white, 1, true, w - 4);
-      actions.push({label, x, y, w, h: 21, action})
+      actionLabel(label, x + w / 2, y + 7, w - 4, action)
     }
     function header(title, sub) {
       txt(title, 152, 9, yellow, 2, true);
@@ -192,8 +197,7 @@ const Postgame = (() => {
         line(6, 42, 292);
         [["PLAYERS 1-4", "group:0"], ["PLAYERS 5-" + players.length, "group:1"]].forEach(([label, key], i) => {
           let x = 32 + i * 120;
-          txt(label, x + 60, 29, i === group ? white: gray);
-          actions.push({label, action: "filter:" + key, x, y: 23, w: 120, h: 19, selected: i === group})
+          actionLabel(label, x + 60, 29, 294, "filter:" + key, i === group ? white: gray, i === group)
         })
       } else header(mil ? "MILITARY RECORD": "ECONOMIC RECORD", "CAMPAIGN TOTALS - YEAR " + g.year);
       let data = mil ? [["ATTACKS", "attacks"], ["VICTORIES", "wins"], ["DEFEATS", "losses"], ["WIN RATE", "rate"], ["TERRITORIES LOST", "landLost"], ["SIEGE ATTACKS", "sieges"], ["CITIES DESTROYED", "citiesDestroyed"], ["CATAPULTS LOST", "catapultsLost"]]: [["GOLD PRODUCED", "gold"], ["IRON PRODUCED", "iron"], ["COAL PRODUCED", "coal"], ["TIMBER PRODUCED", "timber"], ["CITIES BUILT", "city"], ["WEAPONS BUILT", "weapon"], ["BOATS BUILT", "boat"], ["CATAPULTS BUILT", "catapult"], ["HORSES PRODUCED", "horses"]];
@@ -221,8 +225,7 @@ const Postgame = (() => {
         let x = (W - total) / 2;
         options.forEach(([label, value], i) => {
           let w = widths[i];
-          txt(label, x + w / 2, 29, value === key ? white: gray, 1, true, w - 2);
-          actions.push({label, action: "filter:" + value, x, y: 23, w, h: 19, selected: value === key});
+          actionLabel(label, x + w / 2, 29, w - 2, "filter:" + value, value === key ? white: gray, value === key);
           x += w;
         });
       } else header(title, abandoned ? "YEAR-END + FINAL POSITION": "YEAR-END HISTORY");
@@ -279,8 +282,7 @@ const Postgame = (() => {
         let x = (W - total) / 2, y = twoRows ? 21 + j * 12: 29;
         row.forEach(([label, key], i) => {
           const w = widths[i];
-          txt(label, x + w / 2, y, key === selected ? white: gray, 1, true, w - 2);
-          actions.push({label, action: "filter:" + key, x, y: twoRows ? y - 2: 23, w, h: twoRows ? 12: 19, selected: key === selected});
+          actionLabel(label, x + w / 2, y, w - 2, "filter:" + key, key === selected ? white: gray, key === selected);
           x += w
         })
       });

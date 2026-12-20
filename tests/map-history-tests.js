@@ -98,9 +98,9 @@ function uiTest(g, observed, legacy = false) {
     assert.equal(evalUI("shownTitle"), (g.phase === "victory" ? g.players[g.combat.winner].name.toUpperCase() + " VICTORIOUS": "DEFEAT") + " - YEAR " + year);
     const buttons = elements.get("controlHits").children;
     const y = label => parseFloat(buttons.find(b => b.getAttribute("aria-label") === label).style.top);
-    assert.equal(y("GAME STATS"), 100 * 8 / 44);
+    assert.equal(y("GAME STATS"), 100 * 11 / 44);
     const arrows = buttons.filter(b => ["FIRST YEAR", "PREVIOUS YEAR", "NEXT YEAR", "LAST YEAR"].includes(b.getAttribute("aria-label")));
-    assert(arrows.every(b => parseFloat(b.style.top) === 100 * 30 / 44));
+    assert(arrows.every(b => parseFloat(b.style.top) === 100 * 33 / 44));
     assert.equal(evalUI("JSON.stringify(game)"), finalBefore)
   };
   const has = label => elements.get("controlHits").children.some(b => b.getAttribute("aria-label") === label);

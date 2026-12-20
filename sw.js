@@ -1,8 +1,8 @@
 /* Release-pinned offline shell; bump CACHE whenever game files change. */
 const PREFIX = 'loc-map-';
-const CACHE = PREFIX + 'v36-end-dev1';
+const CACHE = PREFIX + 'v37-tight-hits1';
 const ROOT = self.registration.scope;
-const PATHS = ['index.html', 'maps.html', 'generator.js', 'generator.js?v=angular-coasts1', 'game.js', 'game.js?v=turn-order1', 'economy.js', 'economy.js?v=turn-order1', 'conquest.js', 'conquest.js?v=turn-order1', 'ai-strategies.js', 'ai-player.js', 'ui.js', 'ui.js?v=end-dev1', 'map-render.js', 'map-render.js?v=angular-coasts1', 'map-icons.js', 'map-icons.js?v=restored-sprites1', 'tap-action.js', 'pixel-panel.js', 'pixel-panel.js?v=turn-order1', 'postgame.js', 'postgame.js?v=record-order1', 'campaign-log.js', 'manifest.webmanifest', 'icon.svg', 'apple-touch-icon-gold.png', 'icon-gold-192.png', 'icon-gold-512.png', 'title-art.webp', 'pwa.js'];
+const PATHS = ['index.html', 'maps.html', 'generator.js', 'generator.js?v=angular-coasts1', 'game.js', 'game.js?v=turn-order1', 'economy.js', 'economy.js?v=turn-order1', 'conquest.js', 'conquest.js?v=turn-order1', 'ai-strategies.js', 'ai-player.js', 'ui.js', 'ui.js?v=tight-hits1', 'map-render.js', 'map-render.js?v=angular-coasts1', 'map-icons.js', 'map-icons.js?v=restored-sprites1', 'tap-action.js', 'tap-action.js?v=tight-hits1', 'pixel-panel.js', 'pixel-panel.js?v=tight-hits1', 'postgame.js', 'postgame.js?v=tight-hits1', 'campaign-log.js', 'manifest.webmanifest', 'icon.svg', 'apple-touch-icon-gold.png', 'icon-gold-192.png', 'icon-gold-512.png', 'title-art.webp', 'pwa.js'];
 const URLS = PATHS.map(path => new URL(path, ROOT).href);
 const REQUIRED = new Set(URLS);
 const HOME = new URL('index.html', ROOT).href;
