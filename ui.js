@@ -616,7 +616,7 @@ function render() {
   }
   else if (menu === "info") {
     title = "SCOUTING REPORT";
-    rows = [[B("FORCE COUNT", () => enter("info-force")), B("STOCKPILES", () => enter("info-stock"))], [B("TERRITORY INFO", () => enter("info-territory")), B("LOG", openLog)], [B("END GAME", endGame), exit]]
+    rows = [[B("FORCE COUNT", () => enter("info-force")), B("STOCKPILES", () => enter("info-stock")), B("TERRITORY INFO", () => enter("info-territory"))], [], [B("END GAME", endGame), B("LOG", openLog), exit]]
   } else if (menu === "info-territory") {
     title = "TERRITORY INFO";
     let t = view.territories[selected];
@@ -696,12 +696,12 @@ function render() {
     })]: [I, ""]]
   } else if (game.phase === "development") {
     if (menu === "main") {
-      resourceDisplay = {values: stats(p).filter(a => a[0] !== "horse"), color: p.color, y: 10, scale: 1, boxed: true};
-      rows = [[], ["weapon", "city", "boat", "catapult"].filter(k => buildChoices(k).length).map(k => B(k.toUpperCase(), () => {
+      resourceDisplay = {values: stats(p).filter(a => a[0] !== "horse"), color: p.color, y: 21, scale: 1, boxed: true};
+      rows = [["weapon", "city", "boat", "catapult"].filter(k => buildChoices(k).length).map(k => B(k.toUpperCase(), () => {
         resetMenu("build-target");
         kind = k;
         render()
-      })), [I, B("END DEV", () => {
+      })), [], [I, B("END DEV", () => {
         Economy.end(game);
         advance()
       })]]
@@ -726,6 +726,9 @@ function render() {
         selected = - 1;
         render()
       }), exit]]
+      // With a choice of payment or port, keep the change action and
+      // confirmation controls on opposite rows, with the cost between them.
+      if (a && a.item !== "catapult" && list.length > 1) rows = [rows[1], rows[0], rows[2]];
     }
   } else if (game.phase === "shipment") {
     if (menu === "main") {
@@ -793,6 +796,7 @@ function render() {
         boatShipCargo = {};
         render()
       }), exit]]: [["NO LEGAL SHIPMENT"], [], [exit]]
+      if (a && list.length > 1) rows = [rows[1], rows[0], rows[2]];
     }
     else rows = relocationRows(true, exit, B, prompt);
   } else if (game.phase === "conquest") {
@@ -808,29 +812,29 @@ function render() {
     }
     else if (menu === "forces" && plan) {
       title = "ATTACK #" + (game.combat.used + 1) + " - CONQUEST - FORCES";
-      rows = [[button("ATT = " + plan.attack, null, p.color), button("DEF = " + plan.defense, null, game.players[game.territories[selected].owner].color)], [B("BRING FORCES", () => {
+      rows = [[B("BRING FORCES", () => {
         menu = "reinforce";
         render()
-      }), message || planLabel(plan)], [B("REPLAN", () => enter("attack-target")), plan.attack>0 && plan.prob>0 ? B("ATTACK", () => doAttack(plan)): button("ATTACK", null, "#505050"), exit]]
+      }), message || planLabel(plan)], [button("ATT = " + plan.attack, null, p.color), button("DEF = " + plan.defense, null, game.players[game.territories[selected].owner].color)], [B("REPLAN", () => enter("attack-target")), plan.attack>0 && plan.prob>0 ? B("ATTACK", () => doAttack(plan)): button("ATTACK", null, "#505050"), exit]]
     }
     else if (menu === "reinforce") {
       let list = attackPlans(selected);
       let ks = reinforcementKinds().filter(k => list.some(a => a[k] != null));
-      rows = [prompt("WHAT DO YOU WANT TO BRING?"), ks.map(k => B(k.toUpperCase(), () => {
+      rows = [ks.map(k => B(k.toUpperCase(), () => {
         kind = k;
         menu = "reinforce-source";
         render()
-      })), [B("NEXT PLAN", () => setPlan(list[(list.findIndex(a => samePlan(a, plan)) + 1) % list.length])), B("BACK", () => {
+      })), prompt("WHAT DO YOU WANT TO BRING?"), [B("NEXT PLAN", () => setPlan(list[(list.findIndex(a => samePlan(a, plan)) + 1) % list.length])), B("BACK", () => {
         menu = "forces";
         render()
       }), exit]]
     }
     else if (menu === "reinforce-kind-at") {
       let ks = reinforcementKindsAt(source);
-      rows = [["BRING FROM TERRITORY " + (source + 1) + "?"], ks.map(k => B(k.toUpperCase(), () => {
+      rows = [ks.map(k => B(k.toUpperCase(), () => {
         bringFrom(source, k);
         render()
-      })), [B("BACK", () => {
+      })), ["BRING FROM TERRITORY " + (source + 1) + "?"], [B("BACK", () => {
         source = - 1;
         menu = "reinforce";
         render()
