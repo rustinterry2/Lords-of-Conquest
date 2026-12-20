@@ -698,7 +698,7 @@ function render() {
         resetMenu("build-target");
         kind = k;
         render()
-      })), [I, B("END DEVELOPMENT", () => {
+      })), [I, B("END DEV.", () => {
         Economy.end(game);
         advance()
       })]]

@@ -81,7 +81,7 @@ function run() {
   check(h.evalUI('game.year===2&&game.phase==="development"'), "End Year works exactly once");
 
   for (const [phase, end, options] of [
-  ["development", "END DEVELOPMENT", ["WEAPON"]],
+  ["development", "END DEV.", ["WEAPON"]],
   ["shipment", "END SHIPMENT", ["MAKE SHIPMENT", "MOVE STOCKPILE"]],
   ["conquest", "END CONQUEST", ["PLAN ATTACK", "MOVE STOCKPILE"]]
   ]) {
