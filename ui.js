@@ -684,13 +684,16 @@ function render() {
   }
   else if (["draft", "stockpile"].includes(game.phase)) {
     let ok = Game.legal(game, selected);
-    rows = [prompt(ok ? (game.phase === "draft" ? "CLAIM THIS TERRITORY?": "PLACE STOCKPILE HERE?"): (game.phase === "draft" ? "SELECT AN UNCLAIMED TERRITORY": "SELECT YOUR STOCKPILE TERRITORY")), ok ? [B("YES", () => {
+    // Keep YES/NO together on the bottom row, with INFO centered above
+    // them. Match the staggered Year Complete layout rather than stacking
+    // two tappable controls directly above one another.
+    rows = [prompt(ok ? (game.phase === "draft" ? "CLAIM THIS TERRITORY?": "PLACE STOCKPILE HERE?"): (game.phase === "draft" ? "SELECT AN UNCLAIMED TERRITORY": "SELECT YOUR STOCKPILE TERRITORY")), ok ? [I]: [], ok ? [B("YES", () => {
       if (Game.legal(game, selected))apply(selected)
     }), B("NO", () => {
       selected = - 1;
       message = "";
       render()
-    })]: [], [I, ""]]
+    })]: [I, ""]]
   } else if (game.phase === "development") {
     if (menu === "main") {
       resourceDisplay = {values: stats(p).filter(a => a[0] !== "horse"), color: p.color, y: 10, scale: 1, boxed: true};
