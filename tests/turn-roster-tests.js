@@ -18,7 +18,7 @@ function run() {
     while (g.phase === "stockpile")Game.move(g, Game.choose(g));
     E.init(g);
     for (let year = 1; year<=5; year++) {
-      g.year = year;
+      check(g.year, year, "Year advances");
       let order = E.yearlyOrder(g);
       for (let phase of ["development", "production", "interlude"]) {
         g.phase = phase;
@@ -37,7 +37,8 @@ function run() {
         check(ids(g), g.combat.order, "Conquest order stable")
       }
       g.phase = "yearend";
-      check(ids(g), E.yearlyOrder({...g, year: year + 1}), "Next year preview");
+      check(ids(g), E.nextYearOrder(g), "Next year preview");
+      if (year < 5)C.next(g);
     }
     let loser = g.players.at( - 1).id;
     for (let t of g.territories)if (t.owner === loser)t.owner = 0;

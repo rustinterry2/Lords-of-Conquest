@@ -3,6 +3,7 @@ const Conquest = (function conquest(Game, Economy, LOC) {
   const points = t => 1 + (t.horse ? 1: 0) + (t.weapon ? 3: 0) + (t.city ? 2: 0);
   const live = g => g.players.filter(p => g.territories.some(t => t.owner === p.id)).map(p => p.id);
   function order(g) {
+    if (g.annualOrder)return Economy.yearlyOrder(g);
     let n = g.players.length, first = (g.firstAttackPlayer + g.year - 1) % n;
     return Array.from({length: n}, (_, i) => (first + i) % n).filter(p => live(g).includes(p))
   }

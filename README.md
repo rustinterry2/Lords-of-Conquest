@@ -5,6 +5,7 @@ Original C64-inspired browser recreation. Title screen, tap-to-cycle setup, rand
 ## Starting territories
 - Setup defaults: 1 human, 7 computer players, Expert complexity, difficulty 9, High chance, All territories to win, 50 territories, Selected starting territories, Small water area, no islands, no water boundary, Irregular territory sizes, High resources and Very Fast speed. Selected uses drafting; Random is also available.
 - Random deals shuffle within each resource class, including barren land. Every player receives the floor or ceiling of their equal share of each class and total territories. Random overrides territorial-count handicaps; difficulty still controls duel turn order. Players still choose their stockpile location.
+- With three or more players, the initial order is shuffled from the random map seed and used for territory selection, stockpiles and each Year 1 phase. Two-player games retain their existing difficulty-based first picks and first attacks.
 
 ## Economy
 - Year one starts with production; subsequent years start with development.
@@ -12,7 +13,7 @@ Original C64-inspired browser recreation. Title screen, tap-to-cycle setup, rand
 - A city doubles its own and adjacent friendly monetary/material production (nonstacking); horses are unaffected.
 - Each pasture produces at most one horse per year, filling its own territory first and then the nearest vacant friendly territory via contiguous land. Seeded tie-breaking.
 - Weapons: 2 gold or 1 iron + 1 coal. Cities: 4 gold or 1 gold + 1 iron + 1 coal + 1 timber. Boats: 3 gold or 3 timber (Advanced/Expert only). A territory may contain at most one boat, regardless of how many water bodies it borders.
-- AI construction prioritizes cities with resource benefits and threatened borders. Annual order rotates rather than randomizes. Random production disruptions are deferred.
+- AI construction prioritizes cities with resource benefits and threatened borders. Each multiplayer year advances to the next surviving player in that initial circular order; eliminated players do not consume future starting positions. The colored turn roster previews the next year at year end. Older replay histories retain their original order. Random production disruptions are deferred.
 - City stripes and original-inspired sprites. Tiny crowded territories may omit a sprite visually; territory inspector lists all assets.
 - Stockpile placement occurs before first production, inherited from V0.2.
 

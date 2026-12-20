@@ -2,7 +2,7 @@
 "use strict";
 const assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path"), vm = require("node:vm");
 const read = name => fs.readFileSync(path.join(__dirname, "..", name), "utf8");
-function makeHarness() {
+function makeHarness(seed = [42, 123]) {
   const html = read("index.html"), elements = new Map(), listeners = {}, timers = new Map();
   let timerId = 0, document;
   const noop = () => {}, canvasCtx = new Proxy({}, {get: (o, k) => k in o ? o[k]: noop});
@@ -69,8 +69,8 @@ function makeHarness() {
       throw Error("Native confirmation invoked")
     }},
     crypto: {getRandomValues: a => {
-      a[0] = 42;
-      a[1] = 123;
+      a[0] = seed[0];
+      a[1] = seed[1];
       return a
     }},
     setTimeout: fn => {
@@ -93,10 +93,11 @@ function makeHarness() {
     hit.onclick({detail: 0});
     flush()
   };
-  return {html, elements, timers, document, evalUI, click, control, key: key => listeners.keydown({key, preventDefault: noop})};
+  return {html, elements, timers, document, evalUI, click, control, flush, key: key => listeners.keydown({key, preventDefault: noop})};
 }
 function run() {
-  const {html, elements, timers, document, evalUI, click, control, key} = makeHarness();
+  // Use a map seed that starts Blue, so the test opens the dialog before any draft picks.
+  const {html, elements, timers, document, evalUI, click, control, key} = makeHarness([2, 123]);
   const dialog = elements.get("endGameDialog");
   assert.match(html, /id="endGameDialog" role="alertdialog" aria-modal="true"/);
   assert.match(html, /id="cancelEndGame"[^>]*>Cancel<\/button><button id="confirmEndGame"/);

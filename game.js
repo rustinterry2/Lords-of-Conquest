@@ -62,10 +62,21 @@ const Game = (function gameEngine(LOC) {
     }
     return hands.map(shuffle);
   }
-  function create(input, options, autoAssign = true) {
+  function create(input, options, autoAssign = true, legacyOrder = false) {
     let r = rules(options), m = prepare(input, r), n = r.humans + r.computers;
     let duel = r.humans === 1 && r.computers === 1, [first, attack, extra] = duel ? handicaps[r.difficulty - 1]: [0, 0, 0];
     let order = Array.from({length: n}, (_, i) => (first + i) % n), quotas = Array(n).fill(Math.floor(m.territories.length / n));
+    // Shuffle once per new multiplayer map, independently of its resource deal.
+    // A seeded permutation keeps campaign replays and AI research reproducible.
+    const rotateSurvivors = n >= 3 && !legacyOrder;
+    if (rotateSurvivors) {
+      const rand = LOC.rng(m.settings.seed + "|turn-order|" + n);
+      for (let i = n - 1; i > 0; i--) {
+        const j = Math.floor(rand() * (i + 1));
+        [order[i], order[j]] = [order[j], order[i]]
+      }
+      attack = order[0]
+    }
     for (let i = 0; i<m.territories.length % n; i++)quotas[order[i]]++;
     let hands = r.startingTerritories === "random" ? balancedDeal(m, n): null;
     if (hands)quotas = hands.map(a => a.length); else if (duel) {
@@ -81,6 +92,7 @@ const Game = (function gameEngine(LOC) {
       territories,
       players,
       order,
+      ...(rotateSurvivors ? {annualOrder: order.slice()} : {}),
       quotas,
       firstAttackPlayer: attack,
       activePlayer: order[0],
@@ -158,7 +170,8 @@ const Game = (function gameEngine(LOC) {
   }
   function restore(raw) {
     if (!raw || raw.version !== 2 || !Array.isArray(raw.history) || raw.history.length>58)throw Error("Invalid saved game");
-    let g = create(raw.map, raw.rules, false);
+    // Old histories must replay their original seat-based turn order.
+    let g = create(raw.map, raw.rules, false, !Array.isArray(raw.annualOrder));
     if (raw.history.length>g.territories.length + g.players.length)throw Error("Invalid saved game");
     for (let h of raw.history) {
       if (g.phase !== h.phase || g.activePlayer !== h.player)throw Error("Invalid game history");

@@ -36,7 +36,7 @@ function records() {
   return cases
 }
 function stockpiles() {
-  const h = makeHarness(), {evalUI, control, click, elements} = h;
+  const h = makeHarness([2, 123]), {evalUI, control, click, elements} = h;
   const status = () => elements.get("controlStatus").textContent;
   const see = name => assert(status().includes(name + " STOCKPILE "), status());
   const cycle = order => {

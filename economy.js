@@ -26,6 +26,7 @@ const Economy = (function economy(Game, LOC) {
       ...g,
       year: snapshot.year,
       phase: "yearend",
+      ...(snapshot.annualOrder ? {annualOrder: snapshot.annualOrder.slice()} : {}),
       territories: g.territories.map((t, i) => ({...t, ...state.territories[i], boats: state.territories[i].boats.slice()})),
       players: g.players.map((p, i) => ({...p, ...state.players[i], resources: {...state.players[i].resources}}))
     }
@@ -51,7 +52,7 @@ const Economy = (function economy(Game, LOC) {
         timber
       }
     });
-    let s = {year, values, mapState: mapState(g)};
+    let s = {year, values, mapState: mapState(g), ...(g.annualOrder ? {annualOrder: g.annualOrder.slice()} : {})};
     if (a.at( - 1)?.year === year)a[a.length - 1] = s; else a.push(s);
     return s
   }
@@ -59,9 +60,21 @@ const Economy = (function economy(Game, LOC) {
     g.economy.events.push({year: g.year, player: g.activePlayer, ...e});
     return g
   }
+  function livingOrder(g, order) {
+    return order.filter(p => g.territories.some(t => t.owner === p))
+  }
   function yearlyOrder(g) {
+    if (g.annualOrder)return livingOrder(g, g.annualOrder);
+    // Retain the original rotation for duels and previously recorded games.
     let n = g.order.length, offset = (g.year - 1) % n;
-    return g.order.slice(offset).concat(g.order.slice(0, offset)).filter(p => g.territories.some(t => t.owner === p))
+    return livingOrder(g, g.order.slice(offset).concat(g.order.slice(0, offset)))
+  }
+  function nextYearOrder(g) {
+    if (!g.annualOrder)return yearlyOrder({...g, year: g.year + 1});
+    if (g.year === 0)return livingOrder(g, g.annualOrder);
+    // Advance past the year's original first player, even if eliminated.
+    // Remove eliminated seats after rotating so the next survivor isn't skipped.
+    return livingOrder(g, g.annualOrder.slice(1).concat(g.annualOrder.slice(0, 1)))
   }
   function advance(g, next) {
     let o = yearlyOrder(g), i = o.indexOf(g.activePlayer);
@@ -148,6 +161,7 @@ const Economy = (function economy(Game, LOC) {
     if (g.phase !== "interlude")throw Error("Finish production first");
     snapshot(g);
     log(g, {type: "next"});
+    if (g.annualOrder)g.annualOrder = nextYearOrder(g);
     g.year++;
     g.phase = "development";
     g.activePlayer = yearlyOrder(g)[0];
@@ -192,6 +206,6 @@ const Economy = (function economy(Game, LOC) {
     }
     return g
   }
-  return {init, snapshot, mapView, harvest, cost, affordable, legalBuild, build, end, next, choose, restore, multiplier, yearlyOrder, types};
+  return {init, snapshot, mapView, harvest, cost, affordable, legalBuild, build, end, next, choose, restore, multiplier, yearlyOrder, nextYearOrder, types};
 })(typeof Game !== 'undefined' ? Game : require('./game.js'), typeof LOC !== 'undefined' ? LOC : require('./generator.js'));
 if (typeof module !== 'undefined') module.exports = Economy;

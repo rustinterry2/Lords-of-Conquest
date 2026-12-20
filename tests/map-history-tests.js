@@ -73,7 +73,7 @@ function campaign(victory) {
   return {g, observed}
 }
 function uiTest(g, observed, legacy = false) {
-  const {evalUI, control, elements} = makeHarness();
+  const {evalUI, control, elements} = makeHarness([2, 123]);
   const input = JSON.parse(JSON.stringify(g));
   if (legacy)for (const s of input.economy.snapshots)delete s.mapState;
   evalUI(`game=${JSON.stringify(input)};show("board");
@@ -233,7 +233,7 @@ function run() {
     testExit(g)
   }
   // A first-year quit has only one (final) map with both directions disabled.
-  const {evalUI, control, elements} = makeHarness();
+  const {evalUI, control, elements} = makeHarness([2, 123]);
   evalUI('show("setup")');
   elements.get("preview").onclick({detail: 0});
   control("PROCEED");

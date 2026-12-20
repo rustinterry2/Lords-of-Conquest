@@ -83,7 +83,7 @@ const PixelPanel = (() => {
     let ids;
     if (phase === "conquest")ids = game.combat?.order || conquest.order(game);
     else if (phase === "shipment")ids = game.shipment?.order || economy.yearlyOrder(game);
-    else if (phase === "yearend")ids = economy.yearlyOrder({...game, year: game.year + 1});
+    else if (phase === "yearend")ids = economy.nextYearOrder(game);
     else if (["victory", "abandoned"].includes(phase))ids = game.combat?.order || economy.yearlyOrder(game);
     else ids = economy.yearlyOrder(game);
     return ids.filter(id => game.territories.some(t => t.owner === id)).map(id => game.players[id]);
