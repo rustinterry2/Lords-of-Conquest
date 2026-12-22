@@ -21,13 +21,21 @@ const Postgame = (() => {
     (state.filters || (state.filters = {}))[state.page] = key;
     return true
   }
-  function chartHistory(g) {
+  function chartHistory(g, includeCurrent = false) {
     let hist = g.economy?.snapshots || [];
     if (hist.some(s => s.values.some(v => v.catapults === undefined || v.economic === undefined))) {
       try {
         const C = typeof Conquest !== "undefined" ? Conquest: require("./conquest.js");
         hist = C.restore(g).economy.snapshots || hist
       } catch (e) {/* Legacy aggregate data remains available; missing series are not invented. */}
+    }
+    if (includeCurrent) {
+      // Elimination can happen before year end. Add a report-only snapshot,
+      // leaving the ongoing campaign's actual year-end history untouched.
+      const E = typeof Economy !== "undefined" ? Economy: require("./economy.js");
+      const copy = {...g, economy: {...g.economy, snapshots: hist.slice()}};
+      E.snapshot(copy);
+      return copy.economy.snapshots
     }
     return hist
   }
@@ -53,7 +61,7 @@ const Postgame = (() => {
     }
     return {bins, missing}
   }
-  function summarize(g) {
+  function summarize(g, includeCurrent = false) {
     let totals = g.players.map(() => ({
       attacks: 0,
       wins: 0,
@@ -104,7 +112,7 @@ const Postgame = (() => {
     return {
       totals,
       final,
-      history: chartHistory(g),
+      history: chartHistory(g, includeCurrent),
       calibration: calibration(g),
       calibrationByPlayer: g.players.map((_, i) => calibration(g, i))
     }
@@ -162,8 +170,9 @@ const Postgame = (() => {
         txt("YEAR " + g.year, 152, 117, gray)
       }
       if (elimination) {
-        button("WATCH GAME", 6, 196, 145, "watch");
-        button("NEW GAME", 153, 196, 145, "new")
+        button("WATCH GAME", 6, 196, 96, "watch");
+        button("VIEW STATS", 104, 196, 96, "stats");
+        button("NEW GAME", 202, 196, 96, "new")
       }
       else {
         txt("TAP TO VIEW GAME STATS", 152, 189, white);
@@ -172,7 +181,7 @@ const Postgame = (() => {
       return actions
     }
     if (page === 1) {
-      header("FINAL STANDINGS", "YEAR " + g.year + (abandoned ? " - ENDED EARLY": ""));
+      header(elimination ? "CURRENT STANDINGS": "FINAL STANDINGS", "YEAR " + g.year + (abandoned ? " - ENDED EARLY": ""));
       let xs = [12, 117, 174, 250];
       ["PLAYER", "LAND", "CITIES", "STATUS"].forEach((k, i) => txt(k, xs[i], 52, gray, 1, i !== 0));
       let sorted = players.slice().sort((a, b) => Number(b.id === winner?.id) - Number(a.id === winner?.id) || report.final[b.id].land - report.final[a.id].land || report.final[b.id].cities - report.final[a.id].cities);
@@ -228,7 +237,7 @@ const Postgame = (() => {
           actionLabel(label, x + w / 2, 29, w - 2, "filter:" + value, value === key ? white: gray, value === key);
           x += w;
         });
-      } else header(title, abandoned ? "YEAR-END + FINAL POSITION": "YEAR-END HISTORY");
+      } else header(title, elimination ? "YEAR-END + CURRENT POSITION": abandoned ? "YEAR-END + FINAL POSITION": "YEAR-END HISTORY");
       const observed = hist.flatMap(s => s.values.map(v => v[key]).filter(Number.isFinite));
       let step = Math.max(1, Math.ceil(Math.max(1, ...observed) / 4)), max = step * 4;
       let x0 = Math.max(30, String(max).length * 6 + 6), x1 = 293, y0 = 53, y1 = 159;
@@ -336,6 +345,18 @@ const Postgame = (() => {
       if (missing)txt(missing + " MISSING ODDS OMITTED", 152, 186, gray);
       else if (!bins.some(b => b.attack.count || b.defend.count))txt("NO BATTLES", 152, 186, gray);
       footer();
+      return actions
+    }
+    if (elimination) {
+      header("CAMPAIGN IN PROGRESS", "YEAR " + g.year);
+      txt("ELIMINATED", 152, 66, players[eliminated[0]].color, 2);
+      txt(eliminated.map(i => players[i].name.toUpperCase()).join(" + "), 152, 99, white);
+      txt("NO TERRITORIES REMAIN", 152, 114, yellow);
+      button("RETURN TO ELIMINATION", 6, 143, 292, "return");
+      button("WATCH GAME", 6, 169, 145, "watch");
+      button("NEW GAME", 153, 169, 145, "new");
+      line(6, 194, 292);
+      button("BACK", 6, 196, 90, "back");
       return actions
     }
     header(abandoned ? "CAMPAIGN ENDED": "CAMPAIGN COMPLETE", "YEAR " + g.year);

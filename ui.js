@@ -1048,7 +1048,7 @@ function openPostgame(page = 0, eliminated = []) {
   clearTimeout(postTimer);
   PixelPanel.cancel();
   postState = {page, frame: page === 0 ? 0: 6, eliminated, filters: {}};
-  postReport = Postgame.summarize(game);
+  postReport = Postgame.summarize(game, eliminated.length>0);
   draw();
   drawPostgame();
   animatePostgame()
@@ -1105,6 +1105,7 @@ function postAction(action) {
     return
   }
   if (action === "map") {
+    if (postState.eliminated.length)return;
     postDismissed = true;
     closePostgame();
     buildMapReview();
@@ -1112,15 +1113,17 @@ function postAction(action) {
     render();
     return
   }
-  if (postState.eliminated.length) {
-    if (action === "next")postAction("watch");
+  if (postState.eliminated.length && postState.page === 0 && action === "next") {
+    postAction("watch");
     return
   }
   clearTimeout(postTimer);
   postTimer = null;
-  if (action === "next") {
+  if (action === "stats" && postState.eliminated.length && postState.page === 0)postState.page = 1;
+  else if (action === "return" && postState.eliminated.length)postState.page = 0;
+  else if (action === "next") {
     if (postState.page>=Postgame.LAST_PAGE) {
-      postAction("map");
+      postAction(postState.eliminated.length ? "return": "map");
       return
     }
     postState.page++
@@ -1150,7 +1153,7 @@ function drawPostgame() {
     TapAction.bind(b, () => postAction(a.action), true);
     ph.append(b)
   }
-  $("postStatus").textContent = postState.eliminated.length ? "Eliminated. Watch game or new game.": postState.page === 0 ? (game.phase === "abandoned" ? "Defeat. Game ended early. Tap to continue.": game.players[game.combat.winner].name + " victorious. Tap to continue."): "Game statistics page " + postState.page + " of " + Postgame.LAST_PAGE;
+  $("postStatus").textContent = postState.eliminated.length && postState.page === 0 ? "Eliminated. Watch game, view stats, or new game.": postState.page === 0 ? (game.phase === "abandoned" ? "Defeat. Game ended early. Tap to continue.": game.players[game.combat.winner].name + " victorious. Tap to continue."): "Game statistics page " + postState.page + " of " + Postgame.LAST_PAGE;
 }
 // Only the opening result announcement explicitly invites a tap anywhere.
 TapAction.bind($("postCanvas"), () => {
