@@ -1002,13 +1002,23 @@ function resetMapReview() {
 }
 function buildMapReview() {
   let snapshots = game.economy?.snapshots || [];
-  // Older saved histories can be replayed to recover their exact map states.
-  if (new Set(snapshots.filter(s => s.year>0 && s.year<game.year && s.mapState).map(s => s.year)).size<game.year - 1) {
+  const historical = s => s.year>=0 && s.year<game.year && s.mapState;
+  // Year 0 is captured before the first harvest, after setup. Older saved
+  // histories can be replayed to recover their exact map states.
+  if (new Set(snapshots.filter(historical).map(s => s.year)).size<game.year) {
     try {
       snapshots = Conquest.restore(game).economy.snapshots || snapshots
     } catch (e) {/* Omit unavailable historical maps rather than fabricate them. */}
   }
-  reviewFrames = snapshots.filter(s => s.year>0 && s.year<game.year && s.mapState).sort((a, b) => a.year - b.year).concat([{year: game.year}]);
+  // If the game ended after the draft but before the first harvest, recover
+  // the completed starting positions directly from the recorded setup moves.
+  if (!snapshots.some(s => s.year === 0 && s.mapState)) {
+    try {
+      const initial = Game.restore(game);
+      if (initial.phase !== "draft")snapshots = [Economy.snapshot(initial, 0), ...snapshots]
+    } catch (e) {/* No completed starting map is available. */}
+  }
+  reviewFrames = snapshots.filter(historical).sort((a, b) => a.year - b.year).concat([{year: game.year}]);
   reviewIndex = reviewFrames.length - 1
 }
 function reviewMap(i) {

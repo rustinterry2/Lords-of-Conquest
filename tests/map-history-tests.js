@@ -26,7 +26,7 @@ function campaign(victory) {
     speed: "medium"
   });
   while (g.phase === "stockpile")Game.move(g, Game.choose(g));
-  const observed = new Map();
+  const observed = new Map([[0, pack(g)]]);
   for (let i = 0; i<200 && !["victory", "abandoned"].includes(g.phase); i++) {
     if (!victory && g.year === 4 && g.phase === "development") {
       Conquest.abandon(g);
@@ -117,13 +117,13 @@ function uiTest(g, observed, legacy = false) {
   assert(!has("NEXT YEAR"));
   assert(!has("LAST YEAR"));
   control("FIRST YEAR");
-  assertYear(1);
+  assertYear(0);
   assert(!has("FIRST YEAR"));
   assert(!has("PREVIOUS YEAR"));
   assert(has("LAST YEAR"));
   control("LAST YEAR");
   assertYear(g.year, true);
-  for (let y = g.year - 1; y>=1; y--) {
+  for (let y = g.year - 1; y>=0; y--) {
     control("PREVIOUS YEAR");
     assertYear(y)
   }
@@ -134,13 +134,13 @@ function uiTest(g, observed, legacy = false) {
   // Inspect historical information, not final stockpiles/territory ownership.
   control("INFO");
   control("STOCKPILES");
-  assert.equal(evalUI("shownTitle"), "STOCKPILES - YEAR 1");
-  assert.equal(parsed("shownStats").values.find(([k]) => k === "gold")[1], observed.get(1).players[0].resources.gold);
+  assert.equal(evalUI("shownTitle"), "STOCKPILES - YEAR 0");
+  assert.equal(parsed("shownStats").values.find(([k]) => k === "gold")[1], observed.get(0).players[0].resources.gold);
   control("BACK");
   control("FORCE COUNT");
-  assert.equal(evalUI("shownTitle"), "FORCE COUNT - YEAR 1");
+  assert.equal(evalUI("shownTitle"), "FORCE COUNT - YEAR 0");
   evalUI("select(0)");
-  const historical = Economy.mapView(g, g.economy.snapshots.find(s => s.year === 1));
+  const historical = Economy.mapView(g, g.economy.snapshots.find(s => s.year === 0));
   const strengths = Conquest.forceCount(historical, 0);
   assert.equal(parsed("shownRows")[0][0], historical.players[strengths.defender].name + " DEFENSE = " + strengths.defense);
   for (const a of strengths.attackers) assert(elements.get("controlStatus").textContent.includes(historical.players[a.player].name + " ATTACK = " + a.attack));
@@ -148,11 +148,11 @@ function uiTest(g, observed, legacy = false) {
   control("BACK");
   control("TERRITORY INFO");
   evalUI("select(0)");
-  assert.equal(evalUI("shownTitle"), "TERRITORY INFO - YEAR 1");
-  assert(parsed("shownRows")[0][0].includes(g.players[observed.get(1).territories[0].owner].name));
+  assert.equal(evalUI("shownTitle"), "TERRITORY INFO - YEAR 0");
+  assert(parsed("shownRows")[0][0].includes(g.players[observed.get(0).territories[0].owner].name));
   control("EXIT");
-  assertYear(1);
-  for (let y = 2; y<=g.year; y++) {
+  assertYear(0);
+  for (let y = 1; y<=g.year; y++) {
     control("NEXT YEAR");
     assertYear(y, y === g.year)
   }
@@ -225,6 +225,29 @@ function testExit(g) {
   h.click("endgameExit");
   assertSetup(h)
 }
+function firstYearReview(startingTerritories, harvest) {
+  const map = LOC.generate({count: 30, water: "small", islands: "none",
+    shape: "regular", boundary: false, abundance: "high", seed: "first-year-review-" + startingTerritories});
+  const g = Game.create(map, {humans: 1, computers: 2, startingTerritories,
+    complexity: "expert", difficulty: 5, chance: "high", cities: "all", speed: "medium"});
+  while (g.phase === "draft" || g.phase === "stockpile")Game.move(g, Game.choose(g));
+  const starting = pack(g);
+  if (harvest)Economy.harvest(g);
+  Conquest.abandon(g);
+  const h = makeHarness();
+  h.evalUI(`game=${JSON.stringify(g)};show("board");render();
+    while(postState.page<Postgame.LAST_PAGE)postAction("next");postAction("map")`);
+  const finalBefore = h.evalUI("JSON.stringify(game)");
+  assert.deepEqual(JSON.parse(h.evalUI("JSON.stringify(reviewFrames.map(s=>s.year))")), [0, 1]);
+  assert.equal(h.evalUI("mapGame().year"), 1);
+  h.control("FIRST YEAR");
+  assert.equal(h.evalUI("mapGame().year"), 0);
+  assert.deepEqual(JSON.parse(h.evalUI("JSON.stringify(reviewFrames[reviewIndex].mapState)")), starting);
+  assert(h.elements.get("controlStatus").textContent.includes("DEFEAT - YEAR 0"));
+  h.control("NEXT YEAR");
+  assert.equal(h.evalUI("mapGame().year"), 1);
+  assert.equal(h.evalUI("JSON.stringify(game)"), finalBefore);
+}
 function run() {
   for (const victory of [false, true]) {
     const {g, observed} = campaign(victory);
@@ -232,7 +255,8 @@ function run() {
     uiTest(g, observed, true);
     testExit(g)
   }
-  // A first-year quit has only one (final) map with both directions disabled.
+  for (const startingTerritories of ["selected", "random"])for (const harvest of [false, true])firstYearReview(startingTerritories, harvest);
+  // A quit before the draft is complete has no starting map; both directions are disabled.
   const {evalUI, control, elements} = makeHarness([2, 123]);
   evalUI('show("setup")');
   elements.get("preview").onclick({detail: 0});
@@ -248,7 +272,7 @@ function run() {
   const Panel = require("../pixel-panel.js"), pixels = [];
   Panel.text({fillRect: (x, y) => pixels.push([x, y])}, "|", 0, 0);
   assert.deepEqual(pixels, Array.from({length: 7}, (_, i) => [2, i]));
-  return "PASS: four navigation symbols and hit targets, first/last jumps, year-by-year navigation, exact snapshots, historical info, immutable final stats, first-year exit, and X returning to Game Options from all endgame pages and map years"
+  return "PASS: four navigation symbols and hit targets, first/last jumps, year-by-year navigation, exact snapshots, historical info, immutable final stats, Year 0 starting map and first-year exits, and X returning to Game Options from all endgame pages and map years"
 }
 module.exports = {run};
 if (require.main === module)console.log(run());
